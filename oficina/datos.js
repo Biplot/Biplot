@@ -901,7 +901,7 @@
            promesa). Todo lo que dice sale del sitio: el diagnóstico desde $0, la respuesta en 48 horas hábiles, las diez
            fases, la medición a los 30, 60 y 90 días y el local y la sala de cada proyecto. Quienes la visitan son
            ilustraciones sin nombre; Plotty guía el recorrido y termina en la mesa de Lupe. Atlas, sobre la maqueta, ve todo
-           el panorama: no tiene una fase, ve las diez a la vez (atlas: true suma su fila bajo las diez fases). */
+           el panorama: además de la E9 (ordena la estantería), ve las diez a la vez (atlas: true suma su fila bajo las diez fases). */
         salaPropia: {
           marca: { nombre: 'Tu proyecto aquí', sub: 'SALA DE VENTAS DE BIPLOT', texto: 'Mira cómo se vería tu local, cómo avanza tu proyecto y cuánto cuesta. La primera sesión es sin costo.' },
           colores: { fondo: '#FBFAF7', fondo2: '#EEF1F0', tinta: '#0E2A47', tinta2: '#2F3A46', oro: '#17C3B2', ceja: '#0B6F66', cejaBurbuja: '#0B6F66',

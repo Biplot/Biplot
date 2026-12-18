@@ -1596,7 +1596,7 @@
       (m.texto ? '<p class="sp-txt">' + esc(m.texto) + '</p>' : '') + '<div class="sp-acciones">' + botonesPropia(PP.barra || ['disenar', 'recorrer', 'hablar']) + '</div>';
   }
   // Lo que puede traer además una tarjeta del museo: las diez fases con quién lleva cada una, una línea de tiempo y el fichero
-  // Las diez fases del motor, con quién lleva cada una; con atlas, además Atlas, que no tiene una fase: ve las diez a la vez
+  // Las diez fases del motor, con quién lleva cada una; con atlas, además Atlas, que lleva la E9 y desde arriba ve las diez a la vez
   function htmlFases(atlas) {
     var A = atlas && PERSONAL.atlas;
     return '<ol class="tarjeta-fases">' + D.fases.map(function (f) {

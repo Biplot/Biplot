@@ -390,7 +390,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
       comparte: t.querySelector('.enlace-copia code')?.textContent, hq: !!t.querySelector('[data-hq]'), desborde: document.documentElement.scrollWidth > innerWidth }; })()`);
   ok(bp.bp && /^Hecho con BiPlot/.test(bp.texto) && /^Nu Home 360/.test(bp.titulo) && bp.chip === 'En desarrollo' && bp.texto.includes('Nu Home 360 junta en una sola plataforma'), 'el rincón de BiPlot abre su tarjeta: «Hecho con BiPlot», Nu Home 360 «En desarrollo» y su resumen');
   ok(bp.tira.length === 7 && bp.tira.every((n) => n && !/^\s*\d|·/.test(n)) && bp.tira[0] === 'Diseñador 3D' && /nuhome-5-fabricacion\.webp$/.test(bp.visor || ''), 'sus pantallas reales van en una tira con el nombre de cada módulo, sin números (' + bp.tira.join(', ') + ')');
-  ok(bp.video && bp.equipo === 9 && bp.comparte === 'biplot.cl/oficina/nuhome' && bp.hq && !bp.desborde, 'y trae el video, el equipo, «Comparte esta sala» y «Pasar a BiPlot HQ»');
+  ok(bp.video && bp.equipo === 7 && bp.comparte === 'biplot.cl/oficina/nuhome' && bp.hq && !bp.desborde, 'y trae el video, el equipo, «Comparte esta sala» y «Pasar a BiPlot HQ»');
   ok(await js(`(async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(120)}; const t = document.querySelector('#sala-tarjeta').hidden;
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(300)}; return t && document.querySelector('#sala').hidden && !location.hash; })()`), 'Escape cierra primero la tarjeta y después sale a la calle');
   // Las salas vecinas: de Nu Home a Fundos (otra sala propia, con su barra) y de vuelta
