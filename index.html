@@ -1,1369 +1,365 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-tema="plano">
 <head>
 <meta charset="UTF-8">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};va("beforeSend",function(e){var u=new URL(e.url);u.search="";u.hash="";e.url=u.toString();return e});</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BiPlot: automatización a la medida de tu negocio</title>
-<meta name="description" content="BiPlot diseña y construye automatizaciones a la medida de cada proceso, no plantillas genéricas. Diagnóstico, diez fases con alguien a cargo de cada una, soporte real y BiPlot HQ, la oficina donde cada proyecto tiene su sala.">
-<meta name="theme-color" content="#0E2A47">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<script>try{var t=new URLSearchParams(location.search).get('tema')||localStorage.getItem('biplot-tema');if(t==='plano'||t==='tinta'||t==='noche')document.documentElement.dataset.tema=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BiPlot · Automatización a la medida</title>
+<meta name="description" content="BiPlot mide los procesos de tu pyme y automatiza lo que tu equipo repite: primero el diagnóstico, después lo más simple que funcione.">
+<meta name="theme-color" content="#2F5FD0">
+<link rel="canonical" href="https://biplot.cl/">
+<link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+<link rel="manifest" href="assets/marca/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BiPlot">
 <meta property="og:locale" content="es_CL">
-<meta property="og:title" content="BiPlot: automatización a la medida de tu negocio">
-<meta property="og:description" content="Procesos hechos a la medida de cada cliente. Diagnóstico, metodología propia, soporte real.">
+<meta property="og:title" content="BiPlot · Automatización a la medida">
+<meta property="og:description" content="Medimos lo que tu equipo repite y lo automatizamos.">
 <meta property="og:url" content="https://biplot.cl/">
-<meta property="og:image" content="https://biplot.cl/assets/og-image.png">
+<meta property="og:image" content="https://biplot.cl/assets/marca/og-portada.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BiPlot — automatización hecha a la medida de tu negocio">
+<meta property="og:image:alt" content="BiPlot: medimos lo que tu equipo repite y lo automatizamos">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BiPlot: automatización a la medida de tu negocio">
-<meta name="twitter:description" content="Procesos hechos a la medida de cada cliente. Diagnóstico, metodología propia, soporte real.">
-<meta name="twitter:image" content="https://biplot.cl/assets/og-image.png">
+<meta name="twitter:title" content="BiPlot · Automatización a la medida">
+<meta name="twitter:description" content="Medimos lo que tu equipo repite y lo automatizamos.">
+<meta name="twitter:image" content="https://biplot.cl/assets/marca/og-portada.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"BiPlot","url":"https://biplot.cl/","logo":"https://biplot.cl/assets/icon-512.png","description":"BiPlot diseña y construye automatizaciones a la medida de cada proceso, no plantillas genéricas.","slogan":"Automatización a la medida de tu negocio."}
+{"@context":"https://schema.org","@type":"Organization","name":"BiPlot","legalName":"Biplot SpA","url":"https://biplot.cl/","logo":"https://biplot.cl/assets/marca/icon-512.png","description":"BiPlot mide los procesos de pymes y automatiza lo que su equipo repite.","slogan":"Automatización a la medida","email":"admin@biplot.cl","address":{"@type":"PostalAddress","streetAddress":"Monjitas 527, oficina 1207","addressLocality":"Santiago","addressCountry":"CL"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700;800&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/portada-fondo-h.jpg" media="(min-width:901px), (orientation:landscape)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2A47'/%3E%3Cpath d='M9 8 V24 H25' stroke='%233f6da0' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='20.5' r='2.2' fill='%2317C3B2'/%3E%3Ccircle cx='16' cy='17' r='2.2' fill='%2317C3B2'/%3E%3Ccircle cx='23' cy='11' r='2.8' fill='%23FF6B4A'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
 /* =============================================================
-   BiPlot — sitio principal
-   Rediseño en la línea editorial de la propuesta de Fundos (fundos.biplot.cl): títulos en serif con un remate
-   en cursiva, secciones que alternan papel y tinta, kickers espaciados, columnas con filete y una franja de datos
-   bajo la portada. Los colores siguen siendo los de BiPlot: tinta azul, la línea cian y el punto coral, que queda
-   sólo para agendar el diagnóstico.
+   BiPlot · portada simple (se itera en producción)
+   Marca «El Medidor»: DM Sans y DM Mono. Tres temas para elegir (Plano, Tinta y Noche),
+   con el selector en la barra; cada tema solo cambia las variables de abajo.
+   El rojo es solo para datos (el punto del logo); el amarillo marca lo importante.
    ============================================================= */
-:root{
-  /* La paleta completa sale de estas variables: cambiar aquí cambia todo el sitio */
-  --ink:#081B30;          --ink-rgb:8,27,48;        /* portada, oficina, pie */
-  --ink-2:#0E2A47;        --ink-2-rgb:14,42,71;     /* secciones oscuras */
-  --ink-3:#132F4E;        --ink-3-rgb:19,47,78;     /* paneles sobre oscuro */
-  --paper:#F5F2EC;        --paper-rgb:245,242,236;  /* secciones claras: el papel es el antes */
-  --sand:#ECE6DA;
-  --text:#0F1B28;         --text-rgb:15,27,40;
-  --muted:#56606A;                                  /* texto secundario sobre claro (AA) */
-  --accent:#17C3B2;       --accent-rgb:23,195,178;  /* la línea: kickers, cursivas y detalles sobre oscuro */
-  --accent-2:#3DD9C8;
-  --accent-ink:#0A7A6F;   --accent-ink-rgb:10,122,111; /* el acento para texto sobre claro (AA) */
-  --accent-text:#04211d;                            /* texto sobre un botón del acento */
-  --cta:#FF6B4A;          --cta-2:#FF8467;  --cta-text:#2b0f08; /* sólo para agendar el diagnóstico */
-  --point:#FF6B4A;        --point-rgb:255,107,74;   /* el punto coral al final de la línea */
-  --hero-filter:none;
-  --hero-veil:rgba(0,0,0,.6);                       /* la capa negra transparente sobre el video de la portada */
-  --cream:var(--paper);
-  --cream-80:rgba(var(--paper-rgb),.82);
-  --cream-70:rgba(var(--paper-rgb),.72);
-  --cream-55:rgba(var(--paper-rgb),.58);
-  --line-dark:rgba(var(--paper-rgb),.14);
-  --line-light:rgba(var(--text-rgb),.12);
+:root{--tinta:#182A66;--papel:#F6F8FB;--cuad:#D3DEEC;--rojo:#E23A2E;--res:#FFE14D;--suave:#56618A;--cl:#AEBBD6;--cosc:#2A3C7A;--lapiz:#2F5FD0;
+ --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'DM Mono',ui-monospace,Menlo,Consolas,monospace;
+ --g:max(16px,5vw,env(safe-area-inset-left,0px));--ease:cubic-bezier(.3,.7,.2,1);--alto-nav:64px;
+ /* Plano (por defecto): azul lápiz con cuadrícula en la portada, el contacto y los casos */
+ --fondo:var(--papel);--texto:var(--tinta);--suave2:var(--suave);--raya:var(--cuad);--alt:#fff;
+ --h-fondo:var(--lapiz);--h-texto:#fff;--h-suave:rgba(255,255,255,.86);--h-grid:rgba(255,255,255,.17);
+ --o-fondo:var(--lapiz);--o-grid:rgba(255,255,255,.17);
+ --btn:var(--tinta);--btn-t:var(--papel);--btn-o:#fff;--btn-o-t:var(--tinta);
+ --nav:rgba(246,248,251,.92);--nav-t:var(--tinta);--nav-s:var(--suave);--nav-b:var(--cuad);--nav-bt:var(--papel);--lg-a:block;--lg-b:none;
+ color-scheme:light}
+/* Tinta: papel con la portada y los bloques oscuros en tinta */
+[data-tema=tinta]{--h-fondo:var(--tinta);--h-texto:var(--papel);--h-suave:var(--cl);--h-grid:var(--cosc);
+ --o-fondo:var(--tinta);--o-grid:var(--cosc);--btn-o:var(--papel);
+ --nav:rgba(24,42,102,.94);--nav-t:var(--papel);--nav-s:var(--cl);--nav-b:rgba(255,255,255,.14);--nav-bt:var(--tinta);--lg-a:none;--lg-b:block}
+/* Noche: todo en tinta */
+[data-tema=noche]{--fondo:var(--tinta);--texto:var(--papel);--suave2:var(--cl);--raya:var(--cosc);--alt:var(--tinta);
+ --h-fondo:var(--tinta);--h-texto:var(--papel);--h-suave:var(--cl);--h-grid:rgba(42,60,122,.75);
+ --o-fondo:var(--cosc);--o-grid:rgba(255,255,255,.07);--btn:var(--papel);--btn-t:var(--tinta);--btn-o:var(--papel);
+ --nav:rgba(24,42,102,.94);--nav-t:var(--papel);--nav-s:var(--cl);--nav-b:rgba(255,255,255,.14);--nav-bt:var(--tinta);--lg-a:none;--lg-b:block;color-scheme:dark}
 
-  --serif:'Cormorant Garamond',Garamond,'Times New Roman',serif;
-  --sans:'Mulish',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --brand:'Space Grotesk','Mulish',sans-serif;
-
-  --ease:cubic-bezier(.16,1,.3,1);
-  --ease-soft:cubic-bezier(.25,.46,.45,.94);
-  --r-sm:5px;
-  --r-md:10px;
-  --r-lg:16px;
-  --nav-h:76px;
-  --gutter:clamp(16px,4vw,40px);
-  --section-y:clamp(4rem,8vw,7rem);
-  --shadow-card:0 1px 2px rgba(var(--ink-rgb),.05),0 18px 40px -22px rgba(var(--ink-rgb),.35);
-}
-
-*,*::before,*::after{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
-body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
-img,svg,video{display:block;max-width:100%}
-img{height:auto}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0}
-a{color:inherit;text-decoration:none}
-p{text-wrap:pretty}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;font-variant-numeric:lining-nums}
-ul,ol{padding:0;list-style:none}
-::selection{background:var(--accent);color:var(--ink)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-.light :focus-visible,.sand :focus-visible,.form-card :focus-visible{outline-color:var(--accent-ink)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--alto-nav) + 8px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;--t:var(--texto);--ts:var(--suave2)}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
 [hidden]{display:none!important}
-.svg-defs{position:absolute;width:0;height:0;overflow:hidden}
-.skip-link{position:fixed;top:-100px;left:1rem;z-index:999;padding:.7rem 1.1rem;background:var(--accent);color:var(--ink);font-weight:700;border-radius:var(--r-sm)}
-.skip-link:focus{top:1rem}
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-/* Campo trampa de los formularios: una persona no lo ve ni lo llena (assets/consulta.js) */
-.hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
-.container{width:100%;max-width:1240px;margin-inline:auto;padding-inline:var(--gutter)}
-.i{width:1.25em;height:1.25em;flex:none}
+mark{background:var(--res);color:var(--tinta);padding:0 .12em;border-radius:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ancho{max-width:1120px;margin-inline:auto}
+.s{padding:clamp(64px,8vw,112px) var(--g)}
+.alt{background:var(--alt)}
+.noche-raya{box-shadow:inset 0 1px 0 var(--raya)}
+.h{background-color:var(--h-fondo);color:var(--h-texto);--t:var(--h-texto);--ts:var(--h-suave);--gl:var(--h-grid)}
+.o{background-color:var(--o-fondo);color:var(--h-texto);--t:var(--h-texto);--ts:var(--h-suave);--gl:var(--o-grid)}
+.cuad{background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.ceja{font:500 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ts)}
+h2{font-size:clamp(30px,4vw,50px);margin-top:12px;max-width:17em}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ts);max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--btn);color:var(--btn-t);font:600 16px var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.h .btn,.o .btn{background:var(--btn-o);color:var(--btn-o-t)}
+.lnk{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--res);outline-offset:3px}
+.saltar{position:absolute;left:12px;top:-80px;z-index:100;background:var(--tinta);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none}
+.saltar:focus{top:12px}
 
-/* ===== Tipografía ===== */
-.kicker{display:block;font:700 .74rem/1.3 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:1rem}
-.dark .kicker,.hero .kicker{color:var(--accent)}
-h2{font-size:clamp(2.35rem,5.2vw,4.3rem)}
-h1 em,h2 em,.footer-claim em{font-style:italic;color:var(--accent-ink)}
-.dark h2 em,.hero h1 em,.footer-claim em{color:var(--accent)}
-.lead{margin-top:1.4rem;font-size:clamp(1.04rem,1.35vw,1.2rem);line-height:1.6;color:var(--muted);max-width:60ch}
-.dark .lead{color:var(--cream-70)}
+/* barra con el selector de tema */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;min-height:var(--alto-nav);padding:0 var(--g);background:var(--nav);color:var(--nav-t);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--nav-b)}
+.logo{flex:none}
+.logo svg{width:108px;height:34px}
+.logo .lg-a{display:var(--lg-a);color:var(--tinta)}
+.logo .lg-b{display:var(--lg-b);color:var(--papel)}
+.temas{display:flex;align-items:center;gap:2px;margin-left:auto;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--nav-b)}
+.temas>span{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--nav-s);padding:0 8px 0 10px}
+.temas button{display:flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 8px;border:0;border-radius:999px;background:none;color:var(--nav-s);font:500 14px var(--sans);cursor:pointer}
+.temas i{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(127,140,180,.5)}
+.temas button[aria-pressed=true]{color:var(--nav-t);box-shadow:inset 0 0 0 1.5px var(--nav-t)}
+.nav .btn{gap:0;min-height:42px;padding:0 18px;font-size:15px;background:var(--nav-t);color:var(--nav-bt)}
+@media (max-width:720px){.temas>span,.temas button span{display:none}.temas button{padding:0 8px}.nav{gap:10px}.nav .btn .largo{display:none}}
+@media (max-width:360px){.logo svg{width:88px;height:28px}.nav .btn{padding:0 14px}}
 
-/* ===== Secciones ===== */
-.section{padding-block:var(--section-y);position:relative}
-.light{background:var(--paper);color:var(--text)}
-.sand{background:var(--sand);color:var(--text)}
-.dark{background:var(--ink-2);color:var(--cream)}
-.dark.deep{background:var(--ink)}
-.sec-head{max-width:780px}
+/* portada */
+.hero{padding:clamp(72px,10vw,140px) var(--g) clamp(72px,9vw,128px)}
+.hero h1{font-size:clamp(40px,6.2vw,84px);letter-spacing:-.045em;line-height:.98;margin-top:18px;max-width:12em}
+.hero .lead{margin-top:24px}
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
 
-/* ===== Botones: al pasar el cursor aparece un marco, como el cuadro del isotipo ===== */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:.8em 1.35em;font:700 .93rem/1.1 var(--sans);letter-spacing:.01em;white-space:nowrap;border:1px solid transparent;border-radius:var(--r-sm);transition:background-color .3s var(--ease-soft),color .3s var(--ease-soft),border-color .3s var(--ease-soft),transform .35s var(--ease)}
-.btn .i{width:1.15em;height:1.15em;transition:transform .35s var(--ease)}
-.btn::after{content:"";position:absolute;inset:-5px;pointer-events:none;border:1px solid var(--accent);border-radius:calc(var(--r-sm) + 3px);opacity:0;transform:scale(.94);transition:opacity .3s var(--ease-soft),transform .45s var(--ease)}
-.btn:active{transform:translateY(1px)}
-@media (hover:hover){.btn:hover::after{opacity:.85;transform:scale(1)}.btn:hover .i-go{transform:translateX(3px)}}
-.btn-coral{background:var(--cta);color:var(--cta-text)}
-.btn-coral::after{border-color:var(--cta)}
-.btn-coral:hover{background:var(--cta-2)}
-.btn-teal{background:var(--accent);color:var(--accent-text)}
-.btn-teal:hover{background:var(--accent-2)}
-.btn-ink{background:var(--ink);color:var(--cream)}
-.btn-ink:hover{background:var(--ink-3)}
-.btn-ghost{background:transparent;color:inherit;border-color:rgba(var(--paper-rgb),.38)}
-.btn-ghost:hover{background:rgba(var(--paper-rgb),.08);border-color:rgba(var(--paper-rgb),.6)}
-.btn-line{background:transparent;color:var(--text);border-color:rgba(var(--text-rgb),.22)}
-.btn-line::after{border-color:var(--accent-ink)}
-.btn-line:hover{background:var(--sand);border-color:rgba(var(--text-rgb),.38)}
-.btn-lg{min-height:56px;padding:1em 1.6em;font-size:1rem}
-.btn-sm{min-height:40px;padding:.55em 1.05em;font-size:.86rem}
-.btn-sm::after{inset:-4px}
-.btn-block{width:100%}
-.link-go{display:inline-flex;align-items:center;gap:.4em;font-weight:700;color:var(--accent-ink);border-bottom:1px solid currentColor;padding-bottom:1px}
-.dark .link-go{color:var(--accent)}
-.link-go .i{width:1em;height:1em;transition:transform .35s var(--ease)}
-.link-go:hover .i{transform:translateX(3px)}
+/* lo que hacemos y cómo trabajamos */
+.lista{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:24px clamp(20px,2.6vw,32px);margin-top:clamp(32px,4vw,48px)}
+.lista li{display:grid;align-content:start;gap:8px;padding-top:16px;border-top:2px solid var(--texto)}
+.lista b{font:500 clamp(28px,3vw,38px)/1 var(--mono);letter-spacing:-.04em}
+.lista small{font:500 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--suave2)}
+.lista h3{font-size:19px;letter-spacing:-.02em;margin-top:4px}
+.lista p{color:var(--suave2);font-size:15.5px}
+.precios{margin-top:40px;padding:18px 22px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--raya);font-size:17px;max-width:46em}
+.precios b{font-weight:600}
 
-/* ===== Isotipo y marca ===== */
-.brand{display:flex;align-items:center;gap:.7rem;flex:none;color:var(--cream)}
-.brand svg{width:40px;height:40px}
-.brand-word{font:700 1.3rem/1 var(--brand);letter-spacing:-.01em}
-.brand-word .plot{color:var(--accent)}
-.brand-word small{display:block;margin-top:.35rem;font:700 .5rem/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--cream-70)}
+/* casos */
+.casos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(32px,4vw,48px)}
+.caso{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;color:var(--tinta);text-decoration:none;transition:transform .25s var(--ease)}
+.caso:hover{transform:translateY(-4px)}
+.caso img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0B1730}
+.caso div{display:grid;gap:6px;padding:18px 20px 20px}
+.caso small{font:500 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.caso h3{font-size:22px}
+.caso p{color:var(--suave);font-size:15px}
+.caso span{font-weight:600;font-size:14.5px;margin-top:4px}
+.casos-nota{margin-top:24px;color:var(--ts)}
+@media (max-width:900px){.casos{grid-template-columns:minmax(0,1fr);max-width:560px}}
 
-/* ===== Menú ===== */
-.nav{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-inline:max(var(--gutter),calc((100vw - 1240px)/2 + var(--gutter)));color:var(--cream);transition:background-color .4s var(--ease-soft),box-shadow .4s var(--ease-soft),height .4s var(--ease)}
-.nav::before{content:"";position:absolute;inset:0 0 -30px 0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(var(--ink-rgb),.75),rgba(var(--ink-rgb),0));transition:opacity .4s}
-.nav.is-solid{background:rgba(var(--ink-rgb),.94);box-shadow:0 1px 0 var(--line-dark);height:66px}
-@supports (backdrop-filter:blur(10px)){.nav.is-solid{background:rgba(var(--ink-rgb),.82);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}}
-.nav.is-solid::before{opacity:0}
-.nav-links{display:none;gap:clamp(1rem,1.7vw,1.6rem);align-items:center}
-.nav-links a{position:relative;white-space:nowrap;font-size:.9rem;font-weight:600;color:var(--cream-80);padding-block:.4rem;transition:color .25s;display:inline-flex;align-items:center;gap:.45rem}
-.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
-.nav-links a:hover,.nav-links a.is-current{color:var(--cream)}
-.nav-links a:hover::after,.nav-links a.is-current::after{transform:scaleX(1);transform-origin:left}
-.tag-new{font:800 .56rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:var(--accent-text);padding:.3rem .45rem;border-radius:999px}
-.nav-actions{display:flex;align-items:center;gap:.6rem}
-/* Plotty en la barra: sólo su cara (el guiño), y el texto al pasar el cursor o con el teclado */
-.nav-plotty{display:none;position:relative;flex:none;width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;border:1px solid rgba(var(--paper-rgb),.25);transition:border-color .25s}
-.nav-plotty:hover,.nav-plotty:focus-visible{border-color:var(--accent)}
-.nav-plotty img{width:28px;height:28px;border-radius:50%}
-.nav-plotty .tip{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;padding:.45rem .7rem;border-radius:6px;background:var(--ink);border:1px solid var(--line-dark);font-size:.78rem;font-weight:700;color:var(--cream);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
-.nav-plotty:hover .tip,.nav-plotty:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
-.nav .btn-sm{display:none}
-.nav-toggle{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(var(--paper-rgb),.3);color:var(--cream)}
-.nav-toggle .i{width:22px;height:22px}
-.nav-toggle .i-close{display:none}
-.nav.menu-open .nav-toggle .i-open{display:none}
-.nav.menu-open .nav-toggle .i-close{display:block}
-.nav-menu{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:79;background:rgba(var(--ink-rgb),.97);border-bottom:1px solid var(--line-dark);padding:.5rem var(--gutter) 1.5rem;display:none}
-.nav.is-solid + .nav-menu{top:66px}
-.nav-menu.open{display:block}
-.nav-menu a:not(.btn){display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.95rem 0;border-bottom:1px solid var(--line-dark);font-weight:600;color:var(--cream)}
-.nav-menu .btn{margin-top:1.2rem;width:100%}
-@media (min-width:600px){.nav .btn-sm{display:inline-flex}}
-@media (min-width:1240px){
-  .nav-links{display:flex}
-  .nav-toggle,.nav-menu,.nav-menu.open{display:none}
-  .nav-plotty{display:inline-flex}
-}
+/* preguntas y más */
+.dos{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:start}
+.faq{border-top:2px solid var(--texto)}
+.faq details{border-bottom:1px solid var(--raya)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;font-size:17.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font:400 24px/1 var(--mono);transition:transform .2s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:var(--suave2)}
+.nota{margin-top:18px;color:var(--suave2)}
+.mas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,44px)}
+.mas a{display:grid;gap:6px;height:100%;padding:20px 22px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--raya);text-decoration:none;transition:box-shadow .2s}
+.mas a:hover{box-shadow:inset 0 0 0 1.5px var(--texto)}
+.mas small{font:500 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--suave2)}
+.mas h3{font-size:20px}
+.mas p{color:var(--suave2);font-size:15px}
+@media (max-width:860px){.dos{grid-template-columns:minmax(0,1fr)}.mas{grid-template-columns:minmax(0,1fr)}}
 
-/* ===== Portada ===== */
-.hero{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:var(--cream);background:var(--ink);overflow:hidden}
-.hero-art{position:absolute;inset:0;z-index:-1;overflow:hidden}
-/* El fondo: el video de qué trata BiPlot (del desorden a la línea), con su cuadro fijo debajo mientras carga */
-.hero-art img,.hero-art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;filter:var(--hero-filter)}
-.hero-art video{opacity:0;transition:opacity 1.2s var(--ease-soft)}
-.hero-art video.is-playing{opacity:1}
-.hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(var(--ink-rgb),.93) 0%,rgba(var(--ink-rgb),.76) 34%,rgba(var(--ink-rgb),.2) 62%,rgba(var(--ink-rgb),.3) 100%),linear-gradient(0deg,rgba(var(--ink-rgb),.98) 0%,rgba(var(--ink-rgb),0) 34%),linear-gradient(180deg,rgba(var(--ink-rgb),.6) 0%,rgba(var(--ink-rgb),0) 22%),linear-gradient(var(--hero-veil),var(--hero-veil))}
-.hero-pause{position:absolute;top:calc(var(--nav-h) + 14px);left:var(--gutter);z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--cream);border:1px solid rgba(var(--paper-rgb),.3);background:rgba(var(--ink-rgb),.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .25s,background-color .25s}
-.hero-pause:hover{border-color:var(--accent)}
-.hero-pause .i{width:16px;height:16px}
-.hero-pause .i-play{display:none}
-.hero.is-paused .hero-pause .i-play{display:block}
-.hero.is-paused .hero-pause .i-pause{display:none}
-.hero-main{flex:1;display:flex;align-items:center;padding-top:calc(var(--nav-h) + 4.5rem);padding-bottom:3rem}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;align-items:center;width:100%}
-.hero-tags{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-bottom:1.6rem;animation:fadeUp .9s var(--ease) .15s both}
-.hero-tags .tag-new{font-size:.62rem;padding:.42rem .7rem}
-.hero-tags a{font:700 .72rem/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-.hero-tags a:hover{text-decoration:underline;text-underline-offset:4px}
-.hero h1{font-size:clamp(3rem,7.6vw,6.6rem);font-weight:500;line-height:.93;letter-spacing:-.02em}
-.hero h1 .line{display:block;overflow:hidden;padding:0 .08em .09em 0;margin-bottom:-.09em}
-.hero h1 .line>span{display:inline-block;animation:lineUp 1.2s var(--ease) .25s both}
-.hero h1 .line+.line>span{animation-delay:.38s}
-.hero-sub{margin-top:1.6rem;max-width:46ch;font-size:clamp(1.02rem,1.4vw,1.2rem);color:var(--cream-80);animation:fadeUp 1s var(--ease) .6s both}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem;animation:fadeUp 1s var(--ease) .78s both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
+/* contacto */
+.contacto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:start}
+.contacto .lead{margin-top:20px}
+.datos{list-style:none;padding:0;margin-top:28px;display:grid;gap:14px}
+.datos li{display:grid;gap:2px;padding-left:14px;border-left:2px solid var(--ts)}
+.datos small{font:500 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ts)}
+.datos a,.datos span{font-size:18px;font-weight:500}
+.tarjeta{background:#fff;color:var(--tinta);border-radius:22px;padding:clamp(20px,3vw,30px)}
+.form{display:grid;gap:14px}
+.ff{display:grid;gap:6px}
+.ff>span{font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+.ff small{text-transform:none;letter-spacing:0}
+.ff input,.ff textarea{width:100%;font:16px/1.4 var(--sans);color:var(--tinta);background:var(--papel);border:1.5px solid var(--cuad);border-radius:12px;padding:12px 14px;min-height:48px}
+.ff textarea{min-height:112px;resize:vertical}
+.ff input:focus,.ff textarea:focus{border-color:var(--tinta);outline:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tarjeta .btn{width:100%;background:var(--tinta);color:var(--papel)}
+.fine{font-size:13px;color:var(--suave)}
+.wa-ok{display:grid;gap:8px}
+.wa-ok h3{font-size:23px}
+.wa-ok p{color:var(--suave)}
+@media (max-width:860px){.contacto{grid-template-columns:minmax(0,1fr)}}
 
-/* La ficha de la portada: el diagnóstico, en vidrio */
-.hero-card{width:100%;max-width:420px;padding:1.5rem;border-radius:var(--r-lg);background:rgba(var(--ink-2-rgb),.58);border:1px solid rgba(var(--paper-rgb),.16);box-shadow:0 30px 70px -30px rgba(0,0,0,.6);animation:fadeUp 1s var(--ease) .9s both}
-@supports (backdrop-filter:blur(10px)){.hero-card{background:rgba(var(--ink-2-rgb),.42);-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%)}}
-.hero-card .kicker{margin-bottom:.5rem;font-size:.66rem}
-.hero-card h2{font-size:1.75rem;line-height:1.1;margin-bottom:1.1rem}
-.hf{display:block;margin-bottom:.85rem}
-.hf span{display:block;font-size:.8rem;font-weight:700;margin-bottom:.35rem;color:var(--cream-80)}
-.hf input,.hf textarea{width:100%;min-height:46px;padding:.7rem .85rem;border-radius:var(--r-sm);border:1px solid rgba(var(--paper-rgb),.2);background:rgba(var(--ink-rgb),.45);color:var(--cream);font-size:.95rem;transition:border-color .25s}
-.hf textarea{min-height:76px;resize:vertical}
-.hf input::placeholder,.hf textarea::placeholder{color:var(--cream-55)}
-.hf input:focus,.hf textarea:focus{outline:none;border-color:var(--accent)}
-.hero-card .btn{margin-top:.35rem}
-.hero-card .fine{margin-top:.8rem;font-size:.78rem;color:var(--cream-70);text-align:center}
-.wa-ok{text-align:center;padding:1.2rem .5rem}
-.wa-ok .i{width:42px;height:42px;margin:0 auto .9rem;color:var(--accent)}
-.wa-ok h3{font-size:1.6rem}
-.wa-ok p{margin-top:.5rem;font-size:.92rem;color:var(--cream-70)}
-.form-card .wa-ok .i{color:var(--accent-ink)}
-.form-card .wa-ok p{color:var(--muted)}
+/* pie */
+.pie{background:var(--tinta);color:var(--papel);padding:clamp(52px,6vw,88px) var(--g) calc(28px + env(safe-area-inset-bottom,0px));overflow:hidden}
+[data-tema=tinta] .pie,[data-tema=noche] .pie{box-shadow:inset 0 1px 0 var(--cosc)}
+.pie-logo{position:relative;--lw:clamp(180px,22vw,280px)}
+.pie-logo svg{width:var(--lw);height:calc(var(--lw)*.3154)}
+.pie-logo i{position:absolute;left:0;right:calc(-1*var(--g));top:calc(100% + var(--lw)*.012);height:max(3px,calc(var(--lw)*.0128));background:var(--papel)}
+.frase{font-size:clamp(19px,1.8vw,24px);font-weight:500;margin-top:calc(24px + 1.2vw)}
+.pie-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:36px;font-size:15px}
+.pie-links a{color:var(--cl);text-decoration:none;padding:4px 0}
+.pie-links a:hover{color:#fff}
+.pie-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:30px;padding-top:16px;border-top:1px solid var(--cosc);font-size:13.5px;color:var(--cl)}
+.pie-legal a{color:var(--cl)}
+.pie-nota{margin-top:10px;font-size:12.5px;color:var(--cl);opacity:.8}
 
-/* La franja de datos bajo la portada */
-.hero-stats{border-top:1px solid var(--line-dark);display:grid;grid-template-columns:repeat(2,1fr);animation:fadeUp 1s var(--ease) 1s both}
-.hero-stats div{padding:1.1rem 0 1.3rem}
-.hero-stats div:nth-child(even){padding-left:1.2rem;border-left:1px solid var(--line-dark)}
-.hero-stats div:nth-child(n+3){border-top:1px solid var(--line-dark)}
-.hero-stats dt{font:700 .64rem/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:.45rem}
-.hero-stats dd{font:500 clamp(1.45rem,2.4vw,2rem)/1.05 var(--serif);color:var(--cream)}
-@media (min-width:980px){
-  .hero-grid{grid-template-columns:minmax(0,1fr) 400px;gap:4rem}
-  .hero-card{justify-self:end}
-  .hero-stats{grid-template-columns:repeat(4,1fr)}
-  .hero-stats div{padding:1.4rem 1.6rem 1.6rem}
-  .hero-stats div:first-child{padding-left:0}
-  .hero-stats div+div{border-left:1px solid var(--line-dark)}
-  .hero-stats div:nth-child(n+3){border-top:0}
-}
-@media (max-width:979px){.hero-main{padding-top:calc(var(--nav-h) + 4rem)}.hero-card{max-width:none}}
-@media (max-width:560px){.hero-actions .btn{flex:1 1 auto}}
-
-/* ===== Revelado al hacer scroll ===== */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-.reveal-group .part{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal-group.in .part{opacity:1;transform:none}
-.reveal-group.in .part:nth-child(2){transition-delay:90ms}
-.reveal-group.in .part:nth-child(3){transition-delay:180ms}
-.reveal-group.in .part:nth-child(4){transition-delay:270ms}
-
-/* ===== Servicios: columnas con filete y la caja de lo que cambia ===== */
-.feat-grid{margin-top:clamp(2.5rem,5vw,3.75rem);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem clamp(1.5rem,3vw,2.5rem)}
-.feat{border-top:1px solid rgba(var(--text-rgb),.22);padding-top:1.4rem}
-.feat .i{width:30px;height:30px;color:var(--accent-ink);stroke-width:1.5}
-.feat h3{margin-top:1rem;font-size:clamp(1.45rem,2vw,1.7rem);line-height:1.08}
-.feat p{margin-top:.6rem;font-size:.95rem;color:var(--muted)}
-.infra{margin-top:clamp(2.5rem,5vw,3.75rem);background:var(--sand);border-radius:var(--r-lg);padding:clamp(1.4rem,3vw,2.2rem)}
-.infra .kicker{font-size:.66rem;margin-bottom:1.3rem}
-.infra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem 2rem}
-.infra-item{display:grid;grid-template-columns:38px 1fr;gap:.9rem;align-items:start}
-.infra-ico{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--accent);display:grid;place-items:center}
-.infra-ico .i{width:18px;height:18px}
-.infra-item h3{font:800 .95rem/1.3 var(--sans);letter-spacing:0}
-.infra-item p{margin-top:.25rem;font-size:.87rem;color:var(--muted);line-height:1.5}
-
-/* ===== Casos: tarjetas con foto, como las postales ===== */
-.case-grid{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.25rem}
-.case-card{display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;background:var(--ink-3);border:1px solid var(--line-dark);transition:transform .5s var(--ease),border-color .4s}
-.case-card:hover{transform:translateY(-4px);border-color:rgba(var(--accent-rgb),.35)}
-.case-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a1220}
-.case-media img,.case-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .5s}
-.case-media video{opacity:0}
-.case-card.is-playing .case-media video{opacity:1}
-.case-card:hover .case-media img{transform:scale(1.04)}
-.case-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--ink-rgb),0) 30%,rgba(var(--ink-rgb),.88) 100%);pointer-events:none}
-.case-cap{position:absolute;left:1.2rem;right:4.4rem;bottom:1rem;z-index:2}
-.case-cap .kicker{font-size:.6rem;letter-spacing:.2em;margin-bottom:.35rem;color:var(--accent)}
-.case-cap h3{font-size:clamp(1.8rem,2.6vw,2.2rem);color:var(--cream)}
-.case-play{position:absolute;right:1rem;bottom:1.1rem;z-index:3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--paper-rgb),.14);border:1px solid rgba(var(--paper-rgb),.4);color:var(--cream);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .25s,border-color .25s,transform .35s var(--ease)}
-.case-play:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-text);transform:scale(1.06)}
-.case-play .i{width:18px;height:18px;margin-left:2px}
-.case-body{flex:1;display:flex;flex-direction:column;padding:1.3rem 1.3rem 1.4rem}
-.case-body>p{font-size:.93rem;color:var(--cream-70);line-height:1.6}
-.case-facts{margin-top:1.1rem;border-top:1px solid var(--line-dark)}
-.case-facts div{display:grid;grid-template-columns:8.5rem 1fr;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--line-dark);font-size:.84rem}
-.case-facts dt{font-weight:800;color:var(--cream)}
-.case-facts dd{color:var(--cream-55)}
-.case-status{margin-top:1rem;display:inline-flex;align-items:center;gap:.55rem;font-size:.8rem;color:var(--cream-70)}
-.case-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.2);flex:none}
-.case-actions{margin-top:auto;padding-top:1.3rem;display:flex;flex-wrap:wrap;gap:.6rem}
-.case-note{margin-top:1rem;font-size:.82rem;color:var(--cream-55)}
-.case-note a{color:var(--accent);font-weight:700}
-.case-note a:hover{text-decoration:underline}
-@media (max-width:420px){.case-facts div{grid-template-columns:1fr;gap:.15rem}}
-
-/* La franja que invita, con borde */
-.promo{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;grid-template-columns:1fr;gap:1.4rem;align-items:center;padding:clamp(1.4rem,3vw,2.2rem);border:1px solid rgba(var(--accent-rgb),.32);border-radius:var(--r-lg);background:linear-gradient(120deg,rgba(var(--accent-rgb),.08),rgba(var(--paper-rgb),.02))}
-.promo .kicker{font-size:.66rem;margin-bottom:.7rem}
-.promo h3{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.12;max-width:30ch}
-.promo p{margin-top:.6rem;font-size:.92rem;color:var(--cream-70);max-width:62ch}
-@media (min-width:860px){.promo{grid-template-columns:1fr auto;gap:2.5rem}}
-
-/* ===== Seis décadas: el carrusel, sobre papel ===== */
-.pl-carousel-wrap{margin-top:clamp(2.5rem,5vw,3.5rem);position:relative;border-radius:var(--r-lg)}
-.pl-viewport{overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--line-light);background:#fff;box-shadow:var(--shadow-card)}
-.pl-track{display:flex;transition:transform .7s var(--ease)}
-.pl-slide{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;min-height:400px}
-.pl-visual{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:clamp(16px,2.4vw,28px)}
-.pl-copy{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
-.pl-era{font:700 .7rem/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:1rem}
-.pl-copy h3{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.05;color:var(--text)}
-.pl-copy p{margin-top:1rem;color:var(--muted);font-size:1rem;line-height:1.65;max-width:42ch}
-@media (max-width:760px){.pl-slide{grid-template-columns:1fr;min-height:0}.pl-visual{min-height:220px}}
-.pl-era-box{width:100%;height:100%;min-height:240px;border-radius:12px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.pl-era-paper{background:#e8dfc8}
-.pl-era-paper .card{background:#f4ecd8;border:1px solid rgba(60,45,20,.18);box-shadow:0 10px 24px rgba(40,30,10,.16);padding:20px 22px;font-family:'Courier Prime',Courier,monospace;color:#332b1e;width:78%;transform:rotate(-1.2deg);font-size:.82rem;line-height:1.5}
-.pl-era-paper .card .redl{color:#a4241a;text-decoration:line-through}
-.pl-era-terminal{background:#020604}
-.pl-era-terminal .term{font-family:var(--mono);color:#5ff0d0;font-size:.82rem;line-height:1.75;padding:18px 20px;width:100%}
-.pl-era-terminal .term .p{color:#3fae94}
-.pl-era-terminal .cur{display:inline-block;width:.5ch;background:#5ff0d0;animation:plBlink 1s steps(1) infinite}
-@keyframes plBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
-.pl-era-crt{background:linear-gradient(180deg,#150523 0%,#1c0a2e 60%,#06030b 100%)}
-.pl-era-crt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0px,rgba(0,0,0,.35) 1px,transparent 1px,transparent 3px);opacity:.4;pointer-events:none}
-.pl-era-crt .msg{position:relative;color:#fff;font:600 1.15rem/1.3 var(--brand);text-align:center;padding:0 22px;text-shadow:2px 0 #00f6ff,-2px 0 #ff2e8b}
-.pl-era-saas{background:#eef1f6}
-.pl-era-saas .cards{display:flex;gap:10px;padding:0 22px;flex-wrap:wrap;justify-content:center}
-.pl-era-saas .sc{background:#fff;border:1px solid #dbe1e8;border-radius:8px;padding:12px 14px;font-family:Arial,Helvetica,sans-serif;font-size:.76rem;color:#28313d;width:118px;line-height:1.4}
-.pl-era-saas .sc b{display:block;color:#2b57d6;font-size:.8rem;margin-bottom:4px}
-.pl-era-hq,.pl-era-local{background:transparent;display:block;min-height:0;height:auto}
-.pl-controls{display:flex;align-items:center;justify-content:space-between;margin-top:1.4rem;gap:1rem 1.4rem;flex-wrap:wrap}
-.pl-dots{display:flex;gap:6px}
-.pl-dots button{width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:50%}
-.pl-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(var(--text-rgb),.22);transition:background-color .3s,transform .3s var(--ease)}
-.pl-dots button.active::before{background:var(--accent-ink);transform:scale(1.35)}
-.pl-arrows{display:flex;gap:.5rem}
-.pl-arrows button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--text-rgb),.22);color:var(--text);display:grid;place-items:center;transition:border-color .25s,background-color .25s}
-.pl-arrows button:hover{border-color:var(--accent-ink);background:#fff}
-.pl-arrows .i{width:18px;height:18px}
-@media (max-width:560px){.pl-controls .btn{order:3;width:100%}}
-
-/* La línea del motor (lámina «Hoy») y el local libre (lámina «Tu turno») */
-.lm{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(23,195,178,.25);background:#081a2e}
-.lm-foto{position:relative;aspect-ratio:2/1}
-.lm-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
-.lm-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,46,0) 35%,rgba(8,26,46,.92) 88%,#081a2e)}
-.lm-pista{position:relative;margin:-44px 22px 0;padding:44px 0 26px}
-.lm-via{position:relative;aspect-ratio:1000/60}
-.lm-via svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(23,195,178,.55))}
-.lm-trazo{fill:none;stroke:#17C3B2;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease) .2s}
-.pl-active .lm .lm-trazo{stroke-dashoffset:0}
-.lm-fases{list-style:none;margin:0;padding:0;position:absolute;inset:0}
-.lm-fases li{position:absolute;transform:translate(-50%,-6px);display:flex;flex-direction:column;align-items:center;text-align:center;width:88px}
-.lm-fases i{width:12px;height:12px;border-radius:50%;background:#17C3B2;box-shadow:0 0 0 3px #081a2e,0 0 12px rgba(23,195,178,.8)}
-.lm-fases b{margin-top:7px;font:700 .7rem/1 var(--mono);color:#17C3B2;letter-spacing:.04em}
-.lm-nom{display:none}
-.lm-fin{position:absolute;width:16px;height:16px;border-radius:50%;background:#FF6B4A;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,107,74,.25),0 0 18px rgba(255,107,74,.7)}
-@media (max-width:700px){
-  .lm-pista{margin:-40px 16px 0;padding:42px 0 26px}
-  .lm-fases li{transform:translate(-50%,-4.5px)}
-  .lm-fases i{width:9px;height:9px}
-  .lm-fases b{font-size:.58rem;margin-top:5px}
-}
-.tu-local{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(23,195,178,.25);background:#081a2e}
-.tu-local img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.tu-local svg{position:absolute;inset:0;width:100%;height:100%}
-.tu-local .curve-draw{fill:none;stroke:#17C3B2;stroke-width:9;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;filter:drop-shadow(0 0 8px rgba(23,195,178,.7));transition:stroke-dashoffset 1.6s var(--ease)}
-.pl-active .tu-local .curve-draw{stroke-dashoffset:0}
-.tl-halo{fill:rgba(255,107,74,.25);transform-box:fill-box;transform-origin:center;animation:tlHalo 2.2s ease-out infinite}
-@keyframes tlHalo{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
-
-/* ===== El motor: diez fases, dentro de un panel ===== */
-.motor{margin-top:clamp(2.5rem,5vw,3.5rem);border:1px solid var(--line-dark);border-radius:calc(var(--r-lg) + 4px);background:linear-gradient(180deg,rgba(var(--ink-3-rgb),.75),rgba(var(--ink-2-rgb),.75));padding:clamp(1.2rem,3vw,2.4rem)}
-.method{position:relative;display:grid;grid-template-columns:1fr;gap:0}
-.method-rail{position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line-dark)}
-.method-step{position:relative;padding:0 0 2.2rem 44px}
-.method-step:last-of-type{padding-bottom:0}
-.method-step .dot{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--ink-3);border:2px solid var(--line-dark);transition:border-color .4s var(--ease),background-color .4s var(--ease),box-shadow .4s var(--ease)}
-.method-step.in .dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 6px rgba(var(--accent-rgb),.2)}
-.method-step:last-of-type .dot{border-color:var(--point)}
-.method-step:last-of-type.in .dot{background:var(--point);border-color:var(--point);box-shadow:0 0 0 6px rgba(var(--point-rgb),.22)}
-.mstep-num{font:700 .68rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
-.method-step h3{margin-top:.6rem;font-size:clamp(1.55rem,2.2vw,1.85rem);line-height:1.05}
-.method-step>p{margin-top:.6rem;color:var(--cream-70);font-size:.92rem;line-height:1.55}
-.fases{margin:1.1rem 0 0;border-top:1px solid var(--line-dark)}
-.fase{display:flex;align-items:center;gap:.6rem;font-size:.86rem;line-height:1.25;padding:.5rem 0;border-bottom:1px solid var(--line-dark)}
-.f-cod{font:600 .66rem/1 var(--mono);color:var(--accent-text);background:var(--accent);border-radius:4px;padding:4px 6px;flex:none}
-.f-nom{color:var(--cream);font-weight:600;flex:1;min-width:0}
-.mstep-deliver{margin-top:.9rem;font-size:.86rem;color:var(--cream-80);line-height:1.5}
-.mstep-deliver b{display:block;font:700 .62rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.35rem}
-.method-curva{display:none}
-.motor-foot{margin-top:clamp(1.6rem,3vw,2.2rem);padding-top:1.3rem;border-top:1px solid var(--line-dark);display:flex;align-items:center;gap:.8rem 1.1rem;flex-wrap:wrap;font-size:.92rem;color:var(--cream-70)}
-.equipo-fila{display:flex}
-.equipo-fila img{width:32px;height:32px}
-.equipo-fila img+img{margin-left:-10px}
-@media (min-width:900px){
-  .method{grid-template-columns:repeat(4,1fr);gap:1.6rem;padding-top:44px}
-  .method-rail{display:none}
-  .method-step{padding:76px 0 0}
-  .method-step .dot{top:var(--alto,0px)}
-  /* el primer paso es el segundo div: el riel va antes */
-  .method-step:nth-of-type(2){--alto:50px}
-  .method-step:nth-of-type(3){--alto:24px}
-  .method-step:nth-of-type(4){--alto:34px}
-  .method-step:nth-of-type(5){--alto:0px}
-  .method-curva{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-  .method-curva path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease);filter:drop-shadow(0 0 5px rgba(var(--accent-rgb),.5))}
-  .method.in .method-curva path{stroke-dashoffset:0}
-}
-
-/* ===== BiPlot HQ: el video a un lado y los datos en tarjetas ===== */
-#oficina{background:radial-gradient(ellipse 60% 55% at 15% 30%,rgba(var(--accent-rgb),.10),transparent 62%),var(--ink)}
-#oficina::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(var(--accent-rgb),.045) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--accent-rgb),.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
-#oficina .container{position:relative}
-.hq{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;grid-template-columns:1fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
-.hq-frame{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/9;background:#0a1220;border:1px solid var(--line-dark);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
-.hq-frame video{width:100%;height:100%;object-fit:cover;display:block}
-.hq-caption{margin-top:.8rem;font:700 .64rem/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--cream-55)}
-.hq-points{display:grid;grid-template-columns:1fr;gap:.55rem}
-.hq-point{display:grid;grid-template-columns:38px 1fr;gap:.85rem;align-items:center;border:1px solid var(--line-dark);border-radius:var(--r-md);padding:.8rem 1rem;background:rgba(var(--paper-rgb),.025)}
-.hq-point h3{font-size:1.3rem;line-height:1.05}
-.hq-point p{margin-top:.25rem;font-size:.86rem;color:var(--cream-70);line-height:1.45}
-.hq-url{font-family:var(--mono);color:var(--accent);font-size:.78rem;word-break:break-all}
-
-.mstep-ico{width:38px;height:38px;border-radius:50%;border:1px solid rgba(var(--accent-rgb),.35);display:grid;place-items:center;color:var(--accent)}
-.mstep-ico svg{width:18px;height:18px}
-@media (min-width:560px) and (max-width:959px){.hq-points{grid-template-columns:1fr 1fr}}
-.hq .hero-actions{animation:none;margin-top:0}
-@media (min-width:960px){
-  .hq{grid-template-columns:1.3fr 1fr;grid-template-areas:"media lado" "acc lado";align-items:stretch;row-gap:1.6rem}
-  .hq-media{grid-area:media}.hq-acc{grid-area:acc;align-self:start}
-  .hq-lado{grid-area:lado;display:flex}
-  .hq-points{flex:1;align-content:space-between}
-}
-@media (max-width:700px){.hq-frame{aspect-ratio:9/16;max-width:360px;margin-inline:auto}.hq-caption{text-align:center}}
-/* La Línea, el diario: la tapa de la última edición y su titular, leídos de diario/ultima.json (site.js, initDiario).
-   Sin una edición publicada (sólo hay de prueba), un tomo dibujado y cuándo sale la próxima. */
-.ll-home{display:grid;gap:clamp(2rem,5vw,4.5rem);align-items:center}
-@media (min-width:860px){.ll-home{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
-@media (max-width:859px){.ll-home-tapa{max-width:220px}}
-.ll-home-tapa{display:block;width:100%;max-width:300px;margin-inline:auto;transform:rotate(-2.5deg);transition:transform .45s var(--ease)}
-.ll-home-tapa:hover{transform:rotate(-1deg) translateY(-4px)}
-.ll-home-tapa img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 18px 40px rgba(var(--text-rgb),.28)}
-.ll-home-tomo{display:grid;place-content:center;gap:.6rem;aspect-ratio:2/3;padding:1.6rem;border-radius:6px;background:#0B0B0B;color:#FAFAF7;text-align:center;box-shadow:0 18px 40px rgba(var(--text-rgb),.28)}
-.ll-home-tomo svg{width:72px;height:72px;margin:0 auto}
-.ll-home-tomo b{font:800 clamp(2rem,4vw,2.6rem)/1 var(--sans);letter-spacing:-.01em}
-.ll-home-tomo span{font:500 .72rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(250,250,247,.72)}
-.ll-home-ed{margin-top:1.8rem;padding:1.05rem 1.25rem;border-left:3px solid var(--accent);background:rgba(var(--text-rgb),.045);border-radius:0 10px 10px 0;max-width:60ch}
-.ll-home-fecha{display:block;font:500 .76rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.ll-home-tit{display:block;font:700 1.15rem/1.35 var(--sans);color:var(--text);margin:.35rem 0 .75rem}
-.ll-home .fine{margin-top:1rem;font-size:.86rem;color:var(--muted)}
-.v-sound,.v-expand{position:absolute;bottom:14px;width:42px;height:42px;border-radius:50%;background:rgba(var(--ink-rgb),.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(var(--paper-rgb),.25);color:#fff;display:grid;place-items:center;z-index:2;transition:border-color .25s,color .25s}
-.v-sound{right:14px}
-.v-expand{left:14px}
-.v-sound:hover,.v-expand:hover{border-color:var(--accent);color:var(--accent)}
-.v-sound .i,.v-expand .i{width:18px;height:18px}
-.v-sound .on-ic{display:none}
-.v-sound.on .on-ic{display:block}
-.v-sound.on .off-ic{display:none}
-
-/* ===== Rumbo, un aparte al final: la app personal de BiPlot, fuera de la historia del negocio ===== */
-.aparte{background:var(--paper);color:var(--text);padding-block:clamp(3rem,6vw,4.5rem);border-top:1px solid var(--line-light)}
-.aparte-grid{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center;max-width:960px}
-.aparte-copy h2{font-size:clamp(1.9rem,3.4vw,2.8rem)}
-.aparte-copy p{margin-top:1rem;color:var(--muted);max-width:56ch}
-.aparte-copy .link-go{margin-top:1.4rem}
-.aparte-vis{justify-self:center}
-.rumbo-fono{width:170px;border-radius:30px;padding:7px;background:#1C2D40;box-shadow:0 30px 60px -30px rgba(var(--ink-rgb),.55),inset 0 0 0 1.5px rgba(255,255,255,.12);transform:rotate(-4deg)}
-.rumbo-fono img{width:100%;height:auto;border-radius:24px}
-@media (min-width:760px){.aparte-grid{grid-template-columns:auto 1fr;gap:3rem}}
-
-/* ===== El elefante de Rumbo en la barra: un guiño sin explicación. Cruza la barra al llegar (una vez por visita),
-   deja huellas, se sienta junto al botón y dice «psst… ¿y tu día?». Lleva al aparte de Rumbo al final de la página.
-   Sus movimientos son los mismos que tiene dentro de la app (respira, parpadea, oreja, cola, salta y saluda). ===== */
-.ele-nav{position:absolute;left:0;bottom:-34px;width:52px;height:48px;z-index:2;transform:translateX(var(--ele-x,0px));-webkit-tap-highlight-color:transparent;transition:opacity .35s,visibility .35s}
-.ele-nav.caminando{transition:transform var(--ele-dur,4s) linear,opacity .35s,visibility .35s}
-/* Es de la portada: al bajar (menú sólido) se retira para no tapar el contenido, y vuelve arriba */
-.nav.is-solid .ele-nav{opacity:0;visibility:hidden}
-.ele-nav:focus-visible{outline-offset:2px;border-radius:10px}
-.nav.menu-open .ele-nav{visibility:hidden;opacity:0;transition:none}
-.ele-svg{display:block;width:100%;height:100%}
-.ele-svg svg{display:block;width:100%;height:100%;overflow:visible}
-.ele-burbuja{position:absolute;left:54px;bottom:10px;padding:.42rem .7rem;border-radius:10px 10px 10px 2px;background:var(--paper);color:var(--text);font:700 .78rem/1 var(--sans);white-space:nowrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);opacity:0;transform:translateY(6px) scale(.85);transform-origin:0 100%;transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
-.ele-burbuja.ver{opacity:1;transform:none}
-.ele-huella{position:absolute;width:8px;height:6px;border-radius:50%;background:rgba(var(--paper-rgb),.55);pointer-events:none;animation:eleHuella 2.4s ease-out forwards}
-@keyframes eleHuella{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
-@keyframes eleCamina{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-7%) rotate(-3deg)}75%{transform:translateY(-7%) rotate(3deg)}}
-@media (prefers-reduced-motion:no-preference){.ele-nav.caminando .ele-salto{animation:eleCamina .42s ease-in-out infinite!important}}
-.movimiento-pausado .ele-anim *{animation-play-state:paused!important}
-/* El mismo elefante sale a pasear de vez en cuando por abajo de la pantalla (después de la portada, cada 45 a 75 s,
-   hasta 5 veces): se detiene, saluda y dice algo, siempre desde el lado personal («Ellos ordenan empresas. Yo ordeno días.»),
-   y sigue. Si lo tocas, salta y lleva al aparte de Rumbo. No sale con «reducir movimiento», con el movimiento en pausa,
-   con el menú o el visor de video abiertos, ni con la pestaña oculta. */
-.ele-paseo{position:fixed;left:0;bottom:-5px;z-index:70;width:92px;height:85px;transform:translateX(var(--x,-120px));cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ele-paseo.caminando{transition:transform var(--dur,6s) linear}
-.ele-paseo .ele-svg{width:100%;height:100%}
-.ele-paseo.izq .ele-svg{transform:scaleX(-1)}
-.ele-paseo .ele-burbuja{left:50%;bottom:calc(100% + 4px);width:max-content;max-width:min(250px,78vw);padding:.55rem .8rem;border-radius:12px;font-size:.84rem;line-height:1.3;white-space:normal;text-align:center;box-shadow:0 14px 30px -12px rgba(var(--ink-rgb),.55),inset 0 0 0 1px rgba(var(--ink-rgb),.1);transform:translate(-50%,6px) scale(.9);transform-origin:50% 100%}
-.ele-paseo .ele-burbuja::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--paper)}
-.ele-paseo .ele-burbuja.ver{transform:translate(-50%,0)}
-.ele-paseo-huella{position:fixed;z-index:69;bottom:3px;width:9px;height:6px;border-radius:50%;background:rgba(124,145,171,.5);pointer-events:none;animation:eleHuella 2.2s ease-out forwards}
-.ele-svg .pata{transform-box:fill-box;transform-origin:50% 8%}
-@keyframes elePata{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
-@media (prefers-reduced-motion:no-preference){
-  .ele-paseo.caminando .ele-salto{animation:eleCamina .5s ease-in-out infinite!important}
-  .ele-paseo.caminando .pata-a{animation:elePata .5s ease-in-out infinite}
-  .ele-paseo.caminando .pata-b{animation:elePata .5s ease-in-out -.25s infinite}
-}
-@media (max-width:600px){.ele-paseo{width:68px;height:63px}}
-.aparte-vis{position:relative}
-.aparte-ele{position:absolute;right:-34px;bottom:-6px;width:84px;height:78px}
-.ele-svg .ele-ear, .ele-svg .ele-ojo, .ele-svg .ele-cab, .ele-svg .ele-salto, .ele-svg .ele-cola, .ele-svg .ele-breathe { transform-box: fill-box; }
-.ele-svg .ele-breathe, .ele-svg .ele-salto { transform-origin: 50% 100%; }
-.ele-svg .ele-ear { transform-origin: 85% 45%; }
-.ele-svg .ele-ojo { transform-origin: 50% 50%; }
-.ele-svg .ele-cab { transform-origin: 20% 80%; }
-.ele-svg .ele-cola { transform-origin: 100% 0%; }
-@media (prefers-reduced-motion: no-preference) {
-  .ele-anim .ele-breathe { animation: eleResp 4s ease-in-out infinite; }
-  .ele-anim .ele-ear { animation: eleOreja 5s ease-in-out infinite; }
-  .ele-anim .ele-ojo { animation: eleParpadeo 5.5s ease-in-out infinite; }
-  .ele-anim .ele-cola { animation: eleCola 3.2s ease-in-out infinite; }
-  .ele-anim .ele-cab { animation: eleCabeza 9s ease-in-out infinite; }
-  /* Reacciones al tocarlo */
-  .ele-svg.re-salta .ele-salto { animation: eleSalta .9s cubic-bezier(.3,.7,.4,1); }
-  .ele-svg.re-saluda .ele-cab { animation: eleSaluda 1s ease-in-out; }
-  .ele-svg.re-festeja .ele-salto { animation: eleSalta .8s cubic-bezier(.3,.7,.4,1) 3; }
-  .ele-svg.re-festeja .ele-ear { animation: eleOrejaRapida .4s ease-in-out 6; }
-}
-@keyframes eleParpadeo { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
-@keyframes eleCola { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(10deg); } }
-@keyframes eleCabeza { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-3deg); } 92% { transform: rotate(2deg); } }
-@keyframes eleSalta { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.06, .92); } 45% { transform: translateY(-22%) scale(.97, 1.04); } 75% { transform: translateY(0) scale(1.05, .94); } }
-@keyframes eleSaluda { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-9deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-6deg); } }
-@keyframes eleOrejaRapida { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
-@keyframes eleResp { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.015); } }
-@keyframes eleOreja { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-7deg); } 94% { transform: rotate(3deg); } }
-
-/* ===== Precios: tarjetas sobre arena ===== */
-.price-grid{margin-top:clamp(2.5rem,5vw,3.5rem);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.25rem;align-items:stretch}
-.price-card{display:flex;flex-direction:column;background:#fff;border-radius:var(--r-lg);padding:clamp(1.4rem,2.6vw,2rem);box-shadow:var(--shadow-card);border:1px solid var(--line-light)}
-.price-card .kicker{font-size:.62rem;margin-bottom:.6rem}
-.price-card h3{font-size:clamp(1.9rem,2.6vw,2.3rem)}
-.price-amount{margin-top:1.1rem;padding:.9rem 0;border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light);display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
-.price-amount b{font:500 1.9rem/1 var(--serif)}
-.price-amount span{font-size:.84rem;color:var(--muted)}
-.price-card ul{margin-top:1.1rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
-.price-card li{position:relative;padding-left:1.6rem;font-size:.92rem;color:var(--muted);line-height:1.45}
-.price-card li::before{content:"";position:absolute;left:0;top:.28em;width:14px;height:14px;background:var(--accent-ink);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat}
-.price-card .btn{margin-top:1.5rem}
-.price-card.featured{background:var(--ink-2);color:var(--cream);border-color:rgba(var(--accent-rgb),.4);box-shadow:0 30px 60px -30px rgba(var(--ink-rgb),.6)}
-.price-card.featured .kicker{color:var(--accent)}
-.price-card.featured .price-amount{border-color:var(--line-dark)}
-.price-card.featured .price-amount span,.price-card.featured li{color:var(--cream-70)}
-.price-card.featured li::before{background:var(--accent)}
-.price-note{margin-top:1.2rem;font-size:.82rem;color:var(--muted)}
-
-/* ===== Preguntas: título a la izquierda, acordeón a la derecha ===== */
-.faq-wrap{display:grid;grid-template-columns:1fr;gap:2.5rem}
-.faq-aside .note{margin-top:2rem;display:flex;gap:.9rem;align-items:center;padding:1rem 1.1rem;border-radius:var(--r-md);background:var(--sand)}
-.faq-aside .note img{width:44px;height:44px;flex:none}
-.faq-aside .note p{font-size:.9rem;color:var(--muted);line-height:1.5}
-.faq-aside .note a{color:var(--accent-ink);font-weight:700}
-.faq-aside .note a:hover{text-decoration:underline}
-.faq-list{border-top:1px solid rgba(var(--text-rgb),.18)}
-.faq-item{border-bottom:1px solid rgba(var(--text-rgb),.18)}
-.faq-q{width:100%;text-align:left;color:var(--text);font:500 clamp(1.25rem,1.8vw,1.5rem)/1.25 var(--serif);padding:1.25rem .2rem;display:flex;justify-content:space-between;align-items:center;gap:1.2rem}
-.faq-q .plus{width:18px;height:18px;flex:none;position:relative}
-.faq-q .plus::before,.faq-q .plus::after{content:"";position:absolute;background:var(--accent-ink);transition:transform .35s var(--ease),opacity .35s}
-.faq-q .plus::before{left:0;top:8px;width:18px;height:2px}
-.faq-q .plus::after{left:8px;top:0;width:2px;height:18px}
-.faq-item.open .plus::after{transform:rotate(90deg);opacity:0}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
-.faq-a p{padding:0 .2rem 1.3rem;color:var(--muted);max-width:66ch;line-height:1.6}
-.faq-a a{color:var(--accent-ink);font-weight:700}
-@media (min-width:900px){.faq-wrap{grid-template-columns:.85fr 1.15fr;gap:4rem}.faq-aside{position:sticky;top:100px;align-self:start}}
-
-/* ===== Contacto ===== */
-.contact{display:grid;grid-template-columns:1fr;gap:clamp(2rem,4vw,4rem);align-items:start}
-.contacto-linea{display:block;width:min(420px,100%);height:auto;margin-bottom:1.6rem;overflow:visible}
-.contacto-linea path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease);filter:drop-shadow(0 0 6px rgba(var(--accent-rgb),.55))}
-.contacto-linea.in path{stroke-dashoffset:0}
-.contacto-linea circle{fill:var(--point)}
-.contacto-linea .cl-halo{fill:rgba(var(--point-rgb),.25);transform-box:fill-box;transform-origin:center;animation:tlHalo 2.2s ease-out infinite}
-.who{margin-top:1.8rem;display:flex;align-items:center;gap:.9rem;font-size:.9rem;color:var(--cream-80)}
-.who .equipo-fila img{width:38px;height:38px;border:2px solid var(--ink-2);border-radius:50%;background:var(--ink-3)}
-.who .equipo-fila img+img{margin-left:-12px}
-.c-list{margin-top:1.8rem;display:flex;flex-direction:column;gap:1.1rem}
-.c-list li{display:grid;grid-template-columns:42px 1fr;gap:.9rem;align-items:center}
-.c-ico{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-dark);display:grid;place-items:center;color:var(--accent)}
-.c-ico .i{width:18px;height:18px}
-.c-list small{display:block;font:700 .6rem/1.2 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--cream-55);margin-bottom:.2rem}
-.c-list a,.c-list span{font-weight:700;color:var(--cream)}
-.c-list a:hover{color:var(--accent)}
-.form-card{background:var(--paper);color:var(--text);border-radius:var(--r-lg);padding:clamp(1.4rem,3vw,2.2rem);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
-.form-row{display:grid;grid-template-columns:1fr;gap:0 1rem}
-@media (min-width:560px){.form-row{grid-template-columns:1fr 1fr}}
-.ff{display:block;margin-bottom:1rem}
-.ff span{display:flex;justify-content:space-between;font-size:.84rem;font-weight:800;margin-bottom:.4rem}
-.ff span small{font-weight:600;font-size:.72rem;color:var(--muted)}
-.ff input,.ff textarea{width:100%;min-height:48px;padding:.75rem .9rem;border-radius:var(--r-sm);border:1px solid rgba(var(--text-rgb),.25);background:#fff;color:var(--text);font-size:.95rem;transition:border-color .25s,box-shadow .25s}
-.ff textarea{min-height:120px;resize:vertical}
-.ff input::placeholder,.ff textarea::placeholder{color:#8a9097}
-.ff input:focus,.ff textarea:focus{outline:none;border-color:var(--accent-ink);box-shadow:0 0 0 3px rgba(var(--accent-ink-rgb),.15)}
-.form-card .fine{margin-top:.8rem;font-size:.8rem;color:var(--muted);text-align:center}
-@media (min-width:960px){.contact{grid-template-columns:1fr 1.05fr}}
-
-/* ===== Pie ===== */
-.footer{background:var(--ink);color:var(--cream-80);padding-top:clamp(3.5rem,6vw,5rem);border-top:1px solid var(--line-dark)}
-.footer-grid{display:grid;grid-template-columns:1fr;gap:2.5rem}
-.footer-claim{margin-top:1.4rem;font:500 clamp(1.6rem,2.4vw,2rem)/1.08 var(--serif);color:var(--cream)}
-.footer h4{font:700 .64rem/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
-.footer-col a{display:block;padding:.4rem 0;font-size:.92rem;transition:color .25s}
-.footer-col a:hover{color:var(--accent)}
-.footer-bottom{margin-top:clamp(2.5rem,5vw,4rem);padding-block:1.6rem;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--cream-55)}
-@media (min-width:760px){.footer-grid{grid-template-columns:1fr 1fr}}
-@media (min-width:1024px){.footer-grid{grid-template-columns:1.6fr repeat(4,1fr)}}
-
-/* ===== Visor de video ===== */
-.vlightbox{position:fixed;inset:0;z-index:200;background:rgba(var(--ink-rgb),.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s var(--ease-soft)}
-.vlightbox.open{opacity:1;pointer-events:auto}
-.vlightbox video{width:min(1000px,92vw);max-height:86vh;border-radius:12px;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.6)}
-.vlightbox-close{position:absolute;top:20px;right:22px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid var(--line-dark);color:#fff;display:grid;place-items:center;transition:background-color .25s}
-.vlightbox-close:hover{background:rgba(255,255,255,.2)}
-.vlightbox-close .i{width:22px;height:22px}
-
-@media (pointer:coarse){.btn{min-height:46px}}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .lm-trazo,.tu-local .curve-draw,.method-curva path,.contacto-linea path{stroke-dashoffset:0!important}
-}
-body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<svg class="svg-defs" aria-hidden="true">
-  <defs>
-    <linearGradient id="bp-sq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#143a63"/><stop offset="1" stop-color="#0b1f39"/></linearGradient>
-    <symbol id="isotipo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="url(#bp-sq)"/><path d="M9 8 V24 H25" fill="none" stroke="#3f6da0" stroke-width="1.7" stroke-linecap="round"/><polyline points="10.5,20.5 15,16.5 19,18 23,11" fill="none" stroke="#17C3B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><circle cx="10.5" cy="20.5" r="1.8" fill="#17C3B2"/><circle cx="15" cy="16.5" r="1.8" fill="#17C3B2"/><circle cx="19" cy="18" r="1.8" fill="#17C3B2"/><circle cx="23" cy="11" r="2.3" fill="#FF6B4A"/></symbol>
-    <symbol id="i-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
-    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.02c-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.04c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.13-8.23 8.13Zm4.5-6.14c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02 0 1.19.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.3l2.7 2.7L16.2 9.4"/></symbol>
-    <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
-  </defs>
-</svg>
-<a href="#main" class="skip-link">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0.00 -148.00 478.20 149.49"><path d="M15.86 0L36.6 0L36.6 -148L15.86 -148L15.86 0ZM0 0L62.86 0L62.86 -21.36L0 -21.36L0 0ZM15.86 -65.64L62.86 -65.64L62.86 -87L15.86 -87L15.86 -65.64ZM0 -126.64L58.86 -126.64L58.86 -148L0 -148L0 -126.64ZM62.86 0C86.88 0 106.36 -19.48 106.36 -43.5C106.36 -67.52 86.88 -87 62.86 -87L62.86 -65.64C75.09 -65.64 85 -55.73 85 -43.5C85 -31.27 75.09 -21.36 62.86 -21.36ZM58.86 -65.64C81.6 -65.64 100.04 -84.08 100.04 -106.82C100.04 -129.56 81.6 -148 58.86 -148L58.86 -126.64C69.81 -126.64 78.68 -117.76 78.68 -106.82C78.68 -95.87 69.81 -87 58.86 -87ZM135.72 0L156.46 0L156.46 -100L135.72 -100L135.72 0ZM119.86 -80.77L156.46 -80.77L156.46 -100L119.86 -100L119.86 -80.77ZM119.86 0L172.32 0L172.32 -19.23L119.86 -19.23L119.86 0ZM146.09 -114C152.73 -114 158.12 -119.39 158.12 -126.03C158.12 -132.67 152.73 -138.06 146.09 -138.06C139.45 -138.06 134.06 -132.67 134.06 -126.03C134.06 -119.39 139.45 -114 146.09 -114ZM183.32 0L200.32 0L200.32 -148L183.32 -148L183.32 0ZM183.32 -64L229.32 -64L229.32 -81.51L183.32 -81.51L183.32 -64ZM183.32 -130.49L229.32 -130.49L229.32 -148L183.32 -148L183.32 -130.49ZM229.32 -64C252.52 -64 271.32 -82.8 271.32 -106C271.32 -129.2 252.52 -148 229.32 -148L229.32 -130.49C242.85 -130.49 253.81 -119.53 253.81 -106C253.81 -92.47 242.85 -81.51 229.32 -81.51ZM284.82 0L301.82 0L301.82 -148L284.82 -148L284.82 0ZM366.41 -101.39C338.91 -99.57 317.71 -76.42 318.32 -48.87C318.93 -21.31 341.12 0.88 368.67 1.49C396.23 2.09 419.38 -19.1 421.2 -46.6L403.63 -46.6C401.84 -28.8 386.55 -15.43 368.67 -16.03C350.79 -16.63 336.43 -30.98 335.84 -48.86C335.24 -66.75 348.61 -82.03 366.41 -83.82ZM444.2 0L461.2 0L461.2 -126L444.2 -126L444.2 0ZM431.2 -84.7L478.2 -84.7L478.2 -100L431.2 -100L431.2 -84.7Z" fill="currentColor"/><path d="M421.2 -53.4C419.49 -79.16 398.97 -99.68 373.21 -101.39L373.21 -83.82C389.29 -82.2 402.01 -69.48 403.63 -53.4Z" fill="var(--rojo)"/></symbol><symbol id="lg-inv" viewBox="0.00 -148.00 473.99 149.49"><path d="M15.21 0L35.09 0L35.09 -148L15.21 -148L15.21 0ZM0 0L62.21 0L62.21 -20.48L0 -20.48L0 0ZM15.21 -66.52L62.21 -66.52L62.21 -87L15.21 -87L15.21 -66.52ZM0 -127.52L58.21 -127.52L58.21 -148L0 -148L0 -127.52ZM62.21 0C86.23 0 105.71 -19.48 105.71 -43.5C105.71 -67.52 86.23 -87 62.21 -87L62.21 -66.52C74.92 -66.52 85.22 -56.21 85.22 -43.5C85.22 -30.79 74.92 -20.48 62.21 -20.48ZM58.21 -66.52C80.71 -66.52 98.95 -84.76 98.95 -107.26C98.95 -129.76 80.71 -148 58.21 -148L58.21 -127.52C69.4 -127.52 78.47 -118.45 78.47 -107.26C78.47 -96.07 69.4 -87 58.21 -87ZM134.41 0L154.3 0L154.3 -100L134.41 -100L134.41 0ZM119.21 -81.57L154.3 -81.57L154.3 -100L119.21 -100L119.21 -81.57ZM119.21 0L169.51 0L169.51 -18.43L119.21 -18.43L119.21 0ZM144.36 -114C150.73 -114 155.89 -119.16 155.89 -125.53C155.89 -131.9 150.73 -137.07 144.36 -137.07C137.99 -137.07 132.82 -131.9 132.82 -125.53C132.82 -119.16 137.99 -114 144.36 -114ZM180.51 0L196.81 0L196.81 -148L180.51 -148L180.51 0ZM180.51 -64L226.51 -64L226.51 -80.79L180.51 -80.79L180.51 -64ZM180.51 -131.21L226.51 -131.21L226.51 -148L180.51 -148L180.51 -131.21ZM226.51 -64C249.7 -64 268.51 -82.8 268.51 -106C268.51 -129.2 249.7 -148 226.51 -148L226.51 -131.21C240.43 -131.21 251.72 -119.92 251.72 -106C251.72 -92.08 240.43 -80.79 226.51 -80.79ZM282.01 0L298.31 0L298.31 -148L282.01 -148L282.01 0ZM363.04 -101.4C335.49 -99.65 314.22 -76.5 314.81 -48.91C315.39 -21.32 337.62 0.91 365.21 1.49C392.8 2.07 415.95 -19.2 417.69 -46.74L400.85 -46.74C399.13 -28.5 383.52 -14.73 365.21 -15.31C346.89 -15.88 332.18 -30.6 331.6 -48.91C331.03 -67.23 344.79 -82.84 363.04 -84.56ZM440.69 0L456.99 0L456.99 -126L440.69 -126L440.69 0ZM427.69 -85.33L473.99 -85.33L473.99 -100L427.69 -100L427.69 -85.33Z" fill="currentColor"/><path d="M417.69 -53.26C416.05 -79.13 395.43 -99.76 369.56 -101.4L369.56 -84.56C386.15 -82.99 399.29 -69.85 400.85 -53.26Z" fill="var(--rojo)"/></symbol></svg>
+<a class="saltar" href="#main">Saltar al contenido</a>
 
-<header class="nav" id="nav">
-  <a href="#hero" class="brand" aria-label="BiPlot, inicio">
-    <svg aria-hidden="true"><use href="#isotipo"/></svg>
-    <span class="brand-word">Bi<span class="plot">Plot</span><small>Automatización a la medida</small></span>
-  </a>
-  <nav class="nav-links" aria-label="Secciones">
-    <a href="#servicios">Servicios</a>
-    <a href="#casos">Casos</a>
-    <a href="#metodologia">Cómo trabajamos</a>
-    <a href="#oficina">BiPlot HQ <span class="tag-new">Nuevo</span></a>
-    <a href="#precios">Precios</a>
-    <a href="diario/">Diario</a>
-  </nav>
-  <div class="nav-actions">
-    <a href="oficina/#conversar" class="nav-plotty" aria-label="Conversar con Plotty"><img src="assets/oficina/caras/plotty.webp" alt="" width="28" height="28"><span class="tip" aria-hidden="true">Conversar con Plotty</span></a>
-    <a href="https://wa.me/56966275675?text=Hola%20BiPlot%20%F0%9F%91%8B%2C%20quiero%20agendar%20un%20diagn%C3%B3stico." target="_blank" rel="noopener" class="btn btn-coral btn-sm">Agenda un diagnóstico</a>
-    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir el menú">
-      <svg class="i i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
-      <svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+<header class="nav">
+  <a class="logo" href="#hero" aria-label="BiPlot, inicio"><svg class="lg-a" viewBox="0 0 478.2 149.49" aria-hidden="true"><use href="#lg"/></svg><svg class="lg-b" viewBox="0 0 473.99 149.49" aria-hidden="true"><use href="#lg-inv"/></svg></a>
+  <div class="temas" role="group" aria-label="Tema de color">
+    <span>Tema</span>
+    <button type="button" data-t="plano" aria-pressed="true" title="Plano"><i style="background:linear-gradient(135deg,#2F5FD0 50%,#F6F8FB 50%)"></i><span>Plano</span></button>
+    <button type="button" data-t="tinta" aria-pressed="false" title="Tinta"><i style="background:linear-gradient(135deg,#182A66 50%,#FFE14D 50%)"></i><span>Tinta</span></button>
+    <button type="button" data-t="noche" aria-pressed="false" title="Noche"><i style="background:linear-gradient(135deg,#182A66 50%,#2A3C7A 50%)"></i><span>Noche</span></button>
   </div>
-  <a class="ele-nav" id="eleNav" href="#rumbo" aria-label="¿Y para tu vida personal? Conoce Rumbo" hidden><span class="ele-svg ele-anim" aria-hidden="true"><svg viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <g transform="translate(128 222) scale(1) translate(-128 -222)"><g class="ele-salto"><g class="ele-breathe">
-      <g class="ele-cola"><path d="M54 142 C40 148 34 162 38 172" stroke="#9FB2C8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="38" cy="174" r="4.5" fill="#7C91AB"/></g><rect x="80" y="166" width="26" height="50" rx="12" fill="#7C91AB"/><rect x="138" y="166" width="26" height="50" rx="12" fill="#7C91AB"/><path d="M50 150 C50 104 92 92 126 95 C166 98 186 120 183 156 C181 186 150 196 115 196 C74 196 50 186 50 150 Z" fill="#9FB2C8"/><path d="M70 118 C92 102 130 100 152 108" stroke="#C3D1E0" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><path d="M62 184 C88 194 140 196 172 180" stroke="#7C91AB" stroke-width="8" fill="none" stroke-linecap="round" opacity=".45"/><rect x="56" y="168" width="30" height="52" rx="14" fill="#9FB2C8"/><rect x="148" y="168" width="30" height="52" rx="14" fill="#9FB2C8"/>
-      <g transform="translate(168 118) scale(1) translate(-168 -118)"><g class="ele-cab"><g class="ele-ear"><path d="M152 58 C116 56 104 96 114 126 C121 150 152 152 164 132 Z" fill="#7C91AB"/><path d="M148 70 C126 72 120 100 126 120 C131 136 148 138 156 126 Z" fill="#E8B4BF" opacity=".85"/></g><circle cx="185" cy="95" r="44" fill="#9FB2C8"/><path d="M156 70 C166 58 182 54 196 56" stroke="#C3D1E0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/><path d="M212 112 C229 132 233 160 223 179 C217 191 228 200 238 190" stroke="#9FB2C8" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M219 140 l11 -3 M222 154 l11 -1 M221 167 l10 2" stroke="#7C91AB" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><path d="M204 124 C209 133 218 136 224 133 C217 129 210 124 207 118 Z" fill="#FFF8EC" /><ellipse cx="211" cy="105" rx="7.5" ry="4.5" fill="#FF8FA3" opacity="0.75"/><g class="ele-ojo"><path d="M191 90 Q199 81 207 90" stroke="#1B2436" stroke-width="3.6" fill="none" stroke-linecap="round"/></g></g></g>
-    </g></g></g></svg></span><span class="ele-burbuja" aria-hidden="true">psst… ¿y tu día?</span></a>
+  <a class="btn" href="#contacto">Agenda<span class="largo">&nbsp;45 min</span></a>
 </header>
-<div class="nav-menu" id="navMenu">
-  <a href="#servicios">Servicios</a>
-  <a href="#casos">Casos</a>
-  <a href="#metodologia">Cómo trabajamos</a>
-  <a href="#oficina">BiPlot HQ <span class="tag-new">Nuevo</span></a>
-  <a href="#precios">Precios</a>
-  <a href="#faq">Preguntas frecuentes</a>
-  <a href="diario/">Diario: La Línea</a>
-  <a href="oficina/#conversar">Conversar con Plotty</a>
-  <a href="#contacto" class="btn btn-coral">Agenda un diagnóstico</a>
-</div>
 
-<section class="hero" id="hero" aria-labelledby="hero-h">
-  <div class="hero-art" aria-hidden="true">
-    <picture>
-      <source media="(max-width:900px) and (orientation:portrait)" srcset="assets/portada-fondo-v.jpg">
-      <img src="assets/portada-fondo-h.jpg" alt="" width="1920" height="1080" fetchpriority="high">
-    </picture>
-    <video id="heroVideo" muted loop playsinline preload="none" data-src-h="assets/portada-fondo-h.mp4" data-src-v="assets/portada-fondo-v.mp4"></video>
-  </div>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <button type="button" class="hero-pause" id="heroPause" aria-pressed="false" aria-label="Pausar el video de la portada" hidden>
-    <svg class="i i-pause"><use href="#i-pause"/></svg><svg class="i i-play"><use href="#i-play"/></svg>
-  </button>
+<main id="main">
+  <section class="hero h cuad" id="hero" aria-labelledby="hero-h">
+    <div class="ancho">
+      <p class="ceja">Para pymes que crecieron más rápido que sus procesos</p>
+      <h1 id="hero-h">Medimos lo que tu equipo <mark>repite</mark> y lo automatizamos.</h1>
+      <p class="lead">Primero el diagnóstico, con cronómetro. Después, lo más simple que funcione: a veces es software y a veces una planilla bien hecha.</p>
+      <div class="acciones"><a class="btn" href="#contacto">Agenda 45 minutos sin costo</a><a class="lnk" href="#casos">Ver casos</a></div>
+    </div>
+  </section>
 
-  <div class="hero-main">
-    <div class="container hero-grid">
+  <section class="s" id="servicios" aria-labelledby="servicios-h">
+    <div class="ancho">
+      <p class="ceja">Lo que hacemos</p>
+      <h2 id="servicios-h">Que lo repetitivo lo haga el sistema, no una persona.</h2>
+      <ul class="lista">
+        <li><h3>Integración de sistemas</h3><p>Conectamos las herramientas que ya usas para que dejen de vivir aisladas entre sí.</p></li>
+        <li><h3>Automatización de procesos</h3><p>Tareas repetitivas de cobranza, reportes o seguimiento, hechas por el sistema, no por una persona.</p></li>
+        <li><h3>Dashboards a medida</h3><p>Un panel que responde las preguntas que tu negocio realmente hace, no las que trae la plantilla.</p></li>
+        <li><h3>Atención por mensajería</h3><p>Asistentes de IA que atienden a tus clientes por WhatsApp, y pronto Instagram y Messenger, conectados a tu sistema.</p></li>
+        <li><h3>Acompañamiento continuo</h3><p>Ajustamos el sistema a medida que tu negocio cambia, y medimos a los 30, 60 y 90 días. No es una entrega única.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="s alt noche-raya" id="metodologia" aria-labelledby="metodologia-h">
+    <div class="ancho">
+      <p class="ceja">Cómo trabajamos</p>
+      <h2 id="metodologia-h">Primero medimos. Después, lo más simple que funcione.</h2>
+      <ol class="lista">
+        <li><b>45</b><small>minutos</small><h3>Primera conversación</h3><p>Vemos si hay algo que medir.</p></li>
+        <li><b>1–2</b><small>semanas</small><h3>Diagnóstico</h3><p>Tu proceso medido: cada problema con su número y qué conviene hacer primero.</p></li>
+        <li><b>Por partes</b><small>a la medida</small><h3>Construcción</h3><p>Sacamos los pasos que sobran y lo dejamos andando con tu equipo.</p></li>
+        <li><b>30·60·90</b><small>días</small><h3>Medición</h3><p>Medimos de nuevo y te mostramos el antes y el después.</p></li>
+      </ol>
+      <p class="precios" id="precios"><b>Precios:</b> la primera conversación no tiene costo. El diagnóstico tiene precio fijo y te lo decimos antes de empezar. El proyecto se cotiza con lo que sale del diagnóstico. <mark>Si basta con una planilla bien hecha, te lo decimos.</mark></p>
+    </div>
+  </section>
+
+  <section class="s o cuad" id="casos" aria-labelledby="casos-h">
+    <div class="ancho">
+      <p class="ceja">Casos</p>
+      <h2 id="casos-h">Hechos a la medida del proceso real de cada negocio.</h2>
+      <div class="casos">
+        <a class="caso" href="oficina/fundos/"><img src="assets/marca/fundos-360.jpg" alt="El tablero de Fundos 360, con datos de ejemplo" width="960" height="540" loading="lazy"><div><small>Inmobiliaria · parcelas</small><h3>Fundos 360</h3><p>El ciclo de venta completo, de la reserva a las comisiones, en una plataforma a su medida.</p><span>Pasa a su sala →</span></div></a>
+        <a class="caso" href="oficina/nuhome/"><img src="assets/casos/nuhome-360-h.jpg" alt="" width="1280" height="720" loading="lazy"><div><small>Construcción · casas modulares</small><h3>Nu Home 360</h3><p>Ventas, cotizaciones, fábrica, bodega, pagos y un portal para cada cliente. En desarrollo.</p><span>Pasa a su sala →</span></div></a>
+        <a class="caso" href="oficina/haru/"><img src="assets/marca/haru-360.jpg" alt="El tablero de Haru 360: ventas, costo y mesas del día" width="960" height="540" loading="lazy"><div><small>Restaurante · cocina japonesa</small><h3>Haru 360</h3><p>Ventas, cocina, delivery, inventario y caja juntos, con el costo real de cada plato. En diagnóstico.</p><span>Pasa a su sala →</span></div></a>
+      </div>
+      <p class="casos-nota">Cada proyecto tiene su sala en BiPlot HQ, nuestra oficina dibujada. <a class="lnk" href="oficina/">Recorre el barrio</a></p>
+    </div>
+  </section>
+
+  <section class="s" id="faq" aria-labelledby="faq-h">
+    <div class="ancho dos">
       <div>
-        <div class="hero-tags">
-          <span class="tag-new">Nuevo</span>
-          <a href="#oficina">BiPlot HQ · pasa a nuestra oficina virtual</a>
-        </div>
-        <h1 id="hero-h"><span class="line"><span>Automatización</span></span><span class="line"><span><em>a la medida.</em></span></span></h1>
-        <p class="hero-sub">Diagnosticamos tu proceso real, lo automatizamos a tu medida y nos quedamos después de la entrega.</p>
-        <div class="hero-actions">
-          <a href="#casos" class="btn btn-teal btn-lg">Ver casos reales <svg class="i i-go"><use href="#i-go"/></svg></a>
-          <button type="button" class="btn btn-ghost btn-lg js-openvid" data-src="assets/casos/teaser-biplot-h.mp4" data-src-v="assets/casos/teaser-biplot-v.mp4"><svg class="i"><use href="#i-play"/></svg> Ver el teaser</button>
-        </div>
+        <p class="ceja">Preguntas frecuentes</p>
+        <h2 id="faq-h">Antes de que preguntes.</h2>
+        <p class="nota">¿Otra duda? Plotty te atiende en la recepción de BiPlot HQ. <a class="lnk" href="oficina/#conversar">Conversa con Plotty</a></p>
       </div>
-
-      <aside class="hero-card" aria-labelledby="hero-card-h">
-        <form class="wa-form" data-wa novalidate>
-          <span class="kicker">Diagnóstico sin costo</span>
-          <h2 id="hero-card-h">Cuéntanos tu proceso</h2>
-          <label class="hf"><span>Nombre</span><input name="name" type="text" autocomplete="name" placeholder="Tu nombre" required minlength="2"></label>
-          <label class="hf"><span>¿Qué te quita más tiempo hoy?</span><textarea name="message" placeholder="Ej: armamos el reporte mensual cruzando 4 planillas a mano" required minlength="5"></textarea></label>
-          <label class="hp" aria-hidden="true">Sitio web<input name="sitio" type="text" tabindex="-1" autocomplete="off"></label>
-          <button type="submit" class="btn btn-coral btn-block"><svg class="i"><use href="#i-wa"/></svg> Agenda tu diagnóstico</button>
-          <p class="fine">Te responde una persona del equipo en menos de 48 horas. Al tocar el botón, tu consulta queda guardada en BiPlot, solo para responderte.</p>
-        </form>
-        <div class="wa-ok" hidden>
-          <svg class="i"><use href="#i-check"/></svg>
-          <h3>Te abrimos WhatsApp</h3>
-          <p>Solo presiona enviar. Te respondemos dentro de 48 horas hábiles.</p>
-        </div>
-      </aside>
-    </div>
-  </div>
-
-  <div class="container">
-    <dl class="hero-stats">
-      <div><dt>Diagnóstico</dt><dd>Desde $0</dd></div>
-      <div><dt>Respuesta</dt><dd>&lt; 48 horas</dd></div>
-      <div><dt>El motor</dt><dd>10 fases</dd></div>
-      <div><dt>Medición</dt><dd>Días 30 · 60 · 90</dd></div>
-    </dl>
-  </div>
-</section>
-
-<main id="main" tabindex="-1">
-
-  <section class="section light" id="servicios" aria-labelledby="servicios-h">
-    <div class="container">
-      <div class="sec-head">
-        <span class="kicker">Lo que hacemos, en concreto</span>
-        <h2 class="reveal" id="servicios-h">Tu proceso real, <em>sin plantillas.</em></h2>
-        <p class="lead reveal">Cada servicio nace del diagnóstico. Nada se vende suelto sin entender primero cómo trabaja tu equipo hoy: qué planillas usan, dónde se traba la información y quién carga con qué.</p>
-      </div>
-      <div class="feat-grid reveal-group">
-        <article class="feat part">
-          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V7l8-4 8 4v10l-8 4-8-4Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
-          <h3>Integración de sistemas</h3>
-          <p>Conectamos las herramientas que ya usas para que dejen de vivir aisladas entre sí.</p>
-        </article>
-        <article class="feat part">
-          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v4H4zM4 10h10v4H4zM4 16h7v4H4z"/></svg>
-          <h3>Automatización de procesos</h3>
-          <p>Tareas repetitivas de cobranza, reportes o seguimiento, hechas por el sistema, no por una persona.</p>
-        </article>
-        <article class="feat part">
-          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
-          <h3>Dashboards a medida</h3>
-          <p>Un panel que responde las preguntas que tu negocio realmente hace, no las que trae la plantilla.</p>
-        </article>
-        <article class="feat part">
-          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-          <h3>Atención por mensajería</h3>
-          <p>Asistentes de IA que atienden a tus clientes por WhatsApp, y pronto Instagram y Messenger, conectados a tu sistema.</p>
-        </article>
-        <article class="feat part">
-          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v9l6 3"/></svg>
-          <h3>Acompañamiento continuo</h3>
-          <p>Ajustamos el sistema a medida que tu negocio cambia, y medimos a los 30, 60 y 90 días. No es una entrega única.</p>
-        </article>
-      </div>
-
-      <div class="infra reveal">
-        <span class="kicker">Lo que cambia cuando trabajas con BiPlot</span>
-        <div class="infra-grid">
-          <div class="infra-item">
-            <span class="infra-ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg></span>
-            <div><h3>Una persona a cargo</h3><p>Tú hablas con una persona; cada fase tiene a alguien del equipo detrás.</p></div>
-          </div>
-          <div class="infra-item">
-            <span class="infra-ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></span>
-            <div><h3>Con lo que ya usas</h3><p>Nos apoyamos en las herramientas que tu equipo conoce, sin curvas de aprendizaje forzadas.</p></div>
-          </div>
-          <div class="infra-item">
-            <span class="infra-ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6M20 16V5"/></svg></span>
-            <div><h3>Medido de verdad</h3><p>Partimos de una línea base y la comparamos a los 30, 60 y 90 días.</p></div>
-          </div>
-          <div class="infra-item">
-            <span class="infra-ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l2-6h14l2 6"/><path d="M3 10h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 14v6h14v-6"/></svg></span>
-            <div><h3>Tu local en BiPlot HQ</h3><p>Tu proyecto se muda al barrio de la oficina, con su sala y un enlace para compartirla.</p></div>
-          </div>
-        </div>
+      <div class="faq">
+        <details><summary>¿Mi equipo va a tener que aprender un sistema complicado?</summary><p>No es la idea. Lo diseñamos sobre lo que tu equipo ya usa, y lo dejamos andando con ellos, parte por parte.</p></details>
+        <details><summary>¿Cuánto demora un proyecto?</summary><p>Depende de lo que salga del diagnóstico. Un proceso acotado se automatiza en semanas; algo más amplio toma más, y siempre lo conversamos con plazos reales antes de empezar.</p></details>
+        <details><summary>¿Trabajan solo con empresas grandes?</summary><p>No. Trabajamos con pymes que sienten que su operación creció más rápido que sus procesos.</p></details>
+        <details><summary>¿Qué es BiPlot HQ?</summary><p>Nuestra oficina virtual: un dibujo que se recorre en el navegador, sin instalar nada. Adentro está el equipo que lleva cada fase; afuera, el barrio, con la sala de cada proyecto.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="section dark" id="casos" aria-labelledby="casos-h">
-    <div class="container">
-      <div class="sec-head">
-        <span class="kicker">Portafolio</span>
-        <h2 class="reveal" id="casos-h">Casos reales, <em>hechos a la medida.</em></h2>
-        <p class="lead reveal">Cada proyecto parte del proceso real del negocio. Estos son algunos sistemas que diseñamos y construimos de punta a punta.</p>
-      </div>
-
-      <div class="case-grid reveal-group">
-        <article class="case-card part" data-preview="assets/casos/fundos-360-h.mp4">
-          <div class="case-media">
-            <img src="assets/casos/fundos-360-h.jpg" alt="" width="1920" height="1080" loading="lazy">
-            <div class="case-cap"><span class="kicker">Inmobiliaria · venta de parcelas</span><h3>Fundos 360</h3></div>
-            <button type="button" class="case-play js-openvid" data-src="assets/casos/fundos-360-h.mp4" data-src-v="assets/casos/fundos-360-v.mp4" aria-label="Ver video de Fundos 360"><svg class="i"><use href="#i-play"/></svg></button>
-          </div>
-          <div class="case-body">
-            <p>Un ciclo de venta largo —lead, reserva, escritura, facturación al inversionista, posventa y comisiones— vivía disperso en planillas, WhatsApp y papel. Construimos Fundos OS: una plataforma a su medida que digitaliza el ciclo completo con permisos por rol.</p>
-            <dl class="case-facts">
-              <div><dt>Ciclo completo</dt><dd>CRM, escrituras y comisiones conectados</dd></div>
-              <div><dt>Por rol</dt><dd>datos financieros visibles solo a quien corresponde</dd></div>
-              <div><dt>Multiproyecto</dt><dd>escala a Marchigüe y Malalcahuello</dd></div>
-            </dl>
-            <div class="case-actions">
-              <a class="btn btn-ghost btn-sm" href="oficina/fundos/" aria-label="Pasar a la sala de Fundos 360 en BiPlot HQ">Pasa a su sala <svg class="i i-go"><use href="#i-go"/></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="case-card part" data-preview="assets/casos/haru-360-h.mp4">
-          <div class="case-media">
-            <img src="assets/casos/haru-360-h.jpg" alt="" width="1920" height="1080" loading="lazy">
-            <div class="case-cap"><span class="kicker">Restaurante · cocina japonesa</span><h3>Haru 360</h3></div>
-            <button type="button" class="case-play js-openvid" data-src="assets/casos/haru-360-h.mp4" data-src-v="assets/casos/haru-360-v.mp4" aria-label="Ver video de Haru 360"><svg class="i"><use href="#i-play"/></svg></button>
-          </div>
-          <div class="case-body">
-            <p>Haru Isidora (Arica) operaba con caja, máquinas de pago, apps de delivery y una planilla a mano: totales que no cuadraban y sin costo real por plato. Diseñamos Haru 360, un sistema a su medida que centraliza ventas, cocina, delivery, inventario y caja.</p>
-            <dl class="case-facts">
-              <div><dt>Todo en uno</dt><dd>ventas, cocina, delivery, inventario y caja</dd></div>
-              <div><dt>Costo por plato</dt><dd>margen real por producto y por canal</dd></div>
-              <div><dt>Multicanal</dt><dd>local, delivery, apps y menús a empresas</dd></div>
-            </dl>
-            <span class="case-status">Sistema diseñado a la medida · en diagnóstico</span>
-            <div class="case-actions">
-              <a class="btn btn-ghost btn-sm" href="oficina/haru/" aria-label="Pasar a la sala de Haru 360 en BiPlot HQ">Pasa a su sala <svg class="i i-go"><use href="#i-go"/></svg></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="case-card part" data-preview="oficina/media/nuhome-360-h.mp4">
-          <div class="case-media">
-            <img src="assets/casos/nuhome-360-h.jpg" alt="" width="1280" height="720" loading="lazy">
-            <div class="case-cap"><span class="kicker">Construcción · casas modulares</span><h3>Nu Home 360</h3></div>
-            <button type="button" class="case-play js-openvid" data-src="oficina/media/nuhome-360-h.mp4" data-src-v="oficina/media/nuhome-360-v.mp4" aria-label="Ver video de Nu Home 360"><svg class="i"><use href="#i-play"/></svg></button>
-          </div>
-          <div class="case-body">
-            <p>Nu Home fabrica casas modulares. Nu Home 360 junta en una sola plataforma todo lo que pasa entre el primer contacto y la entrega de la casa: ventas, cotizaciones, fábrica, bodega, pagos y un portal para cada cliente.</p>
-            <dl class="case-facts">
-              <div><dt>Cotizador en línea</dt><dd>el cliente arma su casa sobre su terreno</dd></div>
-              <div><dt>Fábrica a la vista</dt><dd>producción con carta Gantt y alertas tempranas</dd></div>
-              <div><dt>Portal del cliente</dt><dd>cada cliente sigue su casa sin llamar</dd></div>
-            </dl>
-            <span class="case-status">Plataforma a la medida · en desarrollo</span>
-            <div class="case-actions">
-              <a class="btn btn-ghost btn-sm" href="oficina/nuhome/" aria-label="Pasar a la sala de Nu Home 360 en BiPlot HQ">Pasa a su sala <svg class="i i-go"><use href="#i-go"/></svg></a>
-            </div>
-          </div>
-        </article>
-      </div>
-      <p class="case-note reveal">Cada proyecto tiene su local y su sala en BiPlot HQ, con sus pantallas y un enlace para compartirla. <a href="oficina/">Recorre el barrio →</a></p>
-
-      <div class="promo reveal">
-        <div>
-          <span class="kicker">Tu proceso, el próximo caso</span>
-          <h3>Cada uno de estos sistemas partió con un diagnóstico sin costo.</h3>
-          <p>Una sesión corta para entender tu proceso. Si no hay algo real que automatizar, te lo decimos de frente.</p>
-        </div>
-        <a href="#contacto" class="btn btn-coral btn-lg">Agenda tu diagnóstico <svg class="i i-go"><use href="#i-go"/></svg></a>
-      </div>
+  <section class="s alt noche-raya" id="mas" aria-labelledby="mas-h">
+    <div class="ancho">
+      <p class="ceja">Más de BiPlot</p>
+      <h2 id="mas-h">Lo que hacemos cuando no estamos midiendo.</h2>
+      <ul class="mas">
+        <li id="oficina"><a href="oficina/"><small>BiPlot HQ</small><h3>La oficina</h3><p>Nuestra oficina dibujada: el equipo y, en el barrio, la sala de cada cliente.</p></a></li>
+        <li id="diario"><a href="diario/"><small>Cada semana</small><h3>La Línea, el diario</h3><p>La semana de las pymes de Chile, en un tomo de manga.</p></a></li>
+        <li id="rumbo"><a href="https://rumbo.biplot.cl/conoce/"><small>Para tu vida personal</small><h3>Rumbo</h3><p>La app con la que abres y cierras tu día en dos minutos. Sin culpa y mejor con amigos.</p></a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section light" id="historia" aria-labelledby="historia-h">
-    <div class="container">
-      <div class="sec-head">
-        <span class="kicker">Cómo pensamos la automatización</span>
-        <h2 class="reveal" id="historia-h">Seis décadas, <em>la misma línea.</em></h2>
-        <p class="lead reveal">Antes de BiPlot, un proceso de negocio pasó por el papel, el terminal, el software genérico y el ruido de mil herramientas. La línea es la misma en todas las épocas: hoy pasa por nuestra oficina, y lo que sigue es tu proceso.</p>
-      </div>
-      <div class="pl-carousel-wrap reveal" aria-roledescription="carrusel" aria-label="Seis décadas, la misma línea">
-        <div class="pl-viewport">
-          <div class="pl-track" id="plTrack">
-            <div class="pl-slide pl-active" data-slide="0">
-              <div class="pl-visual">
-                <div class="pl-era-box pl-era-paper">
-                  <div class="card">Planillas a mano.<br>Un clip para no perder la hoja.<br><span class="redl">un cuaderno</span> WhatsApp y un Excel.</div>
-                </div>
-              </div>
-              <div class="pl-copy">
-                <span class="pl-era">1985 · El papel</span>
-                <h3>Antes de todo esto, había una libreta</h3>
-                <p>Planillas a mano, un clip para no perder la hoja y la memoria de una sola persona sosteniendo el proceso completo.</p>
-              </div>
-            </div>
-
-            <div class="pl-slide" data-slide="1">
-              <div class="pl-visual">
-                <div class="pl-era-box pl-era-terminal">
-                  <div class="term"><span class="p">&gt;</span> LEYENDO PROCESO...<br><span class="p">&gt;</span> 14 PASOS MANUALES<br><span class="p">&gt;</span> DIAGNÓSTICO<span class="cur">&nbsp;</span></div>
-                </div>
-              </div>
-              <div class="pl-copy">
-                <span class="pl-era">1990 · El diagnóstico</span>
-                <h3>Todo cambio serio empieza por leer el proceso real</h3>
-                <p>Antes de tocar nada, entendemos paso a paso cómo trabaja tu equipo hoy. Sin apurarnos a la solución.</p>
-              </div>
-            </div>
-
-            <div class="pl-slide" data-slide="2">
-              <div class="pl-visual">
-                <div class="pl-era-box pl-era-crt">
-                  <div class="msg">Ahora tienes dos problemas.</div>
-                </div>
-              </div>
-              <div class="pl-copy">
-                <span class="pl-era">1998 · El enredo</span>
-                <h3>Compraste una herramienta. Ahora tienes dos problemas</h3>
-                <p>Una herramienta potente que tu equipo nunca aprende a usar es dinero tirado. Así se ve el software genérico por dentro.</p>
-              </div>
-            </div>
-
-            <div class="pl-slide" data-slide="3">
-              <div class="pl-visual">
-                <div class="pl-era-box pl-era-saas">
-                  <div class="cards">
-                    <div class="sc"><b>Escalable</b>Para cualquier negocio.</div>
-                    <div class="sc"><b>Innovador</b>Con IA de punta.</div>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-copy">
-                <span class="pl-era">2015 · El genérico</span>
-                <h3>Todas prometen lo mismo, con las mismas tres palabras</h3>
-                <p>Así trabajan la mayoría de las consultoras de automatización: plantillas genéricas vestidas de innovación.</p>
-              </div>
-            </div>
-
-            <div class="pl-slide" data-slide="4">
-              <div class="pl-visual">
-                <div class="pl-era-box pl-era-hq">
-                  <div class="lm lm-compacto">
-                    <div class="lm-foto"><img src="assets/oficina/oficina-adentro.webp" alt="BiPlot HQ por dentro: el equipo trabajando, cada uno en su estación" loading="lazy"></div>
-                    <div class="lm-pista">
-                      <div class="lm-via">
-                        <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><polyline class="lm-trazo" pathLength="1" points="0,52 50,50 150,43 250,46 350,37 450,40 550,31 650,34 750,25 850,28 950,19 1000,7"/></svg>
-                        <ol class="lm-fases" aria-label="Las diez fases del motor">
-                        <li style="left:5%;top:83.3%" title="E0 · Calificación"><i></i><b>E0</b><span class="lm-nom">Calificación</span></li>
-                        <li style="left:15%;top:71.7%" title="E1 · Diagnóstico"><i></i><b>E1</b><span class="lm-nom">Diagnóstico</span></li>
-                        <li style="left:25%;top:76.7%" title="E2 · Camino"><i></i><b>E2</b><span class="lm-nom">Camino</span></li>
-                        <li style="left:35%;top:61.7%" title="E3 · Datos"><i></i><b>E3</b><span class="lm-nom">Datos</span></li>
-                        <li style="left:45%;top:66.7%" title="E4 · Modelo y permisos"><i></i><b>E4</b><span class="lm-nom">Modelo y permisos</span></li>
-                        <li style="left:55%;top:51.7%" title="E5 · Construcción"><i></i><b>E5</b><span class="lm-nom">Construcción</span></li>
-                        <li style="left:65%;top:56.7%" title="E6 · Validación"><i></i><b>E6</b><span class="lm-nom">Validación</span></li>
-                        <li style="left:75%;top:41.7%" title="E7 · Puesta en marcha"><i></i><b>E7</b><span class="lm-nom">Puesta en marcha</span></li>
-                        <li style="left:85%;top:46.7%" title="E8 · Medición"><i></i><b>E8</b><span class="lm-nom">Medición</span></li>
-                        <li style="left:95%;top:31.7%" title="E9 · Cosecha"><i></i><b>E9</b><span class="lm-nom">Cosecha</span></li>
-                        </ol>
-                        <span class="lm-fin" style="left:100%;top:11.7%" aria-hidden="true"></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-copy">
-                <span class="pl-era">Hoy · BiPlot HQ</span>
-                <h3>La misma línea, ahora con alguien a cargo de cada tramo</h3>
-                <p>Al software genérico le faltaban personas. En BiPlot HQ, tu proceso pasa por diez fases y cada una la lleva alguien del equipo.</p>
-              </div>
-            </div>
-
-            <div class="pl-slide" data-slide="5">
-              <div class="pl-visual">
-                <div class="pl-era-box pl-era-local">
-                  <div class="tu-local">
-                    <img src="assets/oficina/local-libre.webp" alt="El local libre del barrio de BiPlot HQ, con el letrero «Tu proyecto aquí»" loading="lazy">
-                    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                      <path class="curve-draw" pathLength="900" d="M-20 884 C 150 884, 250 770, 380 806 S 528 808, 618 772"/>
-                      <circle class="tl-halo" cx="618" cy="772" r="34"/>
-                      <circle cx="618" cy="772" r="16" fill="#FF6B4A" stroke="#0B1726" stroke-width="5"/>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-copy">
-                <span class="pl-era">Tu turno</span>
-                <h3>Tu proceso es el próximo punto de esta línea</h3>
-                <p>Del papel al pixel, la línea nunca dejó de trazarse. Ahora te toca a ti: en el barrio de BiPlot HQ hay un local esperando tu proyecto.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="pl-controls">
-          <div class="pl-dots" id="plDots"></div>
-          <a href="plotline.html" class="btn btn-line">Ver el recorrido completo <svg class="i i-go"><use href="#i-go"/></svg></a>
-          <div class="pl-arrows">
-            <button type="button" id="plPrev" aria-label="Época anterior"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-            <button type="button" id="plNext" aria-label="Época siguiente"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section dark" id="metodologia" aria-labelledby="metodologia-h">
-    <div class="container">
-      <div class="sec-head">
-        <span class="kicker">Cómo trabajamos</span>
-        <h2 class="reveal" id="metodologia-h">Diez fases, <em>un solo motor.</em></h2>
-        <p class="lead reveal">Sin plantillas: el proceso real, primero. Todo proyecto pasa por el mismo motor, con alguien del equipo a cargo de cada fase. Tú hablas con una persona; el motor hace el resto.</p>
-      </div>
-      <div class="motor reveal">
-        <div class="method">
-          <div class="method-rail"></div>
-          <svg class="method-curva" aria-hidden="true"><path pathLength="1"/></svg>
-        <div class="method-step" data-step>
-          <div class="dot"></div>
-          <span class="mstep-num">Paso 01</span>
-          <h3>Diagnóstico del proceso real</h3>
-          <p>Observamos cómo trabaja tu equipo hoy: qué planillas usan, dónde se traba la información, quién carga con qué. Sin apurar la solución.</p>
-          <ul class="fases" aria-label="Fases del paso 01">
-            <li class="fase"><span class="f-cod">E0</span><span class="f-nom">Calificación</span></li>
-            <li class="fase"><span class="f-cod">E1</span><span class="f-nom">Diagnóstico</span></li>
-          </ul>
-          <p class="mstep-deliver"><b>Entregable</b>Mapa de tu proceso, dónde se pierde tiempo y la línea base.</p>
-        </div>
-        <div class="method-step" data-step>
-          <div class="dot"></div>
-          <span class="mstep-num">Paso 02</span>
-          <h3>Diseño a la medida</h3>
-          <p>Trazamos el proceso ideal para tu operación, no para una plantilla genérica: qué ordenar, qué automatizar y qué construir, en ese orden.</p>
-          <ul class="fases" aria-label="Fases del paso 02">
-            <li class="fase"><span class="f-cod">E2</span><span class="f-nom">Camino</span></li>
-            <li class="fase"><span class="f-cod">E3</span><span class="f-nom">Datos</span></li>
-            <li class="fase"><span class="f-cod">E4</span><span class="f-nom">Modelo y permisos</span></li>
-          </ul>
-          <p class="mstep-deliver"><b>Entregable</b>El flujo ideal dibujado para tu operación.</p>
-        </div>
-        <div class="method-step" data-step>
-          <div class="dot"></div>
-          <span class="mstep-num">Paso 03</span>
-          <h3>Construcción e integración</h3>
-          <p>Conectamos las herramientas que ya usas, en rebanadas cortas que funcionan solas. Cada una se prueba con uso real antes de aceptarla.</p>
-          <ul class="fases" aria-label="Fases del paso 03">
-            <li class="fase"><span class="f-cod">E5</span><span class="f-nom">Construcción</span></li>
-            <li class="fase"><span class="f-cod">E6</span><span class="f-nom">Validación</span></li>
-          </ul>
-          <p class="mstep-deliver"><b>Entregable</b>Tus herramientas conectadas y funcionando.</p>
-        </div>
-        <div class="method-step" data-step>
-          <div class="dot"></div>
-          <span class="mstep-num">Paso 04</span>
-          <h3>Puesta en marcha y después</h3>
-          <p>Publicamos, enseñamos y acompañamos. A los 30, 60 y 90 días medimos contra la línea base, y lo que sirve se guarda para el próximo proyecto.</p>
-          <ul class="fases" aria-label="Fases del paso 04">
-            <li class="fase"><span class="f-cod">E7</span><span class="f-nom">Puesta en marcha</span></li>
-            <li class="fase"><span class="f-cod">E8</span><span class="f-nom">Medición</span></li>
-            <li class="fase"><span class="f-cod">E9</span><span class="f-nom">Cosecha</span></li>
-          </ul>
-          <p class="mstep-deliver"><b>Entregable</b>La medición del día 30, 60 y 90, contra tu línea base.</p>
-        </div>
-      </div>
-        </div>
-        <p class="motor-foot"><span>Cada fase tiene a alguien a cargo, y todos trabajan en BiPlot HQ.</span><a class="link-go" href="oficina/#oficina">Conócelos en la oficina <svg class="i"><use href="#i-go"/></svg></a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section dark" id="oficina" aria-labelledby="oficina-h">
-    <div class="container">
-      <div class="sec-head">
-        <span class="kicker">BiPlot HQ · La oficina virtual</span>
-        <h2 class="reveal" id="oficina-h">Tu proyecto, <em>con local en el barrio.</em></h2>
-        <p class="lead reveal">BiPlot HQ es nuestra oficina dibujada, abierta en el navegador. Adentro trabaja el equipo que lleva cada fase; afuera, en el barrio, cada cliente tiene su local y su sala. Y ahí lo seguimos acompañando después de la entrega.</p>
-      </div>
-      <div class="hq">
-        <div class="hq-media reveal">
-          <div class="hq-frame" id="hqFrame" data-src-h="assets/oficina/visita-plotty-h.mp4" data-src-v="assets/oficina/visita-plotty-v.mp4" data-poster-h="assets/oficina/visita-plotty-h.jpg" data-poster-v="assets/oficina/visita-plotty-v.jpg">
-          <video id="hqVideo" poster="assets/oficina/visita-plotty-h.jpg" muted loop playsinline preload="none" aria-label="Visita guiada por BiPlot HQ con Plotty"></video>
-          <button type="button" class="v-sound" id="hqSound" aria-pressed="false" aria-label="Activar sonido de la visita">
-            <svg class="i off-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>
-            <svg class="i on-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a9 9 0 0 1 0 12"/></svg>
-          </button>
-          <button type="button" class="v-expand js-openvid" data-src="assets/oficina/visita-plotty-h.mp4" data-src-v="assets/oficina/visita-plotty-v.mp4" aria-label="Ver la visita en grande"><svg class="i"><use href="#i-expand"/></svg></button>
-        </div>
-        <p class="hq-caption">Visita guiada con Plotty · 79 s</p>
-      </div>
-        <div class="hq-lado">
-          <ul class="hq-points reveal-group">
-            <li class="hq-point part"><span class="mstep-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.5"/><path d="M15.8 14.7c2.4.2 4.3 2 4.8 4.8"/></svg></span><div><h3>El equipo, a la vista</h3><p>Diez integrantes, uno por parte del trabajo. Sabes quién lleva cada fase de tu proyecto.</p></div></li>
-            <li class="hq-point part"><span class="mstep-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l2-6h14l2 6"/><path d="M3 10h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 14v6h14v-6"/><path d="M10 20v-4h4v4"/></svg></span><div><h3>Tu local, con tu marca</h3><p>Tu nombre y tu logo en el techo, y tus productos a la vista de quien pasa por el barrio.</p></div></li>
-            <li class="hq-point part"><span class="mstep-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></span><div><h3>Tu sala, con un enlace</h3><p>Adentro, tus pantallas y tu historia. Un enlace para mostrarla a tus propios clientes: <span class="hq-url">biplot.cl/oficina/tu-empresa</span></p></div></li>
-            <li class="hq-point part"><span class="mstep-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></span><div><h3>Seguimos contigo</h3><p>Soporte continuo, sistemas sanos y al día, y medición a los 30, 60 y 90 días.</p></div></li>
-          </ul>
-        </div>
-        <div class="hero-actions hq-acc">
-          <a href="oficina/" class="btn btn-teal">Entrar a la oficina <svg class="i i-go"><use href="#i-go"/></svg></a>
-          <a href="oficina/#conversar" class="btn btn-ghost">Conversar con Plotty</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section light" id="diario" aria-labelledby="diario-h">
-    <div class="container">
-      <div class="ll-home" data-ll>
-        <a class="ll-home-tapa" href="diario/" data-ll-enlace aria-label="La hemeroteca de La Línea">
-          <img data-ll-tapa alt="" width="600" height="900" hidden>
-          <span class="ll-home-tomo" data-ll-tomo aria-hidden="true"><svg><use href="#isotipo"/></svg><b>La Línea</b><span>El diario de BiPlot</span></span>
-        </a>
-        <div>
-          <span class="kicker">La Línea · el diario de BiPlot</span>
-          <h2 id="diario-h">La semana de las pymes, <em>en un tomo de manga.</em></h2>
-          <p class="lead">Cada lunes, lo que movió a las pymes de Chile en cinco minutos: cada cifra con su fuente y su «por qué importa», firmado por el equipo de la oficina.</p>
-          <div class="ll-home-ed">
-            <span class="ll-home-fecha" data-ll-fecha>Sale los lunes</span>
-            <b class="ll-home-tit" data-ll-titular>El primer número está por salir.</b>
-            <a href="diario/" class="link-go" data-ll-leer>Ver la hemeroteca <svg class="i i-go"><use href="#i-go"/></svg></a>
-          </div>
-          <p class="fine">La suscripción por correo abre con el primer número.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section sand" id="precios" aria-labelledby="precios-h">
-    <div class="container">
-      <div class="sec-head">
-        <span class="kicker">Modelo de ingresos</span>
-        <h2 class="reveal" id="precios-h">Precios claros, <em>sin letra chica.</em></h2>
-        <p class="lead reveal">El diagnóstico define el alcance real antes de cualquier número. Estos son los tres caminos más comunes.</p>
-      </div>
-      <div class="price-grid reveal-group">
-        <article class="price-card part">
-          <span class="kicker">Para empezar</span>
-          <h3>Diagnóstico</h3>
-          <div class="price-amount"><b>Desde $0</b><span>primera sesión</span></div>
-          <ul>
-            <li>Revisión de tu proceso actual</li>
-            <li>Mapa de dónde se pierde tiempo, con la línea base</li>
-            <li>Propuesta de alcance, sin compromiso</li>
-          </ul>
-          <a href="#contacto" class="btn btn-coral">Agendar <svg class="i i-go"><use href="#i-go"/></svg></a>
-        </article>
-        <article class="price-card featured part">
-          <span class="kicker">Recomendado</span>
-          <h3>Proyecto a medida</h3>
-          <div class="price-amount"><b>Cotizado</b><span>según alcance</span></div>
-          <ul>
-            <li>Automatización diseñada para tu proceso</li>
-            <li>Integración con tus herramientas actuales</li>
-            <li>Acompañamiento durante el lanzamiento</li>
-            <li>Medición a los 30, 60 y 90 días</li>
-            <li>Tu local y tu sala en BiPlot HQ</li>
-          </ul>
-          <a href="https://wa.me/56966275675?text=Hola%20BiPlot%20%F0%9F%91%8B%2C%20quiero%20cotizar%20un%20proyecto." target="_blank" rel="noopener" class="btn btn-teal">Cotizar proyecto <svg class="i i-go"><use href="#i-go"/></svg></a>
-        </article>
-        <article class="price-card part">
-          <span class="kicker">Después de la entrega</span>
-          <h3>Soporte continuo</h3>
-          <div class="price-amount"><b>Mensual</b><span>desde el mes 2</span></div>
-          <ul>
-            <li>Ajustes cuando tu proceso cambia</li>
-            <li>Monitoreo de las automatizaciones activas</li>
-            <li>Canal directo de soporte</li>
-          </ul>
-          <a href="#contacto" class="btn btn-line">Conversar plan</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section light" id="faq" aria-labelledby="faq-h">
-    <div class="container faq-wrap">
-      <div class="faq-aside">
-        <span class="kicker">Preguntas frecuentes</span>
-        <h2 class="reveal" id="faq-h">Antes de <em>que preguntes.</em></h2>
-        <div class="note">
-          <img src="assets/oficina/caras/plotty.webp" alt="" width="44" height="44" loading="lazy">
-          <p>¿Otra duda? Plotty te atiende en la recepción de BiPlot HQ. <a href="oficina/#conversar">Conversar con Plotty →</a></p>
-        </div>
-      </div>
-      <div class="faq-list">
-        <div class="faq-item" data-faq>
-          <button class="faq-q" aria-expanded="false">¿Mi equipo va a tener que aprender un sistema nuevo y complicado?<span class="plus" aria-hidden="true"></span></button>
-          <div class="faq-a"><p>No es el objetivo. Diseñamos la automatización para que se apoye en las herramientas que tu equipo ya conoce, en vez de forzar una curva de aprendizaje nueva.</p></div>
-        </div>
-        <div class="faq-item" data-faq>
-          <button class="faq-q" aria-expanded="false">¿Qué pasa si mi proceso cambia después de la entrega?<span class="plus" aria-hidden="true"></span></button>
-          <div class="faq-a"><p>Seguimos siendo tu punto de contacto. El plan de soporte continuo existe justamente para ajustar el sistema cuando tu negocio cambia, no solo para el lanzamiento.</p></div>
-        </div>
-        <div class="faq-item" data-faq>
-          <button class="faq-q" aria-expanded="false">¿Qué es BiPlot HQ?<span class="plus" aria-hidden="true"></span></button>
-          <div class="faq-a"><p>Es nuestra oficina virtual: un dibujo que se recorre en el navegador, sin instalar nada. Adentro está el equipo que lleva cada fase del motor; afuera, el barrio, con el local y la sala de cada proyecto. En la recepción te atiende Plotty: tres preguntas y te dice por dónde partir. <a href="oficina/">Pasa a la oficina</a>.</p></div>
-        </div>
-        <div class="faq-item" data-faq>
-          <button class="faq-q" aria-expanded="false">¿Mi empresa aparece en la oficina?<span class="plus" aria-hidden="true"></span></button>
-          <div class="faq-a"><p>Sólo si quieres. Tu proyecto puede tener su local con tu nombre y tu logo, y su sala con un enlace para mostrarla a tus clientes. Si prefieres no aparecer, se muestra sólo tu rubro, o queda guardado en El Archivo.</p></div>
-        </div>
-        <div class="faq-item" data-faq>
-          <button class="faq-q" aria-expanded="false">¿Cuánto tiempo toma un proyecto típico?<span class="plus" aria-hidden="true"></span></button>
-          <div class="faq-a"><p>Depende del alcance definido en el diagnóstico. Un proceso acotado puede automatizarse en semanas; una integración más amplia toma más tiempo, y siempre lo conversamos con plazos reales antes de empezar.</p></div>
-        </div>
-        <div class="faq-item" data-faq>
-          <button class="faq-q" aria-expanded="false">¿Trabajan solo con empresas grandes?<span class="plus" aria-hidden="true"></span></button>
-          <div class="faq-a"><p>No. Trabajamos con pymes de servicios profesionales que sienten que su operación creció más rápido que sus procesos.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section dark deep" id="contacto" aria-labelledby="contacto-h">
-    <div class="container contact">
+  <section class="s h cuad" id="contacto" aria-labelledby="contacto-h">
+    <div class="ancho contacto">
       <div>
-        <svg class="contacto-linea reveal" viewBox="0 0 600 90" aria-hidden="true"><path pathLength="1" d="M4 80 C 90 80, 140 44, 230 50 S 380 84, 460 58 S 560 20, 586 14"/><circle class="cl-halo" cx="586" cy="14" r="13"/><circle cx="586" cy="14" r="7"/></svg>
-        <span class="kicker">Hablemos</span>
-        <h2 class="reveal" id="contacto-h">Tu proceso es <em>el próximo punto.</em></h2>
-        <p class="lead reveal">Cuéntanos cómo trabaja tu equipo hoy; nosotros te decimos qué se puede automatizar y cuánto tomaría. Una sesión corta, sin costo.</p>
-        <div class="who">
-          <span class="equipo-fila" aria-hidden="true"><img src="assets/oficina/caras/plotty.webp" alt="" width="38" height="38" loading="lazy"><img src="assets/oficina/caras/lupe.webp" alt="" width="38" height="38" loading="lazy"><img src="assets/oficina/caras/architect.webp" alt="" width="38" height="38" loading="lazy"><img src="assets/oficina/caras/engine.webp" alt="" width="38" height="38" loading="lazy"></span>
-          <span>Te responde una persona del equipo, en horario hábil.</span>
-        </div>
-        <ul class="c-list">
-          <li><span class="c-ico"><svg class="i"><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><a href="https://wa.me/56966275675" target="_blank" rel="noopener">+56 9 6627 5675</a></div></li>
-          <li><span class="c-ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Respuesta</small><span>Menos de 48 horas hábiles</span></div></li>
-          <li><span class="c-ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l2-6h14l2 6"/><path d="M3 10h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 14v6h14v-6"/></svg></span><div><small>BiPlot HQ</small><a href="oficina/#conversar">Parte conversando con Plotty</a></div></li>
+        <p class="ceja">Contacto</p>
+        <h2 id="contacto-h">Agenda 45 minutos. <mark>Sin costo.</mark></h2>
+        <p class="lead">Cuéntanos qué se repite en tu equipo. Te decimos qué se puede medir y qué conviene hacer primero.</p>
+        <ul class="datos">
+          <li><small>WhatsApp</small><a href="https://wa.me/56966275675" target="_blank" rel="noopener">+56 9 6627 5675</a></li>
+          <li><small>Correo</small><a href="mailto:admin@biplot.cl">admin@biplot.cl</a></li>
+          <li><small>Respuesta</small><span>En menos de 48 horas hábiles</span></li>
         </ul>
       </div>
-
-      <div class="form-card reveal">
-        <form class="wa-form" id="contactForm" data-wa novalidate>
-          <div class="form-row">
-            <label class="ff"><span>Nombre</span><input name="name" type="text" required minlength="2" autocomplete="name" placeholder="Tu nombre"></label>
-            <label class="ff"><span>Correo <small>(opcional)</small></span><input name="email" type="email" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
-          </div>
-          <label class="ff"><span>Cuéntanos tu proceso</span><textarea name="message" required minlength="5" placeholder="Ej: hoy armamos el reporte mensual cruzando 4 planillas a mano..."></textarea></label>
+      <div class="tarjeta">
+        <form class="form" id="contactForm" novalidate>
+          <label class="ff"><span>Nombre</span><input name="name" type="text" required minlength="2" autocomplete="name" placeholder="Tu nombre"></label>
+          <label class="ff"><span>Correo <small>(opcional)</small></span><input name="email" type="email" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
+          <label class="ff"><span>¿Qué se repite en tu equipo?</span><textarea name="message" required minlength="5" rows="4" placeholder="Ej.: cada lunes armamos el reporte cruzando cuatro planillas a mano"></textarea></label>
           <label class="hp" aria-hidden="true">Sitio web<input name="sitio" type="text" tabindex="-1" autocomplete="off"></label>
-          <button type="submit" class="btn btn-coral btn-lg btn-block"><svg class="i"><use href="#i-wa"/></svg> Enviar por WhatsApp</button>
-          <p class="fine">Al tocar el botón, tu consulta queda guardada en BiPlot (aunque no la envíes por WhatsApp), solo para responderte. Después verás tu mensaje completo en WhatsApp.</p>
+          <button type="submit" class="btn">Enviar por WhatsApp</button>
+          <p class="fine">Al tocar el botón, tu consulta queda guardada en BiPlot (aunque no la envíes por WhatsApp), solo para responderte. Después verás tu mensaje completo en WhatsApp. <a href="privacidad/">Política de privacidad</a>.</p>
         </form>
-        <div class="wa-ok" hidden>
-          <svg class="i"><use href="#i-check"/></svg>
+        <div class="wa-ok" role="status" hidden>
           <h3>Te abrimos WhatsApp con tu mensaje</h3>
           <p>Solo presiona enviar en WhatsApp. Te respondemos dentro de 48 horas hábiles.</p>
         </div>
       </div>
     </div>
   </section>
-
-  <aside class="aparte" id="rumbo" aria-labelledby="rumbo-h">
-    <div class="container aparte-grid">
-      <div class="aparte-vis" aria-hidden="true">
-        <div class="rumbo-fono"><img src="assets/rumbo/inicio.jpg" alt="" width="390" height="844" loading="lazy"></div>
-        <span class="aparte-ele" id="aparteEle"><span class="ele-svg ele-anim" aria-hidden="true"><svg viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <g transform="translate(128 222) scale(1) translate(-128 -222)"><g class="ele-salto"><g class="ele-breathe">
-      <g class="ele-cola"><path d="M54 142 C40 148 34 162 38 172" stroke="#9FB2C8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="38" cy="174" r="4.5" fill="#7C91AB"/></g><rect x="80" y="166" width="26" height="50" rx="12" fill="#7C91AB"/><rect x="138" y="166" width="26" height="50" rx="12" fill="#7C91AB"/><path d="M50 150 C50 104 92 92 126 95 C166 98 186 120 183 156 C181 186 150 196 115 196 C74 196 50 186 50 150 Z" fill="#9FB2C8"/><path d="M70 118 C92 102 130 100 152 108" stroke="#C3D1E0" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><path d="M62 184 C88 194 140 196 172 180" stroke="#7C91AB" stroke-width="8" fill="none" stroke-linecap="round" opacity=".45"/><rect x="56" y="168" width="30" height="52" rx="14" fill="#9FB2C8"/><rect x="148" y="168" width="30" height="52" rx="14" fill="#9FB2C8"/>
-      <g transform="translate(168 118) scale(1) translate(-168 -118)"><g class="ele-cab"><g class="ele-ear"><path d="M152 58 C116 56 104 96 114 126 C121 150 152 152 164 132 Z" fill="#7C91AB"/><path d="M148 70 C126 72 120 100 126 120 C131 136 148 138 156 126 Z" fill="#E8B4BF" opacity=".85"/></g><circle cx="185" cy="95" r="44" fill="#9FB2C8"/><path d="M156 70 C166 58 182 54 196 56" stroke="#C3D1E0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/><path d="M212 112 C229 132 233 160 223 179 C217 191 228 200 238 190" stroke="#9FB2C8" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M219 140 l11 -3 M222 154 l11 -1 M221 167 l10 2" stroke="#7C91AB" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><path d="M204 124 C209 133 218 136 224 133 C217 129 210 124 207 118 Z" fill="#FFF8EC" /><ellipse cx="211" cy="105" rx="7.5" ry="4.5" fill="#FF8FA3" opacity="0.75"/><g class="ele-ojo"><path d="M191 90 Q199 81 207 90" stroke="#1B2436" stroke-width="3.6" fill="none" stroke-linecap="round"/></g></g></g>
-    </g></g></g></svg></span></span>
-      </div>
-      <div class="aparte-copy">
-        <span class="kicker">Un proyecto aparte</span>
-        <h2 id="rumbo-h">¿Y para tu vida personal? <em>Rumbo.</em></h2>
-        <p>Esto no es para tu empresa. Rumbo es la app de organización personal que hicimos en BiPlot: abres y cierras tu día en dos minutos, y en un solo lugar llevas tus tareas, hábitos, metas, finanzas y diario. Sin culpa si un día no sale, y mejor con amigos: planes, hábitos y metas en conjunto. Un bocado a la vez. Gratis hasta enero.</p>
-        <a href="https://rumbo.biplot.cl/conoce/" class="link-go">Conoce Rumbo <svg class="i"><use href="#i-go"/></svg></a>
-      </div>
-    </div>
-  </aside>
-
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a href="#hero" class="brand" aria-label="BiPlot, inicio"><svg aria-hidden="true"><use href="#isotipo"/></svg><span class="brand-word">Bi<span class="plot">Plot</span><small>Automatización a la medida</small></span></a>
-        <p class="footer-claim">Del papel al proceso,<br><em>la misma línea.</em></p>
-      </div>
-      <div class="footer-col">
-        <h4>El sitio</h4>
-        <a href="#servicios">Servicios</a>
-        <a href="#casos">Casos</a>
-        <a href="#metodologia">Cómo trabajamos</a>
-        <a href="#precios">Precios</a>
-        <a href="#faq">Preguntas frecuentes</a>
-        <a href="diario/">La Línea, nuestro diario</a>
-      </div>
-      <div class="footer-col">
-        <h4>BiPlot HQ</h4>
-        <a href="oficina/">La oficina</a>
-        <a href="oficina/fundos/">Sala de Fundos 360</a>
-        <a href="oficina/haru/">Sala de Haru 360</a>
-        <a href="oficina/nuhome/">Sala de Nu Home 360</a>
-        <a href="oficina/#conversar">Conversar con Plotty</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contacto</h4>
-        <a href="https://wa.me/56966275675" target="_blank" rel="noopener">+56 9 6627 5675</a>
-        <a href="#contacto">Agenda un diagnóstico</a>
-        <a href="plotline.html">Cómo pensamos la automatización</a>
-        <a href="mailto:admin@biplot.cl">admin@biplot.cl</a>
-      </div>
-      <div class="footer-col">
-        <h4>Para tu vida personal</h4>
-        <a href="https://rumbo.biplot.cl/conoce/">Rumbo, nuestra app</a>
-        <a href="https://rumbo.biplot.cl/">Abrir Rumbo</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© <span id="year"></span> BiPlot. Todas las imágenes de este sitio son generadas para representar conceptos, no fotografías de clientes o instalaciones reales.</p>
-      <p>biplot.cl</p>
-    </div>
-    <div class="footer-bottom">
-      <p>Biplot SpA · RUT 78.522.367-5 · Monjitas 527, oficina 1207, Santiago, Chile</p>
-      <p><a href="privacidad/">Política de privacidad</a></p>
-    </div>
+<footer class="pie">
+  <div class="ancho">
+    <div class="pie-logo"><svg viewBox="0 0 473.99 149.49" role="img" aria-label="BiPlot"><use href="#lg-inv"/></svg><i aria-hidden="true"></i></div>
+    <p class="frase">Automatización a la medida</p>
+    <nav class="pie-links" aria-label="Más enlaces"><a href="oficina/">BiPlot HQ</a><a href="oficina/#conversar">Conversa con Plotty</a><a href="diario/">La Línea</a><a href="plotline.html">Cómo pensamos la automatización</a><a href="https://rumbo.biplot.cl/conoce/">Rumbo</a><a href="https://wa.me/56966275675" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:admin@biplot.cl">admin@biplot.cl</a></nav>
+    <div class="pie-legal"><span>Biplot SpA · RUT 78.522.367-5 · Monjitas 527, oficina 1207, Santiago, Chile</span><span><a href="privacidad/">Política de privacidad</a> · © <span id="ano">2026</span> BiPlot</span></div>
+    <p class="pie-nota">Las imágenes de este sitio representan conceptos; no son fotografías de clientes ni de instalaciones reales.</p>
   </div>
 </footer>
 
-<!-- El visor de videos va fuera de <main>, para quedar por encima del menú fijo -->
-<div class="vlightbox" id="vlightbox" role="dialog" aria-modal="true" aria-label="Video">
-  <button type="button" class="vlightbox-close" id="vlightboxClose" aria-label="Cerrar video"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <video id="vlightboxVideo" controls playsinline preload="none"></video>
-</div>
-
-<div class="ele-paseo" id="elePaseo" aria-hidden="true" hidden><span class="ele-svg ele-anim"><svg viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg" focusable="false">
-  <ellipse cx="128" cy="224" rx="80" ry="8" fill="#0E2A47" opacity=".18"/>
-  <g class="ele-salto"><g class="ele-breathe">
-    <g class="ele-cola"><path d="M54 142 C40 148 34 162 38 172" stroke="#9FB2C8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="38" cy="174" r="4.5" fill="#7C91AB"/></g><rect class="pata pata-b" x="80" y="166" width="26" height="50" rx="12" fill="#7C91AB"/><rect class="pata pata-a" x="138" y="166" width="26" height="50" rx="12" fill="#7C91AB"/><path d="M50 150 C50 104 92 92 126 95 C166 98 186 120 183 156 C181 186 150 196 115 196 C74 196 50 186 50 150 Z" fill="#9FB2C8"/><path d="M70 118 C92 102 130 100 152 108" stroke="#C3D1E0" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/><path d="M62 184 C88 194 140 196 172 180" stroke="#7C91AB" stroke-width="8" fill="none" stroke-linecap="round" opacity=".45"/><rect class="pata pata-a" x="56" y="168" width="30" height="52" rx="14" fill="#9FB2C8"/><rect class="pata pata-b" x="148" y="168" width="30" height="52" rx="14" fill="#9FB2C8"/>
-    <g class="ele-cab"><g class="ele-ear"><path d="M152 58 C116 56 104 96 114 126 C121 150 152 152 164 132 Z" fill="#7C91AB"/><path d="M148 70 C126 72 120 100 126 120 C131 136 148 138 156 126 Z" fill="#E8B4BF" opacity=".85"/></g><circle cx="185" cy="95" r="44" fill="#9FB2C8"/><path d="M156 70 C166 58 182 54 196 56" stroke="#C3D1E0" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/><path d="M212 112 C229 132 233 160 223 179 C217 191 228 200 238 190" stroke="#9FB2C8" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M219 140 l11 -3 M222 154 l11 -1 M221 167 l10 2" stroke="#7C91AB" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><path d="M204 124 C209 133 218 136 224 133 C217 129 210 124 207 118 Z" fill="#FFF8EC"/><ellipse cx="211" cy="105" rx="7.5" ry="4.5" fill="#FF8FA3" opacity="0.75"/><g class="ele-ojo"><path d="M191 90 Q199 81 207 90" stroke="#1B2436" stroke-width="3.6" fill="none" stroke-linecap="round"/></g></g>
-  </g></g></svg></span><span class="ele-burbuja"></span></div>
 <script src="assets/consulta.js"></script>
-<script src="assets/site.js"></script>
+<script>
+(() => {
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const WA='56966275675';
+try{ $('#ano').textContent=new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',year:'numeric'}).format(new Date()); }catch(_){}
+
+// tema: se elige en la barra y se recuerda en este navegador (también sirve ?tema=tinta en la dirección)
+const COLOR={plano:'#2F5FD0',tinta:'#182A66',noche:'#182A66'};
+function tema(t,guardar){
+  document.documentElement.dataset.tema=t;
+  for(const b of $$('.temas button')) b.setAttribute('aria-pressed',String(b.dataset.t===t));
+  $('meta[name=theme-color]').content=COLOR[t];
+  if(guardar){try{localStorage.setItem('biplot-tema',t);}catch(_){}}
+}
+tema(document.documentElement.dataset.tema in COLOR?document.documentElement.dataset.tema:'plano',false);
+for(const b of $$('.temas button')) b.addEventListener('click',()=>tema(b.dataset.t,true));
+
+// contacto: la consulta queda en la bandeja de BiPlot y se abre WhatsApp en el mismo clic
+const form=$('#contactForm');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!form.checkValidity()){form.reportValidity(); return;}
+  const val=n=>{const el=form.elements.namedItem(n); return el&&el.value?el.value.trim():'';};
+  const name=val('name'), email=val('email'), message=val('message');
+  if(window.BiplotConsulta) window.BiplotConsulta.enviar({nombre:name,correo:email,mensaje:message,origen:'landing',sitio:val('sitio')});
+  let text='Hola BiPlot 👋';
+  if(name) text+=', soy '+name;
+  text+='. Quiero agendar 45 minutos.';
+  if(message) text+='\n\nLo que se repite en mi equipo: '+message;
+  if(email) text+='\n\nMi correo: '+email;
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank','noopener');
+  form.hidden=true; form.nextElementSibling.hidden=false;
+});
+})();
+</script>
 </body>
 </html>
