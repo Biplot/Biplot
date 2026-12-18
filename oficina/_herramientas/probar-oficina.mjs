@@ -126,7 +126,7 @@ const SALAS_PROPIAS = [
     disenar: 'https://eleven-360.vercel.app/#planes', zona: 'clases', titulo: 'Power Jump', chips: 'Martes y jueves · 19:30 | 60 min | Incluida en tu plan',
     enlace: 'Ver planes https://eleven-360.vercel.app/#planes', paradas: 8,
     recorrido: ['La recepción', 'El peso libre'], ceja: 'Propuesta de BiPlot', chip: 'Propuesta', pantallas: 4, frente: 'horario', frenteT: 'Las clases de la semana' },
-  { id: 'rumbo', nombre: 'Rumbo', barra: ['Rumbo', 'by BiPlot', 'Abrir Rumbo', 'Recorrer un día'], letra: 'Space Grotesk',
+  { id: 'rumbo', nombre: 'Rumbo', barra: ['Rumbo', 'by BiPlot', 'Abrir Rumbo', 'Recorrer un día'], letra: 'Bricolage Grotesque',
     disenar: 'https://rumbo.biplot.cl', zona: 'elefante', titulo: '¿Cómo te comes un elefante?', chips: 'Cría · Joven · Adulto · Sabio | Seis tipos', enlace: 'Abrir Rumbo https://rumbo.biplot.cl', paradas: 7,
     recorrido: ['Tu día', 'El ritual de mañana'], ceja: 'Hecho en BiPlot', chip: 'Publicado', pantallas: 3, frente: 'habitos', frenteT: 'Marca cada día y cuida tu racha' },
   // Rococoro: la marca de la barra va en la gótica de su cabecera (fuente.logo) y la recorre la Directora
@@ -146,7 +146,8 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(await js("document.querySelectorAll('#recorrer [data-id]').length === 31 && !!document.querySelector('#recorrer .menu-tv[data-id=\"tv\"]') && !!document.querySelector('#recorrer [data-id=\"quiosco\"]')"), 'el menú lista 7 integrantes, 2 mascotas, 10 lugares de la oficina, 11 del barrio (con el quiosco de La Línea) y el botón de BiPlot.TV (' + await js("document.querySelectorAll('#recorrer [data-id]').length") + ')');
   ok(await js("document.querySelectorAll('.actor').length === 9 && ['celda', 'faro', 'pepa', 'felipe'].every(id => !document.querySelector('.actor[data-actor=\"' + id + '\"]'))"), 'los 7 integrantes y las 2 mascotas están en la escena (sin Celda, Faro, Pepa ni Felipe)');
   ok(await js("document.querySelectorAll('.barrio-atras .local[data-local]').length === 8 && document.querySelectorAll('.caminante').length === 2"), 'la calle principal tiene sus 8 locales cerrados y 2 personas caminando por la vereda');
-  ok(await js("[...document.querySelectorAll('.barrio-atras image')].map(i => i.getAttribute('href')).filter(h => /logo-/.test(h)).sort().join() === 'media/salas/logo-fundos.webp,media/salas/logo-haru.webp,media/salas/logo-nuhome.webp'"), 'los techos de Fundos, Haru y Nu Home llevan su logo real');
+  // (Haru y Fundos lo repiten en el letrero de su fachada: se cuentan los logos distintos)
+  ok(await js("[...new Set([...document.querySelectorAll('.barrio-atras image')].map(i => i.getAttribute('href')).filter(h => /logo-/.test(h)))].sort().join() === 'media/salas/logo-fundos.webp,media/salas/logo-haru.webp,media/salas/logo-nuhome.webp'"), 'los techos de Fundos, Haru y Nu Home llevan su logo real');
   ok(await js("[...document.querySelectorAll('.barrio image')].some(i => /tv\\/pantalla-estreno\\.webp$/.test(i.getAttribute('href')))"), 'en la plaza, el edificio de BiPlot.TV muestra el estreno en su pantalla gigante');
   ok(await js("!document.querySelector('.barrio').innerHTML.includes('§') && !document.querySelector('.hq-cerrada').innerHTML.includes('§')"), 'no queda ninguna marca §…§ sin reemplazar en el barrio');
   ok(await js("!document.querySelector('#svg-escena').classList.contains('oficina-abierta') && getComputedStyle(document.querySelector('.piso-0')).display === 'none' && getComputedStyle(document.querySelector('.hq-cerrada')).opacity === '1'"), 'la oficina parte cerrada: se ve su techo y el interior no se dibuja');

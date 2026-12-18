@@ -82,12 +82,30 @@ macetas de cerámica. Los trazados del logotipo y del símbolo van dentro de `es
 `marca()`) y, para el techo del edificio y el arco del pasaje, en `_herramientas/dibujos/barrio/marca.mjs`, copiados de
 los SVG del kit. El símbolo nunca va al lado del logotipo: su dona es la o de «BiPlot».
 
+Afuera, lo de BiPlot va con los mismos materiales de noche: la calle, las veredas, la plaza, el pasaje con su
+directorio, los edificios de BiPlot (la oficina, El Archivo y BiPlot.TV, en tinta con el rojo de la marca), el local que
+se arrienda y el sitio libre. Asfalto, veredas de hormigón, pasto y árboles verdes, faroles de metal negro con luz cálida,
+bancas de madera y una pileta de piedra (`NOCHE` y `deNoche()` en `_herramientas/dibujos/barrio/entorno.mjs`, y `CB` en
+`escena.js` para las calles que arma la página). **Las empresas no cambian por dentro**: sus interiores y sus salas
+siguen con la paleta de siempre (`COL`), porque `deNoche()` la cambia sólo mientras se dibuja lo de BiPlot; por fuera,
+cada una tiene su fachada (más abajo, en «La calle principal»). Detrás de la
+escena, el cielo es de noche (`--bp-fondo-noche`), con la cuadrícula en papel muy tenue; las salas siguen con
+`--bp-fondo-marca`.
+
 **La calle principal.** Por delante de la oficina: un local por proyecto con sala dibujada a mano (Nu Home 360,
 Fundos 360, Haru 360 y Eleven 360, el pasaje a BiPlot HQ, Rumbo y Rococoro.studio), el local libre "Tu proyecto aquí" y
 **El Archivo**. La calle creció un local con Rococoro (el 1 de noviembre de 2026): el local libre y El Archivo se corrieron
 un lugar y la plaza ganó un tramo, con dos jacarandas, un árbol, una banca y un farol.
 Los locales se ven cerrados: el nombre corto de la empresa y su logo pintados en el techo, el borde del techo del color
-de su marca, su toldo y su letrero. **Al tocar uno se abre**: el techo se desvanece y se ve por dentro, un adelanto de
+de su marca y, por fuera, **una fachada propia de cada negocio** (`barrio/fachadas.mjs`): Haru, de madera quemada con
+alero de tejas, noren rojo y dos faroles de papel; Eleven, de planchas de metal negro con el nombre en neón y una
+vitrina con bicicletas de spinning, trotadora y saco de box; Nu Home, revestida en madera, con un pórtico de acero con
+forma de casa y la maqueta de una casa en la vitrina; Fundos, de piedra con la franja verde y las fichas de parcelas en
+venta en la vitrina; Rumbo, con la marca de su app (su logo y su tema Norte, en `salas-propias/marca-rumbo.mjs`):
+paneles de tinta índigo, el nombre con su lema, la aguja ámbar de punta a punta, el elefante de la app en la vitrina y un
+teléfono con la app en Norte noche; y Rococoro.studio, una boutique burdeos con el nombre en bronce y vitrinas en
+arco con maniquíes. Los locales de las calles por rubro llevan la fachada de siempre (vitrina, toldo y letrero del
+color del caso). **Al tocar uno se abre**: el techo se desvanece y se ve por dentro, un adelanto de
 su sala con su gente y alguien que camina entre los muebles (el vecino de la derecha, que lo taparía, se vuelve
 transparente mientras tanto); vuelve a cerrarse al cerrar su panel, al salir de su sala o al entrar a la oficina. La
 calle es tranquila: dos personas caminando por la vereda, el repartidor, una clienta en el directorio y, en la plaza
@@ -101,13 +119,14 @@ oficina, está el edificio de **BiPlot.TV**, el canal de BiPlot (más abajo).
 | Fundos 360 | Su logo (el escudo dorado) y FUNDOS | La maqueta del loteo; un cliente le da la vuelta | Su vista previa, con su video |
 | Haru 360 | Su logo (el cuadrado rojo) y HARU | La barra de sushi y las mesas; la mesera va y viene | Su vista previa, con su video |
 | Eleven 360 | El 11 de su sala y ELEVEN | La trotadora, las pesas y el torniquete; el instructor recorre | Su vista previa, con su sala dibujada |
-| Rumbo | La bandera de su sala y RUMBO | El camino del día 1 al 30; la corredora lo recorre | Su vista previa, con su sala dibujada |
+| Rumbo | Su logo (el bocado ámbar con la flecha) y RUMBO | En Norte noche: el camino del día 1 al 30 hasta la escalera, la rosa de los vientos con la aguja ámbar y su lema; la corredora lo recorre | Su vista previa, con su sala dibujada |
 | Rococoro.studio | El abanico de su logo y ROCOCORO | Su portada, la colección colgada y el probador con el maniquí que lleva la cabeza de la Directora; ella recorre su tienda | Su vista previa, con su sala dibujada |
 | Tu proyecto aquí | «Se arrienda · Tu proyecto aquí», punteado | El local disponible; una visita lo recorre | La sala de ventas dibujada, «Entrar a la sala de ventas» y la conversación con Plotty |
 | El Archivo | Su carpeta de colores y EL ARCHIVO | Los estantes de carpetas; alguien busca un caso | El museo dibujado, «Entrar al museo» y el fichero con todos los casos |
 
-Eleven 360 y Rumbo llevan la marca de su sala mientras no tengamos su logo oficial (va en `media/salas/` y en `LOGO`,
-en `barrio/barrio.mjs`).
+Eleven 360 lleva la marca de su sala mientras no tengamos su logo oficial (va en `media/salas/` y en `LOGO`,
+en `barrio/barrio.mjs`). Rumbo lleva el de su app (`assets/logo.svg` del repo Biplot/rumbo), dibujado en
+`salas-propias/marca-rumbo.mjs` junto con su tema Norte; lo usan su techo, su fachada, su local y su sala.
 
 **La sala de cada empresa.** La vista previa de un local trae su video (o su sala dibujada), lo que hicimos, los enlaces,
 quién trabajó y el botón **Entrar a la sala**: la cámara entra y se abre su sala en grande (`salas.js`, se carga recién
@@ -172,7 +191,9 @@ empresa (su sitio, su carta, su app) y sus propios textos de ejemplo:
   el trofeo, el peso libre, la asesoría, la zona fuerza, el cardio frente a su frase, la sala de clases (Power Jump),
   calistenia, el horario real de la semana, el team, la cafetería, la tienda y Lupe en el rincón de BiPlot, con la
   propuesta («Propuesta de BiPlot»). Barra: «Ver planes» (su sitio) y «Recorrer con un coach».
-- **Rumbo**: un día con la app, en su blanco y azul con Space Grotesk. El celular como centro del día, el ritual de
+- **Rumbo**: un día con la app, en su tema Norte (tinta índigo, el índigo de lo hecho, la aguja ámbar en el botón de
+  lo que sigue y el lavanda), con Bricolage Grotesque en los títulos y Figtree en el texto, y su logo en el felpudo, en el
+  celular y en la pantalla del kiosco. El celular como centro del día, el ritual de
   mañana y de noche, los objetivos, las lecturas, la rueda de la vida, los hábitos y la racha, las recompensas, el
   diario, las finanzas, la salud, la tienda y el elefante que crece (de Cría a Sabio), con Tamandúa en el rincón de
   BiPlot («Hecho en BiPlot», porque Rumbo es nuestro). Barra: «Abrir Rumbo» y «Recorrer un día».
@@ -235,10 +256,11 @@ $0, la respuesta en menos de 48 horas hábiles, las diez fases y la medición a 
 ilustraciones sin nombre. Bajo las diez fases de su tarjeta va también Atlas (`atlas: true` en la zona).
 
 **BiPlot.TV, el canal de BiPlot.** No es un local de la calle: es un edificio propio al fondo de la plaza, junto a
-BiPlot HQ (`CANAL` y `canal()` en `barrio/barrio.mjs`). Tiene el televisor del canal y «BiPlot.TV» pintados en el techo,
+BiPlot HQ (`CANAL` y `canal()` en `barrio/barrio.mjs`). Por fuera va con la marca v2 (tinta, papel y rojo; adentro
+sigue la paleta del canal). Tiene el televisor del canal (`TV_ICONO`, con el «play» rojo) y «BiPlot.TV» pintados en el techo,
 como el logotipo en el techo de la oficina; en el costado que mira al final de la calle, la pantalla gigante con el
 estreno; sobre la puerta, la marquesina con ampolletas; la antena (su luz pestañea), la parabólica, dos focos de estreno
-que barren el cielo y una alfombra cian con cordones desde el camino hasta la puerta. Al tocarlo, su vista previa trae el
+que barren el cielo y una alfombra roja con cordones dorados desde el camino hasta la puerta. Al tocarlo, su vista previa trae el
 canal por dentro, «Entrar al canal», «Prender la tele» y la programación (cada video se ve ahí mismo, en la tele del
 canal). En el menú tiene su propio
 botón, «Ver BiPlot.TV, el canal», y también está en la lista de la calle principal y en el recorrido guiado. Se entra

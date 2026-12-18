@@ -3,6 +3,7 @@
 // Los interiores de cada proyecto (fundos(), haru()…) quedan de referencia: en la calle los locales se ven cerrados, con su
 // techo (barrio.mjs), y por dentro se ven en su sala grande (salas-grandes.mjs).
 import { P } from './maqueta.mjs';
+import { NORTE as NORTE_RUMBO, LETRA_NORTE, LOGO_RUMBO } from './salas-propias/marca-rumbo.mjs';
 const TW = 32, TH = 16, ZH = 39;
 const r1 = (n) => Math.round(n * 10) / 10;
 export const W = 4.6, D = 4.3, HM = 1.9;
@@ -282,24 +283,29 @@ export function nuhome(L) {
 }
 
 // ───────── Rumbo · app de desarrollo personal ─────────
+// Con su marca (salas-propias/marca-rumbo.mjs): el tema Norte de noche, su logo y su letra. La rosa de los vientos lleva
+// la aguja ámbar de Norte, la de «lo que sigue»
 export function rumbo(L) {
-  base(L, '#1D4F55');
-  // El camino en el piso, con hitos, hasta la escalera; y la rosa de los vientos
-  L.piso(0, 0, `<path d="M45 370C110 335 140 300 190 275S300 285 365 320" fill="none" stroke="#7FD8CF" stroke-width="9" stroke-dasharray="2 17" stroke-linecap="round"/>` +
-    `<path class="loc-camino" d="M45 370C110 335 140 300 190 275S300 285 365 320" fill="none" stroke="#DDF4F1" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>` +
-    [[45, 370, 'Día 1', 20, 5], [190, 275, 'Día 7', -18, -22], [365, 320, 'Día 30', -28, 40]].map(([x, y, t, dx, dy]) => `<circle cx="${x}" cy="${y}" r="15" fill="#0E2A47" stroke="#7FD8CF" stroke-width="4"/>` + mono(x + dx, y + dy, t, 16, '#DDF4F1')).join('') +
-    `<g transform="translate(100 255)"><circle r="44" fill="none" stroke="#7FD8CF" stroke-width="3" opacity=".6"/><path d="M0 -40L9 0L0 40L-9 0Z" fill="#DDF4F1"/><path d="M-40 0L0 -9L40 0L0 9Z" fill="#7FD8CF"/><path d="M0 -40L9 0H-9Z" fill="#17C3B2"/></g>`, -55);
-  // Mural de montaña y el celular gigante con la app
-  L.planoY(0.2, 0.02, 1.78, 215, 125, `<rect width="215" height="125" rx="5" fill="#15546A" stroke="#0B1726" stroke-width="4"/><path d="M0 125L60 55L100 90L150 30L215 110V125Z" fill="#2A7C78"/><path d="M0 125L45 92L90 118L140 70L215 125Z" fill="#1F5F5C"/><path d="M150 30L150 8" stroke="#F2F4F7" stroke-width="3"/><path d="M150 8L172 15L150 22Z" fill="#17C3B2"/>` + txt(12, 28, 'RUMBO', 18, '#DDF4F1', '', 64));
-  L.planoY(2.55, 0.02, 1.86, 112, 165, `<rect width="112" height="165" rx="16" fill="#0B1726"/><rect x="7" y="9" width="98" height="147" rx="10" fill="#0E2A47"/>` + mono(18, 30, 'HOY', 9, '#7FD8CF') +
-    `<circle cx="56" cy="70" r="24" fill="none" stroke="#17446F" stroke-width="7"/><path d="M56 46A24 24 0 1 1 33 76" fill="none" stroke="#17C3B2" stroke-width="7" stroke-linecap="round"/>` + txt(45, 76, '12', 16, '#F2F4F7', ' class="loc-a"') + txt(45, 76, '13', 16, '#F2F4F7', ' class="loc-b"') + mono(34, 106, 'días de racha', 7, '#B9C8D8') +
-    ['Leer 20 min', 'Caminar', 'Agradecer'].map((t, i) => `<rect x="16" y="${114 + i * 13}" width="8" height="8" rx="2" fill="${i < 2 ? '#17C3B2' : 'none'}"${i === 2 ? ' class="loc-habito"' : ''} stroke="#17C3B2" stroke-width="1.5"/>` + mono(30, 121 + i * 13, t, 7, '#DDF4F1')).join(''));
-  // Frase en el otro muro
-  L.planoX(3.8, 1.6, 240, 60, txt(8, 42, 'Un paso al día.', 30, '#DDF4F1', '', 220));
-  // La escalera al final del camino: un peldaño por paso, con la bandera arriba
-  for (let j = 3; j >= 0; j--) L.caja(3.2, 2.5 - j * 0.4, 0, 0.9, 0.4, 0.2 * (j + 1), { t: '#3E9C95', l: '#2A7C78', r: '#1F5F5C' });
-  L.linea([[3.65, 1.5, 0.8], [3.65, 1.5, 1.38]], '#F2F4F7', 2, 5.2);
-  L.anim('loc-bandera', () => L.add(5.21, L.poly([[3.65, 1.5, 1.38], [3.97, 1.5, 1.29], [3.65, 1.5, 1.2]], `fill="#17C3B2"`)));
+  const N = NORTE_RUMBO, tit = (x, y, t, fs, color, extra = '', largo) => `<text x="${x}" y="${y}" font-family="${LETRA_NORTE.titulo}" font-weight="800" font-size="${fs}" fill="${color}"${largo ? ` textLength="${largo}" lengthAdjust="spacingAndGlyphs"` : ''}${extra}>${t}</text>`,
+    letra = (x, y, t, fs, color, extra = '') => `<text x="${x}" y="${y}" font-family="${LETRA_NORTE.texto}" font-weight="600" font-size="${fs}" fill="${color}"${extra}>${t}</text>`;
+  base(L, N.junta, { muroY: N.panel, muroX: N.superficie });
+  // El camino en el piso, con hitos, hasta la escalera; y la rosa de los vientos con la aguja ámbar
+  L.piso(0, 0, `<path d="M45 370C110 335 140 300 190 275S300 285 365 320" fill="none" stroke="${N.lavanda}" stroke-opacity=".7" stroke-width="9" stroke-dasharray="2 17" stroke-linecap="round"/>` +
+    `<path class="loc-camino" d="M45 370C110 335 140 300 190 275S300 285 365 320" fill="none" stroke="${N.ambarNoche}" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>` +
+    [[45, 370, 'Día 1', 20, 5], [190, 275, 'Día 7', -18, -22], [365, 320, 'Día 30', -28, 40]].map(([x, y, t, dx, dy]) => `<circle cx="${x}" cy="${y}" r="15" fill="${N.noche}" stroke="${N.lavanda}" stroke-width="4"/>` + tit(x + dx, y + dy, t, 17, N.textoNoche)).join('') +
+    `<g transform="translate(100 255)"><circle r="44" fill="none" stroke="${N.lavanda}" stroke-width="3" opacity=".6"/><path d="M-40 0L0 -9L40 0L0 9Z" fill="${N.lavanda}"/><path d="M0 40L9 0H-9Z" fill="${N.suaveNoche}"/><path d="M0 -40L9 0H-9Z" fill="${N.ambarNoche}"/><circle r="4" fill="${N.noche}"/></g>`, -55);
+  // Mural de montaña con el logo, y el celular gigante con la app en Norte noche
+  L.planoY(0.2, 0.02, 1.78, 215, 125, `<rect width="215" height="125" rx="8" fill="${N.superficie}" stroke="${N.noche}" stroke-width="4"/><path d="M0 125L60 55L100 90L150 30L215 110V125Z" fill="${N.indigo}"/><path d="M0 125L45 92L90 118L140 70L215 125Z" fill="${N.indigo2}"/><path d="M150 30L150 8" stroke="${N.textoNoche}" stroke-width="3"/><path d="M150 8L172 15L150 22Z" fill="${N.ambarNoche}"/>` +
+    `<g transform="translate(10 8)">${LOGO_RUMBO(30, 'rm-local-mural')}</g>` + tit(46, 31, 'Rumbo', 21, N.textoNoche, ' letter-spacing="-.5"'));
+  L.planoY(2.55, 0.02, 1.86, 112, 165, `<rect width="112" height="165" rx="16" fill="${N.noche}"/><rect x="7" y="9" width="98" height="147" rx="10" fill="${N.superficie}"/>` + tit(18, 31, 'Hoy', 11, N.textoNoche) +
+    `<circle cx="56" cy="70" r="24" fill="none" stroke="${N.junta}" stroke-width="7"/><path d="M56 46A24 24 0 1 1 33 76" fill="none" stroke="${N.lavanda}" stroke-width="7" stroke-linecap="round"/>` + tit(45, 76, '12', 16, N.textoNoche, ' class="loc-a"') + tit(45, 76, '13', 16, N.textoNoche, ' class="loc-b"') + letra(31, 106, 'días de racha', 7.5, N.apagadoNoche) +
+    ['Leer 20 min', 'Caminar', 'Agradecer'].map((t, i) => `<rect x="16" y="${114 + i * 13}" width="8" height="8" rx="2" fill="${i < 2 ? N.lavanda : 'none'}"${i === 2 ? ' class="loc-habito"' : ''} stroke="${N.lavanda}" stroke-width="1.5"/>` + letra(30, 121 + i * 13, t, 7.5, N.suaveNoche)).join(''));
+  // Su lema en el otro muro
+  L.planoX(3.8, 1.6, 240, 60, tit(8, 42, 'Un bocado a la vez.', 27, N.textoNoche, '', 226));
+  // La escalera al final del camino: un peldaño por paso, con la bandera ámbar arriba
+  for (let j = 3; j >= 0; j--) L.caja(3.2, 2.5 - j * 0.4, 0, 0.9, 0.4, 0.2 * (j + 1), { t: '#5262D6', l: N.indigo, r: N.indigo2 });
+  L.linea([[3.65, 1.5, 0.8], [3.65, 1.5, 1.38]], N.textoNoche, 2, 5.2);
+  L.anim('loc-bandera', () => L.add(5.21, L.poly([[3.65, 1.5, 1.38], [3.97, 1.5, 1.29], [3.65, 1.5, 1.2]], `fill="${N.ambarNoche}"`)));
   // Cojín de meditación, mesa baja con la libreta y una planta
   L.cil(0.95, 1.4, 0, 0.36, 0.14, '#E8DFC8', '#CFC2A3');
   L.caja(1.45, 0.62, 0, 0.62, 0.46, 0.28, MADERA);

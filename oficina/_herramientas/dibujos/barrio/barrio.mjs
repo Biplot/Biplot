@@ -16,8 +16,8 @@ import * as T from './plantillas.mjs';
 import * as EN from './entorno.mjs';
 import { EA, caminante } from './salas-grandes.mjs';
 import { VISITANTES, medida } from './visitantes.mjs';
-import { ISO_TV } from './salas-propias/tv.mjs';
 import * as MV from './marca.mjs';
+import { FACHADAS, LOGO_RUMBO } from './fachadas.mjs';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const { W, D } = S;
@@ -44,6 +44,8 @@ export const PRINCIPAL = [['nuhome', 0.15], ['fundos', 4.85], ['haru', 9.55], ['
 const PASAJE = [18.95, 24.05];
 
 // El nombre de cada empresa, en su techo y en su letrero
+// El local que se arrienda es de BiPlot: va en papel, como en las calles por rubro (escena.js), no con el color de un caso
+const LIBRE = '#D3DEEC';
 const LETRERO = { nuhome: 'NU HOME', fundos: 'FUNDOS', haru: 'HARU', eleven: 'ELEVEN', rumbo: 'RUMBO', rococoro: 'ROCOCORO', libre: 'SE ARRIENDA', archivo: 'EL ARCHIVO' };
 // Los que caminan por la vereda (escena.js los mueve)
 export const CAMINANTES = ['caminante', 'atleta'];
@@ -58,14 +60,15 @@ const LOGO = {
   haru: (s) => `<image href="§M§logo-haru.webp" width="${s}" height="${s}"/>`,
   nuhome: (s) => `<rect width="${s}" height="${s}" rx="${r1(s * .16)}" fill="#1C1917"/><image href="§M§logo-nuhome.webp" x="${r1(s * .1)}" y="${r1(s * .2)}" width="${r1(s * .8)}" height="${r1(s * .565)}"/>`,
   eleven: (s) => `<rect width="${s}" height="${s}" rx="${r1(s * .16)}" fill="#17C3B2"/><text x="${r1(s / 2)}" y="${r1(s * .7)}" text-anchor="middle" ${FUENTE} font-weight="700" font-size="${r1(s * .56)}" fill="#0B1726">11</text>`,
-  rumbo: (s) => `<rect width="${s}" height="${s}" rx="${r1(s * .16)}" fill="#0E2A47" stroke="#3E9C95" stroke-width="${r1(s * .04)}"/><g transform="translate(${r1(s * .1)} ${r1(s * .22)}) scale(${r1(s / 62 * 100) / 100})"><path d="M26 18L26 -4" stroke="#F2F4F7" stroke-width="2.4"/><path d="M26 -4L48 3L26 10Z" fill="#17C3B2"/><path d="M2 38L26 18L46 34L34 40L26 32L16 42Z" fill="#DDF4F1"/></g>`,
+  // El logo de la app (repo Biplot/rumbo, assets/logo.svg): el bocado ámbar con la flecha, sobre tinta índigo
+  rumbo: (s) => LOGO_RUMBO(s, 'rb-techo'),
   // Rococoro: el abanico de su logo (el de su sitio, en assets/favicon.svg), sobre papel blanco
   rococoro: (s) => `<rect width="${s}" height="${s}" rx="${r1(s * .16)}" fill="#FCFCFA" stroke="#8F4151" stroke-width="${r1(s * .035)}"/><g transform="scale(${r1(s / 64 * 100) / 100})">` +
     `<g transform="translate(-8 -6.5) scale(.8)" fill="none" stroke="#151312" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 58L15.56 41.94M47.85 54.63L32 29.75M50 54L50 24.5M52.15 54.63L68 29.75M50 58L84.44 41.94"/><path d="M19.64 43.84A33.5 33.5 0 0 1 80.36 43.84"/>` +
     `<path d="M15.56 41.94A2.69 2.69 0 0 1 18.18 37.23A2.69 2.69 0 0 1 21.43 32.94A2.69 2.69 0 0 1 25.26 29.16A2.69 2.69 0 0 1 29.58 25.95A2.69 2.69 0 0 1 34.32 23.39A2.69 2.69 0 0 1 39.37 21.52A2.69 2.69 0 0 1 44.63 20.38A2.69 2.69 0 0 1 50 20A2.69 2.69 0 0 1 55.37 20.38A2.69 2.69 0 0 1 60.63 21.52A2.69 2.69 0 0 1 65.68 23.39A2.69 2.69 0 0 1 70.42 25.95A2.69 2.69 0 0 1 74.74 29.16A2.69 2.69 0 0 1 78.57 32.94A2.69 2.69 0 0 1 81.82 37.23A2.69 2.69 0 0 1 84.44 41.94"/></g>` +
     `<path fill="#8F4151" d="M32 39.6l1.1 2.6 2.2 1-2.2 1L32 48.8l-1.1-4.6-2.2-1 2.2-1z"/></g>`,
-  archivo: (s) => `<rect width="${s}" height="${s}" rx="${r1(s * .16)}" fill="#0E2A47" stroke="#7FD8CF" stroke-width="${r1(s * .035)}"/>` +
-    ['#6FAF6B', '#E0524A', '#17C3B2', '#E0B341', '#8E6BB8'].map((c, i) => `<rect x="${r1(s * (.16 + i * .14))}" y="${r1(s * (.2 + (i % 2) * .05))}" width="${r1(s * .1)}" height="${r1(s * .58)}" rx="${r1(s * .02)}" fill="${c}"/>`).join('')
+  archivo: (s) => `<rect width="${s}" height="${s}" rx="${r1(s * .16)}" fill="${MV.TINTA}" stroke="${MV.PAPEL}" stroke-width="${r1(s * .035)}"/>` +
+    ['#6FAF6B', '#E0524A', '#5A8FB8', '#E0B341', '#8E6BB8'].map((c, i) => `<rect x="${r1(s * (.16 + i * .14))}" y="${r1(s * (.2 + (i % 2) * .05))}" width="${r1(s * .1)}" height="${r1(s * .58)}" rx="${r1(s * .02)}" fill="${c}"/>`).join('')
 };
 // Los casos que llegan sin logo llevan el dibujo de su rubro, en el color del caso (escena.js elige por calle)
 const PICTO = {
@@ -148,7 +151,8 @@ export function adentro(datos) {
   const acento = (id) => (datos.proyectos.find(p => p.id === id) || {}).acento || '#7FD8CF';
   const usados = new Set(), locales = {};
   for (const [id] of PRINCIPAL) {
-    const a = ADENTRO[id], c = id === 'archivo' ? '#7FD8CF' : acento(id);
+    // (con el acento de su fachada si lo trae, como en la calle: el de Rumbo es el ámbar de su marca)
+    const a = ADENTRO[id], c = id === 'archivo' ? MV.ROJO : id === 'libre' ? LIBRE : (FACHADAS[id] && FACHADAS[id].acento) || acento(id);
     const r = porDentro((L) => { a.fn(L); frente(L, c, LETRERO[id], id === 'libre' || id === 'archivo' ? 124 : 104); }, a.quietos, a.caminan);
     r.usados.forEach(u => usados.add(u)); delete r.usados;
     locales[id] = r;
@@ -162,9 +166,9 @@ export function adentro(datos) {
 function techo(cs, estado) {
   const A = 400, H = 300, s = 168, n = cs.n;
   if (estado === 'arriendo') {
-    return `<rect x="8" y="8" width="${A - 16}" height="${H - 16}" rx="22" fill="rgba(127,216,207,.06)" stroke="#7FD8CF" stroke-width="7" stroke-dasharray="22 14"/>` +
-      `<text x="${A / 2}" y="138" text-anchor="middle" ${FUENTE} font-weight="700" font-size="58" fill="#7FD8CF" letter-spacing="2">SE ARRIENDA</text>` +
-      `<text x="${A / 2}" y="206" text-anchor="middle" ${MONO} font-weight="700" font-size="32" fill="#B9C8D8">TU PROYECTO AQUÍ</text>`;
+    return `<rect x="8" y="8" width="${A - 16}" height="${H - 16}" rx="22" fill="rgba(246,248,251,.05)" stroke="rgba(246,248,251,.55)" stroke-width="7" stroke-dasharray="22 14"/>` +
+      `<text x="${A / 2}" y="138" text-anchor="middle" ${FUENTE} font-weight="700" font-size="58" fill="${MV.PAPEL}" letter-spacing="2">SE ARRIENDA</text>` +
+      `<text x="${A / 2}" y="206" text-anchor="middle" ${MONO} font-weight="700" font-size="32" fill="${MV.CUADRICULA}">TU PROYECTO AQUÍ</text>`;
   }
   const logo = typeof cs.logo === 'function' ? cs.logo(s) : cs.logo || '';
   const fs = marca(n) ? '§NF:66:54:44§' : n.length <= 9 ? 66 : n.length <= 12 ? 54 : 44;
@@ -179,7 +183,11 @@ function techo(cs, estado) {
 // El local cerrado: el edificio con su techo, su toldo y su letrero (en coordenadas del mundo)
 function cerrado(E, x, y, cs, k) {
   const h = 2.5, c = cs.c, estado = cs.estado || 'abierto';
-  const muroF = '#2B4C70', muroD = '#1F3B5A', techoC = '#2E5A85';
+  // El que se arrienda es de BiPlot (el sitio para tu proyecto) y va de noche, como la calle; las empresas, como siempre
+  const libre = estado === 'arriendo';
+  // Las empresas de la calle principal tienen su propia fachada (fachadas.mjs); las de las calles por rubro, la de siempre
+  const fa = estado === 'abierto' && cs.fachada ? FACHADAS[cs.fachada] : null;
+  const muroF = libre ? '#6A645D' : fa ? fa.muros.l : '#2B4C70', muroD = libre ? '#4E4A44' : fa ? fa.muros.r : '#1F3B5A', techoC = libre ? '#3A3D42' : fa ? fa.muros.t : '#2E5A85';
   const add = (dk, svg) => E.add(k + dk, svg);
   E.caja(x, y, 0, W, D, h, { t: techoC, l: muroF, r: muroD }, k);
   // El pretil, del color de la marca (punteado si se arrienda, amarillo si está en obra)
@@ -188,19 +196,20 @@ function cerrado(E, x, y, cs, k) {
   const [tx, ty] = P(x + 0.3, y + 0.95, h + 0.003);
   add(0.0015, `<g transform="matrix(.32,.16,-.32,.16,${r1(tx)},${r1(ty)})">${techo(cs, estado)}</g>`);
   // El equipo de aire, atrás a la derecha (fuera del cuadro pintado)
-  if (estado !== 'obra') E.caja(x + W - 1.25, y + 0.22, h, 0.8, 0.5, 0.3, { t: '#8FA3B8', l: '#6B7A8C', r: '#5B6B7F' }, k + 0.002);
-  const vidrio = estado === 'arriendo' ? '#0B1726' : estado === 'diagnostico' ? '#E8DFC8' : estado === 'obra' ? '#3A4A5C' : '#FFE7B0';
-  add(0.01, E.poly([[x + 0.3, y + D + 0.002, 0.15], [x + W - 0.3, y + D + 0.002, 0.15], [x + W - 0.3, y + D + 0.002, 1.3], [x + 0.3, y + D + 0.002, 1.3]], `fill="${vidrio}" opacity="${estado === 'abierto' || estado === 'inauguracion' ? 0.62 : 0.9}"`) +
+  if (estado !== 'obra') E.caja(x + W - 1.25, y + 0.22, h, 0.8, 0.5, 0.3, libre ? { t: '#A9A39B', l: '#8E887F', r: '#77726A' } : { t: '#8FA3B8', l: '#6B7A8C', r: '#5B6B7F' }, k + 0.002);
+  if (fa) fa.dibujar(E, x, y, h, c, k);
+  const vidrio = estado === 'arriendo' ? '#14161B' : estado === 'diagnostico' ? '#E8DFC8' : estado === 'obra' ? '#3A4A5C' : '#FFE7B0';
+  if (!fa) add(0.01, E.poly([[x + 0.3, y + D + 0.002, 0.15], [x + W - 0.3, y + D + 0.002, 0.15], [x + W - 0.3, y + D + 0.002, 1.3], [x + 0.3, y + D + 0.002, 1.3]], `fill="${vidrio}" opacity="${estado === 'abierto' || estado === 'inauguracion' ? 0.62 : 0.9}"`) +
     [1.2, 2.3, 3.4].map(dx => E.poly([[x + dx, y + D + 0.003, 0.15], [x + dx, y + D + 0.003, 1.3]], `stroke="${muroF}" stroke-width="2.4"`)).join('') +
     E.poly([[x + 2.0, y + D + 0.004, 0.15], [x + 2.6, y + D + 0.004, 0.15], [x + 2.6, y + D + 0.004, 1.1], [x + 2.0, y + D + 0.004, 1.1]], `fill="${tono(muroF, 0.3)}"`));
-  add(0.011, [0.8, 2.2, 3.4].map(dy => E.poly([[x + W + 0.002, y + dy, 0.6], [x + W + 0.002, y + dy + 0.6, 0.6], [x + W + 0.002, y + dy + 0.6, 1.3], [x + W + 0.002, y + dy, 1.3]], `fill="${estado === 'arriendo' ? '#0B1726' : '#FFE7B0'}" opacity="${estado === 'arriendo' ? 0.8 : 0.4}"`)).join(''));
-  if (estado !== 'arriendo' && estado !== 'obra') add(0.02, E.poly([[x + 0.2, y + D, 1.52], [x + W - 0.2, y + D, 1.52], [x + W - 0.2, y + D + 0.5, 1.28], [x + 0.2, y + D + 0.5, 1.28]], `fill="${c}"`) + E.poly([[x + 0.2, y + D + 0.5, 1.28], [x + W - 0.2, y + D + 0.5, 1.28], [x + W - 0.2, y + D + 0.5, 1.18], [x + 0.2, y + D + 0.5, 1.18]], `fill="${tono(c, 0.25)}"`));
+  add(0.011, [0.8, 2.2, 3.4].map(dy => E.poly([[x + W + 0.002, y + dy, 0.6], [x + W + 0.002, y + dy + 0.6, 0.6], [x + W + 0.002, y + dy + 0.6, 1.3], [x + W + 0.002, y + dy, 1.3]], `fill="${estado === 'arriendo' ? '#14161B' : '#FFE7B0'}" opacity="${estado === 'arriendo' ? 0.8 : 0.4}"`)).join(''));
+  if (!fa && estado !== 'arriendo' && estado !== 'obra') add(0.02, E.poly([[x + 0.2, y + D, 1.52], [x + W - 0.2, y + D, 1.52], [x + W - 0.2, y + D + 0.5, 1.28], [x + 0.2, y + D + 0.5, 1.28]], `fill="${c}"`) + E.poly([[x + 0.2, y + D + 0.5, 1.28], [x + W - 0.2, y + D + 0.5, 1.28], [x + W - 0.2, y + D + 0.5, 1.18], [x + 0.2, y + D + 0.5, 1.18]], `fill="${tono(c, 0.25)}"`));
   const letrero = estado === 'arriendo' ? 'SE ARRIENDA' : estado === 'obra' ? 'EN OBRA' : estado === 'diagnostico' ? 'PRÓXIMAMENTE' : cs.n;
   const fs = marca(letrero) ? '§NF:23:19:15§' : letrero.length > 12 ? 15 : letrero.length > 9 ? 19 : 23;
-  const fondo = estado === 'arriendo' ? '#0E2A47' : estado === 'obra' ? '#E0B341' : estado === 'diagnostico' ? '#F4ECD8' : c;
-  const tinta = estado === 'arriendo' ? '#7FD8CF' : estado === 'obra' || estado === 'diagnostico' ? '#0B1726' : '#FFFFFF';
+  const fondo = estado === 'arriendo' ? '#1F2328' : estado === 'obra' ? '#E0B341' : estado === 'diagnostico' ? '#F4ECD8' : c;
+  const tinta = estado === 'arriendo' ? MV.PAPEL : estado === 'obra' || estado === 'diagnostico' ? '#0B1726' : '#FFFFFF';
   const [sx, sy] = P(x + 0.35, y + D + 0.005, 2.3);
-  add(0.03, `<g transform="matrix(.32,.16,0,.39,${r1(sx)},${r1(sy)})"><rect width="${(W - 0.7) * 100}" height="56" rx="8" fill="${fondo}"${estado === 'arriendo' ? ' stroke="#7FD8CF" stroke-width="4" stroke-dasharray="10 7"' : ''}/>` +
+  if (!fa) add(0.03, `<g transform="matrix(.32,.16,0,.39,${r1(sx)},${r1(sy)})"><rect width="${(W - 0.7) * 100}" height="56" rx="8" fill="${fondo}"${estado === 'arriendo' ? ' stroke="rgba(246,248,251,.6)" stroke-width="4" stroke-dasharray="10 7"' : ''}/>` +
     `<text x="${(W - 0.7) * 50}" y="37" text-anchor="middle" ${FUENTE} font-weight="700" font-size="${fs}" letter-spacing="1.5" fill="${tinta}"${marca(letrero) ? ' §NTL:0:350§' : ''}>${letrero}</text></g>`);
   if (cs.mano && estado === 'abierto') { const [ex, ey] = P(x + W - 0.5, y + D + 0.01, 2.2); add(0.031, `<path transform="translate(${r1(ex)} ${r1(ey)}) scale(.9)" d="M0 -8L2.4 -2.6L8 -2.4L3.6 1.2L5 7L0 3.8L-5 7L-3.6 1.2L-8 -2.4L-2.4 -2.6Z" fill="#F2F4F7" stroke="#0B1726" stroke-width="1"/>`); }
   if (estado === 'obra') {
@@ -220,16 +229,16 @@ function cerrado(E, x, y, cs, k) {
 }
 // El Archivo de lejos: un edificio que sube un piso cada diez casos, con una carpeta de color por ventana
 function archivoCerrado(E, x, y, pisos, k) {
-  const h = 2.0 * pisos + 0.6, colores = ['#6FAF6B', '#E0524A', '#17C3B2', '#E0B341', '#8E6BB8', '#F29A6B'];
-  E.caja(x, y, 0, W, D, h, { t: '#35679A', l: '#2B4C70', r: '#1F3B5A' }, k);
-  E.add(k + 0.001, E.poly([[x + 0.12, y + 0.12, h + 0.001], [x + W - 0.12, y + 0.12, h + 0.001], [x + W - 0.12, y + D - 0.12, h + 0.001], [x + 0.12, y + D - 0.12, h + 0.001]], 'fill="none" stroke="#7FD8CF" stroke-width="3"'));
+  const h = 2.0 * pisos + 0.6, colores = ['#6FAF6B', '#E0524A', '#5A8FB8', '#E0B341', '#8E6BB8', '#F29A6B'];
+  E.caja(x, y, 0, W, D, h, { t: '#22315A', l: '#1B2846', r: '#16213B' }, k);
+  E.add(k + 0.001, E.poly([[x + 0.12, y + 0.12, h + 0.001], [x + W - 0.12, y + 0.12, h + 0.001], [x + W - 0.12, y + D - 0.12, h + 0.001], [x + 0.12, y + D - 0.12, h + 0.001]], 'fill="none" stroke="rgba(246,248,251,.3)" stroke-width="3"'));
   const [tx, ty] = P(x + 0.3, y + 0.95, h + 0.003);
-  E.add(k + 0.0015, `<g transform="matrix(.32,.16,-.32,.16,${r1(tx)},${r1(ty)})">${techo({ n: 'EL ARCHIVO', c: '#7FD8CF', logo: LOGO.archivo }, 'abierto')}</g>`);
+  E.add(k + 0.0015, `<g transform="matrix(.32,.16,-.32,.16,${r1(tx)},${r1(ty)})">${techo({ n: 'EL ARCHIVO', c: MV.ROJO, logo: LOGO.archivo }, 'abierto')}</g>`);
   let v = '';
   for (let p = 0; p < pisos; p++) for (let xx = x + 0.4; xx < x + W - 0.5; xx += 0.95) v += E.poly([[xx, y + D + 0.002, 0.5 + p * 2], [xx + 0.55, y + D + 0.002, 0.5 + p * 2], [xx + 0.55, y + D + 0.002, 1.8 + p * 2], [xx, y + D + 0.002, 1.8 + p * 2]], `fill="${colores[Math.round(xx * 3 + p) % colores.length]}" opacity=".75"`);
   E.add(k + 0.01, v);
   const [sx, sy] = P(x + 0.3, y + D + 0.006, h - 0.1);
-  E.add(k + 0.02, `<g transform="matrix(.32,.16,0,.39,${r1(sx)},${r1(sy)})"><rect width="${(W - 0.6) * 100}" height="46" rx="8" fill="#0E2A47" stroke="#7FD8CF" stroke-width="3"/><text x="${(W - 0.6) * 50}" y="31" text-anchor="middle" ${FUENTE} font-weight="700" font-size="19" fill="#F2F4F7" letter-spacing="1.5">EL ARCHIVO · §NCASOS§</text></g>`);
+  E.add(k + 0.02, `<g transform="matrix(.32,.16,0,.39,${r1(sx)},${r1(sy)})"><rect width="${(W - 0.6) * 100}" height="46" rx="8" fill="${MV.TINTA}" stroke="rgba(246,248,251,.45)" stroke-width="3"/><text x="${(W - 0.6) * 50}" y="31" text-anchor="middle" ${FUENTE} font-weight="700" font-size="19" fill="#F2F4F7" letter-spacing="1.5">EL ARCHIVO · §NCASOS§</text></g>`);
 }
 
 /* ───────── La plaza ───────── */
@@ -241,14 +250,14 @@ function mural(w, h) {
   const cerros = [[0, 0.78], [90, 0.42], [150, 0.6], [250, 0.22], [330, 0.5], [420, 0.3], [520, 0.56], [640, 0.18], [760, 0.52], [860, 0.34], [980, 0.58], [1090, 0.4], [1190, 0.62], [1300, 0.28], [1400, 0.54], [1510, 0.36]];
   s += `<path d="M${cerros.filter(([x]) => x <= w).map(([x, y]) => `${x} ${r1(h * y)}`).join('L')}L${w} ${r1(h * 0.46)}V${h}H0Z" fill="#2C5F8E"/>`;
   s += `<path d="M250 ${h * 0.22}L278 ${h * 0.34}L262 ${h * 0.32}L250 ${h * 0.4}L236 ${h * 0.31}L222 ${h * 0.33}ZM640 ${h * 0.18}L672 ${h * 0.32}L654 ${h * 0.3}L640 ${h * 0.37}L626 ${h * 0.3}L608 ${h * 0.32}ZM1300 ${h * 0.28}L1326 ${h * 0.4}L1312 ${h * 0.38}L1300 ${h * 0.45}L1288 ${h * 0.38}L1274 ${h * 0.4}Z" fill="#F2F4F7"/>`;
-  s += `<path d="M0 ${h * 0.86}Q300 ${h * 0.7} 620 ${h * 0.84}T${w} ${h * 0.78}V${h}H0Z" fill="#17C3B2" opacity=".55"/><path d="M0 ${h * 0.93}Q380 ${h * 0.82} 820 ${h * 0.92}T${w} ${h * 0.9}V${h}H0Z" fill="#0A8A7E"/>`;
+  s += `<path d="M0 ${h * 0.86}Q300 ${h * 0.7} 620 ${h * 0.84}T${w} ${h * 0.78}V${h}H0Z" fill="#4E8E52" opacity=".55"/><path d="M0 ${h * 0.93}Q380 ${h * 0.82} 820 ${h * 0.92}T${w} ${h * 0.9}V${h}H0Z" fill="#2F6638"/>`;
   s += `<path d="M430 ${h * 0.3}q30 -16 60 -2q30 -14 60 2q-30 -6 -60 8q-30 -14 -60 -8z" fill="#0B1726"/>`;
   return s;
 }
 function plaza(E, pj) {
   const X0 = G.plaza, X1 = G.x1, sin = new Set(CANAL.sin);
-  EN.losa(E, X0, 0, X1, 20, '#27425E', { frente: false });
-  EN.muroFondoY(E, X0, X1, 0, 3, { color: '#173C60' });
+  EN.losa(E, X0, 0, X1, 20, EN.COL.paseo, { frente: false });
+  EN.muroFondoY(E, X0, X1, 0, 3, { color: '#57524C' });
   const wM = Math.round((X1 - X0 - 0.6) * 100);
   E.planoY(X0 + 0.3, 0.001, 2.75, mural(wM, 250), -1790, wM, 250);
   EN.pasto(E, [[X0 + 0.4, 0.5], [X1 - 0.3, 0.5], [X1 - 0.3, 19.6], [X0 + 0.4, 19.6]], { semilla: 11, densidad: 0.8 });
@@ -256,12 +265,12 @@ function plaza(E, pj) {
   EN.camino(E, [[29.6, 11.2], [33.0, 10.4], [36.3, 10.1]], 1.3); // hasta la alfombra del canal
   EN.camino(E, [[26.2, 7.2], [29.6, 11.2], [33.8, 15.4], [37.6, 19.9]], 1.1);
   // La pileta con su chorro
-  E.cilindro(29.6, 11.2, 0, 1.9, 0.08, '#4B627B', '#3A5470', -1200);
-  E.cilindro(29.6, 11.2, 0.08, 1.35, 0.42, '#8FA3B8', '#6B7A8C', 40.6);
-  E.cilindro(29.6, 11.2, 0.5, 1.12, 0.01, '#1C6A8E', '#1C6A8E', 40.61);
-  E.cilindro(29.6, 11.2, 0.5, 0.18, 0.7, '#B9C8D8', '#8FA3B8', 40.62);
-  E.cilindro(29.6, 11.2, 1.2, 0.42, 0.08, '#B9C8D8', '#8FA3B8', 40.63);
-  { const [cx, cy] = P(29.6, 11.2, 1.3); E.add(40.64, `<g class="chorro" stroke="#7FD8CF" stroke-width="2" fill="none" opacity=".75"><path d="M${r1(cx)} ${r1(cy)}q-10 -26 -26 8M${r1(cx)} ${r1(cy)}q10 -26 26 8M${r1(cx)} ${r1(cy)}v-24"/></g>`); }
+  E.cilindro(29.6, 11.2, 0, 1.9, 0.08, '#8E887F', '#77726A', -1200);
+  E.cilindro(29.6, 11.2, 0.08, 1.35, 0.42, '#A9A39B', '#8E887F', 40.6);
+  E.cilindro(29.6, 11.2, 0.5, 1.12, 0.01, '#2A5770', '#2A5770', 40.61);
+  E.cilindro(29.6, 11.2, 0.5, 0.18, 0.7, '#C9C3BA', '#A9A39B', 40.62);
+  E.cilindro(29.6, 11.2, 1.2, 0.42, 0.08, '#C9C3BA', '#A9A39B', 40.63);
+  { const [cx, cy] = P(29.6, 11.2, 1.3); E.add(40.64, `<g class="chorro" stroke="rgba(220,235,245,.8)" stroke-width="2" fill="none" opacity=".75"><path d="M${r1(cx)} ${r1(cy)}q-10 -26 -26 8M${r1(cx)} ${r1(cy)}q10 -26 26 8M${r1(cx)} ${r1(cy)}v-24"/></g>`); }
   for (const [x, y, s] of [[25.9, 2.8, 1.15], [33.9, 3.2, 1.2], [26.2, 12.8, 1], [34.2, 13.2, 1.05], [31.2, 1.9, 0.95], [37.9, 2.6, 1.1], [38.8, 12.2, 1.0], [36.3, 9.3, 0.85]]) if (!sin.has(`arbol ${x},${y}`)) EN.arbol(E, x, y, { s });
   EN.arbol(E, 27.2, 17.6, { s: 0.9, tipo: 'jacaranda' });
   EN.arbol(E, 39.3, 16.9, { s: 0.8, tipo: 'jacaranda' });
@@ -278,7 +287,7 @@ function plaza(E, pj) {
     const [x, y] = CANAL.quiosco, k = x + y + 0.5;
     E.caja(x, y, 0, 1.4, 1.1, 1.3, { t: '#1F5A4A', l: '#1B5244', r: '#143E33' }, k);
     E.caja(x - 0.12, y - 0.12, 1.3, 1.64, 1.34, 0.1, { t: '#2E8263', l: '#236953', r: '#1B5244' }, k + 0.01);
-    E.planoY(x + 0.12, y + 1.101, 1.15, `<rect width="116" height="70" rx="3" fill="#F4ECD8"/>` + [0, 1, 2, 3].map(i => `<rect x="${8 + i * 27}" y="10" width="22" height="30" fill="${['#E0524A', '#17C3B2', '#E0B341', '#35679A'][i]}"/><rect x="${8 + i * 27}" y="44" width="22" height="18" fill="#B9C8D8"/>`).join(''), k + 0.02, 116, 70);
+    E.planoY(x + 0.12, y + 1.101, 1.15, `<rect width="116" height="70" rx="3" fill="#F4ECD8"/>` + [0, 1, 2, 3].map(i => `<rect x="${8 + i * 27}" y="10" width="22" height="30" fill="${['#E0524A', '#5A8FB8', '#E0B341', '#2F4A6B'][i]}"/><rect x="${8 + i * 27}" y="44" width="22" height="18" fill="#C9C3BA"/>`).join(''), k + 0.02, 116, 70);
     E.planoX(x + 1.401, y + 1.05, 1.22, EN.txt(8, 20, 'DIARIOS', 15, '#F4ECD8'), k + 0.03, 100, 24);
   }
   canal(E, pj);
@@ -296,8 +305,15 @@ function plaza(E, pj) {
 /* ───────── BiPlot.TV en la plaza ───────── */
 // El canal de BiPlot no es un local más: es de BiPlot, y se nota desde la calle. Es un edificio propio al fondo de la
 // plaza, hermano de BiPlot HQ (se eligió entre tres: el estudio, una pantalla gigante al aire libre y una torre).
-const TVC = { cian: '#17C3B2', menta: '#7FD8CF', azul: '#0E2A47', noche: '#0B1726', niebla: '#F2F4F7', luz: '#FFF1CF', vidrio: '#9FD8FF' };
-const MUROS_TV = { t: '#1D3A5C', l: '#1E3A5C', r: '#162D49' };
+// Desde el reboot, el canal va con la marca v2 por fuera: tinta, papel y el rojo (adentro sigue su paleta de canal)
+const TVC = { cian: MV.ROJO, menta: '#FFE2B0', azul: MV.TINTA, noche: '#0B1726', niebla: MV.PAPEL, luz: '#FFF1CF', vidrio: '#FFE2B0', cordon: '#C9A24A', alfombra: '#B8322A' };
+const MUROS_TV = { t: '#22315A', l: '#1B2846', r: '#16213B' };
+const FUENTE_V2 = `font-family="'DM Sans','DejaVu Sans',sans-serif"`;
+// El televisor del canal: cuerpo tinta con borde papel, las antenas y, en la pantalla, el «play» rojo
+const TV_ICONO = (s) => `<g transform="scale(${(s / 100).toFixed(3)})">` +
+  `<path d="M50 25L33 9M50 25L67 9" stroke="${MV.PAPEL}" stroke-width="4.5" stroke-linecap="round"/><circle cx="33" cy="9" r="5.5" fill="${MV.PAPEL}"/><circle cx="67" cy="9" r="5.5" fill="${MV.ROJO}"/>` +
+  `<rect x="5" y="25" width="90" height="68" rx="17" fill="${MV.TINTA}" stroke="${MV.PAPEL}" stroke-width="4.5"/><rect x="16" y="35" width="68" height="48" rx="9" fill="#0B1726"/>` +
+  `<path d="M43 47L62 59L43 71Z" fill="${MV.ROJO}"/></g>`;
 const ESTRENO_TV = '§M§../tv/pantalla-estreno.webp';
 // La pantalla del estreno (w × h, en centésimas), con su marco y un brillo
 const afiche = (w, h) => `<defs><linearGradient id="tv-brillo-${w}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>` +
@@ -309,43 +325,43 @@ const marquesina = (w, h, texto, fs) => `<rect width="${w}" height="${h}" fill="
   `<rect x="12" y="11" width="${w - 24}" height="${h - 22}" rx="2" fill="#FBFAF7"/><text x="${w / 2}" y="${r1(h / 2 + fs * 0.36)}" text-anchor="middle" ${MONO} font-weight="700" font-size="${fs}" fill="${TVC.azul}" letter-spacing="1">${texto}</text>`;
 // El nombre del canal: el televisor y «BiPlot.TV» (el cuerpo de la letra se achica si el nombre no cabe: mide unas 5,4
 // veces su alto)
-const letreroTv = (w, h) => `<rect width="${w}" height="${h}" rx="8" fill="${TVC.azul}" stroke="${TVC.cian}" stroke-width="3"/><g transform="translate(${r1(h * 0.14)} ${r1(h * 0.1)})">${ISO_TV(h * 0.8)}</g>` +
-  `<text x="${r1(h * 1.05 + (w - h * 1.05) / 2)}" y="${r1(h * 0.66)}" text-anchor="middle" ${FUENTE} font-weight="700" font-size="${r1(Math.min(h * 0.46, (w - h * 1.05 - 16) / 5.4))}" fill="${TVC.niebla}">BiPlot<tspan fill="${TVC.cian}">.TV</tspan></text>`;
+const letreroTv = (w, h) => `<rect width="${w}" height="${h}" rx="8" fill="${TVC.azul}" stroke="${TVC.cian}" stroke-width="3"/><g transform="translate(${r1(h * 0.14)} ${r1(h * 0.1)})">${TV_ICONO(h * 0.8)}</g>` +
+  `<text x="${r1(h * 1.05 + (w - h * 1.05) / 2)}" y="${r1(h * 0.66)}" text-anchor="middle" ${FUENTE_V2} font-weight="700" font-size="${r1(Math.min(h * 0.46, (w - h * 1.05 - 16) / 5.4))}" fill="${TVC.niebla}">BiPlot<tspan fill="${TVC.cian}">.TV</tspan></text>`;
 // La antena (la luz de arriba pestañea) y la parabólica
 function antena(E, ax, ay, z, H, k) {
-  for (const [dx, dy] of [[-0.22, -0.18], [0.22, -0.18], [0, 0.24]]) E.linea([[ax + dx, ay + dy, z], [ax, ay, z + H]], '#8FA3B8', 1.8, k);
+  for (const [dx, dy] of [[-0.22, -0.18], [0.22, -0.18], [0, 0.24]]) E.linea([[ax + dx, ay + dy, z], [ax, ay, z + H]], '#A9A39B', 1.8, k);
   const a = (t) => [ax - 0.22 * (1 - t), ay - 0.18 * (1 - t), z + H * t], b = (t) => [ax + 0.22 * (1 - t), ay - 0.18 * (1 - t), z + H * t];
-  for (let i = 0; i < 7; i++) E.linea([a(i / 8), b((i + 0.5) / 8), a((i + 1) / 8)], '#8FA3B8', 1, k + 0.001);
-  for (const [dz, l] of [[0.6, 0.4], [1.0, 0.3]]) E.linea([[ax - l, ay, z + H - dz], [ax + l, ay, z + H - dz]], '#B9C8D8', 1.8, k + 0.002);
+  for (let i = 0; i < 7; i++) E.linea([a(i / 8), b((i + 0.5) / 8), a((i + 1) / 8)], '#A9A39B', 1, k + 0.001);
+  for (const [dz, l] of [[0.6, 0.4], [1.0, 0.3]]) E.linea([[ax - l, ay, z + H - dz], [ax + l, ay, z + H - dz]], '#C9C3BA', 1.8, k + 0.002);
   const [lx, ly] = P(ax, ay, z + H + 0.05);
   E.add(k + 0.003, `<g class="loc-lampara"><circle cx="${r1(lx)}" cy="${r1(ly)}" r="10" fill="${TVC.cian}" opacity=".3"/><circle cx="${r1(lx)}" cy="${r1(ly)}" r="4.4" fill="${TVC.cian}"/></g>`);
 }
 function parabolica(E, x, y, z, k) {
-  E.caja(x - 0.16, y - 0.16, z, 0.32, 0.32, 0.18, { t: '#8FA3B8', l: '#6B7A8C', r: '#5B6B7F' }, k);
+  E.caja(x - 0.16, y - 0.16, z, 0.32, 0.32, 0.18, { t: '#A9A39B', l: '#8E887F', r: '#77726A' }, k);
   const [px, py] = P(x, y, z + 0.62);
   E.marca(x, y, z + 1.0);
-  E.add(k + 0.001, `<path d="M${r1(px)} ${r1(py + 16)}V${r1(py + 6)}" stroke="#8FA3B8" stroke-width="2.4"/>` +
-    `<ellipse cx="${r1(px)}" cy="${r1(py)}" rx="18" ry="11.5" fill="#DCE2E7" stroke="#8FA3B8" stroke-width="1.6" transform="rotate(-28 ${r1(px)} ${r1(py)})"/>` +
-    `<ellipse cx="${r1(px + 1)}" cy="${r1(py - 1)}" rx="11.5" ry="7" fill="#B9C8D8" transform="rotate(-28 ${r1(px)} ${r1(py)})"/><path d="M${r1(px)} ${r1(py)}L${r1(px + 9)} ${r1(py - 13)}" stroke="#6B7A8C" stroke-width="1.6"/><circle cx="${r1(px + 9)}" cy="${r1(py - 13)}" r="2.2" fill="#6B7A8C"/>`);
+  E.add(k + 0.001, `<path d="M${r1(px)} ${r1(py + 16)}V${r1(py + 6)}" stroke="#A9A39B" stroke-width="2.4"/>` +
+    `<ellipse cx="${r1(px)}" cy="${r1(py)}" rx="18" ry="11.5" fill="#E4E0DA" stroke="#A9A39B" stroke-width="1.6" transform="rotate(-28 ${r1(px)} ${r1(py)})"/>` +
+    `<ellipse cx="${r1(px + 1)}" cy="${r1(py - 1)}" rx="11.5" ry="7" fill="#C9C3BA" transform="rotate(-28 ${r1(px)} ${r1(py)})"/><path d="M${r1(px)} ${r1(py)}L${r1(px + 9)} ${r1(py - 13)}" stroke="#8E887F" stroke-width="1.6"/><circle cx="${r1(px + 9)}" cy="${r1(py - 13)}" r="2.2" fill="#8E887F"/>`);
 }
 // Dos focos de estreno que barren el cielo (oficina.css los mueve; con movimiento reducido quedan quietos)
 function focosEstreno(E, puntos, k) {
   const haz = `<defs><linearGradient id="tv-haz" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${TVC.menta}" stop-opacity=".42"/><stop offset="1" stop-color="${TVC.menta}" stop-opacity="0"/></linearGradient></defs>`;
   E.add(k, haz + puntos.map(([x, y, giro], i) => { const [px, py] = P(x, y, 0.35); return `<g class="loc-haz${i % 2 ? ' otro' : ''}"><path d="M${r1(px - 5)} ${r1(py)}L${r1(px - 70 + giro)} ${r1(py - 560)}H${r1(px + 70 + giro)}L${r1(px + 5)} ${r1(py)}Z" fill="url(#tv-haz)"/></g>`; }).join(''));
-  for (const [x, y] of puntos) E.cilindro(x, y, 0, 0.26, 0.38, '#DCE2E7', '#5B6776', k + 0.01 + (x + y) * 0.001);
+  for (const [x, y] of puntos) E.cilindro(x, y, 0, 0.26, 0.38, '#E4E0DA', '#6A655F', k + 0.01 + (x + y) * 0.001);
 }
 // La vitrina iluminada de una fachada y su puerta (cara +y, en y = yf, de x0 a x1)
 function vitrinaTv(E, x0, x1, yf, alto, puerta, k) {
   let v = E.poly([[x0, yf + 0.002, 0.15], [x1, yf + 0.002, 0.15], [x1, yf + 0.002, alto], [x0, yf + 0.002, alto]], `fill="${TVC.vidrio}" opacity=".5"`);
-  for (let x = x0 + 1.1; x < x1 - 0.2; x += 1.1) v += E.poly([[x, yf + 0.003, 0.15], [x, yf + 0.003, alto]], `stroke="#1E3A5C" stroke-width="2.4"`);
-  v += E.poly([[puerta - 0.4, yf + 0.004, 0.02], [puerta + 0.4, yf + 0.004, 0.02], [puerta + 0.4, yf + 0.004, 1.25], [puerta - 0.4, yf + 0.004, 1.25]], `fill="#14304F"`) +
+  for (let x = x0 + 1.1; x < x1 - 0.2; x += 1.1) v += E.poly([[x, yf + 0.003, 0.15], [x, yf + 0.003, alto]], `stroke="#16213B" stroke-width="2.4"`);
+  v += E.poly([[puerta - 0.4, yf + 0.004, 0.02], [puerta + 0.4, yf + 0.004, 0.02], [puerta + 0.4, yf + 0.004, 1.25], [puerta - 0.4, yf + 0.004, 1.25]], `fill="#16213B"`) +
     E.poly([[puerta, yf + 0.005, 0.02], [puerta, yf + 0.005, 1.25]], `stroke="${TVC.cian}" stroke-width="1.6"`);
   E.add(k, v);
 }
 
 // El estudio, al fondo a la derecha de la plaza: la pantalla del estreno en el costado que mira al final de la calle, la
 // marquesina sobre la puerta, el televisor y el nombre del canal pintados en el techo (como el logotipo en el techo de
-// BiPlot HQ), la antena, la parabólica, dos focos de estreno y la alfombra cian hasta el camino. CANAL dice qué cambia
+// BiPlot HQ), la antena, la parabólica, dos focos de estreno y la alfombra roja hasta el camino. CANAL dice qué cambia
 // en la plaza para que quepa (sin: los árboles y el farol que se sacan; faroles: el que se suma; quiosco: adónde se
 // corre) y dónde se toca (zona, con el foco de la cámara).
 const CANAL = {
@@ -358,25 +374,25 @@ function canal(E, pj) {
   const X0 = 33.0, Y0 = 1.4, AN = 6.6, FO = 5.8, H = 3.4, X1 = X0 + AN, Y1 = Y0 + FO, k = X1 + Y1 - 0.6;
   focosEstreno(E, [[X0 - 0.5, Y1 + 0.8, -60], [X1 + 0.7, Y1 + 0.6, 60]], k - 3);
   E.caja(X0, Y0, 0, AN, FO, H, MUROS_TV, k);
-  E.add(k + 0.001, E.poly([[X0 + 0.15, Y0 + 0.15, H + 0.001], [X1 - 0.15, Y0 + 0.15, H + 0.001], [X1 - 0.15, Y1 - 0.15, H + 0.001], [X0 + 0.15, Y1 - 0.15, H + 0.001]], `fill="none" stroke="${TVC.cian}" stroke-width="3"`));
-  E.planoZ(X0 + 2.0, Y0 + 0.45, H + 0.002, ISO_TV(260), k + 0.002, 260, 260);
-  E.planoZ(X0 + 0.35, Y0 + 3.45, H + 0.002, `<text x="295" y="100" text-anchor="middle" ${FUENTE} font-weight="700" font-size="108" fill="${TVC.niebla}">BiPlot<tspan fill="${TVC.cian}">.TV</tspan></text>`, k + 0.003, 590, 120);
+  E.add(k + 0.001, E.poly([[X0 + 0.15, Y0 + 0.15, H + 0.001], [X1 - 0.15, Y0 + 0.15, H + 0.001], [X1 - 0.15, Y1 - 0.15, H + 0.001], [X0 + 0.15, Y1 - 0.15, H + 0.001]], `fill="none" stroke="rgba(246,248,251,.22)" stroke-width="3"`));
+  E.planoZ(X0 + 2.0, Y0 + 0.45, H + 0.002, TV_ICONO(260), k + 0.002, 260, 260);
+  E.planoZ(X0 + 0.35, Y0 + 3.45, H + 0.002, `<text x="295" y="100" text-anchor="middle" ${FUENTE_V2} font-weight="700" font-size="108" fill="${TVC.niebla}">BiPlot<tspan fill="${TVC.cian}">.TV</tspan></text>`, k + 0.003, 590, 120);
   parabolica(E, X0 + 0.7, Y0 + 0.7, H, k + 0.004);
   antena(E, X1 - 0.6, Y0 + 0.6, H, 2.6, k + 0.005);
   // La fachada: la vitrina con la puerta, la marquesina del estreno y el nombre del canal
   vitrinaTv(E, X0 + 0.4, X1 - 0.4, Y1, 1.6, X0 + AN / 2, k + 0.01);
-  E.caja(X0 + 1.0, Y1, 1.75, AN - 2.0, 0.6, 0.5, { t: TVC.noche, l: TVC.azul, r: '#081A2D' }, k + 0.02);
+  E.caja(X0 + 1.0, Y1, 1.75, AN - 2.0, 0.6, 0.5, { t: TVC.noche, l: TVC.azul, r: '#121A2E' }, k + 0.02);
   E.planoY(X0 + 1.0, Y1 + 0.601, 2.25, marquesina((AN - 2.0) * 100, 50, 'ESTRENO · UN BOCADO A LA VEZ', 17), k + 0.021, (AN - 2.0) * 100, 50);
   E.planoY(X0 + 0.5, Y1 + 0.004, 3.22, letreroTv((AN - 1.0) * 100, 66), k + 0.022, (AN - 1.0) * 100, 66);
   // El costado: la pantalla gigante del estreno
   E.planoX(X1 + 0.004, Y1 - 0.35, 3.15, afiche(510, 287), k + 0.03, 510, 287);
   // La alfombra del estreno, con sus cordones, desde la puerta hasta el camino
   const ax = X0 + AN / 2, ka = ax + Y1 + 1.5;
-  EN.superficie(E, [[ax - 0.55, Y1], [ax + 0.55, Y1], [ax + 0.55, Y1 + 2.6], [ax - 0.55, Y1 + 2.6]], TVC.cian, -1290);
+  EN.superficie(E, [[ax - 0.55, Y1], [ax + 0.55, Y1], [ax + 0.55, Y1 + 2.6], [ax - 0.55, Y1 + 2.6]], TVC.alfombra, -1290);
   for (const lado of [-0.75, 0.75]) {
     const pts = [0.5, 1.4, 2.3].map((t) => [ax + lado, Y1 + t]);
-    for (const [x, y] of pts) E.linea([[x, y, 0], [x, y, 0.62]], '#B9C8D8', 2.2, ka + (lado > 0 ? 0.2 : 0));
-    for (let i = 0; i < 2; i++) E.linea([[pts[i][0], pts[i][1], 0.56], [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2, 0.42], [pts[i + 1][0], pts[i + 1][1], 0.56]], TVC.menta, 2, ka + 0.1 + (lado > 0 ? 0.2 : 0));
+    for (const [x, y] of pts) E.linea([[x, y, 0], [x, y, 0.62]], '#D9C48A', 2.2, ka + (lado > 0 ? 0.2 : 0));
+    for (let i = 0; i < 2; i++) E.linea([[pts[i][0], pts[i][1], 0.56], [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2, 0.42], [pts[i + 1][0], pts[i + 1][1], 0.56]], TVC.cordon, 2, ka + 0.1 + (lado > 0 ? 0.2 : 0));
   }
   pj('turista', ax - 1.5, Y1 + 2.8, 0, 'd');
   pj('clienta', ax + 1.4, Y1 + 1.9, 0, 'i');
@@ -407,8 +423,9 @@ function oficinaCerrada() {
 }
 
 /* ───────── La calle principal ───────── */
-export function callePrincipal(datos) {
-  const E = escena(); E.txt = 1;
+export function callePrincipal(datos) { return EN.deNoche(() => calle(datos)); }
+function calle(datos) {
+  const E = escena(); E.txt = 1; E.sombra = EN.COL.sombra;
   const usados = new Set(), frentePiezas = [];
   const pj = (id, x, y, z = 0, dir = 'd', e = EA, k) => { usados.add(id); return E.pj(id, x, y, z, dir, e, k); };
   const acento = (id) => (datos.proyectos.find(p => p.id === id) || {}).acento || '#7FD8CF';
@@ -427,19 +444,19 @@ export function callePrincipal(datos) {
   E.add(-1390, E.poly([[0, YC, 0.008], [X1, YC, 0.008], [X1, Y1, 0.008], [0, Y1, 0.008]], `fill="${EN.COL.calle}"`) +
     E.poly([[0, YC, 0.009], [X1, YC, 0.009], [X1, YC + 0.14, 0.009], [0, YC + 0.14, 0.009]], `fill="${EN.COL.solera}"`));
   for (let x = 0.6; x < X1 - 0.6; x += 2.4) if (x < 18.8 || x > 24.2) E.add(-1380, E.poly([[x, 30.02, 0.01], [x + 1.2, 30.02, 0.01], [x + 1.2, 30.14, 0.01], [x, 30.14, 0.01]], `fill="${EN.COL.calleLinea}"`));
-  for (let y = YC + 0.25; y < Y1 - 0.2; y += 0.42) E.add(-1380, E.poly([[19.6, y, 0.011], [23.6, y, 0.011], [23.6, y + 0.24, 0.011], [19.6, y + 0.24, 0.011]], `fill="rgba(233,238,244,.7)"`));
+  for (let y = YC + 0.25; y < Y1 - 0.2; y += 0.42) E.add(-1380, E.poly([[19.6, y, 0.011], [23.6, y, 0.011], [23.6, y + 0.24, 0.011], [19.6, y + 0.24, 0.011]], `fill="rgba(236,230,218,.7)"`));
 
   plaza(E, pj);
 
   // Los locales, cerrados, con el nombre y el logo de su empresa en el techo
   const zonas = [{ id: 'oficina', caja: [0, 0, 24, 20, HQ.alto], foco: [12, 10, 1.2], hq: true }];
   for (const [id, ox] of PRINCIPAL) {
-    const c = id === 'archivo' ? '#7FD8CF' : acento(id), kLocal = ox + YF + W + D + 0.6;
+    const c = id === 'archivo' ? MV.ROJO : id === 'libre' ? LIBRE : (FACHADAS[id] && FACHADAS[id].acento) || acento(id), kLocal = ox + YF + W + D + 0.6;
     sueloLocal(E, ox, YF, c);
     if (id === 'archivo') {
       for (let p = 1; p <= 4; p++) E.bloque(kLocal + 0.001 * p, () => archivoCerrado(E, ox, YF, p, kLocal), 'local', `data-local="archivo" data-pisos="${p}"`);
     } else {
-      E.bloque(kLocal + 0.001, () => cerrado(E, ox, YF, { n: LETRERO[id], c, logo: LOGO[id], estado: id === 'libre' ? 'arriendo' : 'abierto', mano: id !== 'libre' }, kLocal), 'local', `data-local="${id}"`);
+      E.bloque(kLocal + 0.001, () => cerrado(E, ox, YF, { n: LETRERO[id], c, logo: LOGO[id], estado: id === 'libre' ? 'arriendo' : 'abierto', mano: id !== 'libre', fachada: id }, kLocal), 'local', `data-local="${id}"`);
     }
     zonas.push({ id, caja: [ox, YF, ox + W, YF + D, 2.5], foco: [ox + W / 2, YF + D / 2, 1.0] });
   }
@@ -453,19 +470,19 @@ export function callePrincipal(datos) {
   EN.pizarra(E, 17.9, 24.72, ['19:00', 'Spinning', 'cupos'], { color: '#7FD8CF', k: 14.25 + YF + W + D + 0.7 });
   EN.pizarra(E, 34.55, 24.72, ['HOY', 'Probador', 'abierto'], { color: '#D58A9C', k: 30.85 + YF + W + D + 0.7 });
   // Bicicleta en su soporte, junto al pasaje
-  { const x = 24.3, y = 24.95; E.planoY(x, y, 0.62, `<g fill="none" stroke="#1E2A38" stroke-width="5"><circle cx="14" cy="44" r="16"/><circle cx="70" cy="44" r="16"/></g><path d="M14 44L34 18H58L70 44M34 18L44 44L58 18M30 10H40M58 18L60 8H68" stroke="#E0B341" stroke-width="4" fill="none" stroke-linejoin="round"/>`, x + y + 0.45, 86, 62); }
+  { const x = 24.3, y = 24.95; E.planoY(x, y, 0.62, `<g fill="none" stroke="${EN.COL.poste}" stroke-width="5"><circle cx="14" cy="44" r="16"/><circle cx="70" cy="44" r="16"/></g><path d="M14 44L34 18H58L70 44M34 18L44 44L58 18M30 10H40M58 18L60 8H68" stroke="#E0B341" stroke-width="4" fill="none" stroke-linejoin="round"/>`, x + y + 0.45, 86, 62); }
 
   // El pasaje a BiPlot HQ: el arco con el nombre y el directorio con los locales de cada calle
   {
     const k = PASAJE[0] + YP + 0.6;
-    for (const x of [19.05, 23.85]) E.caja(x, YP - 0.14, 0, 0.14, 0.14, 2.75, { t: '#35679A', l: '#2A5A88', r: '#1D4A72' }, k);
-    E.caja(19.05, YP - 0.14, 2.62, 4.94, 0.14, 0.13, { t: '#35679A', l: '#2A5A88', r: '#1D4A72' }, k + 0.01);
+    for (const x of [19.05, 23.85]) E.caja(x, YP - 0.14, 0, 0.14, 0.14, 2.75, { t: '#3A3D42', l: '#2A2D31', r: '#1F2124' }, k);
+    E.caja(19.05, YP - 0.14, 2.62, 4.94, 0.14, 0.13, { t: '#3A3D42', l: '#2A2D31', r: '#1F2124' }, k + 0.01);
     E.planoY(20.35, YP + 0.001, 3.25, `<rect width="236" height="44" rx="4" fill="${MV.TINTA}" stroke="rgba(246,248,251,.35)" stroke-width="2"/>${MV.marca(MV.LOGO, 52, 9, 84)}<text x="146" y="32" font-family="'DM Sans','DejaVu Sans',sans-serif" font-weight="600" font-size="23" fill="${MV.CUADRICULA}" letter-spacing="2">HQ</text>`, k + 0.02, 236, 44);
     // Directorio: un tótem a la entrada del pasaje, con las calles del barrio (escena.js escribe la lista)
     const x = 22.55, y = 23.7, kd = x + 0.6 + y + 0.08;
-    E.caja(x, y, 0, 1.2, 0.16, 2.05, { t: '#2A5A88', l: '#17446F', r: '#0E2A47' }, kd);
-    E.planoY(x + 0.06, y + 0.161, 1.98, `<rect width="108" height="188" rx="5" fill="#0B2B45" stroke="#17C3B2" stroke-width="2"/>` +
-      `<text x="54" y="20" text-anchor="middle" ${MONO} font-weight="700" font-size="11" fill="#7FD8CF" letter-spacing=".5">DIRECTORIO</text><path d="M10 28H98" stroke="#35679A" stroke-width="1.5"/><g class="directorio-lista"></g>`, kd + 0.001, 108, 188);
+    E.caja(x, y, 0, 1.2, 0.16, 2.05, { t: '#22315A', l: '#1B2846', r: '#16213B' }, kd);
+    E.planoY(x + 0.06, y + 0.161, 1.98, `<rect width="108" height="188" rx="5" fill="#121A2E" stroke="rgba(246,248,251,.35)" stroke-width="2"/>` +
+      `<text x="54" y="20" text-anchor="middle" ${MONO} font-weight="700" font-size="11" fill="${MV.PAPEL}" letter-spacing=".5">DIRECTORIO</text><path d="M10 28H98" stroke="rgba(246,248,251,.3)" stroke-width="1.5"/><g class="directorio-lista"></g>`, kd + 0.001, 108, 188);
     // El tótem del directorio (el resto del pasaje es la entrada a la oficina)
     zonas.push({ id: 'pasaje', caja: [22.4, 23.55, 23.9, 24.0, 2.15], foco: [23.15, 23.8, 1.1] });
   }
@@ -480,7 +497,7 @@ export function callePrincipal(datos) {
     const x = 11.4, y = 29.55, k = x + y + 0.3;
     E.caja(x, y, 0.28, 1.1, 0.34, 0.26, { t: '#E0524A', l: '#C8423A', r: '#A8352F' }, k);
     E.caja(x + 0.1, y + 0.02, 0.54, 0.62, 0.3, 0.1, { t: '#1F2733', l: '#141A23', r: '#0B0F14' }, k + 0.01);
-    E.caja(x - 0.18, y + 0.03, 0.46, 0.46, 0.28, 0.42, { t: '#17C3B2', l: '#0A8A7E', r: '#077068' }, k + 0.02);
+    E.caja(x - 0.18, y + 0.03, 0.46, 0.46, 0.28, 0.42, { t: '#E0B341', l: '#C49A30', r: '#A07E26' }, k + 0.02);
     for (const dx of [0.05, 1.05]) E.cilindro(x + dx, y + 0.17, 0, 0.2, 0.06, '#1F2733', '#0B0F14', k - 0.01);
     E.linea([[x + 1.1, y + 0.17, 0.55], [x + 1.25, y + 0.17, 0.95]], '#3A424E', 2.4, k + 0.03);
     pj('repartidor', 11.8, 27.6, 0, 'i');
@@ -498,7 +515,7 @@ export function callePrincipal(datos) {
 // Letrero con el nombre de la calle, en un poste (mira hacia la vereda)
 function letreroCalle(E, x, y, texto) {
   const k = x + y + 0.3, ancho = 150;
-  E.linea([[x, y, 0], [x, y, 2.25]], '#1E2A38', 3, k);
+  E.linea([[x, y, 0], [x, y, 2.25]], EN.COL.poste, 3, k);
   const t = marca(texto)
     ? `<text x="${ancho / 2}" y="21" text-anchor="middle" ${FUENTE} font-weight="700" font-size="13" fill="#F2F4F7" letter-spacing="1" textLength="${ancho - 16}" lengthAdjust="spacingAndGlyphs">${texto}</text>`
     : EN.txt(ancho / 2, 21, texto, 13, '#F2F4F7', ` text-anchor="middle" letter-spacing="1"${texto.length > 14 ? ` textLength="${ancho - 16}" lengthAdjust="spacingAndGlyphs"` : ''}`);
@@ -507,11 +524,13 @@ function letreroCalle(E, x, y, texto) {
 
 /* ───────── Piezas para las calles por rubro (las arma escena.js) ───────── */
 // Cada pieza se dibuja en su propio origen (0, 0): el navegador la traslada a P(x, y), que es lineal.
-function pieza(fn) {
+// Con noche, la pieza es de la vereda (de BiPlot) y va con los materiales de noche (EN.deNoche)
+function pieza(fn, noche = false) {
   const E = escena(); E.txt = 1;
+  if (noche) E.sombra = EN.NOCHE.sombra;
   const usados = new Set();
   const pj = (id, x, y, z = 0, dir = 'd', e = EA, k) => { usados.add(id); return E.pj(id, x, y, z, dir, e, k); };
-  fn(E, pj, usados);
+  if (noche) EN.deNoche(() => fn(E, pj, usados)); else fn(E, pj, usados);
   const suelo = E.piezas.filter(p => p[0] < -900).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(p => p[2]).join('');
   const obj = E.piezas.filter(p => p[0] >= -900).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(p => p[2]).join('');
   return { suelo, obj, usados };
@@ -543,16 +562,16 @@ export function piezas() {
   const sl = pieza((E) => sueloLocal(E, 0, 0, '§C§'));
   const cerr = {};
   for (const estado of ['abierto', 'arriendo', 'diagnostico', 'obra', 'inauguracion']) cerr[estado] = pieza((E) => cerrado(E, 0, 0, { n: '§N§', c: '§C§', logo: '§LOGO§', estado }, 0)).obj;
-  const fantasma = pieza((E) => E.fantasma(0, 0, W, D, 0.01, -1350, { fill: 'rgba(127,216,207,.05)' })).suelo;
+  const fantasma = pieza((E) => E.fantasma(0, 0, W, D, 0.01, -1350, { fill: 'rgba(246,248,251,.04)', borde: 'rgba(246,248,251,.4)' })).suelo;
   const [tx, ty] = P(W / 2, D / 2, 0.02);
-  const sitioLibre = `<text x="${r1(tx)}" y="${r1(ty)}" text-anchor="middle" ${FUENTE} font-weight="700" font-size="15" fill="rgba(127,216,207,.55)">sitio libre</text>`;
-  const farol = pieza((E) => EN.farol(E, 0, 0));
-  const arbol = pieza((E) => EN.arbol(E, 0, 0, { s: 0.8, alto: 2.1 })).obj;
-  const letrero = pieza((E) => letreroCalle(E, 0, 0, '§CALLE§')).obj;
+  const sitioLibre = `<text x="${r1(tx)}" y="${r1(ty)}" text-anchor="middle" ${FUENTE} font-weight="700" font-size="15" fill="rgba(246,248,251,.5)">sitio libre</text>`;
+  const farol = pieza((E) => EN.farol(E, 0, 0), true);
+  const arbol = pieza((E) => EN.arbol(E, 0, 0, { s: 0.8, alto: 2.1 }), true).obj;
+  const letrero = pieza((E) => letreroCalle(E, 0, 0, '§CALLE§'), true).obj;
   // La gente de paso y los caminantes, parados en el origen mirando a cada lado
   const personas = {};
   for (const id of [...new Set([...DE_PASO, ...CAMINANTES])]) {
-    personas[id] = { d: sumar(pieza((E, pj) => pj(id, 0, 0, 0, 'd'))).obj, i: pieza((E, pj) => pj(id, 0, 0, 0, 'i')).obj };
+    personas[id] = { d: sumar(pieza((E, pj) => pj(id, 0, 0, 0, 'd'), true)).obj, i: pieza((E, pj) => pj(id, 0, 0, 0, 'i'), true).obj };
   }
   const insignias = Object.fromEntries(Object.entries(INSIGNIAS).map(([id, f]) => [id, f(168)]));
 

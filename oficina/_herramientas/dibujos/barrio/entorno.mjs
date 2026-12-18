@@ -13,10 +13,32 @@ export const COL = {
   pasto: '#1C4A44', pasto2: '#23574F', camino: '#4B627B', caminoBorde: '#5E7892',
   hoja: ['#1B5244', '#236953', '#2E8263', '#46A079'], jacaranda: ['#5E4486', '#7B5CA8', '#9A7BC6', '#BFA3E2'],
   tronco: ['#5A4330', '#46331F'], madera: { t: '#8B6A4E', l: '#6E5238', r: '#5A4330' }, fierro: { t: '#3A424E', l: '#2A3038', r: '#1E232A' },
-  luz: '#FFE7B0', agua: '#1C5A86'
+  luz: '#FFE7B0', agua: '#1C5A86',
+  poste: '#1E2A38', posteBrillo: '#2F3F52', macetero: { t: '#4A6582', l: '#3A5470', r: '#2C4460' }, sombra: '#061525',
+  borde: '#5E7892', onda: '#7FD8CF', monte: '#0B2340', letrero: '#0E2A47', letreroBorde: '#7FD8CF', finMuro: '#0E2A47'
 };
 
-const sombra = (c, t) => { const h = (s) => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const a = h(c), b = h('#061525'); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+// Lo de BiPlot (la calle, la plaza, el pasaje y las piezas de las calles por rubro) va de noche, con los materiales de
+// adentro de la oficina (escena.js): asfalto, veredas de hormigón, pasto y árboles verdes, metal negro, madera y la luz
+// cálida de los faroles. Las empresas (sus locales y sus salas) siguen con la paleta de arriba: deNoche() cambia COL
+// sólo mientras se dibuja lo de BiPlot.
+export const NOCHE = {
+  piso: '#8E857B', pisoLinea: 'rgba(40,34,28,.11)', losaIzq: '#2D3238', losaDer: '#1F2328',
+  muroX: '#1B2846', muroY: '#22315A', muroTope: '#D9D4CC', zocalo: '#121A2E',
+  paseo: '#625D57', paseoLinea: 'rgba(20,18,16,.26)', solera: '#9A948B', calle: '#26282C', calleLinea: 'rgba(236,230,218,.5)',
+  pasto: '#2B452C', pasto2: '#3A5C38', camino: '#7D766D', caminoBorde: '#958D82',
+  hoja: ['#2F5A33', '#3F7D45', '#4E8E52', '#6FA463'],
+  madera: { t: '#A87C52', l: '#8A6240', r: '#6E4E33' }, fierro: { t: '#3A3D42', l: '#2A2D31', r: '#1F2124' },
+  poste: '#2A2D31', posteBrillo: '#3A3D42', macetero: { t: '#D9D4CC', l: '#A9A39B', r: '#8E887F' }, sombra: '#14161B',
+  borde: '#9A948B', onda: 'rgba(220,235,245,.6)', monte: '#111A29', letrero: '#1F2328', letreroBorde: 'rgba(246,248,251,.45)', finMuro: '#1F2328'
+};
+export function deNoche(fn) {
+  const antes = { ...COL };
+  Object.assign(COL, NOCHE);
+  try { return fn(); } finally { Object.assign(COL, antes); }
+}
+
+const sombra = (c, t) => { const h = (s) => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const a = h(c), b = h(COL.sombra); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 
 // Losa flotante: piso y cantos del frente (hacia +y) y del costado derecho (hacia +x)
 export function losa(E, x0, y0, x1, y1, color, o = {}) {
@@ -83,7 +105,7 @@ export function arbol(E, x, y, o = {}) {
   const [fx, fy] = P(x, y, 0), [tx, ty] = P(x, y, zc - 0.35 * s), [cx, cy] = P(x, y, zc);
   E.marca(x - 1, y - 1, zc + 1);
   const k = o.k ?? x + y + 0.3;
-  let g = `<ellipse cx="${r1(fx + 6 * s)}" cy="${r1(fy + 2 * s)}" rx="${r1(30 * s)}" ry="${r1(12 * s)}" fill="#061525" opacity=".35"/>`;
+  let g = `<ellipse cx="${r1(fx + 6 * s)}" cy="${r1(fy + 2 * s)}" rx="${r1(30 * s)}" ry="${r1(12 * s)}" fill="${COL.sombra}" opacity=".35"/>`;
   g += `<path d="M${r1(fx - 3.4 * s)} ${r1(fy)}L${r1(tx - 2.4 * s)} ${r1(ty)}H${r1(tx + 2.4 * s)}L${r1(fx + 3.4 * s)} ${r1(fy)}Z" fill="${COL.tronco[0]}"/><path d="M${r1(fx)} ${r1(fy)}L${r1(tx + 0.4 * s)} ${r1(ty)}H${r1(tx + 2.4 * s)}L${r1(fx + 3.4 * s)} ${r1(fy)}Z" fill="${COL.tronco[1]}"/>`;
   g += `<path d="M${r1(tx)} ${r1(ty + 8 * s)}l${r1(-9 * s)} ${r1(-10 * s)}M${r1(tx + 1)} ${r1(ty + 4 * s)}l${r1(8 * s)} ${r1(-9 * s)}" stroke="${COL.tronco[0]}" stroke-width="${r1(2.4 * s)}" stroke-linecap="round"/>`;
   const bolas = [[-17, 6, 21, 0], [17, 4, 20, 0], [0, 10, 20, 1], [-10, -12, 21, 1], [12, -14, 19, 2], [0, -24, 17, 2], [-6, -28, 9, 3], [-16, -8, 7, 3]];
@@ -96,7 +118,7 @@ export function arbol(E, x, y, o = {}) {
 export function arbusto(E, x, y, o = {}) {
   const s = o.s ?? 1, [cx, cy] = P(x, y, 0.35 * s), k = o.k ?? x + y + 0.2;
   let g = '';
-  if (o.macetero) { E.caja(x - 0.4 * s, y - 0.4 * s, 0, 0.8 * s, 0.8 * s, 0.4 * s, { t: '#4A6582', l: '#3A5470', r: '#2C4460' }, k - 0.01); }
+  if (o.macetero) { E.caja(x - 0.4 * s, y - 0.4 * s, 0, 0.8 * s, 0.8 * s, 0.4 * s, COL.macetero, k - 0.01); }
   const z0 = o.macetero ? 0.4 * s : 0;
   const [bx, by] = P(x, y, z0 + 0.2 * s);
   for (const [dx, dy, rr, i] of [[-9, 2, 11, 0], [9, 2, 10, 1], [0, -7, 11, 2], [-3, -12, 6, 3]]) g += `<circle cx="${r1(bx + dx * s)}" cy="${r1(by + dy * s)}" r="${r1(rr * s)}" fill="${COL.hoja[i]}"/>`;
@@ -110,11 +132,11 @@ export function farol(E, x, y, o = {}) {
   const [fx, fy] = P(x, y, 0), [tx, ty] = P(x, y, h);
   E.marca(x, y, h + 0.3);
   E.add(-1200 + (x + y) * 0.01, `<ellipse cx="${r1(fx)}" cy="${r1(fy)}" rx="78" ry="34" fill="url(#luz-farol-piso)"/>`);
-  let g = `<rect x="${r1(fx - 3.2)}" y="${r1(fy - 5)}" width="6.4" height="6" rx="1.5" fill="#1E2A38"/>`;
-  g += `<path d="M${r1(fx)} ${r1(fy)}V${r1(ty)}" stroke="#1E2A38" stroke-width="3.2"/><path d="M${r1(fx + 0.8)} ${r1(fy)}V${r1(ty)}" stroke="#2F3F52" stroke-width="1"/>`;
-  g += `<path d="M${r1(tx)} ${r1(ty + 2)}q7 -9 16 -4" stroke="#1E2A38" stroke-width="2.6" fill="none"/>`;
+  let g = `<rect x="${r1(fx - 3.2)}" y="${r1(fy - 5)}" width="6.4" height="6" rx="1.5" fill="${COL.poste}"/>`;
+  g += `<path d="M${r1(fx)} ${r1(fy)}V${r1(ty)}" stroke="${COL.poste}" stroke-width="3.2"/><path d="M${r1(fx + 0.8)} ${r1(fy)}V${r1(ty)}" stroke="${COL.posteBrillo}" stroke-width="1"/>`;
+  g += `<path d="M${r1(tx)} ${r1(ty + 2)}q7 -9 16 -4" stroke="${COL.poste}" stroke-width="2.6" fill="none"/>`;
   g += `<circle cx="${r1(tx + 16)}" cy="${r1(ty + 6)}" r="30" fill="url(#luz-farol)"/>`;
-  g += `<path d="M${r1(tx + 10)} ${r1(ty + 1)}h12l-2 7h-8z" fill="#1E2A38"/><ellipse cx="${r1(tx + 16)}" cy="${r1(ty + 9)}" rx="5" ry="3" fill="${COL.luz}"/>`;
+  g += `<path d="M${r1(tx + 10)} ${r1(ty + 1)}h12l-2 7h-8z" fill="${COL.poste}"/><ellipse cx="${r1(tx + 16)}" cy="${r1(ty + 9)}" rx="5" ry="3" fill="${COL.luz}"/>`;
   return E.add(k, `<g class="farol">${g}</g>`);
 }
 
@@ -144,8 +166,8 @@ export function pizarra(E, x, y, lineas, o = {}) {
 // Letrero colgante perpendicular a la fachada (visible de lado), en x = x0 entre y0 e y0 + 0.9
 export function bandera(E, x0, y0, z, texto, o = {}) {
   const k = o.k ?? x0 + y0 + 0.9, w = o.ancho ?? 100, h = 34;
-  E.linea([[x0, y0, z + 0.12], [x0, y0 + w / 100 + 0.1, z + 0.12]], '#1E2A38', 2.4, k - 0.001);
-  E.planoX(x0, y0 + w / 100 + 0.05, z + 0.08, `<rect width="${w}" height="${h}" rx="5" fill="${o.fondo || '#0E2A47'}" stroke="${o.borde || '#7FD8CF'}" stroke-width="2.5"/>` + txt(w / 2, 23, texto, o.fs || 15, o.color || '#F2F4F7', ' text-anchor="middle"'), k, w, h);
+  E.linea([[x0, y0, z + 0.12], [x0, y0 + w / 100 + 0.1, z + 0.12]], COL.poste, 2.4, k - 0.001);
+  E.planoX(x0, y0 + w / 100 + 0.05, z + 0.08, `<rect width="${w}" height="${h}" rx="5" fill="${o.fondo || COL.letrero}" stroke="${o.borde || COL.letreroBorde}" stroke-width="2.5"/>` + txt(w / 2, 23, texto, o.fs || 15, o.color || '#F2F4F7', ' text-anchor="middle"'), k, w, h);
   return E;
 }
 
@@ -154,8 +176,8 @@ export function estanque(E, x, y, rx, ry, o = {}) {
   const [cx, cy] = P(x, y, 0.01);
   E.marca(x - rx, y - ry, 0); E.marca(x + rx, y + ry, 0);
   const sx = rx * 32 * 1.41, sy = ry * 16 * 1.41;
-  return E.add(o.k ?? -1250, `<ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(sx + 8)}" ry="${r1(sy + 5)}" fill="#5E7892"/><ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(sx)}" ry="${r1(sy)}" fill="url(#agua)"/>` +
-    `<g class="onda" stroke="#7FD8CF" stroke-width="1.6" fill="none" opacity=".5"><path d="M${r1(cx - sx * 0.5)} ${r1(cy - 4)}q10 -4 20 0M${r1(cx + sx * 0.1)} ${r1(cy + sy * 0.3)}q12 -4 24 0M${r1(cx - sx * 0.2)} ${r1(cy + sy * 0.55)}q8 -3 16 0"/></g>`);
+  return E.add(o.k ?? -1250, `<ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(sx + 8)}" ry="${r1(sy + 5)}" fill="${COL.borde}"/><ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="${r1(sx)}" ry="${r1(sy)}" fill="url(#agua)"/>` +
+    `<g class="onda" stroke="${COL.onda}" stroke-width="1.6" fill="none" opacity=".5"><path d="M${r1(cx - sx * 0.5)} ${r1(cy - 4)}q10 -4 20 0M${r1(cx + sx * 0.1)} ${r1(cy + sy * 0.3)}q12 -4 24 0M${r1(cx - sx * 0.2)} ${r1(cy + sy * 0.55)}q8 -3 16 0"/></g>`);
 }
 
 // Muro alto de fondo sobre el plano y = 0 (de x0 a x1), con tope
@@ -164,7 +186,7 @@ export function muroFondoY(E, x0, x1, y, h, o = {}) {
   let s = E.poly([[x0, y, 0], [x1, y, 0], [x1, y, h], [x0, y, h]], `fill="${o.color || COL.muroY}"`);
   s += E.poly([[x0, y, 0], [x1, y, 0], [x1, y, 0.14], [x0, y, 0.14]], `fill="${COL.zocalo}"`);
   s += E.poly([[x0, y - 0.3, h], [x1, y - 0.3, h], [x1, y, h], [x0, y, h]], `fill="${o.tope || COL.muroTope}"`);
-  if (o.fin !== false) s += E.poly([[x1, y - 0.3, -0.4], [x1, y, -0.4], [x1, y, h], [x1, y - 0.3, h]], `fill="#0E2A47"`);
+  if (o.fin !== false) s += E.poly([[x1, y - 0.3, -0.4], [x1, y, -0.4], [x1, y, h], [x1, y - 0.3, h]], `fill="${COL.finMuro}"`);
   return E.add(k, s);
 }
 
@@ -174,14 +196,14 @@ export function cordillera(w, h, semilla) {
   let pp = ['0,' + h], x = 0, k = semilla;
   while (x < w) { k = (k * 9301 + 49297) % 233280; const alto = 18 + (k / 233280) * 40; pp.push(r1(x + 22) + ',' + r1(h - alto)); x += 44 + (k % 30); pp.push(r1(x) + ',' + r1(h - 10 - (k % 14))); }
   pp.push(w + ',' + h);
-  s += `<polygon points="${pp.join(' ')}" fill="#0B2340"/>`;
+  s += `<polygon points="${pp.join(' ')}" fill="${COL.monte}"/>`;
   for (let e = 0; e < w / 90; e++) { k = (k * 9301 + 49297) % 233280; s += `<circle cx="${r1(e * 90 + k % 80)}" cy="${r1(6 + k % 20)}" r="1.6" fill="#F2F4F7" opacity=".7"/>`; }
   for (let m = 60; m < w; m += 150) s += `<rect x="${m}" y="0" width="5" height="${h}" fill="${COL.zocalo}"/>`;
   return s + `<rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="${COL.zocalo}" stroke-width="5"/>`;
 }
 
 // Sombra suave bajo un grupo de personas o un objeto
-export function sombraPiso(E, x, y, rx, ry, k) { const [px, py] = P(x, y, 0); return E.add(k ?? x + y, `<ellipse cx="${r1(px)}" cy="${r1(py)}" rx="${rx}" ry="${ry}" fill="#061525" opacity=".3"/>`); }
+export function sombraPiso(E, x, y, rx, ry, k) { const [px, py] = P(x, y, 0); return E.add(k ?? x + y, `<ellipse cx="${r1(px)}" cy="${r1(py)}" rx="${rx}" ry="${ry}" fill="${COL.sombra}" opacity=".3"/>`); }
 
 // Definiciones (gradientes) que usa el entorno
 export const DEFS_ENTORNO = `<radialGradient id="luz-farol"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE7B0" stop-opacity="0"/></radialGradient>` +

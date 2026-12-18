@@ -247,7 +247,7 @@
   }
   // Una pieza dibujada en su origen, llevada al punto (x, y) del piso: la proyección es lineal, basta trasladarla
   function en(x, y, svg) { var p = P(x, y, 0); return '<g transform="translate(' + r1(p[0]) + ' ' + r1(p[1]) + ')">' + svg + '</g>'; }
-  var CB = { paseo: '#2A4560', paseoLinea: 'rgba(185,200,216,.09)', solera: '#4A6582', calle: '#18222F', calleLinea: 'rgba(233,238,244,.55)', losaIzq: '#0E2A47', losaDer: '#091D33' };
+  var CB = { paseo: '#625D57', paseoLinea: 'rgba(20,18,16,.26)', solera: '#9A948B', calle: '#26282C', calleLinea: 'rgba(236,230,218,.5)', losaIzq: '#2D3238', losaDer: '#1F2328' };
   function losaB(x0, y0, x1, y1, frente, derecha) {
     var s = poly([[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]], 'fill="' + CB.paseo + '"');
     if (frente) s += poly([[x0, y1, 0], [x1, y1, 0], [x1, y1, -0.4], [x0, y1, -0.4]], 'fill="' + CB.losaIzq + '"');
@@ -320,7 +320,7 @@
         var ox = 0.15 + j * G.paso, oy = Y + 0.15, p = c.casos[j];
         if (p || j === c.casos.length) {
           var libre = !p, estado = libre ? 'arriendo' : estadoDeFase(p.fase), id = libre ? 'libre-' + c.id : p.id;
-          var o = libre ? { color: '#7FD8CF', nombre: 'SE ARRIENDA' } : { color: p.acento, nombre: letreroDe(p), logo: logoDe(p, B, medios) };
+          var o = libre ? { color: '#D3DEEC', nombre: 'SE ARRIENDA' } : { color: p.acento, nombre: letreroDe(p), logo: logoDe(p, B, medios) };
           locales += '<g class="local" data-local="' + escXml(id) + '">' + en(ox, oy, pintar(L.cerrado[estado], o)) + '</g>';
           suelo += en(ox, oy, pintar(L.suelo, o));
           zonas.push({ id: id, nombre: libre ? 'Tu proyecto aquí' : nombreDe(p), caja: [ox, oy, ox + W, oy + FD, 2.5], foco: [ox + W / 2, oy + FD / 2, 1.0], zoom: 2.1, barrio: true, calle: c.id, libre: libre });
@@ -924,7 +924,7 @@
       var g = document.createElementNS(NS, 'g'), z = (E.flota && E.flota[id]) || 0, alto = E.alto[id], sube = z * ZH / ESCALA_ACTOR;
       g.setAttribute('class', 'actor' + (z ? ' actor-flota' : ''));
       g.setAttribute('data-actor', id);
-      g.innerHTML = (z ? '<ellipse class="actor-sombra" cx="0" cy="0" rx="62" ry="24" fill="#091D33" opacity=".32"/>' : '') +
+      g.innerHTML = (z ? '<ellipse class="actor-sombra" cx="0" cy="0" rx="62" ry="24" fill="#14161B" opacity=".32"/>' : '') +
         '<g class="actor-dir"><g class="actor-anda">' + (z ? '<g transform="translate(0 ' + r1(-sube) + ')">' + E.svg(id) + '</g>' : E.svg(id)) + '</g></g>' +
         '<rect class="actor-hit" x="-80" y="-' + r1(alto + sube + 10) + '" width="160" height="' + r1(alto + sube + 20) + '" rx="30"/>';
       var a = { id: id, g: g, x: POS[id][0], y: POS[id][1], z: z, ruta: RUTAS[id] || null, i: 0, espera: 0, der: true, cubo: null };
