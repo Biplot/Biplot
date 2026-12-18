@@ -843,7 +843,7 @@ button { font: inherit; color: inherit; }
 .tele-carta-caja > p:not(.tele-ceja) { margin: 0; max-width: 46ch; color: #C9D4DF; font-size: 15.5px; }
 .tele-carta-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
 .tele-carta-botones .bp-cta { margin: 0; }
-/* «A continuación»: el siguiente, con Felipe y la cuenta regresiva */
+/* «A continuación»: el siguiente, con Aby y la cuenta regresiva */
 .tele-sigue { position: absolute; right: 16px; bottom: 18px; z-index: 4; width: min(400px, calc(100% - 32px)); display: grid; gap: 10px; padding: 14px 16px 16px;
   border-radius: 16px; border: 1px solid rgba(127, 216, 207, .4); background: rgba(9, 22, 38, .95); box-shadow: 0 18px 44px rgba(0, 0, 0, .5); }
 .tele-sigue[hidden] { display: none; }
@@ -1016,10 +1016,9 @@ button { font: inherit; color: inherit; }
 .pj-cuerpo { transform-box: fill-box; transform-origin: 50% 100%; animation: pj-respira 3.8s ease-in-out infinite; }
 .pj-flota { transform-box: fill-box; transform-origin: 50% 50%; animation: pj-flota 3.2s ease-in-out infinite; }
 .pj-ojo { transform-box: fill-box; transform-origin: 50% 50%; animation: pj-parpadeo 5.3s linear infinite; }
-.pj-celda .pj-ojo { animation-delay: -1.2s; } .pj-grilla .pj-ojo { animation-delay: -2.4s; } .pj-engine .pj-ojo { animation-delay: -3.6s; }
+.pj-lupe .pj-ojo { animation-delay: -1.2s; } .pj-grilla .pj-ojo { animation-delay: -2.4s; } .pj-engine .pj-ojo { animation-delay: -3.6s; }
 .pj-bucle .pj-ojo { animation-delay: -3.1s; animation-duration: 6.4s; } .pj-tamandua .pj-ojo { animation-delay: -.6s; }
-.pj-faro .pj-ojo { animation-delay: -4s; } .pj-pepa .pj-ojo { animation-delay: -1.8s; animation-duration: 4.6s; } .pj-aby .pj-ojo { animation-delay: -2.9s; }
-.pj-felipe .pj-ojo { animation-delay: -.9s; animation-duration: 5.8s; }
+.pj-architect .pj-ojo { animation-delay: -4s; } .pj-aby .pj-ojo { animation-delay: -2.9s; }
 /* El número de The Architect (el 2 del bolsillo) y el de The Engine (el 4 de la hebilla): cuando el personaje mira al
    otro lado, se vuelve a dar vuelta para que se lea */
 [transform$="scale(-1 1)"] .pj-num { transform: scaleX(-1); transform-box: fill-box; transform-origin: 50% 50%; }
@@ -1061,7 +1060,9 @@ button { font: inherit; color: inherit; }
 .capsula.quieto { animation: none; transform: translateX(40px); }
 @keyframes capsula { 0%, 12% { transform: translateX(0); opacity: 0; } 20% { opacity: 1; } 75% { transform: translateX(84px); opacity: 1; } 85%, 100% { transform: translateX(84px); opacity: 0; } }
 .led { animation: brillo 1.8s ease-in-out infinite; }
-.haz-atlas { animation: haz-atlas 3.2s ease-in-out infinite; }
+.haz-atlas { animation: haz-atlas 3.2s ease-in-out infinite; transition: opacity .6s; }
+/* Sólo mientras Atlas está en la mesa de dos */
+.haz-atlas.apagado { animation: none; opacity: 0; }
 @keyframes haz-atlas { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 .rec { animation: rec 1.4s steps(1) infinite; }
 @keyframes rec { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }

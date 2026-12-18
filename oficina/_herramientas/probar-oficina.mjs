@@ -9,7 +9,7 @@
 // panel, su barra, sus zonas (se iluminan y abren su tarjeta, que se cierra con la × y con Escape), su gente que habla,
 // la cámara (rueda y teclado), el recorrido con una asesora, la tarjeta de BiPlot, las salas vecinas y el botón atrás.
 // El Archivo, el museo de BiPlot: sus épocas (del papel a hoy) con su capítulo, las diez fases, sus casos con su sala, el
-// fichero con su buscador, el pedestal libre y el recorrido con Pepa. La vista de frente: lo que es una imagen (un mural,
+// fichero con su buscador, el pedestal libre y el recorrido con Atlas. La vista de frente: lo que es una imagen (un mural,
 // una pizarra, un cuadro, una pantalla) se abre derecho, en grande y completo, con la sala oscurecida detrás (las diez
 // fases, la línea de tiempo, el cuadro de BiPlot HQ, la primera oficina y los diseños anteriores del dúo en el museo, una
 // pieza de cada sala, el diseñador de Nu Home con un clic de verdad, la foto de una tarjeta y las pantallas del rincón de
@@ -19,9 +19,9 @@
 // diagnóstico», las diez fases con Atlas, la ventana a los vecinos, la mesa de Lupe, Atlas que habla y el recorrido con Plotty.
 // BiPlot.TV, el canal de BiPlot, en su edificio de la plaza: un clic sobre el edificio abre su vista previa con la
 // programación; adentro, la cartelera, el estreno con su video, la pantalla del centro de frente (como en la NBA, con sus
-// seis repeticiones), el camarín con «Agenda tu diagnóstico» y el recorrido con Felipe (con movimiento reducido, quieta).
+// seis repeticiones), el camarín con «Agenda tu diagnóstico» y el recorrido con Aby (con movimiento reducido, quieta).
 // La tele de BiPlot.TV, donde se ve todo «Ver con sonido»: su control remoto (en el celular, la barra y deslizar), los canales
-// con ↑ y los números (de dos cifras), la guía, «A continuación» con Felipe, lo visto, el canal 11 «Tu proyecto», «Prender la tele» (en la
+// con ↑ y los números (de dos cifras), la guía, «A continuación» con Aby, lo visto, el canal 11 «Tu proyecto», «Prender la tele» (en la
 // barra del canal y en la cartelera) y Escape. La mini tele, siempre a la vista: cambia de canal sola (con movimiento
 // reducido, quieta), no tapa nada y se prende en el canal que muestra.
 // Al final carga casos de prueba (sólo en el navegador de la prueba, no en datos.js) para revisar las calles por rubro,
@@ -88,7 +88,7 @@ async function abrir(w, h, movil, reducir, hash) {
   const listo = new Promise((r) => { cargada = r; setTimeout(r, 15000); });
   await cdp('Page.navigate', { url: url + (hash || '') });
   await listo; cargada = null;
-  for (let i = 0; i < 60; i++) { try { if (await js("document.documentElement.classList.contains('lista') && document.querySelectorAll('.actor').length === 13 && document.documentElement.classList.contains('navegado')")) break; } catch { /* navegando */ } await sleep(250); }
+  for (let i = 0; i < 60; i++) { try { if (await js("document.documentElement.classList.contains('lista') && document.querySelectorAll('.actor').length === 9 && document.documentElement.classList.contains('navegado')")) break; } catch { /* navegando */ } await sleep(250); }
   await sleep(700);
 }
 const W = (ms) => `new Promise(r => setTimeout(r, ${ms}))`;
@@ -143,8 +143,8 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   await js("try{localStorage.clear()}catch(e){}; true"); await abrir(w, h, movil, false);
   ok(await js("!document.querySelector('#intro').hidden"), 'la bienvenida aparece en la primera visita');
   ok(await js('document.documentElement.scrollWidth <= innerWidth'), 'sin desborde horizontal');
-  ok(await js("document.querySelectorAll('#recorrer [data-id]').length === 35 && !!document.querySelector('#recorrer .menu-tv[data-id=\"tv\"]') && !!document.querySelector('#recorrer [data-id=\"quiosco\"]')"), 'el menú lista 11 integrantes, 2 mascotas, 10 lugares de la oficina, 11 del barrio (con el quiosco de La Línea) y el botón de BiPlot.TV (' + await js("document.querySelectorAll('#recorrer [data-id]').length") + ')');
-  ok(await js("document.querySelectorAll('.actor').length === 13"), 'los 11 integrantes y las 2 mascotas están en la escena');
+  ok(await js("document.querySelectorAll('#recorrer [data-id]').length === 31 && !!document.querySelector('#recorrer .menu-tv[data-id=\"tv\"]') && !!document.querySelector('#recorrer [data-id=\"quiosco\"]')"), 'el menú lista 7 integrantes, 2 mascotas, 10 lugares de la oficina, 11 del barrio (con el quiosco de La Línea) y el botón de BiPlot.TV (' + await js("document.querySelectorAll('#recorrer [data-id]').length") + ')');
+  ok(await js("document.querySelectorAll('.actor').length === 9 && ['celda', 'faro', 'pepa', 'felipe'].every(id => !document.querySelector('.actor[data-actor=\"' + id + '\"]'))"), 'los 7 integrantes y las 2 mascotas están en la escena (sin Celda, Faro, Pepa ni Felipe)');
   ok(await js("document.querySelectorAll('.barrio-atras .local[data-local]').length === 8 && document.querySelectorAll('.caminante').length === 2"), 'la calle principal tiene sus 8 locales cerrados y 2 personas caminando por la vereda');
   ok(await js("[...document.querySelectorAll('.barrio-atras image')].map(i => i.getAttribute('href')).filter(h => /logo-/.test(h)).sort().join() === 'media/salas/logo-fundos.webp,media/salas/logo-haru.webp,media/salas/logo-nuhome.webp'"), 'los techos de Fundos, Haru y Nu Home llevan su logo real');
   ok(await js("[...document.querySelectorAll('.barrio image')].some(i => /tv\\/pantalla-estreno\\.webp$/.test(i.getAttribute('href')))"), 'en la plaza, el edificio de BiPlot.TV muestra el estreno en su pantalla gigante');
@@ -154,10 +154,10 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(await js("[...document.querySelectorAll('button, a[href]')].every(b => { const r = b.getBoundingClientRect(); return r.width === 0 || (r.width >= 24 && r.height >= 24); })"), 'todo botón o enlace visible mide al menos 24 px');
   // Recorrido guiado completo
   const pasos = await js(`(async () => { document.querySelector('#intro-guia').click(); await ${W(300)}; const t = [], dentro = [];
-    for (let i = 0; i < 23; i++) { t.push(document.querySelector('#guia-t').textContent); dentro.push(document.querySelector('#svg-escena').classList.contains('oficina-abierta')); document.querySelector('#guia-sig').click(); await ${W(120)}; }
+    for (let i = 0; i < 21; i++) { t.push(document.querySelector('#guia-t').textContent); dentro.push(document.querySelector('#svg-escena').classList.contains('oficina-abierta')); document.querySelector('#guia-sig').click(); await ${W(120)}; }
     return { t, dentro, oculto: document.querySelector('#guia').hidden, intro: document.querySelector('#intro').hidden, chat: !!document.querySelector('#panel:not([hidden]) .chat') }; })()`);
-  ok(pasos.t.length === 23 && pasos.oculto && pasos.intro && pasos.t[0] === 'BiPlot HQ' && pasos.t.includes('El pasaje') && pasos.t.includes('Rococoro.studio') && pasos.t[20] === 'BiPlot.TV' && pasos.t[21] === 'El quiosco' && pasos.t[22] === 'Tu proyecto aquí', 'el recorrido guiado pasa por 23 paradas, de la oficina cerrada a la calle, a BiPlot.TV y al quiosco, en la plaza (' + pasos.t[0] + ' → ' + pasos.t[22] + ')');
-  ok(!pasos.dentro[0] && pasos.dentro.slice(1, 12).every(Boolean) && pasos.dentro.slice(12).every((d) => !d), 'el recorrido entra a la oficina en la recepción y sale a la calle en el pasaje');
+  ok(pasos.t.length === 21 && pasos.oculto && pasos.intro && pasos.t[0] === 'BiPlot HQ' && pasos.t.includes('El pasaje') && pasos.t.includes('Rococoro.studio') && pasos.t[18] === 'BiPlot.TV' && pasos.t[19] === 'El quiosco' && pasos.t[20] === 'Tu proyecto aquí', 'el recorrido guiado pasa por 21 paradas, de la oficina cerrada a la calle, a BiPlot.TV y al quiosco, en la plaza (' + pasos.t[0] + ' → ' + pasos.t[20] + ')');
+  ok(!pasos.dentro[0] && pasos.dentro.slice(1, 10).every(Boolean) && pasos.dentro.slice(10).every((d) => !d), 'el recorrido entra a la oficina en la recepción y sale a la calle en el pasaje');
   ok(pasos.chat, 'al terminar el recorrido se abre la conversación con Plotty');
   // Cada entrada del menú abre su panel con título (las salas de las empresas, con su vista de sala)
   const paneles = await js(`(async () => { const r = []; for (const b of document.querySelectorAll('#recorrer [data-id]')) {
@@ -280,8 +280,8 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(await js("document.querySelector('#svg-escena').classList.contains('oficina-abierta') && document.querySelector('#panel').hidden"), 'oficina/#oficina entra a la oficina');
   await abrir(w, h, movil, false, '#lupe');
   ok((await js("document.querySelector('#panel-titulo')?.textContent")) === 'Lupe' && await js("document.querySelector('#svg-escena').classList.contains('oficina-abierta')"), 'oficina/#lupe entra a la oficina y abre la ficha de Lupe');
-  // Felipe, el rostro: sin apellido, su apodo va solo; graba con Aby en el set
-  await abrir(w, h, movil, false, '#felipe');
+  // Aby, la corresponsal: graba sola en el set
+  await abrir(w, h, movil, false, '#aby');
   const fe = await js(`(async () => { for (let i = 0; i < 30 && !document.querySelector('#panel .ficha-ilus'); i++) await ${W(100)};
     const r = { titulo: document.querySelector('#panel-titulo')?.textContent, apodo: document.querySelector('#panel .completo')?.textContent,
       etiqueta: document.querySelector('#panel .bp-etiqueta')?.textContent, ilus: !!document.querySelector('#panel .ficha-ilus'),
@@ -289,8 +289,8 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     document.querySelector('#panel a[data-abrir="zona:set"]')?.click(); await ${W(600)};
     r.dupla = [...document.querySelectorAll('#panel .equipo a')].map(a => a.dataset.abrir).join();
     return r; })()`);
-  ok(fe.titulo === 'Felipe' && fe.apodo === 'Le dicen Rodman' && fe.etiqueta === 'El rostro · PRENSA' && fe.ilus && fe.set === 1 && fe.dupla === 'actor:aby,actor:felipe',
-    'oficina/#felipe abre su ficha (le dicen Rodman, El rostro · PRENSA, su ilustración) y el set muestra a la dupla: Aby y Felipe' + (fe.dupla === 'actor:aby,actor:felipe' ? '' : ' ' + JSON.stringify(fe)));
+  ok(fe.titulo === 'Aby' && !fe.apodo && fe.etiqueta === 'La corresponsal · PRENSA' && fe.ilus && fe.set === 1 && fe.dupla === 'actor:aby',
+    'oficina/#aby abre su ficha (La corresponsal · PRENSA, su ilustración) y el set muestra sólo a Aby' + (fe.dupla === 'actor:aby' ? '' : ' ' + JSON.stringify(fe)));
   // La sala propia de Nu Home: sin números ni panel, con su barra, sus zonas, su gente que habla, su recorrido y BiPlot en su rincón
   await abrir(w, h, movil, false, '#nuhome');
   await sleep(900);
@@ -390,7 +390,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
       comparte: t.querySelector('.enlace-copia code')?.textContent, hq: !!t.querySelector('[data-hq]'), desborde: document.documentElement.scrollWidth > innerWidth }; })()`);
   ok(bp.bp && /^Hecho con BiPlot/.test(bp.texto) && /^Nu Home 360/.test(bp.titulo) && bp.chip === 'En desarrollo' && bp.texto.includes('Nu Home 360 junta en una sola plataforma'), 'el rincón de BiPlot abre su tarjeta: «Hecho con BiPlot», Nu Home 360 «En desarrollo» y su resumen');
   ok(bp.tira.length === 7 && bp.tira.every((n) => n && !/^\s*\d|·/.test(n)) && bp.tira[0] === 'Diseñador 3D' && /nuhome-5-fabricacion\.webp$/.test(bp.visor || ''), 'sus pantallas reales van en una tira con el nombre de cada módulo, sin números (' + bp.tira.join(', ') + ')');
-  ok(bp.video && bp.equipo === 9 && bp.comparte === 'biplot.cl/oficina/nuhome' && bp.hq && !bp.desborde, 'y trae el video, el equipo, «Comparte esta sala» y «Pasar a BiPlot HQ»');
+  ok(bp.video && bp.equipo === 7 && bp.comparte === 'biplot.cl/oficina/nuhome' && bp.hq && !bp.desborde, 'y trae el video, el equipo, «Comparte esta sala» y «Pasar a BiPlot HQ»');
   ok(await js(`(async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(120)}; const t = document.querySelector('#sala-tarjeta').hidden;
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(300)}; return t && document.querySelector('#sala').hidden && !location.hash; })()`), 'Escape cierra primero la tarjeta y después sale a la calle');
   // Las salas vecinas: de Nu Home a Fundos (otra sala propia, con su barra) y de vuelta
@@ -544,7 +544,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
       cabe: (() => { const b = tv.getBoundingClientRect(); return b.left >= 0 && b.right <= innerWidth + 1 && b.top >= 0 && b.width >= Math.min(innerWidth * 0.8, 300); })(), desborde: document.documentElement.scrollWidth > innerWidth };
     await cierra();
     r.v3d.cierra = f.hidden && document.body.classList.contains('en-sala-propia');
-    // Recorrer con Pepa
+    // Recorrer con Atlas
     const rec = () => ({ n: document.querySelector('[data-rec="n"]').textContent, t: document.querySelector('[data-rec="t"]').textContent, guia: document.querySelector('#sala-capa .burbuja.de-guia')?.textContent || '' });
     b.querySelector('[data-recorrer]').click(); await ${W(1500)}; const p1 = rec();
     document.querySelector('#sala-barra [data-rec="sig"]').click(); await ${W(1600)}; const p2 = rec();
@@ -558,8 +558,8 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     await cierra();
     r.rec = { p1, p2, enHoy, iHoy, esperado: PP.recorrido.slice(0, 2).map(p => PP.textos.guia + p.texto), fin: !b.classList.contains('recorriendo') };
     return r; })()`);
-  ok(ar.sala && ar.nombre === 'El Archivo' && /MUSEO DE BIPLOT/.test(ar.barra) && /Recorrer con Pepa/.test(ar.barra) && /Todos los casos/.test(ar.barra) && ar.ant === 'Tu proyecto aquí' && ar.sig === 'BiPlot.TV',
-    'oficina/#archivo abre El Archivo, el museo de BiPlot: su barra con «Recorrer con Pepa» y «Todos los casos», entre la sala de ventas y BiPlot.TV');
+  ok(ar.sala && ar.nombre === 'El Archivo' && /MUSEO DE BIPLOT/.test(ar.barra) && /Recorrer con Atlas/.test(ar.barra) && /Todos los casos/.test(ar.barra) && ar.ant === 'Tu proyecto aquí' && ar.sig === 'BiPlot.TV',
+    'oficina/#archivo abre El Archivo, el museo de BiPlot: su barra con «Recorrer con Atlas» y «Todos los casos», entre la sala de ventas y BiPlot.TV');
   ok(!ar.faltan.length && !ar.desborde, 'en el museo están todas sus piezas y toda su gente' + (ar.faltan.length ? ' (faltan: ' + ar.faltan.join(', ') + ')' : ''));
   ok(ar.papel.t === 'Antes de todo esto, había una libreta' && ar.papel.ceja === '1985 · El papel' && ar.papel.cap === '../plotline.html#ch0 _blank' && ar.papel.tres,
     'la vitrina de la libreta se abre en 3D, con su texto de 1985 y su capítulo de «Seis décadas, la misma línea»');
@@ -583,7 +583,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(ar.fichero.t === 'Todos los casos tienen su carpeta' && ar.fichero.n === 6 && ar.fichero.vis === 'Haru 360', 'el fichero, desde la barra, lista los 6 casos por rubro y los busca (' + ar.fichero.vis + ')');
   ok(/^https:\/\/wa\.me\/\d+\?text=/.test(ar.turno.cta) && ar.turno.chat && ar.turno.tres, 'el pedestal libre gira en 3D y lleva «Agenda tu diagnóstico» (el WhatsApp de BiPlot) y «Conversar con Plotty»');
   ok(ar.rec.p1.n === '1 de 15' && ar.rec.p1.t === 'La entrada' && ar.rec.p2.t === '1985 · La libreta' && ar.rec.p1.guia === ar.rec.esperado[0] && ar.rec.p2.guia === ar.rec.esperado[1] && ar.rec.fin,
-    '«Recorrer con Pepa» va de la entrada a la libreta, Pepa habla en cada parada y Escape lo termina');
+    '«Recorrer con Atlas» va de la entrada a la libreta, Atlas habla en cada parada y Escape lo termina');
   ok(ar.rec.enHoy.frente && ar.rec.enHoy.n === (ar.rec.iHoy + 1) + ' de 15' && ar.rec.enHoy.sigue, '«Ver más» en la parada de las diez fases las abre de frente, y al cerrarla el recorrido sigue en la misma parada');
   ok(await js(`(async () => { const z = document.querySelector('.zona-sala[data-zona="fundos"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(300)};
       document.querySelector('#sala-frente [data-sala-ir="fundos"]').click(); await ${W(700)};
@@ -647,7 +647,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(vt.rec.p1.n === '1 de ' + vt.rec.total && vt.rec.p1.t === 'La entrada' && vt.rec.p2.t === 'La sala de espera' && vt.rec.p1.guia === vt.rec.esperado[0] && vt.rec.p2.guia === vt.rec.esperado[1] &&
     vt.rec.pn.t === 'La mesa de Lupe' && vt.rec.fin, '«Recorrer con Plotty» va de la entrada a la sala de espera, Plotty habla en cada parada y termina en la mesa de Lupe');
   // BiPlot.TV, el canal de BiPlot, en su edificio de la plaza: se entra desde el botón del menú (su vista previa trae la
-  // programación); adentro, la cartelera, el estreno con su video, la pantalla del centro de frente, el camarín y Felipe
+  // programación); adentro, la cartelera, el estreno con su video, la pantalla del centro de frente, el camarín y Aby
   await abrir(w, h, movil, false, '');
   await sleep(700);
   const tvr = await js(`(async () => { const PP = window.OFICINA_DATOS.salas.tv.salaPropia, boton = document.querySelector('#recorrer .menu-tv');
@@ -689,7 +689,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     await abre('camarin');
     r.camarin = { cta: t.querySelector('a.bp-cta')?.getAttribute('href') || '', chat: !!t.querySelector('[data-abrir="chat:plotty"]') };
     await cierra();
-    // Recorrer con Felipe: quince paradas, y la cuarta es la pantalla del centro
+    // Recorrer con Aby: quince paradas, y la cuarta es la pantalla del centro
     const rec = () => ({ n: document.querySelector('[data-rec="n"]').textContent, t: document.querySelector('[data-rec="t"]').textContent, guia: document.querySelector('#sala-capa .burbuja.de-guia')?.textContent || '' });
     b.querySelector('[data-recorrer]').click(); await ${W(1500)}; const p1 = rec();
     for (let k = 1; k < 4; k++) { document.querySelector('#sala-barra [data-rec="sig"]').click(); await ${W(700)}; }
@@ -706,9 +706,9 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     return r; })()`);
   ok(tvr.menu === 'Ver BiPlot.TV, el canal' && tvr.vista === 'El canal de BiPlot' && tvr.entrar === 'Entrar al canal' && tvr.programas === 10,
     'el botón «Ver BiPlot.TV, el canal» abre su vista previa, con «Entrar al canal» y los 10 videos de su programación (' + tvr.programas + ')');
-  ok(tvr.hash === '#tv' && tvr.sala && tvr.nombre === 'BiPlot.TV' && /EL CANAL DE BIPLOT/.test(tvr.barra) && tvr.primero === 'Prender la tele' && /Recorrer con Felipe/.test(tvr.barra) &&
+  ok(tvr.hash === '#tv' && tvr.sala && tvr.nombre === 'BiPlot.TV' && /EL CANAL DE BIPLOT/.test(tvr.barra) && tvr.primero === 'Prender la tele' && /Recorrer con Aby/.test(tvr.barra) &&
     !/Toda la programación/.test(tvr.barra) && tvr.ant === 'El Archivo' && tvr.sig,
-    'oficina/#tv es BiPlot.TV: su barra parte con «Prender la tele», después «Recorrer con Felipe», y la sala vecina es El Archivo');
+    'oficina/#tv es BiPlot.TV: su barra parte con «Prender la tele», después «Recorrer con Aby», y la sala vecina es El Archivo');
   ok(tvr.barraTele.on && tvr.barraTele.n === '01' && tvr.barraTele.nombre === 'BiPlot en 30 segundos' && tvr.barraTele.off && tvr.barraTele.foco,
     '«Prender la tele», en la barra del canal, la prende en el 01 (BiPlot en 30 segundos) y, al apagarla, el foco vuelve al botón');
   ok(!tvr.faltan.length && !tvr.desborde && !tvr.marcas, 'en el canal están todas sus zonas y toda su gente, sin marcas §…§' + (tvr.faltan.length ? ' (faltan: ' + tvr.faltan.join(', ') + ')' : ''));
@@ -722,7 +722,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     'la pantalla del centro se abre de frente: el marcador, sus 6 repeticiones, «Prender la tele» y «Toda la programación»; Escape la cierra');
   ok(/^https:\/\/wa\.me\/\d+\?text=/.test(tvr.camarin.cta) && tvr.camarin.chat, 'el camarín lleva «Agenda tu diagnóstico» (el WhatsApp de BiPlot) y «Conversar con Plotty»');
   ok(tvr.rec.p1.n === '1 de 15' && tvr.rec.p1.t === 'La cartelera' && tvr.rec.p4.n === '4 de 15' && tvr.rec.p4.t === 'La pantalla del centro' &&
-    tvr.rec.p1.guia === tvr.rec.esperado[0] && tvr.rec.p4.guia === tvr.rec.esperado[1] && tvr.rec.fin, '«Recorrer con Felipe» va de la cartelera a la pantalla del centro (4 de 15), Felipe habla en cada parada y Escape lo termina');
+    tvr.rec.p1.guia === tvr.rec.esperado[0] && tvr.rec.p4.guia === tvr.rec.esperado[1] && tvr.rec.fin, '«Recorrer con Aby» va de la cartelera a la pantalla del centro (4 de 15), Aby habla en cada parada y Escape lo termina');
   // La tele de BiPlot.TV: todo «Ver con sonido» se ve en ella, con su control remoto (en el celular, la barra de abajo), toda
   // la programación y el último canal, «Tu proyecto». Se prueba la tele, no el video: donde el navegador no trae H.264 (la
   // nube) los videos no cargan, así que el final de un video se simula
@@ -767,7 +767,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     await tecla('ArrowDown'); r.guia.baja = document.activeElement.getAttribute('data-canal');
     document.activeElement.click(); await ${W(650)};
     Object.assign(r.guia, { src: src(), cerrada: guia.hidden, vuelve: tele.contains(document.activeElement) && document.activeElement.hasAttribute('aria-expanded') });
-    // Al terminar: queda visto y aparece «A continuación», con Felipe; pasa solo (o con «Ver ahora»)
+    // Al terminar: queda visto y aparece «A continuación», con Aby; pasa solo (o con «Ver ahora»)
     tele.querySelector('.tele-video').dispatchEvent(new Event('ended')); await ${W(200)};
     const s = tele.querySelector('.tele-sigue');
     r.sigue = { visible: !s.hidden, nombre: s.querySelector('[data-s="nombre"]').textContent, relato: s.querySelector('[data-s="relato"]').textContent,
@@ -807,7 +807,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(te.guia.abierta && te.guia.foco === '4' && te.guia.baja === '5' && te.guia.src === te.esperado[5] && te.guia.cerrada && te.guia.vuelve,
     'la guía se abre en el canal que está al aire, se recorre con las flechas y, al elegir Nu Home 360, se cierra y el foco vuelve a su botón');
   ok(te.sigue.visible && te.sigue.nombre === 'Del plano a la máquina' && te.sigue.relato === te.sigue.esperado && te.sigue.visto && te.sigue.marca && te.sigue.solo === te.esperado[6],
-    'al terminar Nu Home 360 queda visto y aparece «A continuación: Del plano a la máquina», con la frase de Felipe; ' + (w === 1440 ? 'a los cinco segundos pasa solo' : '«Ver ahora» lo pone'));
+    'al terminar Nu Home 360 queda visto y aparece «A continuación: Del plano a la máquina», con la frase de Aby; ' + (w === 1440 ? 'a los cinco segundos pasa solo' : '«Ver ahora» lo pone'));
   ok(te.tu.carta && te.tu.cta.length === 1 && /^https:\/\/wa\.me\/\d+\?text=Hola%20BiPlot%2C%20vi%20BiPlot\.TV%20en%20la%20oficina/.test(te.tu.cta[0]) && te.tu.botones === 0 &&
     te.tu.titulo === 'Este canal todavía no sale al aire', 'con 1 y 1 se llega al canal 11, «Tu proyecto»: la carta de ajuste, con un solo «Agenda tu diagnóstico» (el WhatsApp de BiPlot)');
   ok(te.cierra.apagada && te.cierra.sala && te.cierra.foco && te.cierra.hash === '#tv', 'Escape apaga la tele: la sala y la tarjeta del estreno siguen ahí y el foco vuelve a «Ver con sonido»');

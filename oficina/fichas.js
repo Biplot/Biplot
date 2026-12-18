@@ -26,6 +26,7 @@
   // oficina/media/salas/ hay que subir tres carpetas para llegar a la raíz
   var DESDE_MEDIOS = '../../../';
   var MEDIO = /^vitrina\/media\/[a-z0-9-]+\/[a-z0-9-]+\.(?:mp4|webp|jpg|png)$/;
+  var RELEVOS = D.relevos || {};
   var ID = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/, ACENTO = /^#[0-9a-fA-F]{6}$/, URL_SEGURA = /^https:\/\/[^\s"'<>]+$/;
 
   function texto(v) { return typeof v === 'string' && v.trim() ? v : null; }
@@ -48,7 +49,13 @@
     });
     p.enlaces = lista(g.enlaces).filter(function (l) { return l && texto(l.texto) && typeof l.url === 'string' && URL_SEGURA.test(l.url); })
       .map(function (l) { return { texto: l.texto, url: l.url }; });
-    p.equipo = lista(g.equipo).filter(function (x) { return typeof x === 'string' && ID.test(x); });
+    // Quien ya no está en la oficina le pasó su trabajo a otro (datos.js, relevos): va el que lo tomó, una sola vez
+    p.equipo = [];
+    lista(g.equipo).forEach(function (x) {
+      if (typeof x !== 'string' || !ID.test(x)) return;
+      var y = Object.prototype.hasOwnProperty.call(RELEVOS, x) ? RELEVOS[x] : x;
+      if (p.equipo.indexOf(y) < 0) p.equipo.push(y);
+    });
     var m = {};
     lista(g.media).forEach(function (x) { var r = medio(x.archivo); if (r) m[x.tipo] = RAIZ + r; });
     p.media = m['video-horizontal'] && m.poster ? { h: m['video-horizontal'], v: m['video-vertical'] || '', poster: m.poster } : null;

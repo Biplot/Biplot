@@ -25,33 +25,38 @@ const BAJA = '{{ unsubscribe }}';
 const listaCaras = path.join(raiz, 'diario', '_herramientas', 'caras.json');
 const CARAS_FUERA = fs.existsSync(listaCaras) ? JSON.parse(fs.readFileSync(listaCaras, 'utf8')) : {};
 
-// Quién firma: los integrantes de la oficina (oficina/README.md), con su placa y su frase
+// Quién firma: los integrantes de la oficina (oficina/README.md), con su placa y su frase. Desde el reboot de la oficina
+// (REBOOT) firman sólo quienes siguen en ella: las secciones de Celda, Felipe, Pepa y Faro pasaron a Lupe, Aby, Atlas y
+// The Engine. Las ediciones de antes se quedan como salieron, con sus firmas de entonces (ANTES, más abajo).
+// Grillo y Bucle firman cuando tengan su cara en anime (imagenes/caras/).
+const REBOOT = '2026-12-18';
 const FIRMAS = {
   aby: { nombre: 'Aby', rol: 'La corresponsal', placa: 'PRENSA', frase: 'Tres, dos, uno… estamos al aire.' },
-  felipe: { nombre: 'Felipe', rol: 'El rostro', placa: 'PRENSA', frase: 'Pásala, que yo la cuento.' },
-  celda: { nombre: 'Celda', rol: 'Datos y métricas', placa: 'E3', frase: 'Si no cuadra, no avanza.' },
-  engine: { nombre: 'The Engine', rol: 'Ejecución y sistemas', placa: 'E4', frase: 'Lo que se repite, se automatiza.' },
+  engine: { nombre: 'The Engine', rol: 'Ejecución y puesta en marcha', placa: 'E4', frase: 'Lo que se repite, se automatiza.' },
   architect: { nombre: 'The Architect', rol: 'Estrategia y proyectos', placa: 'E2', frase: 'Si no se puede dibujar, no se puede construir.' },
   lupe: { nombre: 'Lupe', rol: 'Diagnóstico', placa: 'E1', frase: 'Lo que pides no siempre es lo que necesitas.' },
   tamandua: { nombre: 'Tamandúa', rol: 'Validación', placa: 'E6', frase: 'Si se puede romper, lo rompo yo antes.' },
+  atlas: { nombre: 'Atlas', rol: 'El bibliotecario', placa: '360°', frase: 'Desde aquí arriba se ve todo.' },
+  plotty: { nombre: 'Plotty', rol: 'Recepción', placa: 'E0', frase: 'Tres preguntas. Prometo que no es un formulario.' },
+  // Firmaron hasta el reboot: sólo salen en las ediciones de antes
+  felipe: { nombre: 'Felipe', rol: 'El rostro', placa: 'PRENSA', frase: 'Pásala, que yo la cuento.' },
+  celda: { nombre: 'Celda', rol: 'Datos y métricas', placa: 'E3', frase: 'Si no cuadra, no avanza.' },
   pepa: { nombre: 'Pepa', rol: 'Cosecha', placa: 'E9', frase: 'Lo que sirve dos veces se guarda. Lo demás, se bota.' },
   faro: { nombre: 'Faro', rol: 'Puesta en marcha', placa: 'E7', frase: 'No termina cuando se publica. Termina cuando se usa.' },
-  atlas: { nombre: 'Atlas', rol: 'Mascota de The Architect', placa: '360°', frase: 'Desde aquí arriba se ve todo.' },
-  plotty: { nombre: 'Plotty', rol: 'Recepción', placa: 'E0', frase: 'Tres preguntas. Prometo que no es un formulario.' },
 };
 
 // Las secciones, en el orden del diario. nombre: [antes, remate en cursiva]; importa: la etiqueta de «por qué importa».
 // Las que no traiga la edición no salen (Mito o dato, Para guardar, A producción y Desde arriba van rotando).
 const SECCIONES = [
   { id: 'portada', kicker: 'Portada', firma: 'aby', importa: 'Por qué importa' },
-  { id: 'dato', kicker: 'Economía', nombre: ['El', 'dato'], firma: 'celda', importa: 'Para tu empresa' },
+  { id: 'dato', kicker: 'Economía', nombre: ['El', 'dato'], firma: 'lupe', importa: 'Para tu empresa' },
   { id: 'maquinas', kicker: 'IA y automatización', nombre: ['Las', 'máquinas'], firma: 'engine', importa: 'Qué cambia para una pyme' },
   { id: 'planos', kicker: 'Gestión de empresas', nombre: ['Sala de', 'planos'], firma: 'architect', importa: 'Para llevar' },
   { id: 'caso', kicker: 'Casos de éxito', nombre: ['El caso de', 'la semana'], firma: 'lupe' },
-  { id: 'marcador', kicker: 'Deporte', nombre: ['El', 'marcador'], firma: 'felipe', importa: 'La jugada' },
+  { id: 'marcador', kicker: 'Deporte', nombre: ['El', 'marcador'], firma: 'aby', importa: 'La jugada' },
   { id: 'mito', kicker: 'Verificación', nombre: ['¿Mito o', 'dato?'], firma: 'tamandua' },
-  { id: 'guardar', kicker: 'Herramientas', nombre: ['Para', 'guardar'], firma: 'pepa', importa: 'Para qué sirve' },
-  { id: 'lanzamientos', kicker: 'Emprendimiento', nombre: ['A', 'producción'], firma: 'faro', importa: 'Por qué importa' },
+  { id: 'guardar', kicker: 'Herramientas', nombre: ['Para', 'guardar'], firma: 'atlas', importa: 'Para qué sirve' },
+  { id: 'lanzamientos', kicker: 'Emprendimiento', nombre: ['A', 'producción'], firma: 'engine', importa: 'Por qué importa' },
   { id: 'mundo', kicker: 'Internacional', nombre: ['Desde', 'arriba'], firma: 'atlas', importa: 'Por qué importa' },
   { id: 'preguntas', kicker: 'Para cerrar', nombre: ['Tres', 'preguntas'], firma: 'plotty' },
 ];
@@ -114,7 +119,11 @@ const PAGINAS = [
   { id: 'deportes', nombre: 'Deportes', secciones: ['marcador'] },
   { id: 'avisos', nombre: 'Pasatiempos y avisos', secciones: ['preguntas'], cierre: true },
 ];
-const seccion = (id) => SECCIONES.find((s) => s.id === id);
+// Las secciones de una edición: las de antes del reboot llevan la firma de entonces
+const ANTES = { dato: 'celda', marcador: 'felipe', guardar: 'pepa', lanzamientos: 'faro' };
+const SECCIONES_ANTES = SECCIONES.map((s) => (ANTES[s.id] ? { ...s, firma: ANTES[s.id] } : s));
+const seccionesDe = (ed) => (ed && ed.fecha < REBOOT ? SECCIONES_ANTES : SECCIONES);
+const seccion = (id, ed) => seccionesDe(ed).find((s) => s.id === id);
 const tiene = (ed, id) => { const v = ed[id]; return !!v && (!Array.isArray(v) || v.length > 0); };
 function paginasDe(ed) {
   let n = 1;
@@ -238,7 +247,7 @@ function tapaWeb(ed, base) {
 function portadaWeb(ed, base, paginas) {
   const [principal, ...lado] = lista(ed.portada);
   const ind = lista(ed.indicadores);
-  const sec = seccion('portada');
+  const sec = seccion('portada', ed);
   return `<article class="hoja" id="pagina-1" aria-label="Capítulo 1: portada">
   ${capituloWeb(1, `Portada · ${ed.cubre || ''}`)}
   ${ind.length ? `<dl class="mercados" style="--n:${ind.length}">${ind.map((i) => `<div><dt>${esc(i.nombre)}</dt><dd>${esc(i.valor)}</dd><small>${esc(i.nota || '')}${i.fuente ? ` · <a href="${esc(i.fuente.url)}" rel="noopener">${esc(i.fuente.medio)}</a>` : ''}</small></div>`).join('')}</dl>` : ''}
@@ -265,7 +274,7 @@ function cierreWeb(ed, base) {
   const preg = lista(ed.preguntas);
   return `<div class="cierre">
     <div>
-      ${preg.length ? `<section class="seccion" id="preguntas" aria-label="Tres preguntas">${cabSeccion(seccion('preguntas'), base)}
+      ${preg.length ? `<section class="seccion" id="preguntas" aria-label="Tres preguntas">${cabSeccion(seccion('preguntas', ed), base)}
       <ol class="preguntas">${preg.map((p) => `<li><span>${md(p.pregunta)}</span></li>`).join('')}</ol>
       <p class="soluciones"><b>Soluciones.</b> ${preg.map((p, i) => `${i + 1}. ${md(p.respuesta)}`).join(' ')}</p></section>` : ''}
     </div>
@@ -289,7 +298,7 @@ function cierreWeb(ed, base) {
 }
 function paginaWeb(ed, pag, base) {
   const cuerpo = pag.cierre ? cierreWeb(ed, base)
-    : pag.secciones.filter((id) => tiene(ed, id)).map((id) => seccionWeb(ed, seccion(id), base)).join('\n');
+    : pag.secciones.filter((id) => tiene(ed, id)).map((id) => seccionWeb(ed, seccion(id, ed), base)).join('\n');
   return `<article class="hoja" id="pagina-${pag.numero}" aria-label="Capítulo ${pag.numero}: ${esc(pag.nombre)}">
   ${capituloWeb(pag.numero, pag.nombre)}
   ${cuerpo}
@@ -392,7 +401,7 @@ ${lista(v.agenda).map((a) => `<div style="margin-top:6px;font:400 15px/1.45 ${C.
 function cierreC(ed) {
   const preg = lista(ed.preguntas);
   let filas = '';
-  if (preg.length) filas += cabSeccionC(seccion('preguntas')) + preg.map((p, i) => `<tr><td style="padding:0 0 10px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+  if (preg.length) filas += cabSeccionC(seccion('preguntas', ed)) + preg.map((p, i) => `<tr><td style="padding:0 0 10px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
     <td width="34" valign="top" bgcolor="${C.tinta}" style="background:${C.tinta};color:${C.papel};text-align:center;font:400 20px/34px ${C.golpe};">${i + 1}</td>
     <td valign="top" style="padding-left:10px;"><div style="border:3px solid ${C.tinta};border-radius:18px;padding:7px 12px;font:18px/1.3 ${C.globo};color:${C.tinta};">${md(p.pregunta)}</div></td></tr></table></td></tr>`).join('');
   // Se busca: el aviso de BiPlot, con el único color de las páginas
@@ -421,14 +430,14 @@ function edicionCorreo(ed) {
   const [principal, ...lado] = lista(ed.portada);
   const fuentes = todasLasFuentes(ed);
   const preg = lista(ed.preguntas);
-  const sec = seccion('portada');
+  const sec = seccion('portada', ed);
   const celdasInd = ind.map((i) => `<td class="ind" width="${Math.floor(100 / ind.length)}%" valign="top" style="padding:0 4px 8px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border:3px solid ${C.tinta};padding:6px 8px;">
 <div style="font:700 10px/1.2 ${C.texto};letter-spacing:2px;text-transform:uppercase;color:${C.tinta};">${esc(i.nombre)}</div>
 <div style="font:400 20px/1.15 ${C.golpe};letter-spacing:1px;color:${C.tinta};margin-top:3px;">${esc(i.valor)}</div>
 <div style="font:400 10px/1.3 ${C.maquina};color:${C.gris};margin-top:2px;">${esc(i.nota || '')}</div></td></tr></table></td>`).join('');
   let paginasHtml = '';
   for (const p of paginas) {
-    paginasHtml += capituloC(p.numero, p.nombre) + (p.cierre ? cierreC(ed) : p.secciones.filter((id) => tiene(ed, id)).map((id) => seccionC(ed, seccion(id))).join(''));
+    paginasHtml += capituloC(p.numero, p.nombre) + (p.cierre ? cierreC(ed) : p.secciones.filter((id) => tiene(ed, id)).map((id) => seccionC(ed, seccion(id, ed))).join(''));
   }
   const tapa = ed.tapa ? `<tr><td style="padding:0 0 14px 0;"><a href="${url}"><img src="${esc(tapaSrcCorreo(ed))}" width="600" alt="${esc(ed.tapa.alt || 'La tapa de La Línea')}" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></a></td></tr>` :
     `<tr><td bgcolor="${C.tinta}" align="center" style="background:${C.tinta};padding:40px 20px;color:${C.papel};font:400 54px/1 ${C.titulo};">La Línea<br><span style="font-size:20px;">${esc(vol(ed))}</span></td></tr>`;
@@ -567,7 +576,7 @@ function laminasDe(ed) {
   total.push(ed.tapa
     ? `<section class="lamina tapa"><img src="${esc(tapaSrc(ed, '/diario/'))}" alt=""><span class="desliza">Desliza →</span></section>`
     : `<section class="lamina tapa"><div class="tapa-tipografica"><b>La Línea</b><span>${esc(vol(ed))}</span><span>${md(lista(ed.portada)[0].titular)}</span></div><span class="desliza">Desliza →</span></section>`);
-  const portada = lista(ed.portada), sp = seccion('portada');
+  const portada = lista(ed.portada), sp = seccion('portada', ed);
   portada.forEach((n, i) => total.push(`<section class="lamina">${cab}<div class="cuerpo">
     <p class="kicker">Portada · ${i + 1} de ${portada.length}</p>
     <h2 class="titular">${md(n.titular)}</h2>
@@ -575,16 +584,16 @@ function laminasDe(ed) {
     ${dice('aby', sp.importa, n.importa)}
   </div>${pie(total.length + 1)}</section>`));
   if (ed.dato) {
-    const sd = seccion('dato');
+    const sd = seccion('dato', ed);
     total.push(`<section class="lamina">${cab}<div class="cuerpo">
     <p class="kicker">${esc(sd.kicker)} · ${esc(tituloPlano(sd.nombre))}</p>
     ${ed.dato.valor ? `<div class="cifra"><b>${esc(ed.dato.valor)}</b>${ed.dato.leyenda ? `<span>${esc(ed.dato.leyenda)}</span>` : ''}</div>` : ''}
     <h2 class="titular">${md(ed.dato.titular)}</h2>
-    ${dice('celda', sd.importa, ed.dato.importa)}
+    ${dice(sd.firma, sd.importa, ed.dato.importa)}
   </div>${pie(total.length + 1)}</section>`);
   }
   // El cierre: lo que no cupo en el carrusel, con quién lo firma
-  const resto = SECCIONES.filter((s) => !['portada', 'dato'].includes(s.id) && (s.id === 'preguntas' ? lista(ed.preguntas).length : notasDe(ed, s.id).length)).slice(0, 6).map((s) => {
+  const resto = seccionesDe(ed).filter((s) => !['portada', 'dato'].includes(s.id) && (s.id === 'preguntas' ? lista(ed.preguntas).length : notasDe(ed, s.id).length)).slice(0, 6).map((s) => {
     const n = notasDe(ed, s.id)[0];
     // Un mito no va como titular: se dice con su veredicto
     const t = s.id === 'preguntas' ? '¿Leíste bien la semana? Tres preguntas para comprobarlo'
@@ -775,7 +784,7 @@ const VIDEO_D = { intro: 3, tapa: 4.5, nota: 6.5, dato: 6.5, fin: 4, cierre: 7.0
 const duracionVideo = (ed) => VIDEO_D.intro + (ed.tapa ? VIDEO_D.tapa : 0) + lista(ed.portada).length * VIDEO_D.nota + (ed.dato ? VIDEO_D.dato : 0) + VIDEO_D.fin + VIDEO_D.cierre;
 function videoHtml(ed) {
   const fecha = Mayus(fechaLarga(ed.fecha).replace(/ de \d{4}$/, ''));
-  const portada = lista(ed.portada), sp = seccion('portada'), sd = seccion('dato');
+  const portada = lista(ed.portada), sp = seccion('portada', ed), sd = seccion('dato', ed);
   const dice = (id, etiqueta, t, entra) => (t ? `<div class="dice"><span class="cara" data-entra="${entra - 0.2}" data-como="sube"><img src="${esc(caraColor(id))}" alt=""><small>${esc(FIRMAS[id].nombre)}</small></span><p class="globo" data-entra="${entra}" data-como="globo" data-son="pop"><b>${esc(etiqueta)}.</b>${md(t)}</p></div>` : '');
   const esc_ = [];
   esc_.push(`<section class="esc intro" id="intro" data-d="${VIDEO_D.intro}"><div class="rayas"></div><div class="intro-c">
@@ -792,9 +801,9 @@ function videoHtml(ed) {
     esc_.push(`<section class="esc nota dato" id="dato" data-d="${VIDEO_D.dato}"><p class="kicker" data-entra="0.1" data-como="sube">${esc(sd.kicker)} · ${esc(tituloPlano(sd.nombre))}</p>
     <div class="fila">${ed.dato.valor ? `<div class="cifra" data-entra="0.35" data-como="golpe" data-son="impact"><b>${esc(ed.dato.valor)}</b>${ed.dato.leyenda ? `<span>${esc(ed.dato.leyenda)}</span>` : ''}</div>` : ''}
     <h2 class="titular ajusta" data-entra="0.9" data-como="sube">${md(ed.dato.titular)}</h2></div>
-    ${dice('celda', sd.importa, ed.dato.importa, 2.6)}</section>`);
+    ${dice(sd.firma, sd.importa, ed.dato.importa, 2.6)}</section>`);
   }
-  const firmas = [...new Set(SECCIONES.filter((s) => (s.id === 'preguntas' ? lista(ed.preguntas).length : notasDe(ed, s.id).length)).map((s) => s.firma))].slice(0, 8);
+  const firmas = [...new Set(seccionesDe(ed).filter((s) => (s.id === 'preguntas' ? lista(ed.preguntas).length : notasDe(ed, s.id).length)).map((s) => s.firma))].slice(0, 8);
   esc_.push(`<section class="esc fin" id="fin" data-d="${VIDEO_D.fin}"><p data-entra="0.1" data-como="sube">Léela completa</p>
     <strong data-entra="0.45" data-como="golpe" data-son="impact">biplot.cl/diario</strong>
     <div class="caras">${firmas.map((id, i) => `<img src="${esc(caraColor(id))}" alt="" data-entra="${1 + i * 0.12}" data-como="globo"${i % 2 ? '' : ' data-son="tick"'}>`).join('')}</div>
@@ -842,7 +851,7 @@ function ultimaJson(ediciones) {
     // El video de la semana (video.mjs), si la edición lo trae: el canal de La Línea en BiPlot.TV
     video: ['h.mp4', 'v.mp4', 'h.jpg'].every((f) => fs.existsSync(path.join(raiz, 'diario', ed.fecha, 'video', f)))
       ? { h: `/diario/${ed.fecha}/video/h.mp4`, v: `/diario/${ed.fecha}/video/v.mp4`, poster: `/diario/${ed.fecha}/video/h.jpg`, duracion: minutosVideo(duracionVideo(ed)) } : null,
-    notas: SECCIONES.filter((s) => notasDe(ed, s.id).length).map((s) => {
+    notas: seccionesDe(ed).filter((s) => notasDe(ed, s.id).length).map((s) => {
       const n = notasDe(ed, s.id)[0], c = s.id === 'dato' ? ed.dato : n.cifra;
       return { id: s.id, seccion: s.nombre ? s.nombre.join(' ') : s.kicker, firma: s.firma, nombre: FIRMAS[s.firma].nombre,
         titular: plano(n.titular || n.afirmacion || n.empresa), cifra: c && c.valor ? { valor: plano(c.valor), leyenda: plano(c.leyenda || '') } : null };

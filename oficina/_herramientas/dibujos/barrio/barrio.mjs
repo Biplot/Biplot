@@ -17,6 +17,7 @@ import * as EN from './entorno.mjs';
 import { EA, caminante } from './salas-grandes.mjs';
 import { VISITANTES, medida } from './visitantes.mjs';
 import { ISO_TV } from './salas-propias/tv.mjs';
+import * as MV from './marca.mjs';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const { W, D } = S;
@@ -155,7 +156,7 @@ export function adentro(datos) {
   return { locales, usados };
 }
 
-// El techo de un local: el logo y el nombre de la empresa pintados, como el isotipo en el techo de la oficina.
+// El techo de un local: el logo y el nombre de la empresa pintados, como el logotipo en el techo de la oficina.
 // Un cuadro de 400 × 300 (4 × 3 baldosas) en el plano del techo; el texto corre a lo largo de la calle.
 // cs.logo: el logo (s → svg) o la marca §LOGO§, que escena.js cambia por el logo o el dibujo del rubro de cada caso.
 function techo(cs, estado) {
@@ -343,7 +344,7 @@ function vitrinaTv(E, x0, x1, yf, alto, puerta, k) {
 }
 
 // El estudio, al fondo a la derecha de la plaza: la pantalla del estreno en el costado que mira al final de la calle, la
-// marquesina sobre la puerta, el televisor y el nombre del canal pintados en el techo (como el isotipo en el techo de
+// marquesina sobre la puerta, el televisor y el nombre del canal pintados en el techo (como el logotipo en el techo de
 // BiPlot HQ), la antena, la parabólica, dos focos de estreno y la alfombra cian hasta el camino. CANAL dice qué cambia
 // en la plaza para que quepa (sin: los árboles y el farol que se sacan; faroles: el que se suma; quiosco: adónde se
 // corre) y dónde se toca (zona, con el foco de la cámara).
@@ -382,27 +383,26 @@ function canal(E, pj) {
 }
 
 /* ───────── La oficina cerrada ───────── */
-// El edificio de BiPlot HQ visto desde la calle: el isotipo y el nombre pintados en el techo, ventanas encendidas en
+// El edificio de BiPlot HQ visto desde la calle: el logotipo de la marca (v2) y «HQ» pintados en el techo, ventanas encendidas en
 // las dos fachadas y la puerta al fondo del pasaje. escena.js lo dibuja encima del interior y lo desvanece al entrar.
-const ISO = '<rect x="4" y="4" width="92" height="92" rx="22" fill="#1c426d" stroke="#7fd8cf" stroke-width="2.4"/><path d="M27 23V75H80" fill="none" stroke="#35679a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 67L45 53L59 57L72 35" fill="none" stroke="#168a86" stroke-width="3.6" stroke-linecap="round"/><circle cx="31" cy="67" r="5.6" fill="#17C3B2"/><circle cx="45" cy="53" r="5.6" fill="#17C3B2"/><circle cx="59" cy="57" r="5.6" fill="#17C3B2"/><circle cx="72" cy="35" r="7" fill="#FF6B4A"/>';
 // entrada: el pasaje hasta la puerta (tocarlo también abre la oficina)
 export const HQ = { alto: 3.4, puerta: [20.4, 22.6], entrada: [18.95, 20, 24.05, 24.45, 2.9] };
 function oficinaCerrada() {
   const E = escena(), h = HQ.alto, k = 22, [p0, p1] = HQ.puerta;
-  E.caja(0, 0, 0, 24, 20, h, { t: '#24476B', l: '#2B4C70', r: '#1F3B5A' }, k);
-  E.add(k + 0.001, E.poly([[0.25, 0.25, h + 0.001], [23.75, 0.25, h + 0.001], [23.75, 19.75, h + 0.001], [0.25, 19.75, h + 0.001]], `fill="none" stroke="#35679A" stroke-width="3"`));
+  E.caja(0, 0, 0, 24, 20, h, { t: '#22315A', l: '#1B2846', r: '#16213B' }, k);
+  E.add(k + 0.001, E.poly([[0.25, 0.25, h + 0.001], [23.75, 0.25, h + 0.001], [23.75, 19.75, h + 0.001], [0.25, 19.75, h + 0.001]], `fill="none" stroke="rgba(246,248,251,.22)" stroke-width="3"`));
   // Ventanas: algunas encendidas, otras no (como una oficina de verdad a esta hora)
   let v = '';
   for (let x = 0.6; x < 23.5; x += 1.5) for (const z of [0.6, 1.8]) if (!(z < 1.5 && x > p0 - 1 && x < p1 + 0.1)) v += E.poly([[x, 20.002, z], [x + 0.9, 20.002, z], [x + 0.9, 20.002, z + 0.8], [x, 20.002, z + 0.8]], `fill="#FFE7B0" opacity="${(x * 7 + z * 3) % 5 < 3 ? 0.55 : 0.18}"`);
   for (let y = 0.6; y < 19.5; y += 1.5) for (const z of [0.6, 1.8]) v += E.poly([[24.002, y, z], [24.002, y + 0.9, z], [24.002, y + 0.9, z + 0.8], [24.002, y, z + 0.8]], `fill="#FFE7B0" opacity="${(y * 5 + z * 3) % 5 < 3 ? 0.45 : 0.15}"`);
   E.add(k + 0.01, v);
-  // La puerta: vidrio encendido, el marco al medio y un alero cian
+  // La puerta: vidrio encendido, el marco al medio y un alero rojo, como el cuarto de la dona
   E.add(k + 0.02, E.poly([[p0, 20.004, 0], [p1, 20.004, 0], [p1, 20.004, 1.45], [p0, 20.004, 1.45]], `fill="#FFE7B0" opacity=".88"`) +
-    E.poly([[(p0 + p1) / 2, 20.005, 0], [(p0 + p1) / 2, 20.005, 1.45]], `stroke="#2B4C70" stroke-width="3"`));
-  E.caja(p0 - 0.3, 20.0, 1.55, p1 - p0 + 0.6, 0.55, 0.14, { t: '#17C3B2', l: '#0A8A7E', r: '#077068' }, k + 0.03);
-  // El isotipo y el nombre en el techo
-  E.planoZ(3.2, 4.2, h + 0.002, `<g transform="scale(6.2)">${ISO}</g>`, k + 0.02, 620, 620);
-  E.planoZ(10.6, 8.4, h + 0.002, `<text x="0" y="200" font-weight="700" font-size="260"><tspan ${MONO} fill="#F2F4F7" letter-spacing="-10">Bi</tspan><tspan ${FUENTE} fill="#17C3B2">Plot</tspan></text><text x="10" y="420" ${FUENTE} font-weight="700" font-size="190" fill="#B9C8D8" letter-spacing="24">HQ</text>`, k + 0.021, 1200, 450);
+    E.poly([[(p0 + p1) / 2, 20.005, 0], [(p0 + p1) / 2, 20.005, 1.45]], `stroke="#16213B" stroke-width="3"`));
+  E.caja(p0 - 0.3, 20.0, 1.55, p1 - p0 + 0.6, 0.55, 0.14, { t: MV.ROJO, l: '#B82E24', r: '#962219' }, k + 0.03);
+  // El logotipo (papel y su cuarto rojo) y «HQ» en el techo; el símbolo no va al lado del nombre
+  E.planoZ(3.0, 4.4, h + 0.002, MV.marca(MV.LOGO, 0, 0, 1800), k + 0.02, 1800, Math.round(MV.altoDe(MV.LOGO, 1800)));
+  E.planoZ(3.2, 11.6, h + 0.002, `<text x="0" y="300" font-family="'DM Sans','DejaVu Sans',sans-serif" font-weight="600" font-size="380" fill="${MV.CUADRICULA}" letter-spacing="60">HQ</text>`, k + 0.021, 700, 330);
   return E.piezas.sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(p => p[2]).join('');
 }
 
@@ -460,7 +460,7 @@ export function callePrincipal(datos) {
     const k = PASAJE[0] + YP + 0.6;
     for (const x of [19.05, 23.85]) E.caja(x, YP - 0.14, 0, 0.14, 0.14, 2.75, { t: '#35679A', l: '#2A5A88', r: '#1D4A72' }, k);
     E.caja(19.05, YP - 0.14, 2.62, 4.94, 0.14, 0.13, { t: '#35679A', l: '#2A5A88', r: '#1D4A72' }, k + 0.01);
-    E.planoY(20.35, YP + 0.001, 3.25, `<rect width="236" height="44" rx="8" fill="#0E2A47" stroke="#17C3B2" stroke-width="3"/><text x="118" y="31" text-anchor="middle" font-weight="700" font-size="25"><tspan font-family="'Space Mono',monospace" fill="#F2F4F7" letter-spacing="-1">Bi</tspan><tspan font-family="'Space Grotesk',sans-serif" fill="#17C3B2">Plot</tspan><tspan font-family="'Space Grotesk',sans-serif" fill="#B9C8D8"> HQ</tspan></text>`, k + 0.02, 236, 44);
+    E.planoY(20.35, YP + 0.001, 3.25, `<rect width="236" height="44" rx="4" fill="${MV.TINTA}" stroke="rgba(246,248,251,.35)" stroke-width="2"/>${MV.marca(MV.LOGO, 52, 9, 84)}<text x="146" y="32" font-family="'DM Sans','DejaVu Sans',sans-serif" font-weight="600" font-size="23" fill="${MV.CUADRICULA}" letter-spacing="2">HQ</text>`, k + 0.02, 236, 44);
     // Directorio: un tótem a la entrada del pasaje, con las calles del barrio (escena.js escribe la lista)
     const x = 22.55, y = 23.7, kd = x + 0.6 + y + 0.08;
     E.caja(x, y, 0, 1.2, 0.16, 2.05, { t: '#2A5A88', l: '#17446F', r: '#0E2A47' }, kd);
@@ -516,7 +516,7 @@ function pieza(fn) {
   const obj = E.piezas.filter(p => p[0] >= -900).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(p => p[2]).join('');
   return { suelo, obj, usados };
 }
-// Tijeras grandes de inauguración, en la mano de Faro
+// Tijeras grandes de inauguración, en la mano de The Engine
 function tijeras(E, x, y, z, k) {
   const [px, py] = P(x, y, z);
   E.add(k ?? x + y + 0.5, `<g transform="translate(${r1(px)} ${r1(py)}) rotate(-20)"><path d="M0 0L26 -3L26 1Z" fill="#D5E2EE" stroke="#6B7A8C" stroke-width="1"/><path d="M0 2L25 7L24 10Z" fill="#B9C8D8" stroke="#6B7A8C" stroke-width="1"/><circle cx="-4" cy="-2" r="4" fill="none" stroke="#E0524A" stroke-width="2.4"/><circle cx="-4" cy="5" r="4" fill="none" stroke="#E0524A" stroke-width="2.4"/></g>`);
@@ -564,7 +564,7 @@ export function piezas() {
   extra.inauguracion = vista(porDentro((L, E) => {
     T.inauguracion(L, { color: '§C§' });
     tijeras(E, 2.5, 5.0, 1.0, 9.9);
-  }, [['faro', 2.05, 5.0, 0, 'd', EA, 9.6 + 2.05 * 0.01], ['dueno', 3.3, 5.3, 0, 'i', EA, 9.6 + 3.3 * 0.01]]));
+  }, [['engine', 2.05, 5.0, 0, 'd', EA, 9.6 + 2.05 * 0.01], ['dueno', 3.3, 5.3, 0, 'i', EA, 9.6 + 3.3 * 0.01]]));
   extra.placa90 = vista(porDentro((L) => T.placa90(L)));
   const fr = vista(porDentro((L) => frente(L, '§C§', '§N§', 124, true)));
   return {

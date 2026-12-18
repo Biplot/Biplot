@@ -38,14 +38,14 @@ personajes ni logos de ninguna serie o editorial.
 | Sección | Firma | Qué trae |
 |---|---|---|
 | Portada | Aby (PRENSA) | Las tres noticias de la semana, la primera a todo lo ancho con su «¡Último minuto!», y la nota de la redacción |
-| El dato · Economía | Celda (E3) | Un número explicado; la UF, el dólar, el IPSA y el cobre van en «Mercados», al comienzo del capítulo 1 |
+| El dato · Economía | Lupe (E1) | Un número explicado; la UF, el dólar, el IPSA y el cobre van en «Mercados», al comienzo del capítulo 1 |
 | Las máquinas · IA y automatización | The Engine (E4) | IA y automatización aterrizadas: «Qué cambia para una pyme» |
 | Sala de planos · Gestión | The Architect (E2) | Una idea de gestión con evidencia: «Para llevar» |
 | El caso de la semana | Lupe (E1) | Una tira de tres paneles: lo que pasaba, lo que cambiaron y lo que pasó, con cifras |
-| El marcador · Deporte | Felipe (PRENSA) | Contado como un partido, en paneles con líneas de acción y su «¡DON!», y «Lo que viene» |
+| El marcador · Deporte | Aby (PRENSA) | Contado como un partido, en paneles con líneas de acción y su «¡DON!», y «Lo que viene» |
 | ¿Mito o dato? | Tamandúa (E6) | Una afirmación que circula, con su timbre: mito, dato o a medias |
-| Para guardar | Pepa (E9) | Una herramienta o un recurso que sirve dos veces |
-| A producción · Emprendimiento | Faro (E7) | Lanzamientos y emprendimiento |
+| Para guardar | Atlas (E9) | Una herramienta o un recurso que sirve dos veces |
+| A producción · Emprendimiento | The Engine (E7) | Lanzamientos y emprendimiento |
 | Desde arriba · Internacional | Atlas (360°) | El mundo en pocas líneas |
 | Tres preguntas | Plotty (E0) | Los pasatiempos; en la web, las soluciones de cabeza, como en el diario; en el correo, al pie |
 | El consultorio | El elefante de Rumbo | «Psst… ¿y tu día?»: algo personal, fuera del negocio, con el enlace a Rumbo (`aparte`) |
@@ -54,7 +54,11 @@ Portada, El dato, Las máquinas, Sala de planos, El caso, El marcador y Tres pre
 (sólo salen si la edición las trae). El orden, las firmas, las frases y las etiquetas («Por qué importa», «Para llevar»…)
 están en `SECCIONES` y `FIRMAS`, al comienzo de `_herramientas/armar.mjs`, y cómo se reparten en páginas, en `PAGINAS`
 (una página que no trae ninguna de sus secciones no sale, y las que siguen corren su número). Las frases son las de la oficina
-(`oficina/README.md`); las de Aby y Felipe, como allá, son de ejemplo hasta que ellos las aprueben.
+(`oficina/README.md`); la de Aby, como allá, es de ejemplo hasta que ella la apruebe. Desde el reboot de la oficina
+(diciembre de 2026) firman sólo quienes siguen en ella: El dato pasó de Celda a Lupe, El marcador de Felipe a Aby, Para
+guardar de Pepa a Atlas y A producción de Faro a The Engine. Las ediciones anteriores quedan como salieron, con su firma:
+`armar.mjs` las arma con las firmas de entonces (`REBOOT` y `ANTES`), así que «Diario · verificar» las sigue encontrando iguales.
+Grillo y Bucle pueden firmar cuando tengan su cara en anime.
 
 ## Las reglas de la redacción
 

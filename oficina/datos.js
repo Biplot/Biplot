@@ -43,22 +43,13 @@
         ahora: ['Dibujando el plano de un proceso de venta.', 'Proyectando un mapa con Atlas.', 'Pasándole un plano a The Engine.']
       },
       {
-        id: 'celda', nombre: 'Celda', completo: 'Celeste Dávila', alias: 'Byte', genero: 'f', rol: 'Datos y métricas', placa: 'E3', fases: ['E3', 'E8'],
-        vive: 'laboratorio', lema: 'La que ordena los datos.',
-        resumen: 'Abre los Excel que nadie quiere abrir. Encuentra duplicados, vacíos y fórmulas rotas, y deja los datos listos para usarse. Cuando el sistema ya corre, cuenta los resultados: horas ahorradas, errores que dejaron de pasar, el antes y el después.',
-        rasgos: ['Ve un duplicado a diez filas de distancia.', 'Le tiene alergia a «final_final_v3.xlsx».', 'Le dicen Byte porque todo lo mide.'],
-        frase: 'Si no cuadra, no avanza.',
-        look: 'Baja y delgada: un afro grande cortado en cubo con peineta cian, lentes cuadrados, chaqueta cuadriculada con celdas que se encienden, polera con el 3 y el plumero en alto.',
-        ahora: ['Limpiando una planilla con tres hojas repetidas.', 'Cruzando dos listas de clientes.', 'Contando las horas que se ahorró un cliente.']
-      },
-      {
-        id: 'engine', nombre: 'The Engine', genero: 'm', rol: 'Ejecución y sistemas', placa: 'E4', fases: ['E4'],
+        id: 'engine', nombre: 'The Engine', genero: 'm', rol: 'Ejecución y puesta en marcha', placa: 'E4', fases: ['E4', 'E7'],
         vive: 'planos', lema: 'El que deja todo andando.',
-        resumen: 'Arma el esqueleto: el modelo de datos, quién ve qué y cómo se conectan los sistemas. Después deja corriendo las automatizaciones que trabajan solas, de noche y en feriado. Muestra las demos técnicas desde la tablet.',
-        rasgos: ['Nunca apaga nada un viernes.', 'Tiene una llave para cada integración.', 'Si algo funciona solo, lo da por bien hecho.'],
+        resumen: 'Arma el esqueleto: el modelo de datos, quién ve qué y cómo se conectan los sistemas. Después deja corriendo las automatizaciones que trabajan solas, de noche y en feriado. Cuando el sistema está listo, lo baja por el tubo a producción, lo instala en el día a día del cliente y enseña a cada perfil a usarlo. Da el trabajo por terminado cuando nadie tiene que llamarlo.',
+        rasgos: ['Nunca apaga nada un viernes.', 'Tiene una llave para cada integración.', 'Enseña igual la décima vez que la primera.'],
         frase: 'Lo que se repite, se automatiza.',
         look: 'El carpintero, alto y de espalda ancha: jopo, lentes de seguridad naranjos, barba corta, chaleco de lona, la canana de brocas, el cinturón con dos taladros y la hebilla de rodeo con el 4, mezclilla con rodilleras, botas, la tablet de madera y el taladro en alto.',
-        ahora: ['Conectando dos sistemas que no se hablaban.', 'Dejando corriendo una automatización de noche.', 'Mostrando una demo desde la tablet.']
+        ahora: ['Conectando dos sistemas que no se hablaban.', 'Dejando corriendo una automatización de noche.', 'Subiendo una entrega a producción.', 'Enseñando a usar el sistema en terreno.']
       },
       {
         id: 'grilla', nombre: 'Grillo', completo: 'Gregorio Llanos', alias: 'Pixel', genero: 'm', rol: 'Diseño', placa: 'E5', fases: ['E5'],
@@ -70,13 +61,13 @@
         ahora: ['Dibujando la maqueta de un cotizador.', 'Probando un botón con el pulgar.', 'Alineando todo a la grilla.']
       },
       {
-        id: 'bucle', nombre: 'Bucle', completo: 'Benjamín Ochoa', alias: 'Kilo', genero: 'm', rol: 'Desarrollo', placa: 'E5', fases: ['E5'],
+        id: 'bucle', nombre: 'Bucle', completo: 'Benjamín Ochoa', alias: 'Kilo', genero: 'm', rol: 'Datos y desarrollo', placa: 'E5', fases: ['E3', 'E5'],
         vive: 'estaciones', lema: 'El que construye por rebanadas.',
-        resumen: 'Construye el sistema por rebanadas finas: cada una funciona sola y se puede mostrar. Parte de lo que el equipo ya tiene guardado, así cada proyecto arranca más adelante que el anterior.',
-        rasgos: ['Tiene ocho pestañas abiertas y cierra una rebanada a la vez.', 'Prefiere reutilizar antes que reinventar.', 'Le dicen Kilo por el café: un kilo a la semana.'],
+        resumen: 'Primero carga los datos reales: abre los Excel que nadie quiere abrir, encuentra duplicados, vacíos y fórmulas rotas, y los deja listos para usarse. Después construye el sistema por rebanadas finas: cada una funciona sola y se puede mostrar. Parte de lo que el equipo ya tiene guardado, así cada proyecto arranca más adelante que el anterior.',
+        rasgos: ['Tiene ocho pestañas abiertas y cierra una rebanada a la vez.', 'Le tiene alergia a «final_final_v3.xlsx».', 'Le dicen Kilo por el café: un kilo a la semana.'],
         frase: 'Rebanada chica, entrega segura.',
         look: 'Rapero del Bronx: rastas azules en moño con cinta cian, pañuelo de cintillo, chaqueta inflada, camiseta KILO 5, cadena dorada con el «</>», jeans anchos, botas color trigo y la taza «</>».',
-        ahora: ['Construyendo la rebanada 3.', 'Conectando el módulo de cobranza.', 'Rellenando el café.']
+        ahora: ['Limpiando una planilla con tres hojas repetidas.', 'Construyendo la rebanada 3.', 'Conectando el módulo de cobranza.', 'Rellenando el café.']
       },
       {
         id: 'tamandua', nombre: 'Tamandúa', completo: 'Tomás Hormazábal', genero: 'm', rol: 'Validación', placa: 'E6', fases: ['E6'],
@@ -88,53 +79,26 @@
         ahora: ['Probando una pantalla a 375 píxeles.', 'Revisando qué ve cada perfil.', 'Guardando un bicho en el frasco.']
       },
       {
-        id: 'faro', nombre: 'Faro', completo: 'Fausto Torres', genero: 'm', rol: 'Puesta en marcha', placa: 'E7', fases: ['E7'],
-        vive: 'estaciones', lema: 'El que se queda hasta que se usa.',
-        resumen: 'Publica el sistema, lo instala en el día a día del cliente y enseña a cada perfil a usarlo, con su manual. Tiene paciencia infinita. Da el trabajo por terminado cuando nadie tiene que llamarlo.',
-        rasgos: ['Enseña igual la décima vez que la primera.', 'Su farol se prende cuando algo sale a producción.', 'Anda con el manual bajo el brazo.'],
-        frase: 'No termina cuando se publica. Termina cuando se usa.',
-        look: 'El mayor del equipo, gordito: barba blanca, gorro marinero, suéter a rayas de faro con el 7, chaquetón azul, audífono, farol cian y el manual bajo el brazo.',
-        ahora: ['Subiendo una entrega a producción.', 'Enseñando a usar el sistema en terreno.', 'Escribiendo el manual de cada perfil.']
-      },
-      {
-        id: 'pepa', nombre: 'Pepa', completo: 'Josefa Huerta', genero: 'f', rol: 'Cosecha', placa: 'E9', fases: ['E9'],
-        vive: 'estanteria', lema: 'La que guarda lo que sirve.',
-        resumen: 'Cuando un proyecto cierra, recorre la oficina y se lleva lo que le sirve al próximo: componentes, reglas, textos y plantillas. Sólo guarda lo que ya se usó en dos proyectos. Por eso cada sistema nuevo parte con ventaja.',
-        rasgos: ['Sabe dónde está todo.', 'Bota sin pena lo que no sirve.', 'Siempre anda con un brote en el bolsillo.'],
-        frase: 'Lo que sirve dos veces se guarda. Lo demás, se bota.',
-        look: 'La más baja y la más rápida: dos moños redondos como orejas de degú, trenza, polerón gris, delantal con el 9, botas de agua y un canasto de pepas.',
-        ahora: ['Guardando un componente en la estantería.', 'Revisando qué se usó dos veces.', 'Ordenando el núcleo.']
-      },
-      {
         id: 'aby', nombre: 'Aby', genero: 'f', rol: 'La corresponsal', placa: 'PRENSA', fases: [],
         vive: 'set', lema: 'La que pregunta lo que todos se preguntan.',
-        resumen: 'Entra a todas las salas con su pase de prensa. Pregunta lo que la gente se pregunta y casi nunca recibe una respuesta clara.',
+        resumen: 'Entra a todas las salas con su pase de prensa. Pregunta lo que la gente se pregunta y casi nunca recibe una respuesta clara. Graba en el set de la oficina, guía el recorrido de BiPlot.TV y anuncia lo que viene en la tele.',
         rasgos: ['Siempre anda grabando.', 'Pregunta lo que nadie se atreve a preguntar.', 'Graba primero y pregunta después.'],
         frase: 'Tres, dos, uno… estamos al aire.',
         look: 'Ondas largas color miel, aros dorados, bomber azul con el parche de Plotty, polera «REC» y el celular con aro de luz.',
         ahora: ['Grabando en el set.', 'Preguntándole a Kilo qué rompió hoy.', 'Buscando a The Engine con la cámara encendida.']
-      },
-      {
-        id: 'felipe', nombre: 'Felipe', alias: 'Rodman', genero: 'm', rol: 'El rostro', placa: 'PRENSA', fases: [],
-        vive: 'set', lema: 'El que da la cara.',
-        resumen: 'Graba con Aby y cuenta lo que hace el equipo como si fuera un partido: quién pasó la pelota, quién la metió y cuánto falta para el final.',
-        rasgos: ['Siempre anda con una pelota de básquetbol.', 'Edita con Tyler, the Creator de fondo.', 'Le dicen Rodman por el pelo. No por los rebotes. O eso dice.'],
-        frase: 'Pásala, que yo la cuento.',
-        look: 'Pelo al ras en zigzag rojo y negro con las puntas amarillas, chaqueta de trabajo negra con una flor en la solapa, cadena dorada, pantalón ancho gris con manchas y la pelota girando en el índice.',
-        ahora: ['Grabando con Aby en el set.', 'Haciendo girar la pelota en el dedo.', 'Poniendo a Tyler mientras edita.']
       }
     ],
 
     /* Las mascotas: una de The Architect y una de The Engine. */
     mascotas: [
       {
-        id: 'atlas', nombre: 'Atlas', de: 'architect', genero: 'm', rol: 'Mascota de The Architect', placa: '360°', fases: [],
-        vive: 'planos', lema: 'El que ve la oficina desde arriba.',
-        resumen: 'Un orbe de vidrio con un globo de líneas y un corazón de plasma. Sostiene el mapa, como su nombre, y ve la oficina entera desde arriba. Habla poco y mira mucho. Su placa dice 360° porque no tiene una fase: ve las diez a la vez.',
-        rasgos: ['Guía el recorrido de la oficina, desde arriba.', 'Proyecta sobre la mesa de dos el mapa que traza The Architect.', 'Recorre los procesos y marca dónde se pierden las horas.'],
+        id: 'atlas', nombre: 'Atlas', de: 'architect', genero: 'm', rol: 'El bibliotecario', placa: '360°', fases: ['E9'],
+        vive: 'estanteria', lema: 'El que ordena los libros.',
+        resumen: 'Un orbe de vidrio con un globo de líneas y un corazón de plasma: la mascota de The Architect. Ve la oficina entera desde arriba y, cuando un proyecto cierra, la recorre y sube a la estantería lo que le sirve al próximo: componentes, reglas, textos y plantillas. Sólo guarda lo que ya se usó en dos proyectos; por eso cada sistema nuevo parte con ventaja. Su placa dice 360° porque ve las diez fases a la vez.',
+        rasgos: ['Ordena los libros de la estantería sin escalera.', 'Guía el recorrido de la oficina y el del Archivo, desde arriba.', 'Proyecta sobre la mesa de dos el mapa que traza The Architect.'],
         frase: 'Desde aquí arriba se ve todo.',
         look: 'Un orbe de vidrio con anillos, un globo de líneas, un corazón de plasma cian y un visor como el de The Architect.',
-        ahora: ['Proyectando un mapa sobre la mesa de dos.', 'Mirando la oficina entera.', 'Esperando el próximo recorrido.']
+        ahora: ['Ordenando la estantería del núcleo.', 'Revisando qué se usó dos veces.', 'Proyectando un mapa sobre la mesa de dos.']
       },
       {
         id: 'plotty', nombre: 'Plotty', de: 'engine', genero: 'm', rol: 'Recepción', placa: 'E0', fases: ['E0'],
@@ -147,18 +111,22 @@
       }
     ],
 
+    /* Quien ya no está en la oficina le pasó su trabajo a otro integrante. El equipo de un proyecto que llega de la vitrina
+       (fichas.js) y el que asigna el CRM pueden traer todavía sus ids: se cambian por los de quien lo tomó. */
+    relevos: { celda: 'bucle', faro: 'engine', pepa: 'atlas', felipe: 'aby' },
+
     /* El motor de entrega, fase por fase, con quién la lleva. */
     fases: [
       { id: 'E0', nombre: 'Calificación', texto: 'Tres preguntas con Plotty y, si tiene sentido, la primera sesión sin costo.', quien: ['plotty'] },
       { id: 'E1', nombre: 'Diagnóstico', texto: 'El proceso real, los dolores en horas y pesos, y la línea base.', quien: ['lupe'] },
       { id: 'E2', nombre: 'Camino', texto: 'El mapa: qué ordenar, qué automatizar y qué construir, en ese orden.', quien: ['architect'] },
-      { id: 'E3', nombre: 'Datos', texto: 'Los datos reales, cargados y revisados.', quien: ['celda'] },
+      { id: 'E3', nombre: 'Datos', texto: 'Los datos reales, cargados y revisados.', quien: ['bucle'] },
       { id: 'E4', nombre: 'Modelo y permisos', texto: 'Quién ve qué y cómo se conectan los sistemas, validado contigo.', quien: ['engine'] },
       { id: 'E5', nombre: 'Construcción', texto: 'Rebanadas cortas que funcionan solas.', quien: ['grilla', 'bucle'] },
       { id: 'E6', nombre: 'Validación', texto: 'Se prueba con uso real antes de aceptar.', quien: ['tamandua'] },
-      { id: 'E7', nombre: 'Puesta en marcha', texto: 'Publicar, enseñar y acompañar.', quien: ['faro'] },
-      { id: 'E8', nombre: 'Medición', texto: 'Día 30, 60 y 90, contra la línea base.', quien: ['lupe', 'celda'] },
-      { id: 'E9', nombre: 'Cosecha', texto: 'Lo que sirve para el próximo, al núcleo.', quien: ['pepa'] }
+      { id: 'E7', nombre: 'Puesta en marcha', texto: 'Publicar, enseñar y acompañar.', quien: ['engine'] },
+      { id: 'E8', nombre: 'Medición', texto: 'Día 30, 60 y 90, contra la línea base.', quien: ['lupe'] },
+      { id: 'E9', nombre: 'Cosecha', texto: 'Lo que sirve para el próximo, al núcleo.', quien: ['atlas'] }
     ],
 
     /* Las salas de la oficina y los lugares del barrio: lo que cuenta el panel de cada uno. */
@@ -179,12 +147,12 @@
         titulo: 'Uno dibuja, el otro construye',
         texto: 'La Sala de planos y la Sala de máquinas son una sola, con el vidrio abierto al medio. La mesa de dos cruza de un lado al otro: el plano en una punta, la tablet en la otra. Atlas proyecta el mapa sobre la mesa y, cuando el plano está listo, baja por el tubo a las máquinas.',
         puntos: [['El plano', 'tu proceso dibujado en vivo, y te lo llevas'], ['Las máquinas', 'las automatizaciones que corren solas, de noche y en feriado'], ['«Del plano a la máquina»', 'una vez al mes, un caso contado a dos voces']] },
-      set: { nombre: 'El set', sub: 'Aby y Felipe graban aquí', etiqueta: 'El set',
-        titulo: 'Donde graban Aby y Felipe',
-        texto: 'Aro de luz, cámara y la pared de la marca. Aby y Felipe entran a la oficina con su pase de prensa: ella le pregunta al equipo lo que todos se preguntan y él lo cuenta como si fuera un partido.' },
-      laboratorio: { nombre: 'Laboratorio de métricas', sub: 'Celda y Lupe · E8', etiqueta: 'Laboratorio de métricas · E8',
+      set: { nombre: 'El set', sub: 'Aby graba aquí', etiqueta: 'El set',
+        titulo: 'Donde graba Aby',
+        texto: 'Aro de luz, cámara y la pared de la marca. Aby entra a la oficina con su pase de prensa y le pregunta al equipo lo que todos se preguntan.' },
+      laboratorio: { nombre: 'Laboratorio de métricas', sub: 'Lupe · E8', etiqueta: 'Laboratorio de métricas · E8',
         titulo: 'Antes y después, sin adornos',
-        texto: 'Aquí se mide si funcionó. A los 30, 60 y 90 días, Lupe y Celda comparan contra la línea base del diagnóstico: horas al mes, errores y tiempos de respuesta.',
+        texto: 'Aquí se mide si funcionó. A los 30, 60 y 90 días, Lupe vuelve con el cronómetro y compara contra la línea base del diagnóstico: horas al mes, errores y tiempos de respuesta.',
         puntos: [['Línea base', 'cómo se trabajaba antes, medido en horas'], ['Día 30, 60 y 90', 'la misma medición, después'], ['Sin adornos', 'si no bajó, se dice']] },
       reuniones: { nombre: 'Sala de reuniones', sub: 'Donde te atienden', etiqueta: 'Sala de reuniones',
         titulo: 'Aquí te atienden',
@@ -197,7 +165,7 @@
          que llegaron a biplot.cl, y al final un pedestal libre. Adentro está el fichero con todos los casos. */
       archivo: { nombre: 'El Archivo', sub: 'El museo de BiPlot', etiqueta: 'El Archivo · Museo de BiPlot',
         titulo: 'El museo de BiPlot',
-        texto: 'Del papel a lo que construimos hoy: una pieza de cada época y de cada desarrollo, unidas por la misma línea. Adentro está el fichero con cada caso, también los que no muestran su nombre o ya terminaron. Pepa los ordena por rubro, y el edificio sube un piso cada diez casos.',
+        texto: 'Del papel a lo que construimos hoy: una pieza de cada época y de cada desarrollo, unidas por la misma línea. Adentro está el fichero con cada caso, también los que no muestran su nombre o ya terminaron. Atlas los ordena por rubro, y el edificio sube un piso cada diez casos.',
         esencia: 'Seis décadas, la misma línea: del papel a lo que construimos hoy.',
         salaPropia: {
           marca: { nombre: 'El Archivo', sub: 'MUSEO DE BIPLOT', texto: 'Seis décadas, la misma línea: una pieza de cada época y de cada desarrollo. Al final, tu turno.' },
@@ -208,12 +176,12 @@
           coloresBarra: { fondo: '#0E2A47', tinta: '#F2F4F7', tinta2: '#C9D4DF', sub: '#7FD8CF', borde: 'rgba(127, 216, 207, .35)', ceja: '#7FD8CF',
             velo: 'rgba(255, 255, 255, .08)', hover: '#3FD3C4', boton: '#17C3B2', botonTinta: '#062B27', botonPunto: '#062B27' },
           fuente: { familia: "'Space Grotesk', 'DejaVu Sans', sans-serif", peso: 700, espacio: '.06em', titulo: '25px', sub: "700 10.5px/1.4 'Space Mono', monospace" },
-          textos: { recorrer: 'Recorrer con Pepa', recorrido: 'Recorrido con Pepa', guia: 'Pepa · Cosecha' },
+          textos: { recorrer: 'Recorrer con Atlas', recorrido: 'Recorrido con Atlas', guia: 'Atlas · Cosecha' },
           barra: ['recorrer', { zona: 'fichero', texto: 'Todos los casos' }],
-          guia: 'pepa',
+          guia: 'atlas',
           whatsapp: null,
           burbujas: [
-            { quien: 'pepa', nombre: 'Pepa, de BiPlot', rol: 'Pepa · Cosecha', texto: '¡Bienvenido al Archivo! Aquí guardamos lo que sirve dos veces. ¿Te acompaño?', biplot: true },
+            { quien: 'atlas', nombre: 'Atlas, de BiPlot', rol: 'Atlas · Cosecha', texto: '¡Bienvenido al Archivo! Aquí guardamos lo que sirve dos veces. ¿Te acompaño?', biplot: true },
             { quien: 'abuelo', nombre: 'Un visitante junto a la libreta', rol: 'Visita', texto: 'Así llevaba yo las cuentas.' },
             { quien: 'arMira', nombre: 'Una visitante junto a la escritura', rol: 'Visita', texto: '¡La banderita del lote 25!' },
             { quien: 'nino', nombre: 'Un niño junto al elefante', rol: '', texto: '¡El elefante tiene corona!' },
@@ -261,7 +229,7 @@
               texto: 'Del papel al pixel, la línea nunca dejó de trazarse. Este pedestal está libre: todo empieza con un diagnóstico, y la primera sesión es sin costo.',
               botones: [{ cta: true }, { chat: true }] },
             fichero: { nombre: 'El fichero', ceja: 'El fichero', titulo: 'Todos los casos tienen su carpeta',
-              texto: 'Aquí está cada caso, también los que no muestran su nombre o ya terminaron. Pepa los ordena por rubro, y cuando llega un rubro nuevo se abre su calle.',
+              texto: 'Aquí está cada caso, también los que no muestran su nombre o ya terminaron. Atlas los ordena por rubro, y cuando llega un rubro nuevo se abre su calle.',
               fichero: true },
             apertura: { nombre: 'BiPlot HQ, el día que abrió', ceja: 'BiPlot HQ · 25 sep 2026', titulo: 'Así abrió BiPlot HQ',
               texto: 'El personal en su muro, la estantería del núcleo, el motor en la pared y una sala por proyecto adentro. Al día siguiente, cada proyecto se fue a su local en la calle.',
@@ -308,10 +276,10 @@
          dibujos/barrio/salas-propias/tv.mjs). Un estudio con su sala de estreno y, al medio, la pantalla del centro, como
          en la NBA: los capítulos animados, la oficina y su equipo, y cada caso en 45 segundos. Cada video sale en horizontal (16:9) y en vertical (9:16): al verlo con sonido
          se elige el que calza con la pantalla. Los dos nuevos están en media/tv/, con los pósters de las pantallas de la
-         sala; los demás, donde ya estaban (video: '<id>' usa el del caso). Aby graba en el set y Felipe guía el recorrido:
-         lo cuenta como si fuera un partido. Sus frases son de ejemplo hasta que las aprueben. Todo «Ver con sonido» de la
-         oficina abre la tele del canal: sus canales son los programas de la cartelera y, al final, su cierre; al terminar
-         cada video, Felipe anuncia el siguiente con su frase del recorrido. */
+         sala; los demás, donde ya estaban (video: '<id>' usa el del caso). Aby graba en el set y guía el recorrido, con
+         la cámara encendida. Sus frases son de ejemplo hasta que las apruebe. Todo «Ver con sonido» de la oficina abre la
+         tele del canal: sus canales son los programas de la cartelera y, al final, su cierre; al terminar cada video, Aby
+         anuncia el siguiente con su frase del recorrido. */
       tv: { nombre: 'BiPlot.TV', sub: 'El canal de BiPlot', etiqueta: 'BiPlot.TV · El canal de BiPlot',
         titulo: 'El canal de BiPlot',
         texto: 'Todos los videos de BiPlot en un solo lugar: los capítulos animados, la oficina y su equipo, y cada caso en 45 segundos. Hoy se estrena «Un bocado a la vez», el capítulo de Rumbo.',
@@ -323,13 +291,12 @@
             borde: 'rgba(127, 216, 207, .35)', brillo: '23, 195, 178', sub: '#7FD8CF', pie: '#8FA3B8', velo: 'rgba(255, 255, 255, .08)', hover: '#3FD3C4',
             boton: '#17C3B2', botonTinta: '#062B27', botonPunto: '#062B27' },
           fuente: { familia: "'Space Grotesk', 'DejaVu Sans', sans-serif", peso: 700, espacio: '-.01em', titulo: '25px', sub: "700 10.5px/1.4 'Space Mono', monospace" },
-          textos: { recorrer: 'Recorrer con Felipe', recorrido: 'Recorrido con Felipe', guia: 'Felipe · El rostro' },
+          textos: { recorrer: 'Recorrer con Aby', recorrido: 'Recorrido con Aby', guia: 'Aby · La corresponsal' },
           barra: [{ tele: true, texto: 'Prender la tele' }, 'recorrer'],
-          guia: 'felipe',
+          guia: 'aby',
           whatsapp: null,
           burbujas: [
-            { quien: 'felipe', nombre: 'Felipe, de BiPlot', rol: 'Felipe · El rostro', texto: '¡Bienvenido a BiPlot.TV! Hoy hay estreno. Pásala, que yo la cuento.', biplot: true },
-            { quien: 'aby', nombre: 'Aby, de BiPlot', rol: 'Aby · La corresponsal', texto: 'Estamos al aire. Yo pregunto lo que todos se preguntan.', biplot: true },
+            { quien: 'aby', nombre: 'Aby, de BiPlot', rol: 'Aby · La corresponsal', texto: '¡Bienvenido a BiPlot.TV! Hoy hay estreno. Tres, dos, uno… estamos al aire.', biplot: true },
             { quien: 'tvConsola', nombre: 'El de la consola', rol: 'Programación', texto: 'Tres, dos, uno… ¡al aire!' },
             { quien: 'nino', nombre: 'Un niño junto a la cámara', rol: '', texto: '¡Mamá, salgo en la tele!' },
             { quien: 'tvCabritas', nombre: 'Una visitante con cabritas', rol: 'Visita', texto: 'Yo me quedo para el estreno.' },
@@ -346,7 +313,7 @@
               // El último canal de la tele, después de la programación: tu proyecto, que todavía no sale al aire
               cierre: { nombre: 'Tu proyecto', ceja: 'Próximamente', titulo: 'Este canal todavía no sale al aire',
                 texto: 'Los capítulos cuentan cómo trabaja BiPlot, caso por caso. El próximo puede ser el tuyo: todo empieza con un diagnóstico, y la primera sesión es sin costo.',
-                relato: 'El próximo capítulo puede ser el tuyo. ¿Entras a la cancha?' },
+                relato: 'El próximo capítulo puede ser el tuyo. ¿Te entrevisto?' },
               botones: [{ tele: true, texto: 'Prender la tele' }, 'recorrer'] },
             estreno: { nombre: 'Un bocado a la vez', ceja: 'Estreno · Rumbo', titulo: '¿Cómo te comes un elefante?', duracion: '0:50', pantalla: 'estreno',
               texto: 'Una muchacha sueña con llegar a la cumbre del cerro, pero no se puede ni levantar del sofá. Abre Rumbo y del celular sale una cría de elefante que le marca el camino, un punto por día. El elefante crece con su constancia, de Cría a Sabio, hasta que llegan juntos arriba. En clave de rock de estadio.',
@@ -397,13 +364,13 @@
               chips: ['Capítulo', '0:47', '16:9 y 9:16'],
               video: { h: 'media/tv/vendido-dos-veces-h.mp4', v: 'media/tv/vendido-dos-veces-v.mp4', poster: 'media/tv/vendido-dos-veces-h.jpg' },
               botones: [{ sala: 'fundos', texto: 'Entrar a la sala de Fundos' }] },
-            set: { nombre: 'El set', ceja: 'BiPlot.TV · El set', titulo: 'Aquí graban Aby y Felipe',
-              texto: 'La pared con la marca del canal, el escritorio, dos focos y dos cámaras. Aby pregunta lo que todos se preguntan y Felipe cuenta lo que hace el equipo como si fuera un partido: quién pasó la pelota, quién la metió y cuánto falta para el final.',
-              chips: ['Aby · La corresponsal', 'Felipe · El rostro'],
+            set: { nombre: 'El set', ceja: 'BiPlot.TV · El set', titulo: 'Aquí graba Aby',
+              texto: 'La pared con la marca del canal, el escritorio, dos focos y dos cámaras. Aby pregunta lo que todos se preguntan y el equipo responde como puede, al aire.',
+              chips: ['Aby · La corresponsal'],
               botones: [{ hq: true, texto: 'Pasar a BiPlot HQ' }] },
             marcador: { nombre: 'La pantalla del centro', ceja: 'BiPlot.TV · Como en la NBA', titulo: 'Las mejores jugadas, al centro de la cancha',
               texto: 'Cuelga sobre el medio del estudio, como en la NBA: cuatro pantallas, los anillos de luces y el marcador. Pasa las repeticiones del canal, una tras otra. En el marcador, BiPlot.TV juega de local; la visita es tu proyecto, que todavía no entra a la cancha.',
-              // Con una edición de La Línea publicada, la tarjeta suma su marcador: el de Felipe (oficina.js, marcadorLinea)
+              // Con una edición de La Línea publicada, la tarjeta suma su marcador: el de Aby (oficina.js, marcadorLinea)
               marcadorLinea: true,
               botones: [{ tele: true, texto: 'Prender la tele' }, { zona: 'cartelera', texto: 'Toda la programación' }] },
             guion: { nombre: 'Así se hace un capítulo', ceja: 'BiPlot.TV · El guion', titulo: 'Tres pasos, y cada uno se aprueba',
@@ -413,29 +380,29 @@
               botones: [{ cta: true }, { chat: true }] }
           },
           recorrido: [
-            { zona: 'cartelera', titulo: 'La cartelera', texto: '¡Bienvenido a BiPlot.TV! Hoy hay estreno. Pásala, que yo la cuento.' },
-            { zona: 'estreno', titulo: 'El estreno', texto: 'En pantalla grande, Un bocado a la vez: del sofá a la cumbre, punto por punto. ¡Triple sobre la bocina!' },
-            { zona: 'set', titulo: 'El set', texto: 'Aquí grabamos con Aby. Ella pregunta, yo relato.' },
+            { zona: 'cartelera', titulo: 'La cartelera', texto: '¡Bienvenido a BiPlot.TV! Hoy hay estreno. Tres, dos, uno… estamos al aire.' },
+            { zona: 'estreno', titulo: 'El estreno', texto: 'En pantalla grande, Un bocado a la vez: del sofá a la cumbre, punto por punto. Yo ya lloré dos veces.' },
+            { zona: 'set', titulo: 'El set', texto: 'Aquí grabo yo. Pregunto lo que todos se preguntan y el equipo responde como puede.' },
             { zona: 'marcador', titulo: 'La pantalla del centro', texto: '¡Miren arriba! Las mejores jugadas del canal, una tras otra. De local, BiPlot.TV; de visita, tu proyecto.' },
-            { zona: 'guion', titulo: 'Así se hace un capítulo', texto: 'Un capítulo se juega en tres tiempos: guion y look, animación con su música, y al aire.' },
-            { zona: 'plano', titulo: 'Del plano a la máquina', texto: 'Del plano a la máquina: The Architect dibuja la jugada y The Engine la convierte. Pase y doble.' },
-            { zona: 'telefono', titulo: 'Teléfono roto', texto: 'Teléfono roto: el pedido pasa de mano en mano y llega cambiado. Pérdida de balón… y patos en la piscina.' },
-            { zona: 'vendido', titulo: 'Vendido dos veces', texto: 'Vendido dos veces: la misma parcela, dos compradores. ¡Falta! Rebobinamos y terminan de vecinos.' },
-            { zona: 'teaser', titulo: 'BiPlot en 30 segundos', texto: 'De las planillas al sistema en treinta segundos. Contraataque.' },
-            { zona: 'equipo', titulo: 'El equipo', texto: 'El equipo completo, uno por uno, cada cual con su frase. La alineación titular.' },
-            { zona: 'visita', titulo: 'La visita de Plotty', texto: 'Plotty recorre la oficina y sale a la calle. Una asistencia de cancha completa.' },
-            { zona: 'fundos', titulo: 'Fundos 360', texto: 'Fundos: del primer llamado a la escritura, sin perder la pelota.' },
+            { zona: 'guion', titulo: 'Así se hace un capítulo', texto: 'Un capítulo se hace en tres pasos: guion y look, animación con su música, y al aire.' },
+            { zona: 'plano', titulo: 'Del plano a la máquina', texto: 'Del plano a la máquina: The Architect dibuja y The Engine construye. Les pregunté quién manda; todavía discuten.' },
+            { zona: 'telefono', titulo: 'Teléfono roto', texto: 'Teléfono roto: el pedido pasa de mano en mano y llega cambiado. Spoiler: hay patos en la piscina.' },
+            { zona: 'vendido', titulo: 'Vendido dos veces', texto: 'Vendido dos veces: la misma parcela, dos compradores y una vaca. Rebobinamos y terminan de vecinos.' },
+            { zona: 'teaser', titulo: 'BiPlot en 30 segundos', texto: 'De las planillas al sistema en treinta segundos. Lo grabamos de una.' },
+            { zona: 'equipo', titulo: 'El equipo', texto: 'El equipo de la oficina, uno por uno, cada cual con su frase.' },
+            { zona: 'visita', titulo: 'La visita de Plotty', texto: 'Plotty recorre la oficina y sale a la calle. Yo le sostuve la cámara.' },
+            { zona: 'fundos', titulo: 'Fundos 360', texto: 'Fundos: del primer llamado a la escritura, sin perder un papel.' },
             { zona: 'haru', titulo: 'Haru 360', texto: 'Haru: cada mesa en tiempo real y la comanda en la cocina, sin papel.' },
-            { zona: 'nuhome', titulo: 'Nu Home 360', texto: 'Nu Home: de la maqueta a la llave, en una sola jugada.' },
-            { zona: 'camarin', titulo: 'Tu turno', texto: 'Y el camarín espera al próximo invitado. ¿Entras a la cancha?' }
+            { zona: 'nuhome', titulo: 'Nu Home 360', texto: 'Nu Home: de la maqueta a la llave, en un solo sistema.' },
+            { zona: 'camarin', titulo: 'Tu turno', texto: 'Y el camarín espera al próximo invitado. ¿Te entrevisto?' }
           ]
         } },
-      estanteria: { nombre: 'Estantería del núcleo', sub: 'Pepa · E9', etiqueta: 'Estantería del núcleo · E9',
+      estanteria: { nombre: 'Estantería del núcleo', sub: 'Atlas · E9', etiqueta: 'Estantería del núcleo · E9',
         titulo: 'Lo que ya sabemos hacer',
-        texto: 'Aquí Pepa guarda lo que sirvió en un proyecto y le sirve al siguiente. Por eso cada sistema nuevo parte con ventaja.' },
-      muro: { nombre: 'Muro del equipo', sub: 'Los once, con su placa', etiqueta: 'Muro del equipo',
+        texto: 'Aquí Atlas guarda lo que sirvió en un proyecto y le sirve al siguiente: lo sube volando, libro por libro. Por eso cada sistema nuevo parte con ventaja.' },
+      muro: { nombre: 'Muro del equipo', sub: 'Los siete, con su placa', etiqueta: 'Muro del equipo',
         titulo: 'El equipo',
-        texto: 'Once integrantes, uno por parte del trabajo. Los reconoces por su placa: la fase del motor que llevan, o PRENSA, la de Aby y Felipe.' },
+        texto: 'Siete integrantes, uno por parte del trabajo. Los reconoces por su placa: la fase del motor que llevan, o PRENSA, la de Aby. Plotty atiende la recepción y Atlas ordena la estantería.' },
       'puerta-404': { nombre: 'Puerta 404', sub: 'No se abre', etiqueta: 'Puerta 404',
         titulo: 'Esta puerta no se abre',
         texto: 'Nadie dice qué hay detrás. Si alguien lo sabe, tampoco lo va a decir.',
@@ -475,7 +442,7 @@
           ['Multiproyecto', 'un fundo o varios, en la misma plataforma']
         ],
         enlaces: [],
-        equipo: ['lupe', 'architect', 'celda', 'engine', 'grilla', 'bucle', 'tamandua', 'faro', 'pepa'],
+        equipo: ['lupe', 'architect', 'engine', 'grilla', 'bucle', 'tamandua', 'atlas'],
         media: { h: '../assets/casos/fundos-360-h.mp4', v: '../assets/casos/fundos-360-v.mp4', poster: '../assets/casos/fundos-360-h.jpg' },
         nota: 'Pantallas ilustrativas con datos de ejemplo.',
         /* Sala propia: su sala de ventas de parcelas, sin números (ver la de Nu Home). TEXTOS DE EJEMPLO hasta que Fundos
@@ -500,7 +467,7 @@
             { quien: 'fdFirma', nombre: 'La ejecutiva de la firma', rol: 'Ejecutiva · Fundos', texto: 'Firmamos la escritura y después la inscribimos a tu nombre.' },
             { quien: 'fdCompradora', nombre: 'Una compradora con su celular', rol: 'Compradora', texto: 'Sigo mi compra desde el celular.' },
             { quien: 'nino', nombre: 'Un niño junto a la maqueta', rol: '', texto: '¡Aquí hay un río!' },
-            { quien: 'celda', nombre: 'Celda, de BiPlot', rol: 'Celda · BiPlot', texto: 'Fundos 360 es la plataforma que hicimos con Fundos para seguir cada venta. ¿Te cuento cómo?', biplot: true }
+            { quien: 'engine', nombre: 'The Engine, de BiPlot', rol: 'The Engine · BiPlot', texto: 'Fundos 360 es la plataforma que hicimos con Fundos para seguir cada venta. ¿Te cuento cómo?', biplot: true }
           ],
           zonas: {
             recepcion: { nombre: 'Recepción', ceja: 'Recepción', titulo: 'Bienvenido a Fundos', texto: 'Una ejecutiva te recibe y te acompaña a recorrer la sala: los paisajes, la maqueta y el camino de la compra, de la reserva a la inscripción.', botones: ['recorrer', 'disenar', 'hablar'] },
@@ -553,7 +520,7 @@
           ['Carta con QR', 'se pide desde la mesa o para retiro']
         ],
         enlaces: [{ texto: 'Ver la carta digital', url: 'https://haru-carta.vercel.app' }],
-        equipo: ['lupe', 'architect', 'celda', 'engine', 'grilla', 'bucle', 'tamandua', 'faro'],
+        equipo: ['lupe', 'architect', 'engine', 'grilla', 'bucle', 'tamandua'],
         media: { h: '../assets/casos/haru-360-h.mp4', v: '../assets/casos/haru-360-v.mp4', poster: '../assets/casos/haru-360-h.jpg' },
         nota: 'Las cifras del video y de las pantallas son ilustrativas: salen del generador de datos de prueba.',
         /* Sala propia: su restaurante, sin números (ver la de Nu Home). TEXTOS DE EJEMPLO hasta que Haru los apruebe; los
@@ -578,7 +545,7 @@
             { quien: 'cajera', nombre: 'La cajera del retiro', rol: 'Cajera · Haru', texto: '¡Pedido para retiro listo!' },
             { quien: 'barman', nombre: 'El barman', rol: 'Barman · Haru', texto: '¿Algo de la barra mientras esperan?' },
             { quien: 'jefacocina', nombre: 'La jefa de cocina', rol: 'Cocina · Haru', texto: 'La comanda de la mesa cuatro ya está en pantalla.' },
-            { quien: 'faro', nombre: 'Faro, de BiPlot', rol: 'Faro · BiPlot', texto: 'Haru 360 junta la caja, la cocina, el delivery y la bodega. ¿Te muestro cómo llega una comanda?', biplot: true }
+            { quien: 'lupe', nombre: 'Lupe, de BiPlot', rol: 'Lupe · BiPlot', texto: 'Haru 360 junta la caja, la cocina, el delivery y la bodega. ¿Te muestro cómo llega una comanda?', biplot: true }
           ],
           zonas: {
             recepcion: { nombre: 'La entrada', ceja: 'La entrada', titulo: 'Bienvenidos a Haru', texto: 'La anfitriona te recibe bajo el noren y te lleva a la barra, al salón o a la terraza.', botones: ['recorrer', 'disenar', 'hablar'] },
@@ -700,7 +667,7 @@
           ['Portal del cliente', 'cada cliente sigue su casa sin llamar']
         ],
         enlaces: [{ texto: 'Probar el cotizador', url: COTIZADOR_NUHOME }],
-        equipo: ['lupe', 'architect', 'celda', 'engine', 'grilla', 'bucle', 'tamandua', 'faro', 'pepa'],
+        equipo: ['lupe', 'architect', 'engine', 'grilla', 'bucle', 'tamandua', 'atlas'],
         media: { h: 'media/nuhome-360-h.mp4', v: 'media/nuhome-360-v.mp4', poster: 'media/nuhome-360-h.jpg' },
         nota: 'Pantallas recreadas con datos de ejemplo.',
         /* Sala propia: al entrar se está en la sala de Nu Home, como en su propia sala de ventas. Sin números ni panel: se
@@ -783,7 +750,7 @@
           ['Recompensas', 'rangos e insignias para seguir']
         ],
         enlaces: [{ texto: 'Abrir Rumbo', url: 'https://rumbo.biplot.cl' }],
-        equipo: ['architect', 'engine', 'grilla', 'bucle', 'tamandua', 'faro', 'pepa'],
+        equipo: ['architect', 'engine', 'grilla', 'bucle', 'tamandua', 'atlas'],
         media: null,
         nota: 'Racha y hábitos de ejemplo.',
         /* Sala propia: un día con Rumbo, sin números (ver la de Nu Home). La racha, las metas y los hábitos son de ejemplo;
@@ -934,7 +901,7 @@
            promesa). Todo lo que dice sale del sitio: el diagnóstico desde $0, la respuesta en 48 horas hábiles, las diez
            fases, la medición a los 30, 60 y 90 días y el local y la sala de cada proyecto. Quienes la visitan son
            ilustraciones sin nombre; Plotty guía el recorrido y termina en la mesa de Lupe. Atlas, sobre la maqueta, ve todo
-           el panorama: no tiene una fase, ve las diez a la vez (atlas: true suma su fila bajo las diez fases). */
+           el panorama: además de la E9 (ordena la estantería), ve las diez a la vez (atlas: true suma su fila bajo las diez fases). */
         salaPropia: {
           marca: { nombre: 'Tu proyecto aquí', sub: 'SALA DE VENTAS DE BIPLOT', texto: 'Mira cómo se vería tu local, cómo avanza tu proyecto y cuánto cuesta. La primera sesión es sin costo.' },
           colores: { fondo: '#FBFAF7', fondo2: '#EEF1F0', tinta: '#0E2A47', tinta2: '#2F3A46', oro: '#17C3B2', ceja: '#0B6F66', cejaBurbuja: '#0B6F66',

@@ -1,6 +1,6 @@
 // La sala de Fundos Inmobiliaria en la oficina: su propia sala de ventas de parcelas, sin números. Los datos de proyectos
 // y lotes salen de la propuesta de su sitio (propuestas/fundos-inmobiliaria/lib/manifest.js), que son referenciales.
-// Lo que se toca va con zona(); sus textos, en datos.js. Fundos 360 lo cuenta Celda en el kiosco de BiPlot.
+// Lo que se toca va con zona(); sus textos, en datos.js. Fundos 360 lo cuenta The Engine en el kiosco de BiPlot.
 import { P, registrarMedida } from '../maqueta.mjs';
 import { VISITANTES, persona, PIEL, medida } from '../visitantes.mjs';
 import { montar, EA } from './comun.mjs';
@@ -321,7 +321,7 @@ export function salaFundos() {
     L.caja(8.62, 12.88, 1.06, 0.06, 0.05, 0.08, { t: TINTA, l: TINTA, r: '#000' }, 8.6 + 12.9 + 0.6);
     L.caja(8.26, 12.9, 1.13, 0.78, 0.05, 0.47, { t: TINTA, l: TINTA, r: '#000' }, 8.6 + 12.9 + 0.62);
     L.planoY(8.28, 12.952, 1.58, 74, 43, `<rect width="74" height="43" rx="2" fill="#0B1726"/><image href="§M§../../../assets/casos/fundos-360-h.jpg" x="2.5" y="2.5" width="69" height="38" preserveAspectRatio="xMidYMid slice"/><circle cx="37" cy="21.5" r="8" fill="rgba(11,23,38,.7)"/><path d="M34.4 17.3V25.7L41.2 21.5Z" fill="#FFFFFF"/>`, 8.6 + 12.95 + 0.63);
-    pj('celda', 9.7, 12.95, 0, 'i');
+    pj('engine', 9.7, 12.95, 0, 'i');
     zona('biplot', { formas: [{ piso: [[7.95, 12.45], [9.3, 12.45], [9.3, 13.4], [7.95, 13.4]], alto: 1.65 }], lugar: [8.62, 12.9, 1.95], guia: [10.45, 12.2] });
 
     return { id: 'fundos', ancho: W, fondo: D };

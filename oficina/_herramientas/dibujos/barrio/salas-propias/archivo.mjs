@@ -9,7 +9,7 @@
 // izquierda, el fichero con todos los casos por rubro, BiPlot HQ el día que abrió, el primer plano de la oficina y los
 // diseños anteriores de The Architect y The Engine; en el fondo, junto al fichero, la primera oficina, en dos pisos, y
 // debajo los tomos de La Línea, el diario de BiPlot. Lo
-// cuida Pepa (Cosecha): «Lo que sirve dos veces se guarda». Sus
+// cuida Atlas (Cosecha), que vuela: «Lo que sirve dos veces se guarda». Sus
 // textos (tarjetas, burbujas y recorrido) están en datos.js (salas.archivo.salaPropia).
 import { montar, base, registrar, planoXen, plantaAlta, txt, mono, PELO, Z, PIEL, EA, r1 } from './comun.mjs';
 import { ETAPAS } from './elefantes.mjs';
@@ -235,7 +235,7 @@ export function salaArchivo(o = {}) {
 
     L.planoY(16.7, 0.02, 2.4, 310, 175, `<rect width="310" height="175" fill="${MURO}"/>` + txt(0, 52, 'EL ARCHIVO', 44, AZUL, ' letter-spacing="3"') +
       mono(2, 78, 'MUSEO DE BIPLOT', 15, CIAN, ' letter-spacing="3"') + `<rect x="2" y="94" width="64" height="4" fill="${CIAN}"/>` +
-      txt(2, 128, '«Lo que sirve dos veces', 15, TINTA, ' font-weight="500"') + txt(2, 148, 'se guarda.»', 15, TINTA, ' font-weight="500"') + mono(2, 168, 'PEPA · COSECHA', 10, GRIS, ' letter-spacing="1"'), -39);
+      txt(2, 128, '«Lo que sirve dos veces', 15, TINTA, ' font-weight="500"') + txt(2, 148, 'se guarda.»', 15, TINTA, ' font-weight="500"') + mono(2, 168, 'ATLAS · COSECHA', 10, GRIS, ' letter-spacing="1"'), -39);
 
     // ── El muro de la izquierda: el fichero con todos los casos por rubro, BiPlot HQ el día que abrió, donde la línea da
     // la vuelta el primer plano de la oficina y, al final, los diseños anteriores del dúo ──
@@ -427,8 +427,8 @@ export function salaArchivo(o = {}) {
     lugar('entrada', 16.2, 11.0, 0.9);
     plantaAlta(L, 0.6, 0.55, 1.05, ['#FFFFFF', '#DCDFD9']);
 
-    // Pepa cuida el museo y guía el recorrido: camina por el pasillo del medio, entre las dos filas
-    camina('pepa', o.pepa ? [[...o.pepa, 4], [17.2, 8.4, 2], [...o.pepa]] : [[17.2, 8.4, 3], [10.2, 8.4, 3], [2.8, 8.4, 3], [10.2, 8.4], [17.2, 8.4]], { vel: 0.45 });
+    // Atlas cuida el museo y guía el recorrido: vuela por el pasillo del medio, entre las dos filas
+    camina('atlas', o.atlas ? [[...o.atlas, 4], [17.2, 8.4, 2], [...o.atlas]] : [[17.2, 8.4, 3], [10.2, 8.4, 3], [2.8, 8.4, 3], [10.2, 8.4], [17.2, 8.4]], { vel: 0.45, e: 2.0, z: 0.9 });
   });
 }
 export const archivo = () => salaArchivo();

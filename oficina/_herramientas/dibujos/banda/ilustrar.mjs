@@ -9,36 +9,32 @@ import { TINTA } from './tinta.mjs';
 import { architect, DEFS as DEFS_ARCHITECT } from './architect.mjs';
 import { engine } from './engine.mjs';
 import { lupe } from './lupe.mjs';
-import { celda } from './celda.mjs';
 import { grillo } from './grillo.mjs';
 import { bucle } from './bucle.mjs';
 import { tamandua } from './tamandua.mjs';
-import { faro } from './faro.mjs';
-import { pepa } from './pepa.mjs';
 import { plotty } from './plotty.mjs';
 import { atlas } from './atlas.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const GLIFOS = JSON.parse(readFileSync(path.join(aqui, 'glifos.json'), 'utf8'));
 
-// Los once y las mascotas. The Architect y The Engine van sin la tinta a mano, como se aprobaron.
+// El equipo y las mascotas. The Architect y The Engine van sin la tinta a mano, como se aprobaron. Los dibujos de Celda,
+// Faro y Pepa (celda.mjs, faro.mjs y pepa.mjs) quedan aquí, fuera del elenco desde el reboot de la oficina.
 const DIBUJOS = {
-  lupe: () => lupe(), architect: () => DEFS_ARCHITECT + architect(), celda: () => celda(), engine: () => engine(),
-  grilla: () => grillo(), bucle: () => bucle(), tamandua: () => tamandua(), faro: () => faro(), pepa: () => pepa(),
+  lupe: () => lupe(), architect: () => DEFS_ARCHITECT + architect(), engine: () => engine(),
+  grilla: () => grillo(), bucle: () => bucle(), tamandua: () => tamandua(),
   plotty: () => plotty(), atlas: () => atlas()
 };
 const SIN_TINTA = ['architect', 'engine'];
 const MASCOTAS = ['plotty', 'atlas'];
 
-// La versión de Aby y Felipe en la línea de la banda entra cuando se apruebe. Mientras, la
-// oficina sigue con su dibujo aprobado (ilustracion/aby.mjs y felipe.mjs). Para verla antes, PRENSA_BANDA=<carpeta con
-// aby.mjs y felipe.mjs> la suma sin subirla al repo.
+// La versión de Aby en la línea de la banda entra cuando se apruebe. Mientras, la oficina sigue con su dibujo aprobado
+// (ilustracion/aby.mjs). Para verla antes, PRENSA_BANDA=<carpeta con aby.mjs> la suma sin subirla al repo.
 export async function prensa() {
   const carpeta = process.env.PRENSA_BANDA;
   if (!carpeta) return false;
-  const ab = await import(path.resolve(carpeta, 'aby.mjs')), fe = await import(path.resolve(carpeta, 'felipe.mjs'));
+  const ab = await import(path.resolve(carpeta, 'aby.mjs'));
   DIBUJOS.aby = () => ab.aby();
-  DIBUJOS.felipe = () => fe.felipe();
   return true;
 }
 

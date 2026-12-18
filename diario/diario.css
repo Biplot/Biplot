@@ -135,7 +135,7 @@ h1,h2,h3,h4{font-weight:400}
 .indice a b{order:2;font:400 1.1rem/1 var(--golpe);letter-spacing:.04em}
 .indice a:hover span{text-decoration:underline}
 
-/* El dato (Celda): la cifra grande en negativo */
+/* El dato (Lupe): la cifra grande en negativo */
 .el-dato{display:grid;gap:12px}
 @media (min-width:760px){.el-dato{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr)}}
 .el-dato .grande{display:grid;place-content:center;text-align:center;background:var(--tinta);color:var(--papel);border:var(--borde);padding:1.2rem}
@@ -156,7 +156,7 @@ h1,h2,h3,h4{font-weight:400}
 .timbre.v-medias{background:var(--trama-c)}
 .afirmacion{font:400 1.25rem/1.25 var(--globo);border:3px solid var(--tinta);border-radius:22px;padding:.5rem .8rem;margin-bottom:.3rem}
 
-/* El marcador (Felipe): líneas de movimiento y los resultados en negativo */
+/* El marcador (Aby): líneas de movimiento y los resultados en negativo */
 .marcador{position:relative;background:repeating-linear-gradient(-8deg,var(--tinta) 0 2px,transparent 2px 10px),var(--papel);padding:12px;border:var(--borde)}
 .marcador .onomatopeya{right:1rem;top:.4rem;transform:rotate(9deg);z-index:1}
 .marcador .panel{padding-top:1rem}

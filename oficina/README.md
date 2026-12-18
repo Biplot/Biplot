@@ -17,13 +17,22 @@ sus enlaces y el equipo que la hizo. Las mismas piezas sirven para Instagram y p
 
 ## El equipo
 
-Once integrantes, cada uno con placa, y dos mascotas. En la oficina son cabezones en vector, con el mismo trazo de la
+Siete integrantes, cada uno con placa, y dos mascotas. En la oficina son cabezones en vector, con el mismo trazo de la
 escena; en las fichas, en redes y en los videos, ilustraciones en la línea de la banda (tinta a mano, color plano y su
 número chico en la camiseta), dibujadas en `_herramientas/dibujos/banda/`. Coral no aparece en ningún dibujo: sigue
-reservado para "Agenda tu diagnóstico". Aby y Felipe, la dupla de PRENSA, siguen con su ilustración aprobada
-(`_herramientas/dibujos/ilustracion/`) hasta que se apruebe su versión en la línea de la banda. Tienen además un
+reservado para "Agenda tu diagnóstico". Aby, de PRENSA, sigue con su ilustración aprobada
+(`_herramientas/dibujos/ilustracion/`) hasta que se apruebe su versión en la línea de la banda. Tiene además un
 vestuario de gala para contenido y redes: su cabezón en `_herramientas/dibujos/cabezones/` y su ilustración en
-`ilustraciones.js` (`aby-elegante` y `felipe-elegante`).
+`ilustraciones.js` (`aby-elegante`).
+
+**El reboot de diciembre de 2026** dejó el elenco en nueve, para no saturar la oficina: salieron Celda, Faro, Pepa y
+Felipe. Su trabajo lo tomaron otros: los datos (E3) los carga Bucle; la puesta en marcha (E7), The Engine, que baja al
+tubo de producción; la cosecha (E9) y la estantería, Atlas, que ordena los libros volando y guía El Archivo; y BiPlot.TV,
+Aby, que guía su recorrido y anuncia lo que sigue en la tele. La medición (E8) queda con Lupe. `relevos` en `datos.js`
+dice quién tomó el trabajo de cada uno: el equipo de un proyecto que llega de la vitrina (`fichas.js`) o del CRM
+(`crm.js`) y las notas de La Línea ya publicadas pueden traer todavía sus ids, y se cambian por los de quien lo tomó.
+Sus dibujos quedan en `_herramientas/dibujos/` (cabezones, banda e ilustración), fuera del elenco (`IDS` en
+`generar.mjs`).
 
 The Architect y The Engine tienen su diseño cerrado desde el 7 de octubre de 2026: el **científico de planos** (bata
 blanca con el 2 en el bolsillo, visor con su lupa y su antena, y un dron chico, para no competir con Atlas) y el
@@ -38,33 +47,40 @@ web, en `media/tv/` y `../assets/oficina/`).
 |---|---|---|---|---|---|
 | **Lupe** | Guadalupe Cifuentes | Diagnóstico | E1 | Sala de diagnóstico | «Lo que pides no siempre es lo que necesitas.» |
 | **The Architect** | | Estrategia y proyectos | E2 | Sala de planos | «Si no se puede dibujar, no se puede construir.» |
-| **Celda** (Byte) | Celeste Dávila | Datos y métricas | E3 | Su estación y el laboratorio | «Si no cuadra, no avanza.» |
-| **The Engine** | | Ejecución y sistemas | E4 | Sala de máquinas | «Lo que se repite, se automatiza.» |
+| **The Engine** | | Ejecución y puesta en marcha | E4 (y E7) | Sala de máquinas y el tubo a producción | «Lo que se repite, se automatiza.» |
 | **Grillo** (Pixel) | Gregorio Llanos | Diseño | E5 | Su estación | «Si hay que explicarlo, está mal diseñado.» |
-| **Bucle** (Kilo) | Benjamín Ochoa | Desarrollo | E5 | Su estación | «Rebanada chica, entrega segura.» |
+| **Bucle** (Kilo) | Benjamín Ochoa | Datos y desarrollo | E5 (y E3) | Sus estaciones: datos y código | «Rebanada chica, entrega segura.» |
 | **Tamandúa** | Tomás Hormazábal | Validación | E6 | Su estación | «Si se puede romper, lo rompo yo antes.» |
-| **Faro** | Fausto Torres | Puesta en marcha | E7 | El tubo a producción | «No termina cuando se publica. Termina cuando se usa.» |
-| **Pepa** | Josefa Huerta | Cosecha | E9 | Estantería del núcleo | «Lo que sirve dos veces se guarda. Lo demás, se bota.» |
 | **Aby** | | La corresponsal | PRENSA | El set | «Tres, dos, uno… estamos al aire.» |
-| **Felipe** (Rodman) | | El rostro | PRENSA | El set, con Aby | «Pásala, que yo la cuento.» |
-| **Atlas** | | Mascota de The Architect | 360° | Sobre la mesa de dos | «Desde aquí arriba se ve todo.» |
+| **Atlas** | | El bibliotecario (mascota de The Architect) | 360° (lleva E9) | La estantería del núcleo; pasa a proyectar el mapa en la mesa de dos | «Desde aquí arriba se ve todo.» |
 | **Plotty** | | Recepción | E0 | Recepción | «Tres preguntas. Prometo que no es un formulario.» |
 
-Pronombres para los textos: Lupe, Celda, Pepa y Aby en femenino; el resto en masculino. En los textos públicos
+Pronombres para los textos: Lupe y Aby en femenino; el resto en masculino. En los textos públicos
 se habla de integrantes, todos con placa y con el mismo trato.
 
 ## Qué hay en la oficina
 
-**La oficina.** Desde la calle se ve cerrada: el edificio con el isotipo y «BiPlot HQ» en el techo, ventanas encendidas y
+**La oficina.** Desde la calle se ve cerrada: el edificio en tinta, con el logotipo de la marca y «HQ» en el techo, ventanas encendidas y
 la puerta al fondo del pasaje. Se entra tocándola (o el pasaje), con «Entrar a la oficina» en la bienvenida y el menú, o
 con `#oficina`; se sale con «Salir a la calle», `Escape` o el botón atrás del navegador. Mientras está cerrada, su
 interior no se dibuja ni se anima. Adentro: la recepción con Plotty, la vitrina y, sobre el mesón, la libreta del primer capítulo de «Seis décadas» (la hoja
-con renglones, la corrección en rojo, la línea a mano, el timbre y el clip: ahí empieza la línea); el muro del equipo; las estaciones de Celda, Grillo, Bucle y
-Tamandúa; el tubo "A producción" de Faro; la sala de diagnóstico con el motor en la pizarra; la estantería del núcleo
-(Pepa, los cuatro casos de referencia, el Recetario y "Seis décadas"); el café con el reloj en hora de Chile; y al fondo
+con renglones, la corrección en rojo, la línea a mano, el timbre y el clip: ahí empieza la línea); el muro del equipo; las estaciones de Grillo, Bucle (la de datos y la de código) y
+Tamandúa; el tubo "A producción", donde baja The Engine; la sala de diagnóstico con el motor en la pizarra; la estantería del núcleo
+(Atlas, los cuatro casos de referencia, el Recetario y "Seis décadas"); el café con el reloj en hora de Chile; y al fondo
 la **Sala de planos y máquinas** (The Architect y The Engine frente a frente en la mesa de dos, Atlas proyectando el
-mapa y el tubo del plano que baja a los racks), **el set** donde graban Aby y Felipe, el **laboratorio de métricas** y la **sala de
+mapa cuando pasa por ahí, y el tubo del plano que baja a los racks), **el set** donde graba Aby, el **laboratorio de métricas** y la **sala de
 reuniones**. La **Puerta 404** es una caja cerrada: nunca se abre.
+
+**La marca, ploteada.** Desde el reboot (diciembre de 2026), la oficina lleva la marca v2 de BiPlot (el kit «El
+Medidor»: tinta, papel y el cuarto rojo de la dona) sólo como ploteo y letreros, sin tocar a los personajes: el
+logotipo sobre el eje en el muro de la entrada y el eje pintado en papel por los dos muros; el vinilo esmerilado con el
+patrón de donas en todos los vidrios, a la altura de los ojos; las placas de las salas en tinta y papel; el logotipo en
+el set; el símbolo en su baldosa tinta en el tótem de Plotty; y un pendón con «Agenda tu diagnóstico» junto a la
+recepción. Los materiales son los de una oficina real, de noche: piso de madera cálida, muros tinta, escritorios de
+roble con costados blancos, metal negro, la estantería de madera oscura con libros de colores y plantas verdes en
+macetas de cerámica. Los trazados del logotipo y del símbolo van dentro de `escena.js` (`LOGO`, `LOGO_EJE`, `SIMB` y
+`marca()`) y, para el techo del edificio y el arco del pasaje, en `_herramientas/dibujos/barrio/marca.mjs`, copiados de
+los SVG del kit. El símbolo nunca va al lado del logotipo: su dona es la o de «BiPlot».
 
 **La calle principal.** Por delante de la oficina: un local por proyecto con sala dibujada a mano (Nu Home 360,
 Fundos 360, Haru 360 y Eleven 360, el pasaje a BiPlot HQ, Rumbo y Rococoro.studio), el local libre "Tu proyecto aquí" y
@@ -146,11 +162,11 @@ empresa (su sitio, su carta, su app) y sus propios textos de ejemplo:
 - **Fundos 360**: la sala de ventas de Fundos Inmobiliaria, en su verde y dorado. La recepción con sus valores, el
   mirador 360° con los tres paisajes en el ventanal (Malalcahuello, Marchigüe y Puerto Varas), el salón, la maqueta del
   predio con el lote 25 (5.000 m², $35.990.000, disponible, «Verlo en el plano»), el equipo, la firma y «mi compra» (con
-  sus pantallas reales) y Celda en el rincón de BiPlot. Barra: «Ver los proyectos» (su propuesta en biplot.cl) y
+  sus pantallas reales) y The Engine en el rincón de BiPlot. Barra: «Ver los proyectos» (su propuesta en biplot.cl) y
   «Recorrer con una ejecutiva».
 - **Haru 360**: Haru Isidora, sushi de autor en Arica, en su negro y rojo con Montserrat. La barra de sushi (el
   Chinchorrero, $8.000), la pizarra de los rolls, la cocina a la vista (las comandas en pantalla), el salón con el QR de
-  la carta, el bar, la terraza, retiro y delivery, la caja y Faro en el rincón de BiPlot. Barra: «Ver la carta» (su carta
+  la carta, el bar, la terraza, retiro y delivery, la caja y Lupe en el rincón de BiPlot. Barra: «Ver la carta» (su carta
   digital) y «Recorrer con la anfitriona».
 - **Eleven 360**: Eleven Club, en su negro y naranja con Anton y Chakra Petch. La recepción con sus planes y la huella,
   el trofeo, el peso libre, la asesoría, la zona fuerza, el cardio frente a su frase, la sala de clases (Power Jump),
@@ -201,8 +217,8 @@ el 7 de octubre llegaron el científico de planos y el carpintero. En el muro de
 línea de tiempo, **la primera oficina** (`media/salas/archivo-primera-oficina.webp`): BiPlot HQ en dos pisos, la planta
 baja con el equipo y el piso 1 con una sala por proyecto, fotografiados sin interfaz desde su versión del 25 de septiembre
 (en el historial de git); la planta que estaba frente a ese tramo del muro pasó a la esquina. La línea de tiempo llega al 7 de
-octubre (BiPlot.TV y el dúo renovado). El piso no lleva textos: los años van en las cédulas. Lo cuida Pepa, que guía el recorrido de
-catorce paradas (los diseños anteriores y la primera oficina van después de hoy), con cuatro visitas. Su barra va en azul, con «Recorrer con Pepa» en cian, y sus tarjetas, como las cédulas de un museo.
+octubre (BiPlot.TV y el dúo renovado). El piso no lleva textos: los años van en las cédulas. Lo cuida Atlas, que guía volando el recorrido de
+catorce paradas (los diseños anteriores y la primera oficina van después de hoy), con cuatro visitas. Su barra va en azul, con «Recorrer con Atlas» en cian, y sus tarjetas, como las cédulas de un museo.
 
 **La sala de ventas de BiPlot.** El local libre de la calle principal («Se arrienda · Tu proyecto aquí») también tiene su
 sala propia (su dibujo en `barrio/salas-propias/ventas.mjs`; sus textos en `datos.js`, en `proyectos` → `libre` →
@@ -220,7 +236,7 @@ ilustraciones sin nombre. Bajo las diez fases de su tarjeta va también Atlas (`
 
 **BiPlot.TV, el canal de BiPlot.** No es un local de la calle: es un edificio propio al fondo de la plaza, junto a
 BiPlot HQ (`CANAL` y `canal()` en `barrio/barrio.mjs`). Tiene el televisor del canal y «BiPlot.TV» pintados en el techo,
-como el isotipo en el techo de la oficina; en el costado que mira al final de la calle, la pantalla gigante con el
+como el logotipo en el techo de la oficina; en el costado que mira al final de la calle, la pantalla gigante con el
 estreno; sobre la puerta, la marquesina con ampolletas; la antena (su luz pestañea), la parabólica, dos focos de estreno
 que barren el cielo y una alfombra cian con cordones desde el camino hasta la puerta. Al tocarlo, su vista previa trae el
 canal por dentro, «Entrar al canal», «Prender la tele» y la programación (cada video se ve ahí mismo, en la tele del
@@ -232,7 +248,7 @@ Adentro (su dibujo en `barrio/salas-propias/tv.mjs`; sus textos en `datos.js`, e
 de televisión con su sala de estreno:
 
 - **El cine**, con la pantalla grande del estreno, su telón y dos filas de butacas con público.
-- **El set** de Aby y Felipe: la pared con la marca del canal, el escritorio, dos focos y dos cámaras.
+- **El set** de Aby: la pared con la marca del canal, el escritorio, dos focos y dos cámaras.
 - **El camarín**, que espera al próximo invitado: la silla de director dice «Tu proyecto» y aquí está el único coral de
   la sala, «Agenda tu diagnóstico».
 - En el muro, **«Así se hace un capítulo»** (guion y look, animación y música, al aire; se abre de frente); a su lado,
@@ -248,15 +264,15 @@ de televisión con su sala de estreno:
   quieta en el estreno.
 
 Cada pantalla abre su tarjeta con su video, sin sonido; «Ver con sonido» prende la tele del canal (más abajo). La barra
-del canal parte con «Prender la tele» y después «Recorrer con Felipe»: Felipe guía el recorrido de quince paradas, contado
-como un partido de básquetbol. Las frases de Aby y Felipe son de ejemplo hasta
-que ellos las aprueben; el público, el operador y las visitas son ilustraciones sin nombre.
+del canal parte con «Prender la tele» y después «Recorrer con Aby»: Aby guía el recorrido de quince paradas, con la
+cámara encendida. Sus frases son de ejemplo hasta
+que ella las apruebe; el público, el operador y las visitas son ilustraciones sin nombre.
 
 **La programación** son diez videos, en este orden: BiPlot en 30 segundos, «Pasa, la oficina está abierta» (el teaser
 del equipo), la visita de Plotty, Fundos, Haru y Nu Home 360, los capítulos de Nu Home («Del plano a la máquina» y
 «Teléfono roto») y de Fundos («Vendido dos veces») y, al final, «Un bocado a la vez» (el capítulo de Rumbo, el estreno).
 Primero BiPlot (quiénes somos, el equipo y cómo trabajamos), después los casos y al final los capítulos, el más nuevo
-justo antes de «Tu proyecto»: así la tele cuenta una historia de corrido, y el «A continuación» de Felipe calza (después
+justo antes de «Tu proyecto»: así la tele cuenta una historia de corrido, y el «A continuación» de Aby calza (después
 de Nu Home 360 anuncia el primer capítulo, y después del estreno viene «El próximo capítulo puede ser el tuyo»). Los
 capítulos de Nu Home y de Fundos se publican con el permiso de cada cliente (01-10-2026). Los capítulos, el estreno y el
 teaser del equipo están en `media/tv/` en versión web (16:9 y 9:16, con sus pósters), junto a la miniatura de cada
@@ -270,7 +286,7 @@ entera, con los botones del video y una barra abajo, y el video en vertical si e
 video que se tocó y se cambia de canal con CH ▲▼, con los números (del 1 al 11: como en la tele, el 1 espera un momento
 por la segunda cifra, y 1 y 0 es el 10) o con la guía de programación; en el celular, también deslizando hacia arriba o
 hacia abajo. Entre canal y canal hay un tercio de segundo de estática con el número del que entra, y arriba aparece el
-canal con su nombre, como en la tele (se esconde solo). Al terminar un video, Felipe anuncia el siguiente con su frase
+canal con su nombre, como en la tele (se esconde solo). Al terminar un video, Aby anuncia el siguiente con su frase
 del recorrido («A continuación») y a los cinco segundos pasa solo; «Quedarme aquí» lo detiene. El último canal, el 11,
 es «Tu proyecto», que todavía no sale al aire: una carta de ajuste en los
 colores de la marca con «Agenda tu diagnóstico», el único coral de la tele. Cada video lleva los botones de su tarjeta
@@ -306,13 +322,13 @@ cintillo. La zona del quiosco está en `barrio/barrio.mjs` (junto a la de BiPlot
 Con una edición publicada, además: la ficha de cada integrante que firma una sección lleva su nota de la semana en un
 globo (con su cifra y «Leer su nota», que abre su sección; `globoLinea`); Plotty avisa en la bienvenida, en la recepción
 y en su ficha que salió el número (`avisarBienvenida`); y la pantalla del centro de BiPlot.TV, vista de frente, suma
-«El marcador de La Línea», el de Felipe (`marcadorLinea`, con `marcadorLinea: true` en su zona de `datos.js`). Si la
-ficha ya estaba abierta (un enlace directo como #felipe) cuando llega el archivo, el globo se agrega sin cerrarla.
+«El marcador de La Línea», la sección que firma Aby (`marcadorLinea`, la busca por sección, con `marcadorLinea: true` en su zona de `datos.js`). Si la
+ficha ya estaba abierta (un enlace directo como #aby) cuando llega el archivo, el globo se agrega sin cerrarla.
 Si la edición trae su video de la semana (`video` en `ultima.json`, de `diario/_herramientas/video.mjs`), la tele
 suma el canal «La Línea de la semana» justo antes de «Tu proyecto» (`canalesTele`), con «Leer La Línea»: el horizontal
 en la pantalla grande y el vertical en el celular parado, como los demás canales.
 En El Archivo, debajo de «La primera oficina», está el estante de La Línea (la zona `hemeroteca` en
-`salas-propias/archivo.mjs`, con su parada en el recorrido con Pepa): su tarjeta lista un tomo por número publicado (`tomos`
+`salas-propias/archivo.mjs`, con su parada en el recorrido con Atlas): su tarjeta lista un tomo por número publicado (`tomos`
 de `ultima.json`, el más nuevo primero, con su tapa; `tomosLinea`) y, mientras no hay ninguno, cuándo llega el primero.
 
 **Las vitrinas, en 3D.** Al tocar una vitrina del museo (cada época, cada desarrollo y el pedestal libre) se abre en
@@ -355,7 +371,7 @@ lotes y termina con un local que se arrienda. Nada de esto se dibuja a mano: esc
 - **La fase manda cómo se ve el local**: E0 se arrienda (techo punteado), E1 diagnóstico («Próximamente» en el techo y
   papel en la vitrina), E2 a E6 en obra (grúa, andamio y «En obra»), E7 inauguración (globos y cinta en la puerta),
   E8 y E9 abierto. Por dentro: E1 con Lupe midiendo y el cliente, la obra con Grillo, Bucle y Tamandúa, la
-  inauguración con Faro y las tijeras, y en E9 la placa del día 90 junto a la puerta.
+  inauguración con The Engine y las tijeras, y en E9 la placa del día 90 junto a la puerta.
 - **Permiso**: con su nombre, sólo con su rubro (el techo dice, por ejemplo, «Clínica dental», con el dibujo de su
   rubro) o sólo en El Archivo.
 - **El Archivo** guarda todos los casos, por rubro y con buscador (en su panel y en el fichero del museo); el edificio
@@ -392,7 +408,7 @@ sólo para su vitrina.
 | `_herramientas/` | Scripts internos y las fuentes de los dibujos. **No se publican en biplot.cl** (Jekyll ignora carpetas con `_`) |
 
 Sin librerías ni build para la página: SVG, CSS y JavaScript planos. Lo único externo son las fuentes de Google Fonts
-(Inter, Space Grotesk y Space Mono; y, para los letreros y las barras y tarjetas de las salas propias, Cormorant Garamond
+(Inter, Space Grotesk y Space Mono; DM Sans y DM Mono, las de la marca v2, para el ploteo de la oficina; y, para los letreros y las barras y tarjetas de las salas propias, Cormorant Garamond
 (Nu Home y Fundos), Montserrat (Haru), Anton y Chakra Petch (Eleven) e Instrument Serif, Jost y UnifrakturMaguntia
 (Rococoro)). Al abrir la página sólo se dibujan el barrio y la oficina cerrada: el interior se
 dibuja y se anima al entrar, los videos se cargan al abrir la vista previa de su local, y las salas grandes y los
@@ -465,7 +481,7 @@ camina sólo mientras se ve.
   Su nombre y lo que dura también van en los dibujos: la marquesina del edificio (`barrio.mjs`) y la cartelera, la franja
   del set, los anillos, la primera repetición y el reloj del marcador (`salas-propias/tv.mjs`). Después se regenera.
 - **Un video nuevo en BiPlot.TV**: su zona en `salas.tv.salaPropia` (nombre, ceja, `duracion`, `pantalla`, su `video`
-  con sus dos formatos y su póster, y sus botones), su miniatura en `media/tv/pantalla-<id>.webp`, su frase de Felipe en
+  con sus dos formatos y su póster, y sus botones), su miniatura en `media/tv/pantalla-<id>.webp`, su frase de Aby en
   el `recorrido`, su monitor en el muro de pantallas (`MURO_TV` en `salas-propias/tv.mjs`, en el mismo orden; si es un
   capítulo, en la columna de los capítulos, `CAPITULOS_TV`; y se regenera) y su id
   en los `programas` de la cartelera, donde le toque: primero BiPlot, después los casos y al final los capítulos, el más
@@ -487,16 +503,16 @@ la sala propia de Nu Home (sin números ni panel, su barra, sus zonas y sus tarj
 recorrido con una asesora, la tarjeta de BiPlot, las salas vecinas y el botón atrás), las de Fundos, Haru, Eleven,
 Rumbo y Rococoro (su barra con su letra, todas sus zonas y su gente, una tarjeta con lo real, su recorrido y el rincón de BiPlot),
 el museo de El Archivo (sus épocas con su capítulo, las diez fases, sus casos con su sala, el fichero, el pedestal libre
-y el recorrido con Pepa), la vista de frente (las diez fases, la línea de tiempo y el cuadro de BiPlot HQ del museo, una
+y el recorrido con Atlas), la vista de frente (las diez fases, la línea de tiempo y el cuadro de BiPlot HQ del museo, una
 pieza de cada sala, la pantalla del diseñador de Nu Home con un clic de verdad, las fotos de las tarjetas y las pantallas
 del rincón de BiPlot, siempre completas, con la sala oscurecida detrás, y el recorrido que sigue detrás), las vitrinas en
 3D (giran solas, se pausan y se giran a mano; con movimiento reducido, quietas), la sala de ventas del local libre (se
 entra desde la calle; la lista de precios de frente con «Agenda tu diagnóstico», las diez fases con Atlas, la ventana a
 los vecinos, la mesa de Lupe, Atlas que habla y el recorrido con Plotty), BiPlot.TV (un clic sobre su edificio en la
 plaza, su botón en el menú, la cartelera, el estreno con su video, la pantalla del centro de frente, el camarín y el
-recorrido con Felipe; con movimiento reducido, quieta), la tele de BiPlot.TV (todo «Ver con sonido»: su control remoto o
+recorrido con Aby; con movimiento reducido, quieta), la tele de BiPlot.TV (todo «Ver con sonido»: su control remoto o
 su barra, los canales con ↑, con los números (de una y de dos cifras), con la guía y deslizando, «A continuación» con
-Felipe, lo visto, el canal 11
+Aby, lo visto, el canal 11
 con «Agenda tu diagnóstico», «Prender la tele» en la barra del canal y con «Seguimos donde quedaste», Escape y
 movimiento reducido), la mini tele (a la vista sin tapar nada, en la calle y en el canal; cambia de canal sola, se prende
 en el canal que muestra y queda en el que se vio; con movimiento reducido, quieta),
@@ -553,7 +569,7 @@ Quince piezas en publicación (1080 × 1350) e historia (1080 × 1920), más la 
 | La oficina | `oficina-4x5.png`, `oficina-9x16.png` | Pasa a la oficina: el equipo trabajando y una sala por empresa. biplot.cl/oficina |
 | La sala de Haru 360 | `sala-haru-4x5.png`, `sala-haru-9x16.png` | Pasa a la sala de Haru 360: lo que construimos, con sus pantallas reales. biplot.cl/oficina/haru |
 | Vista previa de cada sala | `sala-<id>-og.png` | (La usan las páginas `oficina/<id>/` al compartir el enlace) |
-| El equipo | `elenco-4x5.png`, `elenco-9x16.png` | Once integrantes, uno por parte del trabajo. Los reconoces por su placa. |
+| El equipo | `elenco-4x5.png`, `elenco-9x16.png` | Siete integrantes, uno por parte del trabajo. Los reconoces por su placa. |
 | ¿Quién hace qué? | `motor-4x5.png`, `motor-9x16.png` | Diez fases, un solo motor. |
 | Fichas | `ficha-<id>-4x5.png`, `ficha-<id>-9x16.png` | Una por integrante: su frase, sus tres rasgos (en `datos.js`) y biplot.cl/oficina |
 
@@ -562,7 +578,7 @@ Se regeneran con `node oficina/_herramientas/exportar-kit.mjs` (todas) o `--solo
 previa de Haru, su sala, la calle al volver, la oficina por dentro y una ficha).
 
 **Las caras del sitio.** `node oficina/_herramientas/exportar-kit.mjs --caras` deja en `assets/oficina/caras/` la cara
-de cada integrante que lleva una fase del motor (Plotty y el equipo, sin Aby ni Felipe), en WebP de 160 × 160 con el círculo y el
+de cada integrante que lleva una fase del motor (Plotty, Atlas y el equipo, sin Aby), en WebP de 160 × 160 con el círculo y el
 fondo transparente (la pieza `cara-<id>` del kit). El sitio principal las usa en «Cómo trabajamos» y en BiPlot HQ.
 
 **Carruseles de marca.** Las piezas de varias láminas viven en `_herramientas/instagram/`: una página por pieza, donde
@@ -574,7 +590,8 @@ sin personajes y con biplot.cl, y un hilo con un nodo por fase cruza de lámina 
 ## Teaser del equipo
 
 Un video de 85 segundos que presenta la oficina y a once de sus personajes, uno por uno, cada uno con su frase: Plotty,
-Lupe, The Architect, Atlas, Celda, The Engine, Grillo, Bucle, Tamandúa, Faro y Pepa. Abre con el problema (planillas,
+Lupe, The Architect, Atlas, Celda, The Engine, Grillo, Bucle, Tamandúa, Faro y Pepa. Es de antes del reboot: todavía
+muestra a Celda, Faro y Pepa, y su guion (`guion.js`) y `teaser.js` los nombran; se rehace con el elenco de nueve. Abre con el problema (planillas,
 chats, tareas repetidas), muestra la oficina de noche que se abre, pasa por el motor de diez fases y el equipo completo,
 y cierra con la marca, biplot.cl/oficina y «Agenda tu diagnóstico». Sale en vertical (1080 × 1920, para reels e
 historias) y en horizontal (1920 × 1080), a 30 cuadros por segundo, con H.264 y AAC.
@@ -663,7 +680,7 @@ la revisión de lo que llega) y en `oficina.js` («Los avances del CRM»); sus e
     equipo» (cada integrante con su línea: «Ahora: Lupe terminó tu diagnóstico»), y como siempre «Pasar a BiPlot HQ»,
     «Comparte esta sala» y «Agenda tu diagnóstico». No van los pines, el video, lo que resolvimos, los enlaces ni los
     resultados de `datos.js`.
-  - Quien está en el rincón de BiPlot dice su línea del CRM («Ahora: Faro va a poner en marcha tu sistema»); si no es
+  - Quien está en el rincón de BiPlot dice su línea del CRM («Ahora: The Engine va a poner en marcha tu sistema»); si no es
     del equipo de la sala, no habla.
   - Las pantallas fijas del proyecto (las de sus pines y la portada de su video) no aparecen: las tarjetas de la sala se
     abren sin ellas y en el dibujo quedan apagadas.

@@ -29,12 +29,12 @@
 
   // Materiales (todos salen de la escala azul y cian de la marca)
   var M = {
-    piso: '#163A60', pisoLinea: 'rgba(23,195,178,.09)', losaIzq: '#0E2A47', losaDer: '#091D33',
-    muroX: '#10304F', muroY: '#15395E', muroTope: '#2A5A88', zocalo: '#0B2440',
-    alfombra: '#1B4670', alfombra2: '#21507D',
-    vidrio: 'rgba(127,216,207,.07)', vidrioBorde: 'rgba(127,216,207,.38)', marco: '#2F5F8C',
-    mesa: '#D5E2EE', mesaIzq: '#8FA3B8', mesaDer: '#6B7A8C',
-    oscuro: '#35679A', pantalla: '#0B2B45', planta: '#168A86', planta2: '#0A8A7E', maceta: '#C4D2E0'
+    piso: '#8E857B', pisoLinea: 'rgba(40,34,28,.11)', losaIzq: '#2D3238', losaDer: '#1F2328',
+    muroX: '#1B2846', muroY: '#22315A', muroTope: '#D9D4CC', zocalo: '#121A2E',
+    alfombra: '#3B3F46', alfombra2: '#363A40',
+    vidrio: 'rgba(205,220,232,.10)', vidrioBorde: 'rgba(225,232,240,.32)', marco: '#16181C',
+    mesa: '#C9A27A', mesaIzq: '#CFCAC2', mesaDer: '#B4AEA5',
+    oscuro: '#35679A', pantalla: '#0F1C2E', planta: '#3F7D45', planta2: '#2F6638', planta3: '#6FA463', maceta: '#D9D4CC', macetaLado: '#A9A39B'
   };
 
   function r1(n) { return Math.round(n * 10) / 10; }
@@ -47,7 +47,7 @@
     var x = hex2rgb(a), y = hex2rgb(b);
     return '#' + x.map(function (v, i) { return ('0' + Math.round(v + (y[i] - v) * t).toString(16)).slice(-2); }).join('');
   }
-  function sombreado(c, t) { return mezcla(c, '#061525', t); }
+  function sombreado(c, t) { return mezcla(c, '#14161B', t); }
 
   // Caja con tres caras visibles: arriba, izquierda (+y) y derecha (+x).
   function caja(x, y, z, w, d, h, col, extra) {
@@ -63,13 +63,29 @@
   function planoY(x0, y0, zTop) { var p = P(x0, y0, zTop); return 'matrix(' + TW / 100 + ',' + TH / 100 + ',0,' + ZH / 100 + ',' + r1(p[0]) + ',' + r1(p[1]) + ')'; }
   function planoX(x0, y0, zTop) { var p = P(x0, y0, zTop); return 'matrix(' + TW / 100 + ',' + (-TH / 100) + ',0,' + ZH / 100 + ',' + r1(p[0]) + ',' + r1(p[1]) + ')'; }
   function planoZ(x0, y0, z0) { var p = P(x0, y0, z0); return 'matrix(' + TW / 100 + ',' + TH / 100 + ',' + (-TW / 100) + ',' + TH / 100 + ',' + r1(p[0]) + ',' + r1(p[1]) + ')'; }
+
+  /* ── Marca v2 (ploteo): logotipo, logotipo sobre el eje y símbolo, tal cual los archivos del kit ── */
+  var PAPEL = '#F6F8FB', TINTA = '#182A66', ROJO = '#E23A2E';
+  var LOGO = {"vb": [0.0, -148.0, 473.99, 149.49], "p": [["M15.21 0L35.09 0L35.09 -148L15.21 -148L15.21 0ZM0 0L62.21 0L62.21 -20.48L0 -20.48L0 0ZM15.21 -66.52L62.21 -66.52L62.21 -87L15.21 -87L15.21 -66.52ZM0 -127.52L58.21 -127.52L58.21 -148L0 -148L0 -127.52ZM62.21 0C86.23 0 105.71 -19.48 105.71 -43.5C105.71 -67.52 86.23 -87 62.21 -87L62.21 -66.52C74.92 -66.52 85.22 -56.21 85.22 -43.5C85.22 -30.79 74.92 -20.48 62.21 -20.48ZM58.21 -66.52C80.71 -66.52 98.95 -84.76 98.95 -107.26C98.95 -129.76 80.71 -148 58.21 -148L58.21 -127.52C69.4 -127.52 78.47 -118.45 78.47 -107.26C78.47 -96.07 69.4 -87 58.21 -87ZM134.41 0L154.3 0L154.3 -100L134.41 -100L134.41 0ZM119.21 -81.57L154.3 -81.57L154.3 -100L119.21 -100L119.21 -81.57ZM119.21 0L169.51 0L169.51 -18.43L119.21 -18.43L119.21 0ZM144.36 -114C150.73 -114 155.89 -119.16 155.89 -125.53C155.89 -131.9 150.73 -137.07 144.36 -137.07C137.99 -137.07 132.82 -131.9 132.82 -125.53C132.82 -119.16 137.99 -114 144.36 -114ZM180.51 0L196.81 0L196.81 -148L180.51 -148L180.51 0ZM180.51 -64L226.51 -64L226.51 -80.79L180.51 -80.79L180.51 -64ZM180.51 -131.21L226.51 -131.21L226.51 -148L180.51 -148L180.51 -131.21ZM226.51 -64C249.7 -64 268.51 -82.8 268.51 -106C268.51 -129.2 249.7 -148 226.51 -148L226.51 -131.21C240.43 -131.21 251.72 -119.92 251.72 -106C251.72 -92.08 240.43 -80.79 226.51 -80.79ZM282.01 0L298.31 0L298.31 -148L282.01 -148L282.01 0ZM363.04 -101.4C335.49 -99.65 314.22 -76.5 314.81 -48.91C315.39 -21.32 337.62 0.91 365.21 1.49C392.8 2.07 415.95 -19.2 417.69 -46.74L400.85 -46.74C399.13 -28.5 383.52 -14.73 365.21 -15.31C346.89 -15.88 332.18 -30.6 331.6 -48.91C331.03 -67.23 344.79 -82.84 363.04 -84.56ZM440.69 0L456.99 0L456.99 -126L440.69 -126L440.69 0ZM427.69 -85.33L473.99 -85.33L473.99 -100L427.69 -100L427.69 -85.33Z", "#F6F8FB"], ["M417.69 -53.26C416.05 -79.13 395.43 -99.76 369.56 -101.4L369.56 -84.56C386.15 -82.99 399.29 -69.85 400.85 -53.26Z", "#E23A2E"]]}, LOGO_EJE = {"vb": [0.0, -148.0, 478.2, 160.92], "p": [["M15.86 0L36.6 0L36.6 -148L15.86 -148L15.86 0ZM0 0L62.86 0L62.86 -21.36L0 -21.36L0 0ZM15.86 -65.64L62.86 -65.64L62.86 -87L15.86 -87L15.86 -65.64ZM0 -126.64L58.86 -126.64L58.86 -148L0 -148L0 -126.64ZM62.86 0C86.88 0 106.36 -19.48 106.36 -43.5C106.36 -67.52 86.88 -87 62.86 -87L62.86 -65.64C75.09 -65.64 85 -55.73 85 -43.5C85 -31.27 75.09 -21.36 62.86 -21.36ZM58.86 -65.64C81.6 -65.64 100.04 -84.08 100.04 -106.82C100.04 -129.56 81.6 -148 58.86 -148L58.86 -126.64C69.81 -126.64 78.68 -117.76 78.68 -106.82C78.68 -95.87 69.81 -87 58.86 -87ZM135.72 0L156.46 0L156.46 -100L135.72 -100L135.72 0ZM119.86 -80.77L156.46 -80.77L156.46 -100L119.86 -100L119.86 -80.77ZM119.86 0L172.32 0L172.32 -19.23L119.86 -19.23L119.86 0ZM146.09 -114C152.73 -114 158.12 -119.39 158.12 -126.03C158.12 -132.67 152.73 -138.06 146.09 -138.06C139.45 -138.06 134.06 -132.67 134.06 -126.03C134.06 -119.39 139.45 -114 146.09 -114ZM183.32 0L200.32 0L200.32 -148L183.32 -148L183.32 0ZM183.32 -64L229.32 -64L229.32 -81.51L183.32 -81.51L183.32 -64ZM183.32 -130.49L229.32 -130.49L229.32 -148L183.32 -148L183.32 -130.49ZM229.32 -64C252.52 -64 271.32 -82.8 271.32 -106C271.32 -129.2 252.52 -148 229.32 -148L229.32 -130.49C242.85 -130.49 253.81 -119.53 253.81 -106C253.81 -92.47 242.85 -81.51 229.32 -81.51ZM284.82 0L301.82 0L301.82 -148L284.82 -148L284.82 0ZM366.41 -101.39C338.91 -99.57 317.71 -76.42 318.32 -48.87C318.93 -21.31 341.12 0.88 368.67 1.49C396.23 2.09 419.38 -19.1 421.2 -46.6L403.63 -46.6C401.84 -28.8 386.55 -15.43 368.67 -16.03C350.79 -16.63 336.43 -30.98 335.84 -48.86C335.24 -66.75 348.61 -82.03 366.41 -83.82ZM444.2 0L461.2 0L461.2 -126L444.2 -126L444.2 0ZM431.2 -84.7L478.2 -84.7L478.2 -100L431.2 -100L431.2 -84.7ZM15.86 12.92L36.6 12.92L36.6 -1L15.86 -1L15.86 12.92ZM15.86 12.92L478.2 12.92L478.2 6.12L15.86 6.12L15.86 12.92Z", "#182A66"], ["M421.2 -53.4C419.49 -79.16 398.97 -99.68 373.21 -101.39L373.21 -83.82C389.29 -82.2 402.01 -69.48 403.63 -53.4Z", "#E23A2E"]]}, SIMB = {"vb": [0.0, -150.0, 102.78, 151.48], "p": [["M0 0L25 0L25 -150L0 -150L0 0ZM46.75 -101.28C19.65 -98.77 -0.81 -75.61 0.02 -48.41C0.86 -21.22 22.72 0.64 49.91 1.48C77.11 2.31 100.27 -18.15 102.78 -45.25L76.81 -45.25C74.41 -32.48 62.88 -23.5 49.91 -24.3C36.94 -25.1 26.6 -35.44 25.8 -48.41C25 -61.38 33.98 -72.91 46.75 -75.31Z", "#F6F8FB"], ["M102.78 -54.75C100.49 -79.44 80.94 -98.99 56.25 -101.28L56.25 -75.31C66.69 -73.35 74.85 -65.19 76.81 -54.75Z", "#E23A2E"]]};
+  function marca(def, x, y, ancho, colorBase) {
+    var vb = def.vb, s = ancho / vb[2], out = '<g transform="translate(' + r1(x - vb[0] * s) + ' ' + r1(y - vb[1] * s) + ') scale(' + s.toFixed(4) + ')">';
+    def.p.forEach(function (q) { out += '<path d="' + q[0] + '" fill="' + (q[1] === ROJO ? ROJO : (colorBase || q[1])) + '"/>'; });
+    return out + '</g>';
+  }
+  function altoDe(def, ancho) { return def.vb[3] * ancho / def.vb[2]; }
+  // Vinilo esmerilado con el patrón de donas: va en todos los vidrios, a la altura de los ojos (también marca el vidrio).
+  function viniloDonas(largo) {
+    var w = largo * 100, s = '<rect x="0" y="0" width="' + r1(w) + '" height="30" fill="rgba(246,248,251,.22)"/>';
+    for (var u = 11; u < w - 5; u += 19) s += '<circle cx="' + r1(u) + '" cy="15" r="5.2" fill="none" stroke="rgba(246,248,251,.62)" stroke-width="2.6"/>';
+    return s;
+  }
   function enPlano(tr, contenido, extra) { return '<g transform="' + tr + '" ' + (extra || '') + '>' + contenido + '</g>'; }
 
   function texto(x, y, t, tam, color, peso, extra) {
-    return '<text x="' + x + '" y="' + y + '" font-family="Space Grotesk, sans-serif" font-weight="' + (peso || 600) + '" font-size="' + tam + '" fill="' + color + '" ' + (extra || '') + '>' + t + '</text>';
+    return '<text x="' + x + '" y="' + y + '" font-family="DM Sans, sans-serif" font-weight="' + (peso || 600) + '" font-size="' + tam + '" fill="' + color + '" ' + (extra || '') + '>' + t + '</text>';
   }
   function mono(x, y, t, tam, color, extra) {
-    return '<text x="' + x + '" y="' + y + '" font-family="Space Mono, monospace" font-weight="700" font-size="' + tam + '" fill="' + color + '" ' + (extra || '') + '>' + t + '</text>';
+    return '<text x="' + x + '" y="' + y + '" font-family="DM Mono, monospace" font-weight="500" font-size="' + tam + '" fill="' + color + '" ' + (extra || '') + '>' + t + '</text>';
   }
 
   // Cilindro vertical visto en isométrico (centro en el piso, radio en baldosas).
@@ -84,13 +100,13 @@
   function planta(x, y, alto, z) {
     alto = alto || 1; z = z || 0;
     var b = P(x, y, z + 0.45 * Math.min(alto, 1)), s = '';
-    s += cilindro(x, y, z, 0.28 * Math.min(alto, 1), 0.45 * Math.min(alto, 1), { t: M.maceta, l: '#8FA3B8' });
+    s += cilindro(x, y, z, 0.28 * Math.min(alto, 1), 0.45 * Math.min(alto, 1), { t: M.maceta, l: M.macetaLado });
     var hojas = [[-14, -26, 10, 22, -24], [12, -28, 9, 21, 26], [0, -38, 9, 24, 0], [-22, -14, 8, 16, -52], [20, -14, 8, 16, 50]];
     s += '<g transform="translate(' + r1(b[0]) + ' ' + r1(b[1]) + ') scale(' + alto + ')">';
     hojas.forEach(function (h, i) {
       s += '<ellipse cx="' + h[0] + '" cy="' + h[1] + '" rx="' + h[2] + '" ry="' + h[3] + '" fill="' + (i % 2 ? M.planta2 : M.planta) + '" transform="rotate(' + h[4] + ' ' + h[0] + ' ' + h[1] + ')"/>';
     });
-    s += '<ellipse cx="4" cy="-44" rx="6" ry="15" fill="' + C.cian + '" opacity=".8" transform="rotate(12 4 -44)"/></g>';
+    s += '<ellipse cx="4" cy="-44" rx="6" ry="15" fill="' + M.planta3 + '" opacity=".9" transform="rotate(12 4 -44)"/></g>';
     return s;
   }
 
@@ -98,7 +114,11 @@
     // tramo de vidrio entre dos puntos del piso (recto en x o en y)
     return '<g ' + (extra || '') + '>' + poly([[x0, y0, 0], [x1, y1, 0], [x1, y1, h], [x0, y0, h]], 'fill="' + M.vidrio + '" stroke="' + M.vidrioBorde + '" stroke-width="1"') +
       '<polyline points="' + pts([[x0, y0, h], [x1, y1, h]]) + '" stroke="' + M.marco + '" stroke-width="3" fill="none"/>' +
-      '<polyline points="' + pts([[x0, y0, 0.02], [x1, y1, 0.02]]) + '" stroke="' + M.marco + '" stroke-width="2.5" fill="none"/></g>';
+      '<polyline points="' + pts([[x0, y0, 0.02], [x1, y1, 0.02]]) + '" stroke="' + M.marco + '" stroke-width="2.5" fill="none"/>' +
+      (function () {
+        var largo = Math.abs(x1 - x0) + Math.abs(y1 - y0); if (largo < 0.3 || h < 1.5) return '';
+        return y0 === y1 ? enPlano(planoY(Math.min(x0, x1), y0, 1.42), viniloDonas(largo)) : enPlano(planoX(x0, Math.max(y0, y1), 1.42), viniloDonas(largo));
+      })() + '</g>';
   }
 
   // Tramos de vidrio de a una baldosa, para que el orden por profundidad no falle con muros largos.
@@ -141,9 +161,8 @@
   }
   // Placa sobre la puerta de una sala (en el plano del frente).
   function placa(x, y, ancho, t, colores) {
-    var s = '<rect x="0" y="0" width="' + ancho + '" height="34" rx="5" fill="' + C.a800 + '" stroke="' + colores[0] + '" stroke-width="2"/>', xx = 10;
-    colores.forEach(function (c) { s += '<rect x="' + xx + '" y="10" width="14" height="14" rx="3" fill="' + c + '"/>'; xx += 18; });
-    return enPlano(planoY(x, y, 2.55), s + texto(xx + 6, 24, t, 17, C.niebla, 600, 'letter-spacing="2.5"'));
+    var s = '<rect x="0" y="0" width="' + ancho + '" height="34" rx="3" fill="' + TINTA + '" stroke="' + PAPEL + '" stroke-opacity=".35" stroke-width="1.5"/>', xx = 4;
+    return enPlano(planoY(x, y, 2.55), s + texto(xx + 8, 23, t, 16, PAPEL, 600, 'letter-spacing="2"'));
   }
 
   /* ─────────── Contenidos de pantallas ─────────── */
@@ -449,7 +468,7 @@
     piso += '<g stroke="' + M.pisoLinea + '" stroke-width="1" fill="none">' + lineas + '</g>';
     piso += poly([[0, FONDO, 0], [ANCHO, FONDO, 0], [ANCHO, FONDO, -0.4], [0, FONDO, -0.4]], 'fill="' + M.losaIzq + '"');
     piso += poly([[ANCHO, 0, 0], [ANCHO, FONDO, 0], [ANCHO, FONDO, -0.4], [ANCHO, 0, -0.4]], 'fill="' + M.losaDer + '"');
-    piso += '<polyline points="' + pts([[0, FONDO, 0], [ANCHO, FONDO, 0], [ANCHO, 0, 0]]) + '" stroke="rgba(127,216,207,.45)" stroke-width="1.5" fill="none"/>';
+    piso += '<polyline points="' + pts([[0, FONDO, 0], [ANCHO, FONDO, 0], [ANCHO, 0, 0]]) + '" stroke="rgba(230,224,214,.35)" stroke-width="1.5" fill="none"/>';
 
     // Luz en el piso bajo cada estación y sobre la mesa de dos
     [[8.8, 9.2, 2.2], [13.8, 9.2, 2.2], [8.8, 13.2, 2.2], [13.8, 13.2, 2.2], [21.4, 9.2, 2.4], [20.6, 16.8, 2.8], [2.7, 13.2, 2.2], [8.0, 2.45, 2.6], [18.0, 2.8, 1.8]].forEach(function (l) {
@@ -462,21 +481,21 @@
       piso += poly([[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]], 'fill="' + color + '"' + (borde ? ' stroke="' + borde + '" stroke-width="1.5"' : ''));
     }
     function lineaPiso(a, b, attr) { piso += '<polyline points="' + pts([a, b]) + '" fill="none" ' + attr + '/>'; }
-    alfombra(0.1, 10.9, 5.3, 15.5, M.alfombra, 'rgba(23,195,178,.35)');
-    alfombra(20.3, 17.7, 23.8, 19.8, '#17446F', 'rgba(23,195,178,.5)');
+    alfombra(0.1, 10.9, 5.3, 15.5, M.alfombra);
+    alfombra(20.3, 17.7, 23.8, 19.8, '#1B2846', 'rgba(230,224,214,.35)');
     piso += enPlano(planoZ(20.3, 17.7, 0), texto(70, 128, 'PASA', 62, 'rgba(242,244,247,.8)', 700, 'letter-spacing="10"'));
     // Planos (grilla cian) y máquinas (grafito con franjas naranjas), unidas por la línea de dos colores
-    alfombra(4.12, 0.1, 8, 4.5, '#12506A');
-    [4.9, 5.7, 6.5, 7.3].forEach(function (x) { lineaPiso([x, 0.1, 0.01], [x, 4.5, 0.01], 'stroke="rgba(127,216,207,.3)" stroke-width="1"'); });
-    [1.0, 2.0, 3.0, 4.0].forEach(function (y) { lineaPiso([4.12, y, 0.01], [8, y, 0.01], 'stroke="rgba(127,216,207,.3)" stroke-width="1"'); });
-    alfombra(8, 0.1, 11.88, 4.5, '#2C323B');
+    alfombra(4.12, 0.1, 8, 4.5, '#34404D');
+    [4.9, 5.7, 6.5, 7.3].forEach(function (x) { lineaPiso([x, 0.1, 0.01], [x, 4.5, 0.01], 'stroke="rgba(230,240,248,.16)" stroke-width="1"'); });
+    [1.0, 2.0, 3.0, 4.0].forEach(function (y) { lineaPiso([4.12, y, 0.01], [8, y, 0.01], 'stroke="rgba(230,240,248,.16)" stroke-width="1"'); });
+    alfombra(8, 0.1, 11.88, 4.5, '#2C2F34');
     [3.75, 4.15].forEach(function (y) { lineaPiso([8.3, y, 0.01], [11.6, y, 0.01], 'stroke="rgba(245,136,58,.45)" stroke-width="2"'); });
     lineaPiso([8, 0.15, 0.02], [8, 4.45, 0.02], 'stroke="url(#linea-dos)" stroke-width="3" stroke-dasharray="8 6"');
     // El set, el laboratorio y la sala de reuniones
-    alfombra(12.12, 0.1, 15.88, 4.5, '#15324F');
+    alfombra(12.12, 0.1, 15.88, 4.5, '#2A3140');
     piso += enPlano(planoZ(13.5, 2.25, 0.01), '<path d="M0 0L50 50M50 0L0 50" stroke="' + C.cian + '" stroke-width="7" stroke-linecap="round"/>');
     alfombra(16.12, 0.1, 19.88, 4.5, M.alfombra2);
-    alfombra(20.12, 0.1, 23.9, 4.5, '#1B4670');
+    alfombra(20.12, 0.1, 23.9, 4.5, '#3B3F46');
 
     /* Muros de fondo */
     // muro izquierdo (plano x = 0) y muro derecho (plano y = 0)
@@ -485,8 +504,8 @@
     muros += poly([[0, 0, 0], [0, FONDO, 0], [0, FONDO, .14], [0, 0, .14]], 'fill="' + M.zocalo + '"');
     muros += poly([[0, 0, 0], [ANCHO, 0, 0], [ANCHO, 0, .14], [0, 0, .14]], 'fill="' + M.zocalo + '"');
     muros += poly([[-0.3, -0.3, ALTO_MURO], [ANCHO, -0.3, ALTO_MURO], [ANCHO, 0, ALTO_MURO], [0, 0, ALTO_MURO], [0, FONDO, ALTO_MURO], [-0.3, FONDO, ALTO_MURO]], 'fill="' + M.muroTope + '"');
-    muros += poly([[-0.3, FONDO, -0.4], [0, FONDO, -0.4], [0, FONDO, ALTO_MURO], [-0.3, FONDO, ALTO_MURO]], 'fill="#1E4A75"');
-    muros += poly([[ANCHO, -0.3, -0.4], [ANCHO, 0, -0.4], [ANCHO, 0, ALTO_MURO], [ANCHO, -0.3, ALTO_MURO]], 'fill="#0E2A47"');
+    muros += poly([[-0.3, FONDO, -0.4], [0, FONDO, -0.4], [0, FONDO, ALTO_MURO], [-0.3, FONDO, ALTO_MURO]], 'fill="#D9D4CC"');
+    muros += poly([[ANCHO, -0.3, -0.4], [ANCHO, 0, -0.4], [ANCHO, 0, ALTO_MURO], [ANCHO, -0.3, ALTO_MURO]], 'fill="#B4AEA5"');
 
     // Ventanas altas con la cordillera de noche
     function cordillera(w, h, semilla) {
@@ -498,26 +517,31 @@
         pp.push(r1(x) + ',' + r1(h - 10 - (k % 14)));
       }
       pp.push(w + ',' + h);
-      s += '<polygon points="' + pp.join(' ') + '" fill="#0B2340"/>';
+      s += '<polygon points="' + pp.join(' ') + '" fill="#111A29"/>';
       for (var e = 0; e < w / 90; e++) { k = (k * 9301 + 49297) % 233280; s += '<circle cx="' + r1((e * 90 + k % 80)) + '" cy="' + r1(6 + k % 20) + '" r="1.6" fill="' + C.niebla + '" opacity=".7"/>'; }
-      for (var m = 60; m < w; m += 150) s += '<rect x="' + m + '" y="0" width="5" height="' + h + '" fill="' + M.zocalo + '"/>';
-      return s + '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="none" stroke="' + M.zocalo + '" stroke-width="5"/>';
+      for (var m = 60; m < w; m += 150) s += '<rect x="' + m + '" y="0" width="5" height="' + h + '" fill="' + M.marco + '"/>';
+      return s + '<rect x="0" y="0" width="' + w + '" height="' + h + '" fill="none" stroke="' + M.marco + '" stroke-width="5"/>';
     }
     muros += enPlano(planoX(0, 19.6, 2.8), cordillera(1920, 66, 7));
-    muros += enPlano(planoY(0.4, 0, 2.8), cordillera(2320, 66, 3) + '<circle cx="1760" cy="24" r="11" fill="' + C.niebla + '" opacity=".9"/><circle cx="1765" cy="20" r="10" fill="#10304F" opacity=".9"/>');
+    muros += enPlano(planoY(0.4, 0, 2.8), cordillera(2320, 66, 3) + '<circle cx="1760" cy="24" r="11" fill="' + C.niebla + '" opacity=".9"/><circle cx="1765" cy="20" r="10" fill="#0E1828" opacity=".9"/>');
 
+    // El eje pintado a lo largo de los dos muros, a la altura del letrero
+    muros += enPlano(planoX(0.004, FONDO - 0.2, 0.957), '<rect x="0" y="0" width="' + r1((FONDO - 0.4) * 100) + '" height="4.7" fill="' + PAPEL + '"/>');
+    muros += enPlano(planoY(0.2, 0.004, 0.957), '<rect x="0" y="0" width="' + r1((ANCHO - 0.4) * 100) + '" height="4.7" fill="' + PAPEL + '"/>');
+    // El letrero: BiPlot sobre el eje, en papel y su cuarto rojo
+    muros += enPlano(planoX(0.006, 4.45, 2.0), marca(LOGO_EJE, 30, 0, 310, PAPEL));
     /* ── Café (esquina del fondo) ── */
-    obj(1.5, 0.4, caja(0.3, 0.05, 0, 3.4, 0.75, 0.95, { t: M.mesa, l: '#6B7A8C', r: '#5B6B7F' }));
+    obj(1.5, 0.4, caja(0.3, 0.05, 0, 3.4, 0.75, 0.95, { t: '#ECE9E4', l: '#A87C52', r: '#8A6240' }));
     obj(2.8, 0.4, caja(2.35, 0.12, 0.95, 0.7, 0.45, 0.6, C.grafito) + (function () { var p = P(2.9, 0.57, 1.35); return '<circle cx="' + r1(p[0]) + '" cy="' + r1(p[1]) + '" r="2.5" fill="' + C.cian + '"/>'; })());
     obj(1.4, 0.5, cilindro(1.2, 0.4, 0.95, 0.1, 0.18, { t: C.niebla, l: C.a300 }) + cilindro(1.55, 0.35, 0.95, 0.1, 0.18, { t: C.c300, l: C.c600 }));
     // reloj de pared con la hora de Chile
     muros += enPlano(planoY(1.0, 0, 2.0), '<circle cx="60" cy="42" r="36" fill="' + C.niebla + '" stroke="' + C.a800 + '" stroke-width="5"/>' +
       '<g id="reloj-horas"><line x1="60" y1="42" x2="60" y2="22" stroke="' + C.a800 + '" stroke-width="5" stroke-linecap="round"/></g>' +
       '<g id="reloj-min"><line x1="60" y1="42" x2="60" y2="12" stroke="' + C.c700 + '" stroke-width="3" stroke-linecap="round"/></g><circle cx="60" cy="42" r="4" fill="' + C.a800 + '"/>');
-    obj(1.7, 2.7, cilindro(1.7, 2.7, 0, 0.08, 0.72, { t: C.a300, l: C.a500 }) + cilindro(1.7, 2.7, 0.72, 0.55, 0.06, { t: M.mesa, l: M.mesaDer }));
-    obj(1.0, 3.2, cilindro(1.0, 3.2, 0, 0.22, 0.48, { t: C.a600, l: C.a700 }));
-    obj(2.5, 3.1, cilindro(2.5, 3.1, 0, 0.22, 0.48, { t: C.a600, l: C.a700 }));
-    obj(0.6, 3.9, planta(0.6, 3.9, 1.25));
+    obj(1.7, 2.7, cilindro(1.7, 2.7, 0, 0.08, 0.72, { t: '#2A2D31', l: '#1F2124' }) + cilindro(1.7, 2.7, 0.72, 0.55, 0.06, { t: M.mesa, l: M.mesaDer }));
+    obj(1.0, 3.2, cilindro(1.0, 3.2, 0, 0.22, 0.48, { t: '#4A4F58', l: '#363A41' }));
+    obj(2.5, 3.1, cilindro(2.5, 3.1, 0, 0.22, 0.48, { t: '#4A4F58', l: '#363A41' }));
+    obj(3.55, 4.25, planta(3.55, 4.25, 1.15));
     muros += enPlano(planoY(0.5, 0, 1.55), '<rect x="0" y="0" width="160" height="26" rx="4" fill="' + C.a800 + '"/>' + texto(14, 19, 'CAFÉ', 16, C.niebla, 600, 'letter-spacing="4"'));
 
     /* ── Planos y máquinas: una sola sala, con el vidrio abierto al medio ── */
@@ -544,18 +568,17 @@
         '<g fill="none" stroke="' + C.a700 + '" stroke-width="3"><rect x="14" y="16" width="36" height="18" rx="3"/><rect x="78" y="16" width="36" height="18" rx="3"/><rect x="142" y="16" width="36" height="18" rx="3"/><path d="M50 25H78M114 25H142M96 34V48H160"/></g>') +
       enPlano(planoZ(9.35, 2.18, 0.76), '<rect x="0" y="0" width="110" height="52" rx="6" fill="#1B222B"/><rect x="6" y="6" width="98" height="40" rx="3" fill="#0C3A48"/>' +
         '<path d="M14 34L32 20L50 28L68 12L92 22" stroke="' + NARANJO + '" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') +
-      '<polygon class="haz-atlas" points="' + pts([[6.3, 2.45, 1.72], [5.5, 2.76, 0.77], [7.4, 2.76, 0.77], [7.4, 2.12, 0.77]]) + '" fill="rgba(127,216,207,.16)"/>');
+      '<polygon class="haz-atlas apagado" points="' + pts([[6.3, 2.45, 1.72], [5.5, 2.76, 0.77], [7.4, 2.76, 0.77], [7.4, 2.12, 0.77]]) + '" fill="rgba(127,216,207,.16)"/>');
     tramos(agregar, 4, 0, 4, 4.6, ALTO_VIDRIO);
     tramos(agregar, 8, 0, 8, 1.3, ALTO_VIDRIO); tramos(agregar, 8, 3.3, 8, 4.6, ALTO_VIDRIO);
     tramos(agregar, 4, 4.6, 12, 4.6, ALTO_VIDRIO, [3.3, 4.7]);
     // la placa va después de la mesa en el orden de dibujo: está más cerca, sobre el vidrio del frente
     obj(10.6, 4.7, placa(6.2, 4.62, 360, 'PLANOS Y MÁQUINAS', [C.cian, NARANJO]));
 
-    /* ── El set: donde graban Aby y Felipe ── */
+    /* ── El set: donde graba Aby ── */
     muros += enPlano(planoY(12.3, 0, 2.2), '<rect x="0" y="0" width="340" height="176" rx="6" fill="' + C.a800 + '" stroke="#2A5A88" stroke-width="4"/>' +
       (function () { var s = ''; for (var yy = 18; yy < 170; yy += 26) for (var xx = 18; xx < 330; xx += 26) s += '<circle cx="' + xx + '" cy="' + yy + '" r="1.6" fill="#2A5A88"/>'; return s; })() +
-      '<g transform="translate(118 30) scale(.9)">' + E.isotipo + '</g>' +
-      '<text x="170" y="150" text-anchor="middle" font-weight="700" font-size="24"><tspan font-family="Space Mono, monospace" fill="' + C.niebla + '" letter-spacing="-1">Bi</tspan><tspan font-family="Space Grotesk, sans-serif" fill="' + C.cian + '">Plot</tspan><tspan font-family="Space Grotesk, sans-serif" fill="' + C.a300 + '"> HQ</tspan></text>' +
+      marca(LOGO, 50, 62, 240) +
       '<circle class="rec" cx="300" cy="24" r="6" fill="#E0524A"/>' + mono(266, 28, 'REC', 11, C.niebla));
     obj(12.9, 1.3, cilindro(12.9, 1.3, 0, 0.2, 0.52, { t: '#C9A27A', l: '#8B6A4E' }));
     (function () {
@@ -565,7 +588,7 @@
       [[-12, 5], [12, 5], [0, 9]].forEach(function (d) { s += '<line x1="' + r1(b[0]) + '" y1="' + r1(b[1] - 10) + '" x2="' + r1(b[0] + d[0]) + '" y2="' + r1(b[1] + d[1]) + '" stroke="' + C.a300 + '" stroke-width="2"/>'; });
       s += '<circle cx="' + r1(t[0]) + '" cy="' + r1(t[1] - 4) + '" r="34" fill="url(#halo-cian)"/><ellipse cx="' + r1(t[0]) + '" cy="' + r1(t[1] - 4) + '" rx="12" ry="16" fill="none" stroke="' + C.niebla + '" stroke-width="5"/>';
       obj(15.2, 2.3, s);
-      // Cámara en su trípode, mirando a Aby y Felipe
+      // Cámara en su trípode, mirando a Aby
       var c = P(14.9, 3.5, 1.05), cb = P(14.9, 3.5, 0);
       obj(14.9, 3.5, [[-11, 6], [9, 7], [-1, 11]].map(function (d) { return '<line x1="' + r1(c[0]) + '" y1="' + r1(c[1]) + '" x2="' + r1(cb[0] + d[0]) + '" y2="' + r1(cb[1] + d[1]) + '" stroke="' + C.a300 + '" stroke-width="2"/>'; }).join('') +
         caja(14.72, 3.38, 1.05, 0.36, 0.24, 0.22, { t: '#3A424E', l: '#2A3038', r: '#1E232A' }) + (function () { var q = P(14.8, 3.45, 1.3); return '<circle class="rec" cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="2.6" fill="#E0524A"/>'; })());
@@ -594,20 +617,20 @@
       });
       return s;
     });
-    obj(22.1, 2.5, cilindro(22.1, 2.5, 0, 0.09, 0.72, { t: C.a300, l: C.a500 }) + cilindro(22.1, 2.5, 0.72, 0.8, 0.07, { t: M.mesa, l: M.mesaDer }) +
+    obj(22.1, 2.5, cilindro(22.1, 2.5, 0, 0.09, 0.72, { t: '#2A2D31', l: '#1F2124' }) + cilindro(22.1, 2.5, 0.72, 0.8, 0.07, { t: M.mesa, l: M.mesaDer }) +
       (function () { var p = P(21.8, 2.4, 0.8); return '<path d="M' + r1(p[0] - 12) + ' ' + r1(p[1]) + ' l12 6 l12 -6 l-12 -6 Z" fill="' + C.niebla + '"/>'; })() +
       cilindro(22.55, 2.3, 0.79, 0.07, 0.12, { t: C.niebla, l: C.a300 }));
-    [[21.0, 2.0], [21.2, 3.4], [23.3, 3.2]].forEach(function (c) { obj(c[0], c[1], cilindro(c[0], c[1], 0, 0.22, 0.46, { t: C.a600, l: C.a700 })); });
+    [[21.0, 2.0], [21.2, 3.4], [23.3, 3.2]].forEach(function (c) { obj(c[0], c[1], cilindro(c[0], c[1], 0, 0.22, 0.46, { t: '#4A4F58', l: '#363A41' })); });
     obj(23.5, 0.6, planta(23.5, 0.6, 0.95));
     obj(22, 4.7, placa(20.45, 4.62, 280, 'REUNIONES', [C.cian]));
 
     /* ── Estantería del núcleo (muro izquierdo) ── */
     [[4.9, 6.7], [6.8, 8.6], [8.7, 10.5]].forEach(function (u, k) {
-      obj(0.4, (u[0] + u[1]) / 2, caja(0.05, u[0], 0, 0.7, u[1] - u[0] - 0.08, 2.5, { t: '#2A5A88', l: '#17446F', r: '#0E2A47' }) +
+      obj(0.4, (u[0] + u[1]) / 2, caja(0.05, u[0], 0, 0.7, u[1] - u[0] - 0.08, 2.5, { t: '#3A2E25', l: '#2C231C', r: '#211A15' }) +
         enPlano(planoX(0.75, u[1] - 0.08, 2.5), (function () {
-          var w = (u[1] - u[0] - 0.08) * 100, s = '<rect x="0" y="0" width="' + w + '" height="250" fill="#0B2440"/>';
-          for (var e = 1; e < 4; e++) s += '<rect x="0" y="' + (e * 62 - 6) + '" width="' + w + '" height="7" fill="#2A5A88"/>';
-          var colores = [C.a300, C.c600, C.niebla, C.a600, C.c300, C.a200, C.cian, C.a500];
+          var w = (u[1] - u[0] - 0.08) * 100, s = '<rect x="0" y="0" width="' + w + '" height="250" fill="#1A1512"/>';
+          for (var e = 1; e < 4; e++) s += '<rect x="0" y="' + (e * 62 - 6) + '" width="' + w + '" height="7" fill="#4A3B2F"/>';
+          var colores = ['#8B5E3C', '#D9CBB0', '#2F4A6B', '#9E3B2F', '#C8B79A', '#5A6B7D', '#6B7B5A', '#E9E3D6', '#3C3C3C', '#B0874F'];
           for (var f = 0; f < 4; f++) {
             var x = 8, n = 0;
             while (x < w - 18 && n < 9) {
@@ -629,9 +652,9 @@
     // escalera apoyada
     (function () {
       var a = P(1.35, 7.4, 0), b = P(0.8, 7.4, 2.5), c = P(1.35, 7.95, 0), d = P(0.8, 7.95, 2.5), s = '';
-      s += '<line x1="' + r1(a[0]) + '" y1="' + r1(a[1]) + '" x2="' + r1(b[0]) + '" y2="' + r1(b[1]) + '" stroke="' + C.a300 + '" stroke-width="3"/>';
-      s += '<line x1="' + r1(c[0]) + '" y1="' + r1(c[1]) + '" x2="' + r1(d[0]) + '" y2="' + r1(d[1]) + '" stroke="' + C.a300 + '" stroke-width="3"/>';
-      for (var t = 0.15; t < 1; t += 0.17) s += '<line x1="' + r1(a[0] + (b[0] - a[0]) * t) + '" y1="' + r1(a[1] + (b[1] - a[1]) * t) + '" x2="' + r1(c[0] + (d[0] - c[0]) * t) + '" y2="' + r1(c[1] + (d[1] - c[1]) * t) + '" stroke="' + C.a300 + '" stroke-width="2"/>';
+      s += '<line x1="' + r1(a[0]) + '" y1="' + r1(a[1]) + '" x2="' + r1(b[0]) + '" y2="' + r1(b[1]) + '" stroke="' + '#A97B4F' + '" stroke-width="3"/>';
+      s += '<line x1="' + r1(c[0]) + '" y1="' + r1(c[1]) + '" x2="' + r1(d[0]) + '" y2="' + r1(d[1]) + '" stroke="' + '#A97B4F' + '" stroke-width="3"/>';
+      for (var t = 0.15; t < 1; t += 0.17) s += '<line x1="' + r1(a[0] + (b[0] - a[0]) * t) + '" y1="' + r1(a[1] + (b[1] - a[1]) * t) + '" x2="' + r1(c[0] + (d[0] - c[0]) * t) + '" y2="' + r1(c[1] + (d[1] - c[1]) * t) + '" stroke="' + '#A97B4F' + '" stroke-width="2"/>';
       obj(1.2, 7.7, s);
     })();
     // mesa de lectura con el Recetario abierto
@@ -655,13 +678,13 @@
     obj(2.6, 13.2, caja(1.4, 12.3, 0, 2.4, 1.8, 0.75, { t: M.mesa, l: M.mesaIzq, r: M.mesaDer }) +
       (function () { var p = P(2.2, 12.9, 0.76); return '<path d="M' + r1(p[0]) + ' ' + r1(p[1]) + ' l14 7 l14 -7 l-14 -7 Z" fill="' + C.a300 + '"/><path d="M' + r1(p[0] + 14) + ' ' + r1(p[1] - 7) + ' l14 -7 v-16 l-14 7 Z" fill="' + C.grafito + '"/>'; })() +
       cilindro(3.3, 13.6, 0.75, 0.08, 0.14, { t: C.niebla, l: C.a300 }));
-    [[1.0, 12.8], [1.0, 13.7], [4.2, 12.8], [4.2, 13.7]].forEach(function (s) { obj(s[0], s[1], caja(s[0] - 0.22, s[1] - 0.22, 0, 0.44, 0.44, 0.45, { t: C.a600, l: C.a700, r: C.a800 })); });
+    [[1.0, 12.8], [1.0, 13.7], [4.2, 12.8], [4.2, 13.7]].forEach(function (s) { obj(s[0], s[1], caja(s[0] - 0.22, s[1] - 0.22, 0, 0.44, 0.44, 0.45, { t: '#3A3D42', l: '#2A2D31', r: '#1F2124' })); });
     tramos(agregar, 0, 10.8, 5.4, 10.8, ALTO_VIDRIO);
     tramos(agregar, 5.4, 10.8, 5.4, 15.6, ALTO_VIDRIO, [1.8, 2.8]);
 
     /* ── Puerta 404: una caja cerrada, con una puerta que nunca se abre ── */
     (function () {
-      var h = ALTO_VIDRIO + 0.1, s = caja(0.02, 15.62, 0, 5.38, 4.36, h, { t: '#12304F', l: '#0E2A47', r: '#153A5E' });
+      var h = ALTO_VIDRIO + 0.1, s = caja(0.02, 15.62, 0, 5.38, 4.36, h, { t: '#1B2846', l: '#16213B', r: '#22315A' });
       // techo con franjas diagonales: la caja no deja ver qué hay adentro
       s += enPlano(planoZ(0.02, 15.62, h + 0.001), (function () {
         var W = 538, H = 436, l = '';
@@ -679,8 +702,8 @@
 
     /* ── Estaciones del equipo ── */
     function panel(xa, xb, y, contenido) {
-      obj((xa + xb) / 2, y, caja(xa + 0.2, y - 0.08, 0, 0.12, 0.08, 0.4, C.a500) + caja(xb - 0.32, y - 0.08, 0, 0.12, 0.08, 0.4, C.a500) +
-        caja(xa, y - 0.18, 0.4, xb - xa, 0.18, 1.8, { t: '#2A5A88', l: '#1D4468', r: '#123754' }) +
+      obj((xa + xb) / 2, y, caja(xa + 0.2, y - 0.08, 0, 0.12, 0.08, 0.4, '#2A2D31') + caja(xb - 0.32, y - 0.08, 0, 0.12, 0.08, 0.4, '#2A2D31') +
+        caja(xa, y - 0.18, 0.4, xb - xa, 0.18, 1.8, { t: '#3A3D42', l: '#2A2D31', r: '#1F2124' }) +
         pantallaY(xa + 0.12, xb - 0.12, y, 2.1, 0.52, contenido));
     }
     function escritorio(xa, ya, xb, yb) { obj((xa + xb) / 2, (ya + yb) / 2, caja(xa, ya, 0, xb - xa, yb - ya, 1.05, { t: M.mesa, l: M.mesaIzq, r: M.mesaDer })); }
@@ -704,7 +727,7 @@
     obj(16.5, 5.6, planta(16.5, 5.6, 1.05));
 
     /* ── Despliegue: tubo a producción ── */
-    obj(19.7, 7.55, caja(19.2, 7.2, 0, 1.0, 0.7, 1.0, { t: C.a600, l: C.a700, r: C.a800 }) + enPlano(planoY(19.28, 7.9, 1.55), '<rect x="0" y="0" width="84" height="50" rx="3" fill="' + C.grafito + '"/><g transform="translate(4 4)">' + PANTALLAS.despliegue(76, 42) + '</g>'));
+    obj(19.7, 7.55, caja(19.2, 7.2, 0, 1.0, 0.7, 1.0, { t: '#3A3D42', l: '#2A2D31', r: '#1F2124' }) + enPlano(planoY(19.28, 7.9, 1.55), '<rect x="0" y="0" width="84" height="50" rx="3" fill="' + C.grafito + '"/><g transform="translate(4 4)">' + PANTALLAS.despliegue(76, 42) + '</g>'));
     piso += enPlano(planoZ(21.4, 9.2, 0), '<circle cx="0" cy="0" r="120" fill="rgba(23,195,178,.1)" stroke="' + C.cian + '" stroke-width="3" opacity=".8"/><circle class="anillo" cx="0" cy="0" r="80" fill="none" stroke="' + C.cian + '" stroke-width="3"/>');
     (function () {
       var r = 0.55, b = P(21.4, 9.2, 0), t = P(21.4, 9.2, 3.7), rx = r1(r * TW * Math.SQRT2), ry = r1(r * TH * Math.SQRT2);
@@ -719,7 +742,7 @@
         texto(0, 3, 'A PRODUCCIÓN', 10.5, C.c300, 600, 'text-anchor="middle" letter-spacing="1.5"') + '</g>';
       obj(21.4, 9.2, s);
     })();
-    [[20.6, 11.4], [21.0, 11.9]].forEach(function (c) { obj(c[0], c[1], caja(c[0] - 0.25, c[1] - 0.25, 0, 0.5, 0.5, 0.45, { t: C.a150, l: C.a300, r: C.a400 }) + poly([[c[0] - 0.25, c[1], 0.451], [c[0] + 0.25, c[1], 0.451]], 'stroke="' + C.cian + '" stroke-width="3"')); });
+    [[20.6, 11.4], [21.0, 11.9]].forEach(function (c) { obj(c[0], c[1], caja(c[0] - 0.25, c[1] - 0.25, 0, 0.5, 0.5, 0.45, { t: '#C9A57A', l: '#A9855C', r: '#8E6C47' }) + poly([[c[0] - 0.25, c[1], 0.451], [c[0] + 0.25, c[1], 0.451]], 'stroke="' + C.cian + '" stroke-width="3"')); });
 
     /* ── Muro del equipo ── */
     (function () {
@@ -727,7 +750,7 @@
       var ids = E.ids, xa = 6.6, y = 16.25, paso = 0.8, D = window.OFICINA_DATOS, nombres = {};
       if (D) D.personal.forEach(function (p) { nombres[p.id] = p.nombre.replace(/^The /, ''); });
       ids.forEach(function (id, k) {
-        var x = xa + k * paso, s = caja(x, y - 0.25, 0, paso, 0.25, 1.75, { t: '#2A5A88', l: '#1D4468', r: '#123754' });
+        var x = xa + k * paso, s = caja(x, y - 0.25, 0, paso, 0.25, 1.75, { t: '#22315A', l: '#1B2846', r: '#16213B' });
         s += enPlano(planoY(x, y, 1.58), '<rect x="7" y="0" width="66" height="122" rx="6" fill="' + C.niebla + '"/>' +
           '<rect x="7" y="0" width="66" height="16" rx="6" fill="' + C.a800 + '"/><rect x="7" y="10" width="66" height="6" fill="' + C.a800 + '"/>' +
           '<g transform="translate(40 101) scale(.3)">' + E.svg(id).replace('class="pj ', 'class="pj pj-retrato ') + '</g>' +
@@ -741,8 +764,8 @@
     })();
 
     /* ── Recepción ── */
-    obj(20.6, 16.05, caja(18.6, 15.6, 0, 4.0, 0.9, 1.05, { t: M.mesa, l: '#17446F', r: '#0E2A47' }) +
-      enPlano(planoY(18.6, 16.5, 0.8), '<rect x="0" y="0" width="400" height="8" fill="' + C.cian + '" opacity=".85"/>'));
+    obj(20.6, 16.05, caja(18.6, 15.6, 0, 4.0, 0.9, 1.05, { t: '#ECE9E4', l: '#A87C52', r: '#8A6240' }) +
+      enPlano(planoY(18.6, 16.5, 0.8), '<rect x="0" y="0" width="400" height="8" fill="#FFE7BF" opacity=".9"/>'));
     sobre(19.3, 15.95, 1.05, '<path d="M-6 0 a6 4 0 0 0 12 0 Z" fill="' + C.a300 + '"/><circle cx="0" cy="-4.5" r="5.5" fill="' + C.a200 + '"/><circle cx="0" cy="-10" r="1.8" fill="' + C.a300 + '"/>');
     sobre(21.9, 16.0, 1.05, '<path d="M-14 0 l14 7 l14 -7 l-14 -7 Z" fill="' + C.grafito + '"/><path d="M-10 0 l10 5 l10 -5 l-10 -5 Z" fill="' + C.c700 + '"/>');
     obj(22.35, 15.96, planta(22.35, 15.95, .55, 1.05));
@@ -755,18 +778,30 @@
       '<path d="M8 47 C 20 47, 27 41, 39 43 S 57 47, 67 39" fill="none" stroke="#5A4A2E" stroke-width="1.8" stroke-linecap="round"/>' +
       '<circle cx="62" cy="15" r="8.5" fill="none" stroke="#4C8C6E" stroke-width="2" opacity=".85"/><circle cx="62" cy="15" r="5" fill="none" stroke="#4C8C6E" stroke-width="1" opacity=".6"/>' +
       '<path d="M14 -5 v13 a3.2 3.2 0 0 0 6.4 0 v-11" fill="none" stroke="#A9B7C6" stroke-width="2" stroke-linecap="round"/></g>'));
-    // tótem con el isotipo (sin deformar: mira de frente)
+    // Pendón de la marca junto a la recepción
+    (function () {
+      var x = 17.75, y = 16.6, s = '';
+      s += caja(x - 0.02, y - 0.12, 0, 0.84, 0.14, 0.05, { t: '#8FA3B8', l: '#6B7A8C', r: '#5B6B7F' });
+      s += enPlano(planoY(x, y, 2.05), '<rect x="0" y="0" width="80" height="200" fill="' + PAPEL + '"/>' +
+        (function () { var g = ''; for (var k = 8; k < 200; k += 8) g += '<line x1="0" y1="' + k + '" x2="80" y2="' + k + '" stroke="#D3DEEC" stroke-width=".8"/>'; for (var j = 8; j < 80; j += 8) g += '<line x1="' + j + '" y1="0" x2="' + j + '" y2="200" stroke="#D3DEEC" stroke-width=".8"/>'; return g; })() +
+        marca(LOGO, 8, 14, 64, TINTA) +
+        '<text x="8" y="70" font-family="DM Sans, sans-serif" font-weight="600" font-size="10" fill="' + TINTA + '">Agenda tu</text>' +
+        '<text x="8" y="82" font-family="DM Sans, sans-serif" font-weight="600" font-size="10" fill="' + TINTA + '">diagnóstico</text>' +
+        '<rect x="10" y="150" width="10" height="26" fill="' + TINTA + '"/><rect x="24" y="138" width="10" height="38" fill="' + TINTA + '"/><rect x="38" y="128" width="10" height="48" fill="' + TINTA + '"/><rect x="52" y="112" width="10" height="64" fill="' + ROJO + '"/>' +
+        '<rect x="8" y="178" width="64" height="2" fill="' + TINTA + '"/><text x="8" y="192" font-family="DM Mono, monospace" font-size="6.5" fill="' + TINTA + '">biplot.cl</text>');
+      obj(x + 0.4, y, s);
+    })();
+    // tótem con el símbolo de la marca en su baldosa tinta (sin deformar: mira de frente)
     (function () {
       var cx = 23.1, cy = 14.2;
-      var s = cilindro(cx, cy, 0, 0.42, 2.7, { t: '#2A5A88', l: '#123754' });
+      var s = cilindro(cx, cy, 0, 0.42, 2.7, { t: '#22315A', l: '#182A66' });
       var p = P(cx, cy, 1.9);
-      s += '<g transform="translate(' + r1(p[0] - 21) + ' ' + r1(p[1] - 30) + ') scale(.42)">' + E.isotipo + '</g>';
-      s += '<text x="' + r1(p[0]) + '" y="' + r1(p[1] + 28) + '" text-anchor="middle" font-weight="700" font-size="12.5"><tspan font-family="Space Mono, monospace" fill="' + C.niebla + '" letter-spacing="-.7">Bi</tspan><tspan font-family="Space Grotesk, sans-serif" fill="' + C.cian + '">Plot</tspan></text>';
+      s += '<rect x="' + r1(p[0] - 19) + '" y="' + r1(p[1] - 30) + '" width="38" height="38" rx="9" fill="' + TINTA + '"/>' + marca(SIMB, p[0] - 9.5, p[1] - 25, 19);
       obj(cx, cy, s);
     })();
     // sala de espera
-    obj(16.4, 17.85, caja(15.2, 17.4, 0, 2.4, 0.9, 0.42, { t: C.a600, l: C.a700, r: C.a800 }) + caja(15.2, 17.4, 0.42, 2.4, 0.25, 0.55, { t: '#3F72A6', l: C.a700, r: C.a800 }) +
-      caja(15.2, 17.4, 0.42, 0.22, 0.9, 0.25, { t: '#3F72A6', l: C.a700, r: C.a800 }) + caja(17.38, 17.4, 0.42, 0.22, 0.9, 0.25, { t: '#3F72A6', l: C.a700, r: C.a800 }));
+    obj(16.4, 17.85, caja(15.2, 17.4, 0, 2.4, 0.9, 0.42, { t: '#2E3B5C', l: '#243050', r: '#1C2742' }) + caja(15.2, 17.4, 0.42, 2.4, 0.25, 0.55, { t: '#38476B', l: '#243050', r: '#1C2742' }) +
+      caja(15.2, 17.4, 0.42, 0.22, 0.9, 0.25, { t: '#38476B', l: '#243050', r: '#1C2742' }) + caja(17.38, 17.4, 0.42, 0.22, 0.9, 0.25, { t: '#38476B', l: '#243050', r: '#1C2742' }));
     obj(16.4, 19.1, caja(15.7, 18.8, 0, 1.4, 0.6, 0.4, { t: M.mesa, l: M.mesaIzq, r: M.mesaDer }));
     obj(18.1, 19.4, planta(18.1, 19.4, 1.15));
     obj(14.6, 19.3, planta(14.6, 19.3, .95));
@@ -784,7 +819,7 @@
     }
     (function () {
       var D = window.OFICINA_DATOS || {}, ids = (D.vitrina && D.vitrina.porDefecto) || [];
-      var s = caja(16.3, 13.4, 0, 2.0, 0.7, 0.75, { t: '#2A5A88', l: '#17446F', r: '#0E2A47' });
+      var s = caja(16.3, 13.4, 0, 2.0, 0.7, 0.75, { t: '#ECE9E4', l: '#A87C52', r: '#8A6240' });
       ids.forEach(function (id, i) {
         var x = 16.45 + i * 0.62, pr = (D.proyectos || []).filter(function (p) { return p.id === id; })[0];
         s += caja(x, 13.55, 0.75, 0.42, 0.36, 0.3, { t: '#EDF1F5', l: C.a200, r: C.a300 }) + '<polygon class="vit-' + i + '" points="' + pts([[x, 13.55, 1.051], [x + 0.42, 13.55, 1.051], [x + 0.42, 13.91, 1.051], [x, 13.91, 1.051]]) + '" fill="' + ((pr && pr.acento) || C.cian) + '"/>';
@@ -829,9 +864,9 @@
 
     /* ── Montaje del SVG ── */
     var defs = E.defs().replace('</defs>',
-      '<radialGradient id="luz-piso"><stop offset="0" stop-color="#17C3B2" stop-opacity=".16"/><stop offset="1" stop-color="#17C3B2" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="luz-piso"><stop offset="0" stop-color="#FFE2B0" stop-opacity=".22"/><stop offset="1" stop-color="#FFE2B0" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="halo-cian"><stop offset="0" stop-color="#17C3B2" stop-opacity=".45"/><stop offset="1" stop-color="#17C3B2" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081A2E"/><stop offset="1" stop-color="#1A4670"/></linearGradient>' +
+      '<linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070E1A"/><stop offset="1" stop-color="#1C2C45"/></linearGradient>' +
       '<linearGradient id="linea-dos" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#17C3B2"/><stop offset="1" stop-color="' + NARANJO + '"/></linearGradient>' +
       (BR ? BR.defs : '') + '</defs>');
     var html = defs + '<g class="piso piso-0"><g class="capa-piso">' + piso + '</g><g class="capa-muros">' + muros + '</g><g class="capa-hit">' + hits + '</g><g class="capa-obj">';
@@ -868,16 +903,21 @@
 
     /* ── Actores ── */
     var POS = {
-      lupe: [18.2, 15.1], architect: [7.1, 1.5], celda: [10.4, 8.1], engine: [8.9, 1.5], grilla: [15.4, 8.1], bucle: [10.45, 12.05],
-      tamandua: [15.4, 12.05], faro: [22.9, 10.3], pepa: [1.95, 6.3], aby: [13.8, 2.5], felipe: [13.35, 1.55], atlas: [6.3, 2.45], plotty: [20.4, 15.25]
+      lupe: [18.2, 15.1], architect: [7.1, 1.5], engine: [8.9, 1.5], grilla: [15.4, 8.1], bucle: [10.45, 12.05],
+      tamandua: [15.4, 12.05], aby: [13.8, 2.5], atlas: [1.75, 7.2], plotty: [20.4, 15.25]
     };
     // Hacia dónde mira cada uno al partir (true: a la derecha)
-    var MIRA = { lupe: false, architect: true, celda: true, engine: false, grilla: true, bucle: true, tamandua: true, faro: false, pepa: true, aby: true, felipe: true, atlas: true, plotty: false };
+    var MIRA = { lupe: false, architect: true, engine: false, grilla: true, bucle: true, tamandua: true, aby: true, atlas: true, plotty: false };
     var RUTAS = {
       lupe: [[18.2, 15.1, 9], [18.0, 17.0], [6.3, 17.0], [6.3, 13.1], [4.5, 13.1, 7], [6.3, 13.1], [6.3, 17.0], [18.0, 17.0]],
-      celda: [[10.4, 8.1, 12], [11.0, 6.3], [17.9, 6.3], [18.0, 3.35, 7], [17.9, 6.3], [11.0, 6.3]],
+      // Bucle carga los datos en la estación de datos (E3) y construye en la de código (E5)
+      bucle: [[10.45, 12.05, 12], [10.5, 10.6], [10.4, 8.1, 9], [10.5, 10.6]],
+      // The Engine sale de las máquinas por la puerta y baja al tubo a poner en marcha cada entrega (E7)
+      engine: [[8.9, 1.5, 16], [11.3, 1.5], [11.3, 3.9], [8.4, 3.9], [8.4, 5.4], [11.0, 6.3], [22.4, 6.3], [22.6, 9.6, 8, 'despliega'], [22.4, 6.3], [11.0, 6.3], [8.4, 5.4], [8.4, 3.9], [11.3, 3.9], [11.3, 1.5]],
       tamandua: [[15.4, 12.05, 10], [16.0, 13.4], [11.2, 13.4, 3.5, 'toma'], [16.0, 13.4], [18.4, 11.6], [19.3, 11.55, 3.5, 'entrega'], [18.4, 11.6], [16.0, 13.4]],
-      pepa: [[1.95, 6.3, 8], [2.0, 9.6], [6.6, 9.55], [10.7, 9.45, 3, 'recoge'], [6.6, 9.55], [2.0, 9.6]]
+      // Atlas ordena la estantería (E9): recoge lo que sirve en las estaciones y, al pasar, proyecta el mapa en la mesa de dos
+      atlas: [[1.75, 7.2, 8], [1.9, 9.6], [6.6, 9.55], [10.7, 9.45, 3, 'recoge'], [6.6, 9.55], [6.6, 6.0], [7.65, 5.6], [7.65, 3.9], [6.3, 2.45, 9, 'proyecta'],
+        [7.65, 3.9], [7.65, 5.6], [3.2, 5.9], [1.75, 5.6, 5]]
     };
     var actores = {};
     E.ids.concat(E.mascotas).forEach(function (id) {
@@ -926,11 +966,19 @@
 
     /* ── Animación: recorridos ── */
     var VEL = 1.25, corriendo = false, ultimo = 0, raf = 0;
-    var eventos = { toma: function () {}, entrega: lanzar, recoge: function () {} };
+    var eventos = { toma: function () {}, entrega: lanzar, recoge: function () {}, despliega: lanzar, proyecta: proyectar };
+    // La entrega sube por el tubo; si The Engine está junto al tubo, se le prende la luz
     function lanzar() {
       var pq = svg.querySelector('#paquete'); if (!pq) return;
       pq.classList.remove('sube'); void pq.getBBox(); pq.classList.add('sube');
-      var luz = actores.faro.g; luz.classList.add('destello'); setTimeout(function () { luz.classList.remove('destello'); }, 1600);
+      var en = actores.engine; if (!en || Math.abs(en.x - 22.6) + Math.abs(en.y - 9.6) > 1.2) return;
+      en.g.classList.add('destello'); setTimeout(function () { en.g.classList.remove('destello'); }, 1600);
+    }
+    // Atlas proyecta el mapa sobre la mesa de dos mientras está ahí
+    function proyectar(a) {
+      var haz = svg.querySelector('.haz-atlas'); if (!haz) return;
+      haz.classList.remove('apagado'); clearTimeout(haz.t);
+      haz.t = setTimeout(function () { haz.classList.add('apagado'); }, Math.max(1, a.espera - 0.5) * 1000);
     }
     function paso(t) {
       if (!corriendo) return;
