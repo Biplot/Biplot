@@ -4,19 +4,17 @@ Sitio de BiPlot — automatización de procesos hecha a la medida.
 
 Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
 
-- `index.html` — portada nueva con la marca «El Medidor» (diciembre de 2026, primera versión simple; se itera
-  desde aquí). DM Sans y DM Mono, combinación Plano: azul lápiz con cuadrícula, papel, tinta y amarillo resaltador;
-  el rojo queda sólo para datos (el punto del logo). Todo vive en un solo archivo (estilos y script adentro, sin
-  `assets/site.js`); los archivos de la marca están en `assets/marca/` (íconos, `manifest.webmanifest`,
-  `og-portada.png` y las fotos de la portada), para no tocar los íconos que usan la oficina, el diario y plotline.
-  Orden: portada con **el medidor** (una frase que se completa con los números del equipo: personas, minutos, tarea y
-  veces por semana; da las horas al mes, el año, las jornadas y una lectura, y arma el WhatsApp con la medición; todo
-  se calcula en el navegador y nada sale si la persona no lo manda), la cinta con las palabras de los clientes, lo que
-  hacemos (con «Atención por mensajería», que pide la verificación de Meta), cómo trabajamos, casos (cada uno enlaza a
-  su sala), precios sin montos, preguntas, «Más de BiPlot» (Rumbo con su elefante, la oficina, La Línea y Seis
-  décadas) y contacto. Mantiene los anclajes que usan otras páginas (`#contacto`, `#metodologia`, `#faq`,
-  `#precios`, `#oficina`, `#rumbo`, `#casos`, `#diario`, `#servicios`) y el pie legal. Respeta «reducir movimiento».
-  La portada anterior (Cormorant y Mulish, video de fondo, el elefante que pasea) quedó en el historial de git
+- `index.html` — portada simple con la marca «El Medidor» (diciembre de 2026; se itera directo en producción). DM Sans
+  y DM Mono, en un solo archivo (estilos y script adentro, sin `assets/site.js`). Arriba, en la barra, el **selector
+  de tema** para elegir entre Plano (azul lápiz con cuadrícula), Tinta y Noche: cada tema solo cambia las variables
+  del comienzo del `<style>`, se recuerda en el navegador (`localStorage` «biplot-tema») y también se puede abrir con
+  `?tema=tinta` en la dirección. Orden: titular, lo que hacemos (con «Atención por mensajería», que pide la
+  verificación de Meta), cómo trabajamos con una línea de precios sin montos, casos (cada uno enlaza a su sala),
+  preguntas, más de BiPlot (la oficina, La Línea y Rumbo) y contacto. Los archivos de la marca están en
+  `assets/marca/` (íconos, `manifest.webmanifest`, `og-portada.png` y las fotos de los casos), para no tocar los
+  íconos que usan la oficina, el diario y plotline. Mantiene los anclajes que usan otras páginas (`#contacto`,
+  `#metodologia`, `#faq`, `#precios`, `#oficina`, `#rumbo`, `#casos`, `#diario`, `#servicios`) y el pie legal. La
+  portada anterior (Cormorant y Mulish, video de fondo, el elefante que pasea) quedó en el historial de git
   (`git show 35f8fce:index.html`); su `assets/site.js` y sus videos siguen en el repositorio.
 - `plotline.html` — recorrido "Cómo pensamos la automatización": el papel, la terminal, el enredo y el genérico, y al
   final «Hoy · BiPlot HQ» (la línea con alguien a cargo de cada tramo) y «Tu turno» (el local libre del barrio).
