@@ -5,10 +5,11 @@ Sitio de BiPlot — automatización de procesos hecha a la medida.
 Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
 
 - `index.html` — portada simple con la marca «El Medidor» (diciembre de 2026; se itera directo en producción). DM Sans
-  y DM Mono, en un solo archivo (estilos y script adentro, sin `assets/site.js`). Arriba, en la barra, el **selector
-  de tema** para elegir entre Plano (azul lápiz con cuadrícula), Tinta y Noche: cada tema solo cambia las variables
-  del comienzo del `<style>`, se recuerda en el navegador (`localStorage` «biplot-tema») y también se puede abrir con
-  `?tema=tinta` en la dirección. Orden: titular, lo que hacemos (con «Atención por mensajería», que pide la
+  y DM Mono, en un solo archivo (estilos y script adentro, sin `assets/site.js`). Arriba, bajo la barra, el **selector
+  de tema de prueba** con diez temas para elegir (Monocromo, Papel, Niebla, Celeste, Aurora, Resaltador, Carbón,
+  Grafito, Bosque y Lavanda; parte en Papel): cada tema solo cambia las variables del comienzo del `<style>`, se
+  recuerda en el navegador (`localStorage` «biplot-tema») y también se puede abrir con `?tema=bosque` en la
+  dirección. Cuando se elija uno, se deja fijo y se quita el selector. Orden: titular, lo que hacemos (con «Atención por mensajería», que pide la
   verificación de Meta), cómo trabajamos con una línea de precios sin montos, casos (cada uno enlaza a su sala),
   preguntas, más de BiPlot (la oficina, La Línea y Rumbo) y contacto. Los archivos de la marca están en
   `assets/marca/` (íconos, `manifest.webmanifest`, `og-portada.png` y las fotos de los casos), para no tocar los
