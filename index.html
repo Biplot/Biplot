@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="es" data-tema="papel">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};va("beforeSend",function(e){var u=new URL(e.url);u.search="";u.hash="";e.url=u.toString();return e});</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<script>try{var r=/^(mono|papel|niebla|celeste|aurora|resaltador|carbon|grafito|bosque|lavanda)$/,q=new URLSearchParams(location.search).get('tema'),s=null;try{s=localStorage.getItem('biplot-tema')}catch(e){}var t=r.test(q)?q:s;if(r.test(t))document.documentElement.dataset.tema=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BiPlot · Automatización a la medida</title>
 <meta name="description" content="BiPlot mide los procesos de tu pyme y automatiza lo que tu equipo repite: primero el diagnóstico, después lo más simple que funcione.">
-<meta name="theme-color" content="#F7F3EA">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://biplot.cl/">
 <link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/marca/favicon-32.png" sizes="32x32" type="image/png">
@@ -33,367 +32,373 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/portada/fundos-portada.webp" fetchpriority="high">
 <style>
 /* =============================================================
-   BiPlot · portada simple (se itera en producción)
-   Marca «El Medidor»: DM Sans y DM Mono. Diez temas de prueba para elegir, con el selector arriba;
-   cada tema solo cambia las variables de abajo. El rojo es solo para datos (el punto del logo).
+   BiPlot · portada «Estudio» (elegida por Chris el 2026-12-18)
+   Marca «El Medidor»: DM Sans. Fondo blanco, tinta, un solo rojo
+   (el punto del logo) y el amarillo resaltador para marcar datos.
    ============================================================= */
-:root{--tinta:#182A66;--papel:#F6F8FB;--cuad:#D3DEEC;--rojo:#E23A2E;--res:#FFE14D;--suave:#56618A;--cl:#AEBBD6;--cosc:#2A3C7A;--lapiz:#2F5FD0;
- --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'DM Mono',ui-monospace,Menlo,Consolas,monospace;
- --g:max(16px,5vw,env(safe-area-inset-left,0px));--ease:cubic-bezier(.3,.7,.2,1);--alto-cabeza:108px;
- /* lo común; cada tema cambia lo suyo */
- --mark:var(--res);--mark-t:var(--tinta);--h-mark:var(--mark);--h-mark-t:var(--mark-t);--foco:var(--mark);
- --o-texto:#fff;--o-suave:rgba(255,255,255,.75);--nav-btn:var(--nav-t);
- --caso-sombra:0 24px 48px -30px rgba(0,0,0,.5);--tarjeta-sombra:0 0 0 1px var(--raya),0 40px 80px -48px rgba(0,0,0,.45);
- color-scheme:light}
-/* 1 · Monocromo: blanco y negro, puntos de grilla */
-[data-tema=mono]{--fondo:#FFFFFF;--texto:#0B0D12;--suave2:#5B606B;--raya:#E4E5E8;--alt:#F6F6F7;
- --h-texto:#0B0D12;--h-suave:#5B606B;--h-bg:radial-gradient(rgba(11,13,18,.18) 1.1px,transparent 1.5px) 0 0/22px 22px,#FFFFFF;
- --o-bg:radial-gradient(rgba(255,255,255,.13) 1.1px,transparent 1.5px) 0 0/22px 22px,#0B0D12;
- --btn:#0B0D12;--btn-t:#fff;--h-btn:#0B0D12;--h-btn-t:#fff;
- --nav:rgba(255,255,255,.9);--nav-t:#0B0D12;--nav-s:#5B606B;--nav-b:#E4E5E8;--nav-bt:#fff;--lg-a:block;--lg-b:none;--logo:#0B0D12;
- --pie:#0B0D12;--pie-s:#A3A7B0;--pie-b:#25282F}
-/* 2 · Papel: crema de cuaderno con líneas, tinta y bloques azul tinta */
-[data-tema=papel]{--fondo:#F7F3EA;--texto:#1D1C1A;--suave2:#6B665C;--raya:#E0D8C7;--alt:#FBF8F2;
- --h-texto:#1D1C1A;--h-suave:#6B665C;--h-bg:linear-gradient(rgba(24,42,102,.13) 1px,transparent 1px) 0 0/100% 34px,#F7F3EA;
- --o-bg:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/100% 34px,#182A66;--o-texto:#F7F3EA;--o-suave:rgba(247,243,234,.75);
- --btn:#1D1C1A;--btn-t:#F7F3EA;--h-btn:#1D1C1A;--h-btn-t:#F7F3EA;
- --nav:rgba(247,243,234,.92);--nav-t:#1D1C1A;--nav-s:#6B665C;--nav-b:#E0D8C7;--nav-bt:#F7F3EA;--lg-a:block;--lg-b:none;--logo:#182A66;
- --pie:#1D1C1A;--pie-s:#B8B1A2;--pie-b:#34322D}
-/* 3 · Niebla: gris frío, sin grilla, botones azul lápiz */
-[data-tema=niebla]{--fondo:#F2F3F5;--texto:#111318;--suave2:#5E636E;--raya:#DADDE3;--alt:#FFFFFF;
- --h-texto:#111318;--h-suave:#5E636E;--h-bg:radial-gradient(80% 120% at 100% 0%,#FFFFFF 0,rgba(255,255,255,0) 60%),radial-gradient(60% 90% at 0% 100%,#D9E1ED 0,rgba(217,225,237,0) 70%),#E9ECF0;
- --o-bg:#111318;--o-texto:#F2F3F5;--o-suave:rgba(242,243,245,.7);
- --mark:#C3D6FF;--mark-t:#111318;--foco:#2F5FD0;
- --btn:#2F5FD0;--btn-t:#fff;--h-btn:#2F5FD0;--h-btn-t:#fff;
- --nav:rgba(242,243,245,.86);--nav-t:#111318;--nav-s:#5E636E;--nav-b:#DADDE3;--nav-btn:#2F5FD0;--nav-bt:#fff;--lg-a:block;--lg-b:none;--logo:#111318;
- --pie:#111318;--pie-s:#A0A5AF;--pie-b:#262931}
-/* 4 · Celeste: cielo claro con grilla blanca, todo liviano */
-[data-tema=celeste]{--fondo:#FFFFFF;--texto:#182A66;--suave2:#56618A;--raya:#DCE6F2;--alt:#F5F9FF;
- --h-texto:#182A66;--h-suave:#4A5A86;--h-bg:linear-gradient(rgba(255,255,255,.85) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.85) 1px,transparent 1px) 0 0/32px 32px,#D9E8FF;
- --o-bg:linear-gradient(rgba(255,255,255,.85) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.85) 1px,transparent 1px) 0 0/32px 32px,#E9F2FF;--o-texto:#182A66;--o-suave:#4A5A86;
- --caso-sombra:0 20px 40px -24px rgba(24,42,102,.35);--foco:#2F5FD0;
- --btn:#182A66;--btn-t:#fff;--h-btn:#182A66;--h-btn-t:#fff;
- --nav:rgba(255,255,255,.9);--nav-t:#182A66;--nav-s:#56618A;--nav-b:#DCE6F2;--nav-bt:#fff;--lg-a:block;--lg-b:none;--logo:#182A66;
- --pie:#182A66;--pie-s:#AEBBD6;--pie-b:#2A3C7A}
-/* 5 · Aurora: degradado azul, violeta y cian en la portada; el resto blanco */
-[data-tema=aurora]{--fondo:#FFFFFF;--texto:#14172B;--suave2:#5C6178;--raya:#E6E7EF;--alt:#F7F7FB;
- --h-texto:#FFFFFF;--h-suave:rgba(255,255,255,.88);--h-bg:radial-gradient(55% 75% at 12% 18%,#3E7BFA 0,rgba(62,123,250,0) 65%),radial-gradient(50% 70% at 88% 22%,#8B5CF6 0,rgba(139,92,246,0) 65%),radial-gradient(60% 70% at 55% 110%,#22D3EE 0,rgba(34,211,238,0) 65%),#1B2A80;
- --o-bg:radial-gradient(60% 80% at 90% 0%,rgba(139,92,246,.35) 0,rgba(139,92,246,0) 60%),radial-gradient(50% 70% at 0% 100%,rgba(62,123,250,.3) 0,rgba(62,123,250,0) 60%),#0E1126;
- --btn:#14172B;--btn-t:#fff;--h-btn:#fff;--h-btn-t:#14172B;
- --nav:rgba(255,255,255,.88);--nav-t:#14172B;--nav-s:#5C6178;--nav-b:#E6E7EF;--nav-bt:#fff;--lg-a:block;--lg-b:none;--logo:#182A66;
- --pie:#0E1126;--pie-s:#A6A9C2;--pie-b:#22264A}
-/* 6 · Resaltador: el amarillo de la marca a todo color */
-[data-tema=resaltador]{--fondo:#FFFFFF;--texto:#182A66;--suave2:#56618A;--raya:#E8E4CF;--alt:#FFFBEA;
- --h-texto:#182A66;--h-suave:rgba(24,42,102,.8);--h-bg:linear-gradient(rgba(24,42,102,.1) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(24,42,102,.1) 1px,transparent 1px) 0 0/32px 32px,#FFE14D;
- --h-mark:#182A66;--h-mark-t:#FFE14D;--foco:#182A66;
- --o-bg:#182A66;
- --btn:#182A66;--btn-t:#FFE14D;--h-btn:#182A66;--h-btn-t:#FFE14D;
- --nav:rgba(255,225,77,.96);--nav-t:#182A66;--nav-s:rgba(24,42,102,.75);--nav-b:rgba(24,42,102,.16);--nav-bt:#FFE14D;--lg-a:block;--lg-b:none;--logo:#182A66;
- --pie:#182A66;--pie-s:#AEBBD6;--pie-b:#2A3C7A}
-/* 7 · Carbón: gris carbón con verde lima */
-[data-tema=carbon]{--fondo:#111214;--texto:#EDEDE8;--suave2:#9A9C97;--raya:#27292D;--alt:#16171A;
- --h-texto:#F5F5F0;--h-suave:#A7A9A3;--h-bg:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px) 0 0/40px 40px,#111214;
- --o-bg:#1A1B1E;--o-texto:#F5F5F0;--o-suave:#A7A9A3;
- --mark:#D9F65B;--mark-t:#111214;
- --btn:#D9F65B;--btn-t:#111214;--h-btn:#D9F65B;--h-btn-t:#111214;
- --nav:rgba(17,18,20,.9);--nav-t:#F5F5F0;--nav-s:#9A9C97;--nav-b:#27292D;--nav-btn:#D9F65B;--nav-bt:#111214;--lg-a:none;--lg-b:block;
- --pie:#0A0B0C;--pie-s:#9A9C97;--pie-b:#222326;color-scheme:dark}
-/* 8 · Grafito: azul grafito con cian, como un tablero de datos */
-[data-tema=grafito]{--fondo:#0F1720;--texto:#E6EDF5;--suave2:#8DA0B3;--raya:#1E2A37;--alt:#121C27;
- --h-texto:#F1F6FB;--h-suave:#9FB2C5;--h-bg:radial-gradient(45% 60% at 85% 10%,rgba(61,214,245,.18) 0,rgba(61,214,245,0) 70%),radial-gradient(rgba(61,214,245,.22) 1px,transparent 1.4px) 0 0/24px 24px,#0F1720;
- --o-bg:radial-gradient(rgba(61,214,245,.12) 1px,transparent 1.4px) 0 0/24px 24px,#132131;--o-texto:#F1F6FB;--o-suave:#9FB2C5;
- --mark:#3DD6F5;--mark-t:#0F1720;
- --btn:#3DD6F5;--btn-t:#0F1720;--h-btn:#3DD6F5;--h-btn-t:#0F1720;
- --nav:rgba(15,23,32,.9);--nav-t:#F1F6FB;--nav-s:#8DA0B3;--nav-b:#1E2A37;--nav-btn:#3DD6F5;--nav-bt:#0F1720;--lg-a:none;--lg-b:block;
- --pie:#0A1017;--pie-s:#8DA0B3;--pie-b:#1A2531;color-scheme:dark}
-/* 9 · Bosque: verde profundo y crema */
-[data-tema=bosque]{--fondo:#F3F1EA;--texto:#13281F;--suave2:#5A6B62;--raya:#DCD8CA;--alt:#FAF8F2;
- --h-texto:#F3F1EA;--h-suave:rgba(243,241,234,.82);--h-bg:linear-gradient(rgba(243,241,234,.07) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(243,241,234,.07) 1px,transparent 1px) 0 0/40px 40px,#123B2D;
- --o-bg:#123B2D;--o-texto:#F3F1EA;--o-suave:rgba(243,241,234,.78);
- --btn:#123B2D;--btn-t:#F3F1EA;--h-btn:#F3F1EA;--h-btn-t:#123B2D;
- --nav:rgba(243,241,234,.92);--nav-t:#13281F;--nav-s:#5A6B62;--nav-b:#DCD8CA;--nav-btn:#123B2D;--nav-bt:#F3F1EA;--lg-a:block;--lg-b:none;--logo:#123B2D;
- --pie:#0D2A20;--pie-s:#A8B5AC;--pie-b:#1C3D30}
-/* 10 · Lavanda: violeta suave, amable */
-[data-tema=lavanda]{--fondo:#FBFAFF;--texto:#1E1B4B;--suave2:#5F5A8A;--raya:#E5E2F6;--alt:#F4F2FF;
- --h-texto:#1E1B4B;--h-suave:#5F5A8A;--h-bg:radial-gradient(50% 80% at 85% 10%,#D6CEFF 0,rgba(214,206,255,0) 70%),radial-gradient(rgba(30,27,75,.12) 1px,transparent 1.4px) 0 0/22px 22px,#ECE9FF;
- --o-bg:radial-gradient(50% 80% at 90% 0%,rgba(139,123,255,.35) 0,rgba(139,123,255,0) 70%),#1E1B4B;
- --foco:#5B4BDB;--btn:#5B4BDB;--btn-t:#fff;--h-btn:#5B4BDB;--h-btn-t:#fff;
- --nav:rgba(251,250,255,.9);--nav-t:#1E1B4B;--nav-s:#5F5A8A;--nav-b:#E5E2F6;--nav-btn:#5B4BDB;--nav-bt:#fff;--lg-a:block;--lg-b:none;--logo:#1E1B4B;
- --pie:#1E1B4B;--pie-s:#B3AEDB;--pie-b:#2F2A66}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--alto-cabeza) + 8px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;--t:var(--texto);--ts:var(--suave2)}
-h1,h2,h3,p,ul,ol{margin:0}
-h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
-img,svg{display:block;max-width:100%}
-a{color:inherit}
-[hidden]{display:none!important}
-mark{background:var(--mark);color:var(--mark-t);padding:0 .12em;border-radius:.08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.ancho{max-width:1120px;margin-inline:auto}
-.s{padding:clamp(64px,8vw,112px) var(--g)}
-.alt{background:var(--alt)}
-.noche-raya{box-shadow:inset 0 1px 0 var(--raya)}
-.h{background:var(--h-bg);color:var(--h-texto);--t:var(--h-texto);--ts:var(--h-suave)}
-.h mark{background:var(--h-mark);color:var(--h-mark-t)}
-.o{background:var(--o-bg);color:var(--o-texto);--t:var(--o-texto);--ts:var(--o-suave)}
-.ceja{font:500 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ts)}
-h2{font-size:clamp(30px,4vw,50px);margin-top:12px;max-width:17em}
-.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ts);max-width:34em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--btn);color:var(--btn-t);font:600 16px var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease)}
-.btn:hover{transform:translateY(-2px)}
-.h .btn{background:var(--h-btn);color:var(--h-btn-t)}
-.lnk{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+:root{--tinta:#182A66;--papel:#F6F8FB;--cuad:#D3DEEC;--rojo:#E23A2E;--res:#FFE14D;--suave:#56618A;--lapiz:#2F5FD0;--gris:#F6F8FB;--s:#56618A;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--ancho:1180px;--lado:max(5vw,16px);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--foco,var(--lapiz));outline-offset:3px}
+:is(h1,h2,h3){margin:0;letter-spacing:-.025em;line-height:1.05;font-weight:700}
+p{margin:0}
 .saltar{position:absolute;left:12px;top:-80px;z-index:100;background:var(--tinta);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none}
 .saltar:focus{top:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.in{max-width:var(--ancho);margin-inline:auto;padding-left:max(var(--lado),env(safe-area-inset-left,0px));padding-right:max(var(--lado),env(safe-area-inset-right,0px))}
 
-/* barra y, debajo, el selector de tema de prueba */
-.cabeza{position:sticky;top:0;z-index:50;background:var(--nav);color:var(--nav-t);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--nav-b)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:0 var(--g)}
-.logo{flex:none}
-.logo svg{width:108px;height:34px}
-.logo .lg-a{display:var(--lg-a);color:var(--logo)}
-.logo .lg-b{display:var(--lg-b);color:var(--papel)}
-.nav .btn{gap:0;min-height:42px;padding:0 18px;font-size:15px;background:var(--nav-btn);color:var(--nav-bt)}
-.temas{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;padding:0 var(--g) 10px;white-space:nowrap}
-.temas::-webkit-scrollbar{display:none}
-.temas>span{flex:none;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--nav-s);padding-right:4px}
-.temas button{flex:none;display:flex;align-items:center;gap:5px;height:32px;padding:0 10px 0 6px;border:0;border-radius:999px;background:none;color:var(--nav-s);font:500 13.5px var(--sans);cursor:pointer;box-shadow:inset 0 0 0 1px var(--nav-b)}
-.temas button b{font:500 12px var(--mono)}
-.temas i{width:18px;height:18px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:inset 0 0 0 1px rgba(127,140,180,.45)}
-.temas button[aria-pressed=true]{color:var(--nav-t);box-shadow:inset 0 0 0 1.5px var(--nav-t)}
-@media (max-width:520px){.nav .btn .largo{display:none}}
-@media (max-width:360px){.logo svg{width:88px;height:28px}.nav .btn{padding:0 14px}}
+/* barra */
+.e-nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(24,42,102,.08)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.e-nav{background:rgba(255,255,255,.97)}}
+.e-nav .in{display:flex;align-items:center;gap:28px;height:56px}
+.e-nav .logo{width:80px;flex:none;color:var(--tinta);display:block}
+.e-nav .logo svg{display:block;width:100%;height:auto}
+.e-nav nav{display:flex;gap:26px;margin-inline:auto;font-size:14px}
+.e-nav nav a{text-decoration:none;color:#3A4675}
+.e-nav nav a:hover{color:var(--tinta)}
+
+/* botones y enlaces */
+.e-pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--tinta);color:#fff;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;cursor:pointer;transition:transform .2s ease,background .2s}
+.e-pill:hover{background:#21357C}
+.e-pill:active{transform:scale(.98)}
+.e-nav .e-pill{min-height:36px;padding:0 16px;font-size:14px;font-weight:500}
+.e-lnk{color:var(--lapiz);text-decoration:none;font-size:18px;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.e-lnk::after{content:"›";margin-left:6px;font-size:1.2em;line-height:1}
+.e-lnk:hover{text-decoration:underline}
 
 /* portada */
-.hero{padding:clamp(72px,10vw,140px) var(--g) clamp(72px,9vw,128px)}
-.hero h1{font-size:clamp(40px,6.2vw,84px);letter-spacing:-.045em;line-height:.98;margin-top:18px;max-width:12em}
-.hero .lead{margin-top:24px}
-.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:34px}
+.e-hero{text-align:center;padding-top:clamp(48px,8vw,96px);overflow:clip}
+.e-hero h1{font-size:clamp(46px,9.4vw,112px);letter-spacing:-.04em}
+.e-hero .sub{font-size:clamp(19px,2.2vw,26px);line-height:1.35;color:var(--s);max-width:30ch;margin:22px auto 0;font-weight:500}
+.e-ctas{display:flex;gap:10px 28px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:30px}
+.e-mac{width:min(100%,1000px);margin:clamp(44px,6vw,72px) auto 0;transform-origin:50% 0}
+.e-pant{position:relative;background:#0A0C12;border-radius:22px 22px 6px 6px;padding:2.2% 2.2% 2.8%;box-shadow:inset 0 0 0 2px #2A2F3B,0 50px 90px -40px rgba(24,42,102,.55)}
+.e-pant::before{content:"";position:absolute;top:1%;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#1D2230}
+.e-pant video{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:5px;background:#10261B}
+.e-base{position:relative;height:clamp(10px,1.7vw,20px);margin:0 -7%;background:linear-gradient(#EEF1F5,#C3C9D3 55%,#8F97A6);border-radius:2px 2px 50% 50%/2px 2px 100% 100%}
+.e-base::before{content:"";position:absolute;left:50%;top:0;width:15%;height:42%;transform:translateX(-50%);background:linear-gradient(#B7BECA,#D9DEE6);border-radius:0 0 12px 12px}
+.e-nota{font-size:13px;color:var(--s);margin-top:18px}
 
-/* lo que hacemos y cómo trabajamos */
-.lista{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:24px clamp(20px,2.6vw,32px);margin-top:clamp(32px,4vw,48px)}
-.lista li{display:grid;align-content:start;gap:8px;padding-top:16px;border-top:2px solid var(--texto)}
-.lista b{font:500 clamp(28px,3vw,38px)/1 var(--mono);letter-spacing:-.04em}
-.lista small{font:500 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--suave2)}
-.lista h3{font-size:19px;letter-spacing:-.02em;margin-top:4px}
-.lista p{color:var(--suave2);font-size:15.5px}
-.precios{margin-top:40px;padding:18px 22px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--raya);font-size:17px;max-width:46em}
-.precios b{font-weight:600}
+/* lo que resolvemos */
+.e-oscuro{--foco:var(--res);background:#0B1533;color:#fff;padding-block:clamp(88px,13vw,160px)}
+.e-palabras{font-size:clamp(32px,5.6vw,68px);font-weight:700;letter-spacing:-.03em;line-height:1.12;max-width:17ch}
+.e-palabras .fin{color:#fff}
+.e-palabras .gris{color:#8D9AC0}
+
+/* secciones */
+.e-sec{padding-block:clamp(80px,11vw,140px)}
+.e-sec.gris{background:var(--gris)}
+.e-tit{font-size:clamp(36px,6vw,72px);text-align:center;max-width:16ch;margin:0 auto}
+.e-bajada{text-align:center;font-size:clamp(18px,2vw,22px);color:var(--s);max-width:44ch;margin:18px auto 0;line-height:1.45}
+
+/* servicios */
+.e-bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:clamp(44px,6vw,64px)}
+.e-cel{position:relative;border-radius:28px;padding:30px 30px 0;overflow:hidden;display:flex;flex-direction:column;min-height:420px}
+.e-cel h3{font-size:clamp(24px,2.6vw,32px)}
+.e-cel p{margin-top:10px;font-size:17px;line-height:1.45;max-width:40ch}
+.e-cel img{margin-top:auto;border-radius:14px 14px 0 0;width:100%}
+.e-c1{grid-column:span 4;background:#170E0C;color:#fff}
+.e-c1 p,.e-c2 p,.e-c3 p{color:#C9CFDF}
+.e-c1 img{width:88%;align-self:flex-end;margin-top:28px}
+.e-c2{grid-column:span 2;background:#0F2219;color:#fff}
+.e-c2 img{margin-top:28px}
+.e-c3{grid-column:span 2;background:#0F2219;color:#fff}
+.e-c3 img{border-radius:0;width:96%;align-self:center;margin-top:12px}
+.e-c4{grid-column:span 2;background:var(--gris);color:var(--tinta)}
+.e-c4 p{color:var(--s)}
+.e-c4 img{box-shadow:0 20px 40px -18px rgba(24,42,102,.35);margin-top:26px;width:112%;max-width:none}
+.e-c5{grid-column:span 2;background:var(--res);color:var(--tinta);padding-bottom:30px}
+.e-c5 p{color:#2A3560}
+.e-cel .e-dias{margin-top:auto;display:flex;gap:12px;align-items:baseline;font-weight:700;letter-spacing:-.04em;font-size:clamp(44px,4.4vw,60px);line-height:1;white-space:nowrap;color:var(--tinta)}
+.e-cel .e-dias small{font-size:17px;letter-spacing:0;font-weight:600}
+
+/* cómo trabajamos */
+.e-specs{list-style:none;margin:clamp(48px,6vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.e-specs li{border-top:1px solid var(--cuad);padding-top:22px}
+.e-specs b{display:block;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.035em;line-height:1.05;font-weight:700}
+.e-specs h3{font-size:19px;margin-top:14px;letter-spacing:-.01em}
+.e-specs p{color:var(--s);margin-top:6px;font-size:16px;line-height:1.45}
+.e-precio{margin-top:clamp(40px,5vw,56px);background:#fff;border-radius:28px;padding:clamp(26px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:20px 40px;align-items:start}
+.e-precio h3{font-size:clamp(24px,2.6vw,30px)}
+.e-precio p{font-size:18px;line-height:1.5;color:#2A3560}
+.e-precio mark{background:linear-gradient(transparent 55%,var(--res) 55%);color:inherit;padding:0 2px}
 
 /* casos */
-.casos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(32px,4vw,48px)}
-.caso{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;color:var(--tinta);text-decoration:none;box-shadow:var(--caso-sombra);transition:transform .25s var(--ease)}
-.caso:hover{transform:translateY(-4px)}
-.caso img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0B1730}
-.caso div{display:grid;gap:6px;padding:18px 20px 20px}
-.caso small{font:500 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
-.caso h3{font-size:22px}
-.caso p{color:var(--suave);font-size:15px}
-.caso span{font-weight:600;font-size:14.5px;margin-top:4px}
-.casos-nota{margin-top:24px;color:var(--ts)}
-@media (max-width:900px){.casos{grid-template-columns:minmax(0,1fr);max-width:560px}}
+.e-carril{margin-top:clamp(40px,5vw,56px);--borde:calc(max(0px,(100% - var(--ancho)) / 2) + var(--lado))}
+.e-pista{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--borde) 12px;scroll-padding-inline:var(--borde);scrollbar-width:none;overscroll-behavior-x:contain}
+.e-pista::-webkit-scrollbar{display:none}
+.e-caso{flex:none;width:min(80vw,520px);min-height:620px;scroll-snap-align:start;border-radius:28px;padding:34px 34px 0;display:flex;flex-direction:column;overflow:hidden}
+.e-caso .rub{font-size:14px;font-weight:600;opacity:.8}
+.e-caso h3{font-size:clamp(32px,4vw,44px);margin-top:8px}
+.e-caso p{font-size:17px;line-height:1.45;margin-top:12px;max-width:36ch}
+.e-caso .e-lnk{margin-top:10px;font-size:17px;align-self:flex-start}
+.e-caso img{margin-top:auto;border-radius:12px 12px 0 0;width:100%;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.e-caso .est{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.14);align-self:flex-start}
+.e-k1{--foco:var(--res);background:#10261B;color:#fff}.e-k1 .e-lnk{color:#9DC3FF}.e-k1 p{color:#D3DEEC}
+.e-k2{background:#EFEDE8;color:var(--tinta)}.e-k2 .est{background:#fff}.e-k2 p{color:#3A4675}
+.e-k3{--foco:var(--res);background:#1A100E;color:#fff}.e-k3 .e-lnk{color:#9DC3FF}.e-k3 p{color:#E2D8D4}
+.e-pie-casos{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;margin-top:18px}
+.e-pie-casos p{font-size:15px;line-height:1.5;color:var(--s);max-width:60ch}
+.e-pie-casos .e-lnk{font-size:15px;min-height:auto}
+.e-flechas{display:flex;gap:12px;flex:none}
+.e-flechas button{width:44px;height:44px;border-radius:50%;border:0;background:#E7ECF3;color:var(--tinta);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.e-flechas button:hover{background:#D9E1EC}
 
-/* preguntas y más */
-.dos{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:start}
-.faq{border-top:2px solid var(--texto)}
-.faq details{border-bottom:1px solid var(--raya)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;font-size:17.5px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;font:400 24px/1 var(--mono);transition:transform .2s var(--ease)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 0 18px;color:var(--suave2)}
-.nota{margin-top:18px;color:var(--suave2)}
-.mas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,44px)}
-.mas a{display:grid;gap:6px;height:100%;padding:20px 22px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--raya);text-decoration:none;transition:box-shadow .2s}
-.mas a:hover{box-shadow:inset 0 0 0 1.5px var(--texto)}
-.mas small{font:500 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--suave2)}
-.mas h3{font-size:20px}
-.mas p{color:var(--suave2);font-size:15px}
-@media (max-width:860px){.dos{grid-template-columns:minmax(0,1fr)}.mas{grid-template-columns:minmax(0,1fr)}}
+/* quiénes somos */
+.e-quien{text-align:center}
+.e-quien .sim{width:64px;margin:0 auto 26px;color:var(--tinta)}
+.e-quien .sim svg{display:block;width:100%;height:auto}
+.e-quien .ceja{font-size:17px;font-weight:600;color:var(--s)}
+.e-quien h2{font-size:clamp(46px,8.4vw,104px);letter-spacing:-.045em;margin-top:10px}
+.e-quien p.t{font-size:clamp(19px,2vw,23px);line-height:1.5;color:#2A3560;max-width:40ch;margin:28px auto 0}
+
+/* más de BiPlot */
+.e-mas{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:clamp(40px,5vw,56px)}
+.e-tile{border-radius:28px;overflow:hidden;background:var(--gris);text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.e-tile:hover{transform:translateY(-4px)}
+.e-tile .tx{padding:26px 28px}
+.e-tile h3{font-size:24px}
+.e-tile p{color:var(--s);margin-top:6px;font-size:16px;line-height:1.45}
+.e-tile .e-lnk{font-size:16px;min-height:auto;margin-top:10px}
+.e-t1{grid-row:span 2;background:#0D1C4A;color:#fff}
+.e-t1 p{color:#C6D0E8}
+.e-t1 img{margin-top:auto;width:100%}
+.e-t1 .e-lnk{color:#9DC3FF}
+.e-t2,.e-t3{flex-direction:row;align-items:stretch}
+.e-t2 img,.e-t3 img{width:38%;object-fit:cover;object-position:top}
+.e-t2 .tx,.e-t3 .tx{flex:1;align-self:center}
+
+/* preguntas */
+.e-faq{max-width:820px;margin:clamp(36px,5vw,52px) auto 0}
+.e-faq details{border-bottom:1px solid var(--cuad)}
+.e-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-size:clamp(19px,2.1vw,23px);font-weight:600;letter-spacing:-.01em}
+.e-faq summary::-webkit-details-marker{display:none}
+.e-faq summary::after{content:"+";flex:none;font-size:30px;font-weight:300;color:var(--lapiz);transition:transform .25s}
+.e-faq details[open] summary::after{transform:rotate(45deg)}
+.e-faq details p{padding:0 0 26px;font-size:18px;line-height:1.55;color:#2A3560;max-width:62ch}
+.e-faq-nota{text-align:center;margin-top:32px;font-size:17px;color:var(--s)}
+.e-faq-nota .e-lnk{font-size:17px;min-height:auto}
 
 /* contacto */
-.contacto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:start}
-.contacto .lead{margin-top:20px}
-.datos{list-style:none;padding:0;margin-top:28px;display:grid;gap:14px}
-.datos li{display:grid;gap:2px;padding-left:14px;border-left:2px solid var(--ts)}
-.datos small{font:500 12px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ts)}
-.datos a,.datos span{font-size:18px;font-weight:500}
-.tarjeta{background:#fff;color:var(--tinta);border-radius:22px;padding:clamp(20px,3vw,30px);box-shadow:var(--tarjeta-sombra)}
-.form{display:grid;gap:14px}
-.ff{display:grid;gap:6px}
-.ff>span{font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
-.ff small{text-transform:none;letter-spacing:0}
-.ff input,.ff textarea{width:100%;font:16px/1.4 var(--sans);color:var(--tinta);background:var(--papel);border:1.5px solid var(--cuad);border-radius:12px;padding:12px 14px;min-height:48px}
-.ff textarea{min-height:112px;resize:vertical}
-.ff input:focus,.ff textarea:focus{border-color:var(--tinta);outline:none}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.tarjeta .btn{width:100%;background:var(--btn);color:var(--btn-t)}
-.fine{font-size:13px;color:var(--suave)}
-.wa-ok{display:grid;gap:8px}
-.wa-ok h3{font-size:23px}
-.wa-ok p{color:var(--suave)}
-@media (max-width:860px){.contacto{grid-template-columns:minmax(0,1fr)}}
+.e-datos{list-style:none;margin:30px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;text-align:center}
+.e-datos small{display:block;font-size:13px;color:var(--s)}
+.e-datos a,.e-datos span{font-size:17px;font-weight:600;color:var(--tinta);text-decoration:none}
+.e-datos a:hover{text-decoration:underline}
+.e-form,.e-ok{max-width:640px;margin:clamp(36px,5vw,48px) auto 0;background:#fff;border:1px solid #E6ECF4;border-radius:28px;padding:clamp(24px,4vw,40px);box-shadow:0 30px 60px -40px rgba(24,42,102,.4)}
+.e-form{display:grid;gap:18px}
+.e-form label{display:grid;gap:8px;font-weight:600;font-size:15px}
+.e-form label small{font-weight:400;color:var(--s)}
+.e-form input,.e-form textarea{font-size:16px;font-weight:400;border:1px solid #C3CDDF;border-radius:12px;padding:14px 16px;background:#fff;color:var(--tinta);width:100%}
+.e-form ::placeholder{color:#6B7499;opacity:1}
+.e-form textarea{min-height:120px;resize:vertical}
+.e-form input:focus-visible,.e-form textarea:focus-visible{outline:3px solid #9DBBF5;outline-offset:0;border-color:var(--lapiz)}
+.e-form .e-pill{justify-self:start}
+.e-fine{font-size:14px;line-height:1.5;color:var(--s)}
+.e-fine a{color:var(--lapiz)}
+.e-ok h3{font-size:clamp(22px,2.4vw,26px)}
+.e-ok p{margin-top:8px;font-size:17px;line-height:1.5;color:#2A3560}
 
 /* pie */
-.pie{background:var(--pie);color:#F6F8FB;box-shadow:inset 0 1px 0 var(--pie-b);padding:clamp(52px,6vw,88px) var(--g) calc(28px + env(safe-area-inset-bottom,0px));overflow:hidden}
-.pie-logo{position:relative;--lw:clamp(180px,22vw,280px)}
-.pie-logo svg{width:var(--lw);height:calc(var(--lw)*.3154)}
-.pie-logo i{position:absolute;left:0;right:calc(-1*var(--g));top:calc(100% + var(--lw)*.012);height:max(3px,calc(var(--lw)*.0128));background:#F6F8FB}
-.frase{font-size:clamp(19px,1.8vw,24px);font-weight:500;margin-top:calc(24px + 1.2vw)}
-.pie-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:36px;font-size:15px}
-.pie-links a{color:var(--pie-s);text-decoration:none;padding:4px 0}
-.pie-links a:hover{color:#fff}
-.pie-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:30px;padding-top:16px;border-top:1px solid var(--pie-b);font-size:13.5px;color:var(--pie-s)}
-.pie-legal a{color:var(--pie-s)}
-.pie-nota{margin-top:10px;font-size:12.5px;color:var(--pie-s);opacity:.8}
+.e-pie{background:var(--gris);color:var(--s);font-size:13px;padding-block:44px 36px}
+.e-pie .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--cuad)}
+.e-pie .marca{color:var(--tinta);display:grid;gap:8px}
+.e-pie .marca svg{width:120px;height:auto;display:block}
+.e-pie .marca span{font-size:15px;font-weight:500}
+.e-pie nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+.e-pie a{color:#3A4675;text-decoration:none}
+.e-pie a:hover{text-decoration:underline}
+.e-pie .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;margin-top:20px}
+.e-pie .nota{margin-top:14px}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* movimiento ligado al scroll, solo donde el navegador lo soporta y sin «reducir movimiento» */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .e-mac{animation:e-zoom linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  @keyframes e-zoom{from{transform:scale(.84) translateY(30px)}to{transform:none}}
+  .e-palabras .gris{animation:e-luz linear both;animation-timeline:view();animation-range:cover 30% cover 48%}
+  @keyframes e-luz{from{color:#2C3A66}to{color:#8D9AC0}}
+  .e-palabras .fin{animation:e-fin linear both;animation-timeline:view();animation-range:cover 30% cover 48%}
+  @keyframes e-fin{from{color:#2C3A66}to{color:#fff}}
+}}
+@media (prefers-reduced-motion:reduce){.e-pill,.e-tile,.e-faq summary::after{transition:none}.e-tile:hover{transform:none}}
+
+@media (max-width:1000px){
+  .e-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .e-c1{grid-column:span 2}.e-c2,.e-c3,.e-c4,.e-c5{grid-column:span 1}
+  .e-specs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+}
+@media (max-width:760px){
+  .e-nav nav{display:none}
+  .e-nav .in{justify-content:space-between}
+  .e-bento{grid-template-columns:minmax(0,1fr)}
+  .e-c1,.e-c2,.e-c3,.e-c4,.e-c5{grid-column:auto;min-height:360px}
+  .e-c4 img{width:100%}
+  .e-precio{grid-template-columns:minmax(0,1fr)}
+  .e-mas{grid-template-columns:minmax(0,1fr)}
+  .e-t1{grid-row:auto}
+  .e-caso{min-height:540px;padding:28px 26px 0}
+  .e-pie-casos{flex-direction:column-reverse;align-items:flex-start}
+  .e-flechas{align-self:flex-end}
+}
+@media (max-width:480px){
+  .e-specs{grid-template-columns:minmax(0,1fr)}
+  .e-t2,.e-t3{flex-direction:column}
+  .e-t2 img,.e-t3 img{width:100%;max-height:260px}
+  .e-datos{flex-direction:column;align-items:center}
+}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0.00 -148.00 478.20 149.49"><path d="M15.86 0L36.6 0L36.6 -148L15.86 -148L15.86 0ZM0 0L62.86 0L62.86 -21.36L0 -21.36L0 0ZM15.86 -65.64L62.86 -65.64L62.86 -87L15.86 -87L15.86 -65.64ZM0 -126.64L58.86 -126.64L58.86 -148L0 -148L0 -126.64ZM62.86 0C86.88 0 106.36 -19.48 106.36 -43.5C106.36 -67.52 86.88 -87 62.86 -87L62.86 -65.64C75.09 -65.64 85 -55.73 85 -43.5C85 -31.27 75.09 -21.36 62.86 -21.36ZM58.86 -65.64C81.6 -65.64 100.04 -84.08 100.04 -106.82C100.04 -129.56 81.6 -148 58.86 -148L58.86 -126.64C69.81 -126.64 78.68 -117.76 78.68 -106.82C78.68 -95.87 69.81 -87 58.86 -87ZM135.72 0L156.46 0L156.46 -100L135.72 -100L135.72 0ZM119.86 -80.77L156.46 -80.77L156.46 -100L119.86 -100L119.86 -80.77ZM119.86 0L172.32 0L172.32 -19.23L119.86 -19.23L119.86 0ZM146.09 -114C152.73 -114 158.12 -119.39 158.12 -126.03C158.12 -132.67 152.73 -138.06 146.09 -138.06C139.45 -138.06 134.06 -132.67 134.06 -126.03C134.06 -119.39 139.45 -114 146.09 -114ZM183.32 0L200.32 0L200.32 -148L183.32 -148L183.32 0ZM183.32 -64L229.32 -64L229.32 -81.51L183.32 -81.51L183.32 -64ZM183.32 -130.49L229.32 -130.49L229.32 -148L183.32 -148L183.32 -130.49ZM229.32 -64C252.52 -64 271.32 -82.8 271.32 -106C271.32 -129.2 252.52 -148 229.32 -148L229.32 -130.49C242.85 -130.49 253.81 -119.53 253.81 -106C253.81 -92.47 242.85 -81.51 229.32 -81.51ZM284.82 0L301.82 0L301.82 -148L284.82 -148L284.82 0ZM366.41 -101.39C338.91 -99.57 317.71 -76.42 318.32 -48.87C318.93 -21.31 341.12 0.88 368.67 1.49C396.23 2.09 419.38 -19.1 421.2 -46.6L403.63 -46.6C401.84 -28.8 386.55 -15.43 368.67 -16.03C350.79 -16.63 336.43 -30.98 335.84 -48.86C335.24 -66.75 348.61 -82.03 366.41 -83.82ZM444.2 0L461.2 0L461.2 -126L444.2 -126L444.2 0ZM431.2 -84.7L478.2 -84.7L478.2 -100L431.2 -100L431.2 -84.7Z" fill="currentColor"/><path d="M421.2 -53.4C419.49 -79.16 398.97 -99.68 373.21 -101.39L373.21 -83.82C389.29 -82.2 402.01 -69.48 403.63 -53.4Z" fill="var(--rojo)"/></symbol><symbol id="lg-inv" viewBox="0.00 -148.00 473.99 149.49"><path d="M15.21 0L35.09 0L35.09 -148L15.21 -148L15.21 0ZM0 0L62.21 0L62.21 -20.48L0 -20.48L0 0ZM15.21 -66.52L62.21 -66.52L62.21 -87L15.21 -87L15.21 -66.52ZM0 -127.52L58.21 -127.52L58.21 -148L0 -148L0 -127.52ZM62.21 0C86.23 0 105.71 -19.48 105.71 -43.5C105.71 -67.52 86.23 -87 62.21 -87L62.21 -66.52C74.92 -66.52 85.22 -56.21 85.22 -43.5C85.22 -30.79 74.92 -20.48 62.21 -20.48ZM58.21 -66.52C80.71 -66.52 98.95 -84.76 98.95 -107.26C98.95 -129.76 80.71 -148 58.21 -148L58.21 -127.52C69.4 -127.52 78.47 -118.45 78.47 -107.26C78.47 -96.07 69.4 -87 58.21 -87ZM134.41 0L154.3 0L154.3 -100L134.41 -100L134.41 0ZM119.21 -81.57L154.3 -81.57L154.3 -100L119.21 -100L119.21 -81.57ZM119.21 0L169.51 0L169.51 -18.43L119.21 -18.43L119.21 0ZM144.36 -114C150.73 -114 155.89 -119.16 155.89 -125.53C155.89 -131.9 150.73 -137.07 144.36 -137.07C137.99 -137.07 132.82 -131.9 132.82 -125.53C132.82 -119.16 137.99 -114 144.36 -114ZM180.51 0L196.81 0L196.81 -148L180.51 -148L180.51 0ZM180.51 -64L226.51 -64L226.51 -80.79L180.51 -80.79L180.51 -64ZM180.51 -131.21L226.51 -131.21L226.51 -148L180.51 -148L180.51 -131.21ZM226.51 -64C249.7 -64 268.51 -82.8 268.51 -106C268.51 -129.2 249.7 -148 226.51 -148L226.51 -131.21C240.43 -131.21 251.72 -119.92 251.72 -106C251.72 -92.08 240.43 -80.79 226.51 -80.79ZM282.01 0L298.31 0L298.31 -148L282.01 -148L282.01 0ZM363.04 -101.4C335.49 -99.65 314.22 -76.5 314.81 -48.91C315.39 -21.32 337.62 0.91 365.21 1.49C392.8 2.07 415.95 -19.2 417.69 -46.74L400.85 -46.74C399.13 -28.5 383.52 -14.73 365.21 -15.31C346.89 -15.88 332.18 -30.6 331.6 -48.91C331.03 -67.23 344.79 -82.84 363.04 -84.56ZM440.69 0L456.99 0L456.99 -126L440.69 -126L440.69 0ZM427.69 -85.33L473.99 -85.33L473.99 -100L427.69 -100L427.69 -85.33Z" fill="currentColor"/><path d="M417.69 -53.26C416.05 -79.13 395.43 -99.76 369.56 -101.4L369.56 -84.56C386.15 -82.99 399.29 -69.85 400.85 -53.26Z" fill="var(--rojo)"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0.00 -148.00 478.20 149.49"><path d="M15.86 0L36.6 0L36.6 -148L15.86 -148L15.86 0ZM0 0L62.86 0L62.86 -21.36L0 -21.36L0 0ZM15.86 -65.64L62.86 -65.64L62.86 -87L15.86 -87L15.86 -65.64ZM0 -126.64L58.86 -126.64L58.86 -148L0 -148L0 -126.64ZM62.86 0C86.88 0 106.36 -19.48 106.36 -43.5C106.36 -67.52 86.88 -87 62.86 -87L62.86 -65.64C75.09 -65.64 85 -55.73 85 -43.5C85 -31.27 75.09 -21.36 62.86 -21.36ZM58.86 -65.64C81.6 -65.64 100.04 -84.08 100.04 -106.82C100.04 -129.56 81.6 -148 58.86 -148L58.86 -126.64C69.81 -126.64 78.68 -117.76 78.68 -106.82C78.68 -95.87 69.81 -87 58.86 -87ZM135.72 0L156.46 0L156.46 -100L135.72 -100L135.72 0ZM119.86 -80.77L156.46 -80.77L156.46 -100L119.86 -100L119.86 -80.77ZM119.86 0L172.32 0L172.32 -19.23L119.86 -19.23L119.86 0ZM146.09 -114C152.73 -114 158.12 -119.39 158.12 -126.03C158.12 -132.67 152.73 -138.06 146.09 -138.06C139.45 -138.06 134.06 -132.67 134.06 -126.03C134.06 -119.39 139.45 -114 146.09 -114ZM183.32 0L200.32 0L200.32 -148L183.32 -148L183.32 0ZM183.32 -64L229.32 -64L229.32 -81.51L183.32 -81.51L183.32 -64ZM183.32 -130.49L229.32 -130.49L229.32 -148L183.32 -148L183.32 -130.49ZM229.32 -64C252.52 -64 271.32 -82.8 271.32 -106C271.32 -129.2 252.52 -148 229.32 -148L229.32 -130.49C242.85 -130.49 253.81 -119.53 253.81 -106C253.81 -92.47 242.85 -81.51 229.32 -81.51ZM284.82 0L301.82 0L301.82 -148L284.82 -148L284.82 0ZM366.41 -101.39C338.91 -99.57 317.71 -76.42 318.32 -48.87C318.93 -21.31 341.12 0.88 368.67 1.49C396.23 2.09 419.38 -19.1 421.2 -46.6L403.63 -46.6C401.84 -28.8 386.55 -15.43 368.67 -16.03C350.79 -16.63 336.43 -30.98 335.84 -48.86C335.24 -66.75 348.61 -82.03 366.41 -83.82ZM444.2 0L461.2 0L461.2 -126L444.2 -126L444.2 0ZM431.2 -84.7L478.2 -84.7L478.2 -100L431.2 -100L431.2 -84.7Z" fill="currentColor"/><path d="M421.2 -53.4C419.49 -79.16 398.97 -99.68 373.21 -101.39L373.21 -83.82C389.29 -82.2 402.01 -69.48 403.63 -53.4Z" fill="var(--rojo)"/></symbol><symbol id="sim" viewBox="0.00 -150.00 102.76 151.47"><path d="M0 0L26 0L26 -150L0 -150L0 0ZM46.56 -101.26C19.52 -98.66 -0.84 -75.5 0.03 -48.35C0.9 -21.2 22.7 0.6 49.85 1.47C77 2.34 100.16 -18.02 102.76 -45.06L75.72 -45.06C73.25 -32.93 62.19 -24.51 49.84 -25.34C37.5 -26.16 27.66 -36 26.84 -48.34C26.01 -60.69 34.43 -71.75 46.56 -74.22Z" fill="currentColor"/><path d="M102.76 -54.94C100.4 -79.48 80.98 -98.9 56.44 -101.26L56.44 -74.22C66.15 -72.24 73.74 -64.65 75.72 -54.94Z" fill="var(--rojo)"/></symbol></svg>
 <a class="saltar" href="#main">Saltar al contenido</a>
 
-<header class="cabeza">
-  <div class="nav">
-    <a class="logo" href="#hero" aria-label="BiPlot, inicio"><svg class="lg-a" viewBox="0 0 478.2 149.49" aria-hidden="true"><use href="#lg"/></svg><svg class="lg-b" viewBox="0 0 473.99 149.49" aria-hidden="true"><use href="#lg-inv"/></svg></a>
-    <a class="btn" href="#contacto">Agenda<span class="largo">&nbsp;45 min</span></a>
-  </div>
-  <div class="temas" role="group" aria-label="Tema de prueba">
-    <span>Tema</span>
-    <button type="button" data-t="mono" aria-pressed="false"><i style="--a:#FFFFFF;--b:#0B0D12"></i><b>1</b>Monocromo</button>
-    <button type="button" data-t="papel" aria-pressed="false"><i style="--a:#F7F3EA;--b:#182A66"></i><b>2</b>Papel</button>
-    <button type="button" data-t="niebla" aria-pressed="false"><i style="--a:#E9ECF0;--b:#2F5FD0"></i><b>3</b>Niebla</button>
-    <button type="button" data-t="celeste" aria-pressed="false"><i style="--a:#D9E8FF;--b:#182A66"></i><b>4</b>Celeste</button>
-    <button type="button" data-t="aurora" aria-pressed="false"><i style="--a:#3E7BFA;--b:#8B5CF6"></i><b>5</b>Aurora</button>
-    <button type="button" data-t="resaltador" aria-pressed="false"><i style="--a:#FFE14D;--b:#182A66"></i><b>6</b>Resaltador</button>
-    <button type="button" data-t="carbon" aria-pressed="false"><i style="--a:#111214;--b:#D9F65B"></i><b>7</b>Carbón</button>
-    <button type="button" data-t="grafito" aria-pressed="false"><i style="--a:#0F1720;--b:#3DD6F5"></i><b>8</b>Grafito</button>
-    <button type="button" data-t="bosque" aria-pressed="false"><i style="--a:#123B2D;--b:#F3F1EA"></i><b>9</b>Bosque</button>
-    <button type="button" data-t="lavanda" aria-pressed="false"><i style="--a:#ECE9FF;--b:#5B4BDB"></i><b>10</b>Lavanda</button>
+<header class="e-nav">
+  <div class="in">
+    <a class="logo" href="#hero" aria-label="BiPlot, inicio"><svg viewBox="0 0 478.20 149.49" aria-hidden="true"><use href="#lg"/></svg></a>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios</a><a href="#metodologia">Cómo trabajamos</a><a href="#casos">Casos</a><a href="#mas">Más de BiPlot</a><a href="#faq">Preguntas</a>
+    </nav>
+    <a class="e-pill" href="#contacto">Agenda 45 minutos</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero h" id="hero" aria-labelledby="hero-h">
-    <div class="ancho">
-      <p class="ceja">Para pymes que crecieron más rápido que sus procesos</p>
-      <h1 id="hero-h">Medimos lo que tu equipo <mark>repite</mark> y lo automatizamos.</h1>
-      <p class="lead">Primero el diagnóstico, con cronómetro. Después, lo más simple que funcione: a veces es software y a veces una planilla bien hecha.</p>
-      <div class="acciones"><a class="btn" href="#contacto">Agenda 45 minutos sin costo</a><a class="lnk" href="#casos">Ver casos</a></div>
+  <section class="e-hero" id="hero" aria-labelledby="hero-h">
+    <div class="in">
+      <h1 id="hero-h">Tu operación, medida.</h1>
+      <p class="sub">Medimos lo que tu equipo repite y lo convertimos en un sistema que lo hace solo.</p>
+      <div class="e-ctas"><a class="e-pill" href="#contacto">Agenda 45 minutos</a><a class="e-lnk" href="#casos">Ver casos</a></div>
+      <div class="e-mac">
+        <div class="e-pant"><video data-auto muted loop playsinline preload="none" poster="assets/portada/fundos-portada.webp" src="assets/portada/fundos-portada.mp4" width="1280" height="720" aria-label="Recorrido por las pantallas de Fundos 360"></video></div>
+        <div class="e-base"></div>
+      </div>
+      <p class="e-nota">Fundos 360, hecho por BiPlot. Pantallas con datos de ejemplo.</p>
     </div>
   </section>
 
-  <section class="s" id="servicios" aria-labelledby="servicios-h">
-    <div class="ancho">
-      <p class="ceja">Lo que hacemos</p>
-      <h2 id="servicios-h">Que lo repetitivo lo haga el sistema, no una persona.</h2>
-      <ul class="lista">
-        <li><h3>Integración de sistemas</h3><p>Conectamos las herramientas que ya usas para que dejen de vivir aisladas entre sí.</p></li>
-        <li><h3>Automatización de procesos</h3><p>Tareas repetitivas de cobranza, reportes o seguimiento, hechas por el sistema, no por una persona.</p></li>
-        <li><h3>Dashboards a medida</h3><p>Un panel que responde las preguntas que tu negocio realmente hace, no las que trae la plantilla.</p></li>
-        <li><h3>Atención por mensajería</h3><p>Asistentes de IA que atienden a tus clientes por WhatsApp, y pronto Instagram y Messenger, conectados a tu sistema.</p></li>
-        <li><h3>Acompañamiento continuo</h3><p>Ajustamos el sistema a medida que tu negocio cambia, y medimos a los 30, 60 y 90 días. No es una entrega única.</p></li>
-      </ul>
+  <section class="e-oscuro" aria-label="Lo que resolvemos">
+    <div class="in">
+      <p class="e-palabras"><span class="gris">Planillas que nadie actualiza.</span> <span class="gris">Mensajes que se pierden.</span> <span class="gris">Reportes armados a mano cada lunes.</span> <span class="fin">Lo que se repite, lo hace el sistema.</span></p>
     </div>
   </section>
 
-  <section class="s alt noche-raya" id="metodologia" aria-labelledby="metodologia-h">
-    <div class="ancho">
-      <p class="ceja">Cómo trabajamos</p>
-      <h2 id="metodologia-h">Primero medimos. Después, lo más simple que funcione.</h2>
-      <ol class="lista">
-        <li><b>45</b><small>minutos</small><h3>Primera conversación</h3><p>Vemos si hay algo que medir.</p></li>
-        <li><b>1–2</b><small>semanas</small><h3>Diagnóstico</h3><p>Tu proceso medido: cada problema con su número y qué conviene hacer primero.</p></li>
-        <li><b>Por partes</b><small>a la medida</small><h3>Construcción</h3><p>Sacamos los pasos que sobran y lo dejamos andando con tu equipo.</p></li>
-        <li><b>30·60·90</b><small>días</small><h3>Medición</h3><p>Medimos de nuevo y te mostramos el antes y el después.</p></li>
+  <section class="e-sec" id="servicios" aria-labelledby="servicios-h">
+    <div class="in">
+      <h2 class="e-tit" id="servicios-h">Cinco formas de dejar de repetir.</h2>
+      <div class="e-bento">
+        <article class="e-cel e-c1"><h3>Atención por mensajería</h3><p>Asistentes de IA que atienden a tus clientes por WhatsApp, y pronto Instagram y Messenger, conectados a tu sistema.</p><img src="assets/portada/h-delivery.webp" alt="Pantallas de pedidos y delivery de Haru 360, con datos de ejemplo" width="1000" height="652" loading="lazy"></article>
+        <article class="e-cel e-c2"><h3>Dashboards a medida</h3><p>Un panel que responde las preguntas que tu negocio realmente hace.</p><img src="assets/portada/f-dashboard.webp" alt="Dashboard comercial de Fundos 360, con datos de ejemplo" width="790" height="710" loading="lazy"></article>
+        <article class="e-cel e-c3"><h3>Integración de sistemas</h3><p>Conectamos las herramientas que ya usas para que dejen de vivir aisladas.</p><img src="assets/portada/f-anillo.webp" alt="Los doce módulos de Fundos 360 conectados en un anillo" width="640" height="640" loading="lazy"></article>
+        <article class="e-cel e-c4"><h3>Automatización de procesos</h3><p>Cobranza, reportes y seguimiento hechos por el sistema, no por una persona.</p><img src="assets/portada/n-2.webp" alt="Tablero de clientes de Nu Home 360 con un cliente nuevo asignado solo" width="842" height="580" loading="lazy"></article>
+        <article class="e-cel e-c5"><h3>Acompañamiento continuo</h3><p>Ajustamos el sistema cuando tu negocio cambia, y volvemos a medir.</p><p class="e-dias">30 60 90 <small>días</small></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="e-sec gris" id="metodologia" aria-labelledby="metodologia-h">
+    <div class="in">
+      <h2 class="e-tit" id="metodologia-h">Primero medimos. Después, lo más simple que funcione.</h2>
+      <ol class="e-specs">
+        <li><b>45 min</b><h3>Primera conversación</h3><p>Vemos si hay algo que medir.</p></li>
+        <li><b>1 a 2 semanas</b><h3>Diagnóstico</h3><p>Tu proceso medido: cada problema con su número y qué conviene hacer primero.</p></li>
+        <li><b>Por partes</b><h3>Construcción</h3><p>Sacamos los pasos que sobran y lo dejamos andando con tu equipo.</p></li>
+        <li><b>30, 60, 90 días</b><h3>Medición</h3><p>Medimos de nuevo y te mostramos el antes y el después.</p></li>
       </ol>
-      <p class="precios" id="precios"><b>Precios:</b> la primera conversación no tiene costo. El diagnóstico tiene precio fijo y te lo decimos antes de empezar. El proyecto se cotiza con lo que sale del diagnóstico. <mark>Si basta con una planilla bien hecha, te lo decimos.</mark></p>
+      <div class="e-precio" id="precios">
+        <h3>Precios claros desde el principio.</h3>
+        <p>La primera conversación no tiene costo. El diagnóstico tiene precio fijo y te lo decimos antes de empezar. El proyecto se cotiza con lo que sale del diagnóstico. <mark>Si basta con una planilla bien hecha, te lo decimos.</mark></p>
+      </div>
     </div>
   </section>
 
-  <section class="s o" id="casos" aria-labelledby="casos-h">
-    <div class="ancho">
-      <p class="ceja">Casos</p>
-      <h2 id="casos-h">Hechos a la medida del proceso real de cada negocio.</h2>
-      <div class="casos">
-        <a class="caso" href="oficina/fundos/"><img src="assets/marca/fundos-360.jpg" alt="El tablero de Fundos 360, con datos de ejemplo" width="960" height="540" loading="lazy"><div><small>Inmobiliaria · parcelas</small><h3>Fundos 360</h3><p>El ciclo de venta completo, de la reserva a las comisiones, en una plataforma a su medida.</p><span>Pasa a su sala →</span></div></a>
-        <a class="caso" href="oficina/nuhome/"><img src="assets/casos/nuhome-360-h.jpg" alt="" width="1280" height="720" loading="lazy"><div><small>Construcción · casas modulares</small><h3>Nu Home 360</h3><p>Ventas, cotizaciones, fábrica, bodega, pagos y un portal para cada cliente. En desarrollo.</p><span>Pasa a su sala →</span></div></a>
-        <a class="caso" href="oficina/haru/"><img src="assets/marca/haru-360.jpg" alt="El tablero de Haru 360: ventas, costo y mesas del día" width="960" height="540" loading="lazy"><div><small>Restaurante · cocina japonesa</small><h3>Haru 360</h3><p>Ventas, cocina, delivery, inventario y caja juntos, con el costo real de cada plato. En diagnóstico.</p><span>Pasa a su sala →</span></div></a>
+  <section class="e-sec" id="casos" aria-labelledby="casos-h">
+    <div class="in"><h2 class="e-tit" id="casos-h">Hecho a la medida de cada negocio.</h2></div>
+    <div class="e-carril" data-carril>
+      <div class="e-pista" data-pista tabindex="0" role="region" aria-label="Casos, desliza para ver más">
+        <article class="e-caso e-k1"><p class="rub">Inmobiliaria, parcelas</p><h3>Fundos 360</h3><p>El ciclo de venta completo, de la reserva a las comisiones, en una plataforma a su medida.</p><a class="e-lnk" href="oficina/fundos/" aria-label="Pasa a la sala de Fundos 360">Pasa a su sala</a><img src="assets/portada/f-parcelas.webp" alt="Inventario de parcelas en Fundos 360, con datos de ejemplo" width="790" height="710" loading="lazy"></article>
+        <article class="e-caso e-k2"><p class="rub">Construcción, casas modulares</p><h3>Nu Home 360</h3><p>Ventas, cotizaciones, fábrica, bodega, pagos y un portal para cada cliente.</p><span class="est">En desarrollo</span><a class="e-lnk" href="oficina/nuhome/" aria-label="Pasa a la sala de Nu Home 360">Pasa a su sala</a><img src="assets/portada/n-1.webp" alt="Cotizador 3D de Nu Home 360" width="842" height="580" loading="lazy"></article>
+        <article class="e-caso e-k3"><p class="rub">Restaurante, cocina japonesa</p><h3>Haru 360</h3><p>Ventas, cocina, delivery, inventario y caja juntos, con el costo real de cada plato.</p><span class="est">En diagnóstico</span><a class="e-lnk" href="oficina/haru/" aria-label="Pasa a la sala de Haru 360">Pasa a su sala</a><img src="assets/portada/h-dashboard.webp" alt="Panel del día de Haru 360, con datos de ejemplo" width="1000" height="652" loading="lazy"></article>
       </div>
-      <p class="casos-nota">Cada proyecto tiene su sala en BiPlot HQ, nuestra oficina dibujada. <a class="lnk" href="oficina/">Recorre el barrio</a></p>
+      <div class="in e-pie-casos">
+        <p>Pantallas con datos de ejemplo. Cada proyecto tiene su sala en BiPlot HQ, nuestra oficina dibujada. <a class="e-lnk" href="oficina/">Recorre el barrio</a></p>
+        <div class="e-flechas"><button type="button" data-ant aria-label="Caso anterior">‹</button><button type="button" data-sig aria-label="Caso siguiente">›</button></div>
+      </div>
     </div>
   </section>
 
-  <section class="s" id="faq" aria-labelledby="faq-h">
-    <div class="ancho dos">
-      <div>
-        <p class="ceja">Preguntas frecuentes</p>
-        <h2 id="faq-h">Antes de que preguntes.</h2>
-        <p class="nota">¿Otra duda? Plotty te atiende en la recepción de BiPlot HQ. <a class="lnk" href="oficina/#conversar">Conversa con Plotty</a></p>
+  <section class="e-sec gris e-quien" id="quienes" aria-labelledby="quienes-h">
+    <div class="in">
+      <div class="sim" aria-hidden="true"><svg viewBox="0 0 102.76 151.47"><use href="#sim"/></svg></div>
+      <p class="ceja">Quiénes somos</p>
+      <h2 id="quienes-h">Del dato a la realidad.</h2>
+      <p class="t">BiPlot es un estudio chileno de automatización para pymes. Medimos cómo trabaja tu equipo, con cronómetro, y convertimos esos números en sistemas que se usan todos los días.</p>
+    </div>
+  </section>
+
+  <section class="e-sec" id="mas" aria-labelledby="mas-h">
+    <div class="in">
+      <h2 class="e-tit" id="mas-h">Más de BiPlot.</h2>
+      <div class="e-mas">
+        <a class="e-tile e-t1" id="oficina" href="oficina/"><div class="tx"><h3>BiPlot HQ, la oficina</h3><p>Nuestra oficina dibujada: el equipo y, en el barrio, la sala de cada proyecto.</p><span class="e-lnk">Recorrer</span></div><img src="assets/portada/oficina.webp" alt="Dibujo isométrico de la oficina BiPlot HQ" width="1225" height="753" loading="lazy"></a>
+        <a class="e-tile e-t2" id="diario" href="diario/"><img src="assets/portada/linea.webp" alt="Portada de La Línea, el diario de BiPlot" width="560" height="700" loading="lazy"><div class="tx"><h3>La Línea, el diario</h3><p>La semana de las pymes de Chile, en un tomo de manga.</p><span class="e-lnk">Leer</span></div></a>
+        <a class="e-tile e-t3" id="rumbo" href="https://rumbo.biplot.cl/conoce/"><img src="assets/portada/rumbo.webp" alt="Pantalla de inicio de la app Rumbo" width="520" height="1125" loading="lazy"><div class="tx"><h3>Rumbo</h3><p>La app con la que abres y cierras tu día en dos minutos.</p><span class="e-lnk">Conocer</span></div></a>
       </div>
-      <div class="faq">
+    </div>
+  </section>
+
+  <section class="e-sec gris" id="faq" aria-labelledby="faq-h">
+    <div class="in">
+      <h2 class="e-tit" id="faq-h">Preguntas frecuentes.</h2>
+      <div class="e-faq">
         <details><summary>¿Mi equipo va a tener que aprender un sistema complicado?</summary><p>No es la idea. Lo diseñamos sobre lo que tu equipo ya usa, y lo dejamos andando con ellos, parte por parte.</p></details>
         <details><summary>¿Cuánto demora un proyecto?</summary><p>Depende de lo que salga del diagnóstico. Un proceso acotado se automatiza en semanas; algo más amplio toma más, y siempre lo conversamos con plazos reales antes de empezar.</p></details>
         <details><summary>¿Trabajan solo con empresas grandes?</summary><p>No. Trabajamos con pymes que sienten que su operación creció más rápido que sus procesos.</p></details>
         <details><summary>¿Qué es BiPlot HQ?</summary><p>Nuestra oficina virtual: un dibujo que se recorre en el navegador, sin instalar nada. Adentro está el equipo que lleva cada fase; afuera, el barrio, con la sala de cada proyecto.</p></details>
       </div>
+      <p class="e-faq-nota">¿Otra duda? Plotty te atiende en la recepción de BiPlot HQ. <a class="e-lnk" href="oficina/#conversar">Conversa con Plotty</a></p>
     </div>
   </section>
 
-  <section class="s alt noche-raya" id="mas" aria-labelledby="mas-h">
-    <div class="ancho">
-      <p class="ceja">Más de BiPlot</p>
-      <h2 id="mas-h">Lo que hacemos cuando no estamos midiendo.</h2>
-      <ul class="mas">
-        <li id="oficina"><a href="oficina/"><small>BiPlot HQ</small><h3>La oficina</h3><p>Nuestra oficina dibujada: el equipo y, en el barrio, la sala de cada cliente.</p></a></li>
-        <li id="diario"><a href="diario/"><small>Cada semana</small><h3>La Línea, el diario</h3><p>La semana de las pymes de Chile, en un tomo de manga.</p></a></li>
-        <li id="rumbo"><a href="https://rumbo.biplot.cl/conoce/"><small>Para tu vida personal</small><h3>Rumbo</h3><p>La app con la que abres y cierras tu día en dos minutos. Sin culpa y mejor con amigos.</p></a></li>
+  <section class="e-sec" id="contacto" aria-labelledby="contacto-h">
+    <div class="in">
+      <h2 class="e-tit" id="contacto-h">Agenda 45 minutos. Sin costo.</h2>
+      <p class="e-bajada">Cuéntanos qué se repite en tu equipo. Te decimos qué se puede medir y qué conviene hacer primero.</p>
+      <ul class="e-datos">
+        <li><small>WhatsApp</small><a href="https://wa.me/56966275675" target="_blank" rel="noopener">+56 9 6627 5675</a></li>
+        <li><small>Correo</small><a href="mailto:admin@biplot.cl">admin@biplot.cl</a></li>
+        <li><small>Respuesta</small><span>En menos de 48 horas hábiles</span></li>
       </ul>
-    </div>
-  </section>
-
-  <section class="s h" id="contacto" aria-labelledby="contacto-h">
-    <div class="ancho contacto">
-      <div>
-        <p class="ceja">Contacto</p>
-        <h2 id="contacto-h">Agenda 45 minutos. <mark>Sin costo.</mark></h2>
-        <p class="lead">Cuéntanos qué se repite en tu equipo. Te decimos qué se puede medir y qué conviene hacer primero.</p>
-        <ul class="datos">
-          <li><small>WhatsApp</small><a href="https://wa.me/56966275675" target="_blank" rel="noopener">+56 9 6627 5675</a></li>
-          <li><small>Correo</small><a href="mailto:admin@biplot.cl">admin@biplot.cl</a></li>
-          <li><small>Respuesta</small><span>En menos de 48 horas hábiles</span></li>
-        </ul>
-      </div>
-      <div class="tarjeta">
-        <form class="form" id="contactForm" novalidate>
-          <label class="ff"><span>Nombre</span><input name="name" type="text" required minlength="2" autocomplete="name" placeholder="Tu nombre"></label>
-          <label class="ff"><span>Correo <small>(opcional)</small></span><input name="email" type="email" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
-          <label class="ff"><span>¿Qué se repite en tu equipo?</span><textarea name="message" required minlength="5" rows="4" placeholder="Ej.: cada lunes armamos el reporte cruzando cuatro planillas a mano"></textarea></label>
-          <label class="hp" aria-hidden="true">Sitio web<input name="sitio" type="text" tabindex="-1" autocomplete="off"></label>
-          <button type="submit" class="btn">Enviar por WhatsApp</button>
-          <p class="fine">Al tocar el botón, tu consulta queda guardada en BiPlot (aunque no la envíes por WhatsApp), solo para responderte. Después verás tu mensaje completo en WhatsApp. <a href="privacidad/">Política de privacidad</a>.</p>
-        </form>
-        <div class="wa-ok" role="status" hidden>
-          <h3>Te abrimos WhatsApp con tu mensaje</h3>
-          <p>Solo presiona enviar en WhatsApp. Te respondemos dentro de 48 horas hábiles.</p>
-        </div>
+      <form class="e-form" id="contactForm" novalidate>
+        <label><span>Nombre</span><input name="name" type="text" required minlength="2" autocomplete="name" placeholder="Tu nombre"></label>
+        <label><span>Correo <small>(opcional)</small></span><input name="email" type="email" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
+        <label><span>¿Qué se repite en tu equipo?</span><textarea name="message" required minlength="5" rows="4" placeholder="Ej.: cada lunes armamos el reporte cruzando cuatro planillas a mano"></textarea></label>
+        <label class="hp" aria-hidden="true">Sitio web<input name="sitio" type="text" tabindex="-1" autocomplete="off"></label>
+        <button class="e-pill" type="submit">Enviar por WhatsApp</button>
+        <p class="e-fine">Al tocar el botón, tu consulta queda guardada en BiPlot (aunque no la envíes por WhatsApp), solo para responderte. Después verás tu mensaje completo en WhatsApp. <a href="privacidad/">Política de privacidad</a>.</p>
+      </form>
+      <div class="e-ok wa-ok" role="status" tabindex="-1" hidden>
+        <h3>Te abrimos WhatsApp con tu mensaje</h3>
+        <p>Solo presiona enviar en WhatsApp. Te respondemos dentro de 48 horas hábiles.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="pie">
-  <div class="ancho">
-    <div class="pie-logo"><svg viewBox="0 0 473.99 149.49" role="img" aria-label="BiPlot"><use href="#lg-inv"/></svg><i aria-hidden="true"></i></div>
-    <p class="frase">Automatización a la medida</p>
-    <nav class="pie-links" aria-label="Más enlaces"><a href="oficina/">BiPlot HQ</a><a href="oficina/#conversar">Conversa con Plotty</a><a href="diario/">La Línea</a><a href="plotline.html">Cómo pensamos la automatización</a><a href="https://rumbo.biplot.cl/conoce/">Rumbo</a><a href="https://wa.me/56966275675" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:admin@biplot.cl">admin@biplot.cl</a></nav>
-    <div class="pie-legal"><span>Biplot SpA · RUT 78.522.367-5 · Monjitas 527, oficina 1207, Santiago, Chile</span><span><a href="privacidad/">Política de privacidad</a> · © <span id="ano">2026</span> BiPlot</span></div>
-    <p class="pie-nota">Las imágenes de este sitio representan conceptos; no son fotografías de clientes ni de instalaciones reales.</p>
+<footer class="e-pie">
+  <div class="in">
+    <div class="top">
+      <div class="marca"><svg viewBox="0 0 478.20 149.49" role="img" aria-label="BiPlot"><use href="#lg"/></svg><span>Automatización a la medida</span></div>
+      <nav aria-label="Más enlaces"><a href="oficina/">BiPlot HQ</a><a href="oficina/#conversar">Conversa con Plotty</a><a href="diario/">La Línea</a><a href="plotline.html">Cómo pensamos la automatización</a><a href="https://rumbo.biplot.cl/conoce/">Rumbo</a><a href="https://wa.me/56966275675" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:admin@biplot.cl">admin@biplot.cl</a></nav>
+    </div>
+    <div class="legal"><span>Biplot SpA · RUT 78.522.367-5 · Monjitas 527, oficina 1207, Santiago, Chile</span><span><a href="privacidad/">Política de privacidad</a> · © <span id="ano">2026</span> BiPlot</span></div>
+    <p class="nota">Las imágenes de este sitio representan conceptos; no son fotografías de clientes ni de instalaciones reales.</p>
   </div>
 </footer>
 
@@ -403,19 +408,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const WA='56966275675';
+const reducir=matchMedia('(prefers-reduced-motion: reduce)');
 try{ $('#ano').textContent=new Intl.DateTimeFormat('es-CL',{timeZone:'America/Santiago',year:'numeric'}).format(new Date()); }catch(_){}
 
-// tema de prueba: se elige arriba y se recuerda en este navegador (también sirve ?tema=bosque en la dirección)
-const COLOR={mono:'#FFFFFF',papel:'#F7F3EA',niebla:'#F2F3F5',celeste:'#FFFFFF',aurora:'#FFFFFF',resaltador:'#FFE14D',carbon:'#111214',grafito:'#0F1720',bosque:'#F3F1EA',lavanda:'#FBFAFF'};
-function tema(t,guardar){
-  document.documentElement.dataset.tema=t;
-  for(const b of $$('.temas button')) b.setAttribute('aria-pressed',String(b.dataset.t===t));
-  $('meta[name=theme-color]').content=COLOR[t];
-  if(guardar){try{localStorage.setItem('biplot-tema',t);}catch(_){}}
+// video de la portada: corre solo mientras se ve y nunca con «reducir movimiento» (queda la imagen fija)
+const visibles=new Set();
+function videos(){
+  for(const v of $$('video[data-auto]')){
+    if(!reducir.matches && !document.hidden && visibles.has(v)){ v.preload='auto'; const p=v.play(); if(p) p.catch(()=>{}); }
+    else v.pause();
+  }
 }
-tema(document.documentElement.dataset.tema in COLOR?document.documentElement.dataset.tema:'papel',false);
-{const fila=$('.temas'), b=fila.querySelector('[aria-pressed=true]'); if(b) fila.scrollLeft=b.offsetLeft-fila.clientWidth/2+b.offsetWidth/2;}
-for(const b of $$('.temas button')) b.addEventListener('click',()=>tema(b.dataset.t,true));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{ for(const e of es){ if(e.isIntersecting) visibles.add(e.target); else visibles.delete(e.target); } videos(); },{threshold:.25});
+  for(const v of $$('video[data-auto]')) io.observe(v);
+}
+if(reducir.addEventListener) reducir.addEventListener('change',videos);
+document.addEventListener('visibilitychange',videos);
+
+// casos: flechas y teclado
+for(const c of $$('[data-carril]')){
+  const pista=c.querySelector('[data-pista]');
+  const paso=d=>{
+    const it=pista.firstElementChild;
+    const w=it?it.getBoundingClientRect().width+(parseFloat(getComputedStyle(pista).columnGap)||20):300;
+    pista.scrollBy({left:d*w,behavior:reducir.matches?'auto':'smooth'});
+  };
+  c.querySelector('[data-ant]').addEventListener('click',()=>paso(-1));
+  c.querySelector('[data-sig]').addEventListener('click',()=>paso(1));
+  pista.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();paso(1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();paso(-1);}
+  });
+}
 
 // contacto: la consulta queda en la bandeja de BiPlot y se abre WhatsApp en el mismo clic
 const form=$('#contactForm');
@@ -431,7 +456,8 @@ form.addEventListener('submit',e=>{
   if(message) text+='\n\nLo que se repite en mi equipo: '+message;
   if(email) text+='\n\nMi correo: '+email;
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank','noopener');
-  form.hidden=true; form.nextElementSibling.hidden=false;
+  form.hidden=true;
+  const ok=form.nextElementSibling; ok.hidden=false; ok.focus({preventScroll:true});
 });
 })();
 </script>
