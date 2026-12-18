@@ -88,7 +88,7 @@ async function abrir(w, h, movil, reducir, hash) {
   const listo = new Promise((r) => { cargada = r; setTimeout(r, 15000); });
   await cdp('Page.navigate', { url: url + (hash || '') });
   await listo; cargada = null;
-  for (let i = 0; i < 60; i++) { try { if (await js("document.documentElement.classList.contains('lista') && document.querySelectorAll('.actor').length === 13 && document.documentElement.classList.contains('navegado')")) break; } catch { /* navegando */ } await sleep(250); }
+  for (let i = 0; i < 60; i++) { try { if (await js("document.documentElement.classList.contains('lista') && document.querySelectorAll('.actor').length === 9 && document.documentElement.classList.contains('navegado')")) break; } catch { /* navegando */ } await sleep(250); }
   await sleep(700);
 }
 const W = (ms) => `new Promise(r => setTimeout(r, ${ms}))`;
