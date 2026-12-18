@@ -101,30 +101,28 @@ const elenco = CABECERA('elenco') + `/*
     var arriba = { aby: 'PRENSA', atlas: 'MASCOTA', plotty: 'MASCOTA' }[p.id] || 'EQUIPO';
     var nombre = p.nombre, largo = nombre.length > 9;
     return '<g class="placa-grande">' +
-      '<rect x="0" y="0" width="300" height="190" rx="16" fill="' + C.niebla + '"/>' +
-      '<path d="M0 44 V16 a16 16 0 0 1 16 -16 H284 a16 16 0 0 1 16 16 V44 Z" fill="' + C.a800 + '"/>' +
-      (op && op.isoSimple
-        // Bajo 28 px el manual pide priorizar el cuadrado y el punto coral
-        ? '<rect x="14" y="8" width="28" height="28" rx="7" fill="url(#bp-sq)" stroke="#7fd8cf" stroke-width=".8"/><circle cx="33.5" cy="17.5" r="3.4" fill="#FF6B4A"/>'
-        : '<g transform="translate(14 8) scale(.28)">' + ISO + '</g>') +
-      '<text x="50" y="30" font-family="Space Mono, monospace" font-weight="700" font-size="18" fill="' + C.niebla + '" letter-spacing="-1">Bi<tspan font-family="Space Grotesk, sans-serif" fill="' + C.cian + '" letter-spacing="0">Plot</tspan></text>' +
-      '<text x="284" y="29" text-anchor="end" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="11" letter-spacing="3" fill="' + C.a300 + '">' + arriba + '</text>' +
-      '<rect x="16" y="58" width="92" height="116" rx="10" fill="' + C.a800 + '"/>' +
+      '<rect x="0" y="0" width="300" height="190" rx="16" fill="#F6F8FB"/>' +
+      '<path d="M0 44 V16 a16 16 0 0 1 16 -16 H284 a16 16 0 0 1 16 16 V44 Z" fill="#182A66"/>' +
+      // La marca v2 «El Medidor»: el logotipo en blanco con su cuarto de dona rojo (assets/marca, como la portada)
+      '<g transform="translate(16 31) scale(.134)">' + LOGO + '</g>' +
+      '<text x="284" y="29" text-anchor="end" font-family="DM Mono, monospace" font-weight="500" font-size="11" letter-spacing="3" fill="#9DC3FF">' + arriba + '</text>' +
+      '<rect x="16" y="58" width="92" height="116" rx="10" fill="#182A66"/>' +
       (retrato ? '<g transform="translate(62 ' + (masc ? 160 : 170) + ') scale(' + k + ')">' + svg(p.id) + '</g>' : '') +
-      '<text x="124" y="92" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="' + (largo ? 20 : 30) + '" fill="' + C.a800 + '" letter-spacing="-.5">' + nombre + '</text>' +
-      '<text x="124" y="118" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="' + (p.rol.length > 18 ? 12.5 : 15) + '" fill="#0B776D">' + p.rol + '</text>' +
-      '<rect x="124" y="136" width="' + (p.placa.length > 3 ? 84 : 58) + '" height="30" rx="8" fill="' + C.cian + '"/>' +
-      '<text x="' + (p.placa.length > 3 ? 166 : 153) + '" y="157" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="' + (p.placa.length > 3 ? 14 : 17) + '" fill="' + C.a800 + '">' + p.placa + '</text>' +
-      (p.placa.length > 3 ? '' : '<path d="M196 160 L214 146 L232 150 L252 134 L270 138" stroke="' + C.a300 + '" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') +
+      '<text x="124" y="92" font-family="DM Sans, sans-serif" font-weight="700" font-size="' + (largo ? 20 : 30) + '" fill="#182A66" letter-spacing="-.6">' + nombre + '</text>' +
+      '<text x="124" y="118" font-family="DM Sans, sans-serif" font-weight="500" font-size="' + (p.rol.length > 18 ? 12.5 : 15) + '" fill="#56618A">' + p.rol + '</text>' +
+      '<rect x="124" y="136" width="' + (p.placa.length > 3 ? 84 : 58) + '" height="30" rx="15" fill="#182A66"/>' +
+      '<text x="' + (p.placa.length > 3 ? 166 : 153) + '" y="156.5" text-anchor="middle" font-family="DM Mono, monospace" font-weight="500" font-size="' + (p.placa.length > 3 ? 14 : 16) + '" fill="#FFFFFF">' + p.placa + '</text>' +
+      (p.placa.length > 3 ? '' : '<path d="M196 160 L214 146 L232 150 L252 134 L270 138" stroke="#2F5FD0" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="270" cy="138" r="3.6" fill="#E23A2E"/>') +
       '</g>';
   }
 
-  // Isotipo oficial (04-marca/logo/isotipo.svg), sin cambios de color ni de forma. Usa el degradado #bp-sq.
-  var ISO = '<rect x="4" y="4" width="92" height="92" rx="22" fill="url(#bp-sq)" stroke="#7fd8cf" stroke-width="2.4"/>' +
-    '<path d="M27 23V75H80" fill="none" stroke="#35679a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<path d="M31 67L45 53L59 57L72 35" fill="none" stroke="#168a86" stroke-width="3.6" stroke-linecap="round"/>' +
-    '<circle cx="31" cy="67" r="5.6" fill="#17C3B2"/><circle cx="45" cy="53" r="5.6" fill="#17C3B2"/>' +
-    '<circle cx="59" cy="57" r="5.6" fill="#17C3B2"/><circle cx="72" cy="35" r="7" fill="#FF6B4A"/>';
+  // Isotipo oficial de la marca v2 (assets/marca/favicon.svg), en una caja de 100 × 100 como el anterior.
+  var ISO = '<g transform="translate(0 100) scale(.5)">' +
+    '<path d="M44 0L156 0C180.3 0 200 -19.7 200 -44L200 -156C200 -180.3 180.3 -200 156 -200L44 -200C19.7 -200 0 -180.3 0 -156L0 -44C0 -19.7 19.7 0 44 0Z" fill="#182A66"/>' +
+    '<path d="M45.97 -21.55L72.38 -21.55L72.38 -180L45.97 -180L45.97 -21.55ZM91.39 -128.02C64.05 -123.44 44.52 -99.04 46.05 -71.36C47.58 -43.68 69.69 -21.58 97.37 -20.04C125.05 -18.51 149.45 -38.04 154.03 -65.38L126.05 -65.38C121.86 -53.4 109.94 -45.91 97.33 -47.33C84.72 -48.75 74.76 -58.71 73.34 -71.32C71.92 -83.93 79.41 -95.85 91.39 -100.04Z" fill="#F6F8FB"/>' +
+    '<path d="M154.03 -83.34C150.2 -106.24 132.25 -124.19 109.35 -128.02L109.35 -100.04C117.17 -97.31 123.32 -91.16 126.05 -83.34Z" fill="#E23A2E"/></g>';
+  // Logotipo v2 (la «b» y la dona de la portada) en blanco, para fondos de tinta: 478 × 149, con la base en y = 0.
+  var LOGO = '<path d="M15.86 0L36.6 0L36.6 -148L15.86 -148L15.86 0ZM0 0L62.86 0L62.86 -21.36L0 -21.36L0 0ZM15.86 -65.64L62.86 -65.64L62.86 -87L15.86 -87L15.86 -65.64ZM0 -126.64L58.86 -126.64L58.86 -148L0 -148L0 -126.64ZM62.86 0C86.88 0 106.36 -19.48 106.36 -43.5C106.36 -67.52 86.88 -87 62.86 -87L62.86 -65.64C75.09 -65.64 85 -55.73 85 -43.5C85 -31.27 75.09 -21.36 62.86 -21.36ZM58.86 -65.64C81.6 -65.64 100.04 -84.08 100.04 -106.82C100.04 -129.56 81.6 -148 58.86 -148L58.86 -126.64C69.81 -126.64 78.68 -117.76 78.68 -106.82C78.68 -95.87 69.81 -87 58.86 -87ZM135.72 0L156.46 0L156.46 -100L135.72 -100L135.72 0ZM119.86 -80.77L156.46 -80.77L156.46 -100L119.86 -100L119.86 -80.77ZM119.86 0L172.32 0L172.32 -19.23L119.86 -19.23L119.86 0ZM146.09 -114C152.73 -114 158.12 -119.39 158.12 -126.03C158.12 -132.67 152.73 -138.06 146.09 -138.06C139.45 -138.06 134.06 -132.67 134.06 -126.03C134.06 -119.39 139.45 -114 146.09 -114ZM183.32 0L200.32 0L200.32 -148L183.32 -148L183.32 0ZM183.32 -64L229.32 -64L229.32 -81.51L183.32 -81.51L183.32 -64ZM183.32 -130.49L229.32 -130.49L229.32 -148L183.32 -148L183.32 -130.49ZM229.32 -64C252.52 -64 271.32 -82.8 271.32 -106C271.32 -129.2 252.52 -148 229.32 -148L229.32 -130.49C242.85 -130.49 253.81 -119.53 253.81 -106C253.81 -92.47 242.85 -81.51 229.32 -81.51ZM284.82 0L301.82 0L301.82 -148L284.82 -148L284.82 0ZM366.41 -101.39C338.91 -99.57 317.71 -76.42 318.32 -48.87C318.93 -21.31 341.12 0.88 368.67 1.49C396.23 2.09 419.38 -19.1 421.2 -46.6L403.63 -46.6C401.84 -28.8 386.55 -15.43 368.67 -16.03C350.79 -16.63 336.43 -30.98 335.84 -48.86C335.24 -66.75 348.61 -82.03 366.41 -83.82ZM444.2 0L461.2 0L461.2 -126L444.2 -126L444.2 0ZM431.2 -84.7L478.2 -84.7L478.2 -100L431.2 -100L431.2 -84.7Z" fill="#FFFFFF"/><path d="M421.2 -53.4C419.49 -79.16 398.97 -99.68 373.21 -101.39L373.21 -83.82C389.29 -82.2 402.01 -69.48 403.63 -53.4Z" fill="#E23A2E"/>';
   var ISO_DEFS = '<linearGradient id="bp-sq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c426d"/><stop offset="1" stop-color="#0d2642"/></linearGradient>';
 
   window.Elenco = {
