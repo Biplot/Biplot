@@ -20,13 +20,13 @@
   var PROY = {}; D.proyectos.forEach(function (p) { PROY[p.id] = p; });
   // El Archivo también tiene su sala: el museo de BiPlot (no es un proyecto, pero su vista previa va igual)
   var A = D.salas.archivo;
-  if (A && A.salaPropia) PROY.archivo = { id: 'archivo', nombre: A.nombre, rubro: A.sub, esencia: A.esencia, acento: '#7FD8CF' };
+  if (A && A.salaPropia) PROY.archivo = { id: 'archivo', nombre: A.nombre, rubro: A.sub, esencia: A.esencia, acento: '#9DC3FF' };
   // Y el local libre de la calle principal, la sala de ventas de BiPlot
   var V = PROY.libre;
   if (V && V.salaPropia) PROY.libre = { id: 'libre', nombre: V.nombre, rubro: 'La sala de ventas de BiPlot', esencia: 'Mira cómo se vería tu local, cómo avanza tu proyecto y cuánto cuesta.', acento: V.acento };
   // Y BiPlot.TV, el canal de BiPlot, en su edificio de la plaza
   var T = D.salas.tv;
-  if (T && T.salaPropia) PROY.tv = { id: 'tv', nombre: T.nombre, rubro: T.sub, esencia: T.esencia, acento: '#17C3B2' };
+  if (T && T.salaPropia) PROY.tv = { id: 'tv', nombre: T.nombre, rubro: T.sub, esencia: T.esencia, acento: '#9DC3FF' };
   // Las salas con dibujo grande; cada una tiene su vista previa y Haru 360, además, publicación e historia
   var SALAS_KIT = window.Salas ? Object.keys(window.Salas.salas) : [];
   var FORMATOS_SALA = { haru: ['og', '4x5', '9x16'] };
@@ -41,10 +41,8 @@
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  var ISO = '<svg class="k-iso" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="bp-sq-k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c426d"/><stop offset="1" stop-color="#0d2642"/></linearGradient></defs>' +
-    E.isotipo.replace('url(#bp-sq)', 'url(#bp-sq-k)') + '</svg>';
-
-  function marca() { return '<span class="k-marca">' + ISO + '<span class="bp-wordmark"><span class="bi">Bi</span><span class="plot">Plot</span></span></span>'; }
+  // La marca v2 «El Medidor»: el logotipo en blanco con el cuarto rojo de su dona (Elenco.logotipo, de assets/marca)
+  function marca() { return '<span class="k-marca"><svg class="k-logo" viewBox="0 -148 478.2 149.49" role="img" aria-label="BiPlot">' + E.logotipo + '</svg></span>'; }
   function pie(texto) { return '<footer class="k-pie">' + marca() + '<span class="k-url">' + (texto || 'biplot.cl/oficina') + '</span></footer>'; }
   // Ilustración completa, o sólo la cabeza con «cabeza».
   function ilustracion(id, clase, cabeza) {
@@ -99,9 +97,9 @@
         // Cada dibujo se escala por su alto (el de la línea de la banda mide 600 × 1260; el anterior, 300 × 520)
         var p = PERSONAL[id], cx = (j - (fila.length - 1) / 2) * paso, y = y0 + i * dy, v = I[id].vb.split(' ').map(Number), kk = k * 520 / v[3];
         s += '<g transform="translate(' + (cx - v[2] / 2 * kk) + ' ' + y + ') scale(' + kk + ')">' + I[id].svg + '</g>' +
-          '<g transform="translate(' + cx + ' ' + (y + 520 * k + 6) + ')"><rect x="-92" y="-22" width="184" height="40" rx="20" fill="#0E2A47" stroke="rgba(127,216,207,.6)" stroke-width="1.5"/>' +
-          '<text x="' + (p.placa.length > 3 ? -30 : -14) + '" y="5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="' + (p.nombre.length > 9 ? 17 : 21) + '" fill="#F2F4F7">' + esc(p.nombre) + '</text>' +
-          '<rect x="' + (p.placa.length > 3 ? 26 : 44) + '" y="-13" width="' + (p.placa.length > 3 ? 60 : 38) + '" height="24" rx="6" fill="#17C3B2"/><text x="' + (p.placa.length > 3 ? 56 : 63) + '" y="4" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="' + (p.placa.length > 3 ? 12 : 14) + '" fill="#0E2A47">' + p.placa + '</text></g>';
+          '<g transform="translate(' + cx + ' ' + (y + 520 * k + 6) + ')"><rect x="-92" y="-22" width="184" height="40" rx="20" fill="#0D1C4A" stroke="rgba(157,195,255,.5)" stroke-width="1.5"/>' +
+          '<text x="' + (p.placa.length > 3 ? -30 : -14) + '" y="5" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="600" font-size="' + (p.nombre.length > 9 ? 17 : 21) + '" fill="#F6F8FB">' + esc(p.nombre) + '</text>' +
+          '<rect x="' + (p.placa.length > 3 ? 26 : 44) + '" y="-13" width="' + (p.placa.length > 3 ? 60 : 38) + '" height="24" rx="12" fill="#9DC3FF"/><text x="' + (p.placa.length > 3 ? 56 : 63) + '" y="4" text-anchor="middle" font-family="DM Mono, monospace" font-weight="500" font-size="' + (p.placa.length > 3 ? 12 : 14) + '" fill="#0B1533">' + p.placa + '</text></g>';
       });
     });
     var h = y0 + filas.length * dy;
