@@ -71,6 +71,8 @@
   window.Elenco = {
     C: C, svg: svg, defs: function () { return defs().replace('</defs>', ISO_DEFS + '</defs>'); },
     placaTarjeta: placaTarjeta, alto: ALTO, ancho: ANCHO, isotipo: ISO,
+    // El logotipo v2 en blanco con su cuarto rojo, para fondos de tinta (viewBox "0 -148 478.2 149.49"; lo usa el kit)
+    logotipo: LOGO,
     // El equipo, en el orden del motor; después las dos mascotas
     ids: ["lupe","architect","engine","grilla","bucle","tamandua","aby"],
     mascotas: MASCOTAS,

@@ -434,7 +434,7 @@ sólo para su vitrina.
 | `ilustraciones.js` | *Generado.* Las ilustraciones de ficha; se cargan recién al abrir la primera ficha |
 | `<sala>/index.html` | *Generado.* La página para compartir cada sala (`fundos/`, `haru/`, `eleven/`, `nuhome/`, `rumbo/`, `rococoro/`, `archivo/` el museo, `libre/` la sala de ventas y `tv/` el canal): su vista previa y el paso a la oficina |
 | `kit/` | Galería y plantilla de las piezas de Instagram y de cada sala (`?pieza=sala-haru&formato=og`) |
-| `kit/png/` | Los PNG exportados (40 archivos) |
+| `kit/png/` | Los PNG exportados (32 archivos) |
 | `casos/` | Copias publicables de las demos y documentos de los casos de referencia del núcleo |
 | `media/` | El teaser de Nu Home 360 (horizontal, vertical y póster); en `media/salas/`, las pantallas reales de cada sala (de los videos de cada caso, con datos de ejemplo), sus recortes y los logos; y en `media/tv/`, los videos de BiPlot.TV en versión web (los capítulos, el estreno y el teaser del equipo, con sus pósters) y la miniatura de cada video de su programación |
 | `_herramientas/` | Scripts internos y las fuentes de los dibujos. **No se publican en biplot.cl** (Jekyll ignora carpetas con `_`) |
@@ -591,10 +591,17 @@ además hay un botón para pausar, que también detiene a la gente de los locale
 
 ## Kit para Instagram
 
-Quince piezas en publicación (1080 × 1350) e historia (1080 × 1920), más la imagen para compartir el enlace
+Once piezas en publicación (1080 × 1350) e historia (1080 × 1920), más la imagen para compartir el enlace
 (1200 × 630, `oficina-og.png`, ya enlazada en las etiquetas `og:image` de la página) y la de cada sala
 (`sala-<id>-og.png`, la de las páginas `oficina/<id>/`). En las historias lo importante queda fuera de las franjas de
 250 px de arriba y abajo.
+
+Van con la marca v2 «El Medidor», como la interfaz de la oficina: fondo de tinta oscura con la cuadrícula en cielo muy
+tenue, títulos en DM Sans muy juntos, la ceja en DM Mono, acentos en cielo (`#9DC3FF`), las burbujas en papel con letra
+tinta, el rojo de la dona sólo en las viñetas de los rasgos y, al pie, el logotipo v2 en blanco con su cuarto rojo
+(`Elenco.logotipo`, que sale de `_herramientas/dibujos/generar.mjs`). Las fichas son las de los siete integrantes del
+equipo; las de quienes salieron en el reboot ya no están. La franja de color de cada vista previa de sala es el acento
+de su ficha pública (`vitrina/`), así que cambia cuando la vitrina trae uno nuevo y se vuelve a exportar.
 
 | Pieza | Archivos | Texto sugerido para la publicación |
 |---|---|---|
@@ -612,6 +619,8 @@ previa de Haru, su sala, la calle al volver, la oficina por dentro y una ficha).
 **Las caras del sitio.** `node oficina/_herramientas/exportar-kit.mjs --caras` deja en `assets/oficina/caras/` la cara
 de cada integrante que lleva una fase del motor (Plotty, Atlas y el equipo, sin Aby), en WebP de 160 × 160 con el círculo y el
 fondo transparente (la pieza `cara-<id>` del kit). El sitio principal las usa en «Cómo trabajamos» y en BiPlot HQ.
+Su círculo (`.k-cara` en `kit/kit.css`) sigue con los colores de antes porque las usa `plotline.html`; se pasa a v2 junto
+con esa página.
 
 **Carruseles de marca.** Las piezas de varias láminas viven en `_herramientas/instagram/`: una página por pieza, donde
 cada `.lamina` es una imagen de 1080 × 1350. Se exportan a PNG con
