@@ -17,6 +17,8 @@
   --bp-f-texto: Inter, "Segoe UI", system-ui, sans-serif;
   --bp-f-mono: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --bp-fondo-marca: radial-gradient(120% 90% at 50% -5%, #17446F 0%, #0E2A47 52%, #091D33 100%);
+  /* El cielo de la escena (la calle y BiPlot HQ), de noche como sus materiales; las salas siguen con el de la marca */
+  --bp-fondo-noche: radial-gradient(120% 90% at 50% -5%, #1E2A44 0%, #131B2C 52%, #0C111B 100%);
   --barra: 60px;
 }
 * { box-sizing: border-box; }
@@ -60,9 +62,9 @@ button { font: inherit; color: inherit; }
 .bp-etiqueta { margin: 0 0 6px; font: 600 12px/1.4 var(--bp-f-display); letter-spacing: .34em; text-transform: uppercase; color: var(--bp-acento-texto); }
 
 /* Escena */
-.oficina { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--bp-fondo-marca); }
+.oficina { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--bp-fondo-noche); }
 .oficina::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: linear-gradient(rgba(23, 195, 178, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 195, 178, .06) 1px, transparent 1px); background-size: 72px 72px; }
+  background-image: linear-gradient(rgba(246, 248, 251, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(246, 248, 251, .035) 1px, transparent 1px); background-size: 72px 72px; }
 .escena { position: absolute; inset: 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .escena.arrastrando { cursor: grabbing; }
 .escena:focus-visible { box-shadow: inset 0 0 0 3px rgba(23, 195, 178, .6); }

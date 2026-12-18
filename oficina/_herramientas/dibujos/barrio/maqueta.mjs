@@ -82,7 +82,7 @@ export function escena() {
       const m = MED[id]; const [px, py] = P(x, y, z); const [fx, fy] = P(x, y, encima ? z : 0);
       const flota = z > 0 && !m.sentado && !m.sobre && !encima;
       marca(x, y, z + (m.alto * e) / ZH);
-      const sombraPiso = m.sentado ? '' : `<ellipse cx="${r1(fx)}" cy="${r1(fy)}" rx="${r1(e * (flota ? 8 : 11))}" ry="${r1(e * (flota ? 3 : 4))}" fill="#091D33" opacity="${flota ? .3 : .45}"/>`;
+      const sombraPiso = m.sentado ? '' : `<ellipse cx="${r1(fx)}" cy="${r1(fy)}" rx="${r1(e * (flota ? 8 : 11))}" ry="${r1(e * (flota ? 3 : 4))}" fill="${E.sombra || '#091D33'}" opacity="${flota ? .3 : .45}"/>`;
       const clase = m.sentado ? 'pj-sentado' : flota ? 'pj-flota' : 'pj-cuerpo';
       return E.add(k ?? x + y + 0.2, (sinSombra ? '' : sombraPiso) + `<g transform="translate(${r1(px)} ${r1(py)}) scale(${dir === 'i' ? -e : e} ${e})"><g class="${clase}"><g transform="translate(${-m.cx} ${-m.pie})"><use href="#v-${id}"/></g></g></g>`);
     },
@@ -100,7 +100,7 @@ export function escena() {
     // Losa o sala por venir: sólo el contorno punteado
     fantasma(x0, y0, x1, y1, z, k, o = {}) {
       const g = o.g ?? 0.09;
-      return E.add(k ?? -600, E.poly([[x0 + g, y0 + g, z], [x1 - g, y0 + g, z], [x1 - g, y1 - g, z], [x0 + g, y1 - g, z]], `fill="${o.fill || 'rgba(127,216,207,.035)'}" stroke="rgba(127,216,207,.5)" stroke-width="1.6" stroke-dasharray="6 6"`));
+      return E.add(k ?? -600, E.poly([[x0 + g, y0 + g, z], [x1 - g, y0 + g, z], [x1 - g, y1 - g, z], [x0 + g, y1 - g, z]], `fill="${o.fill || 'rgba(127,216,207,.035)'}" stroke="${o.borde || 'rgba(127,216,207,.5)'}" stroke-width="1.6" stroke-dasharray="6 6"`));
     },
     // Contenido 2D en planos del mundo (100 unidades = 1 baldosa)
     planoZ(x0, y0, z, svg, k, ancho = 0, alto = 0) { const [px, py] = P(x0, y0, z); marca(x0, y0, z); if (ancho) marca(x0 + ancho / 100, y0 + alto / 100, z); return E.add(k, `<g transform="matrix(${TW / 100},${TH / 100},${-TW / 100},${TH / 100},${r1(px)},${r1(py)})">${svg}</g>`); },

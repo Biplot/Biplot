@@ -82,6 +82,15 @@ macetas de cerámica. Los trazados del logotipo y del símbolo van dentro de `es
 `marca()`) y, para el techo del edificio y el arco del pasaje, en `_herramientas/dibujos/barrio/marca.mjs`, copiados de
 los SVG del kit. El símbolo nunca va al lado del logotipo: su dona es la o de «BiPlot».
 
+Afuera, lo de BiPlot va con los mismos materiales de noche: la calle, las veredas, la plaza, el pasaje con su
+directorio, los edificios de BiPlot (la oficina, El Archivo y BiPlot.TV, en tinta con el rojo de la marca), el local que
+se arrienda y el sitio libre. Asfalto, veredas de hormigón, pasto y árboles verdes, faroles de metal negro con luz cálida,
+bancas de madera y una pileta de piedra (`NOCHE` y `deNoche()` en `_herramientas/dibujos/barrio/entorno.mjs`, y `CB` en
+`escena.js` para las calles que arma la página). **Las empresas no cambian**: sus locales, sus interiores y sus salas
+siguen con la paleta de siempre (`COL`), porque `deNoche()` la cambia sólo mientras se dibuja lo de BiPlot. Detrás de la
+escena, el cielo es de noche (`--bp-fondo-noche`), con la cuadrícula en papel muy tenue; las salas siguen con
+`--bp-fondo-marca`.
+
 **La calle principal.** Por delante de la oficina: un local por proyecto con sala dibujada a mano (Nu Home 360,
 Fundos 360, Haru 360 y Eleven 360, el pasaje a BiPlot HQ, Rumbo y Rococoro.studio), el local libre "Tu proyecto aquí" y
 **El Archivo**. La calle creció un local con Rococoro (el 1 de noviembre de 2026): el local libre y El Archivo se corrieron
@@ -235,10 +244,11 @@ $0, la respuesta en menos de 48 horas hábiles, las diez fases y la medición a 
 ilustraciones sin nombre. Bajo las diez fases de su tarjeta va también Atlas (`atlas: true` en la zona).
 
 **BiPlot.TV, el canal de BiPlot.** No es un local de la calle: es un edificio propio al fondo de la plaza, junto a
-BiPlot HQ (`CANAL` y `canal()` en `barrio/barrio.mjs`). Tiene el televisor del canal y «BiPlot.TV» pintados en el techo,
+BiPlot HQ (`CANAL` y `canal()` en `barrio/barrio.mjs`). Por fuera va con la marca v2 (tinta, papel y rojo; adentro
+sigue la paleta del canal). Tiene el televisor del canal (`TV_ICONO`, con el «play» rojo) y «BiPlot.TV» pintados en el techo,
 como el logotipo en el techo de la oficina; en el costado que mira al final de la calle, la pantalla gigante con el
 estreno; sobre la puerta, la marquesina con ampolletas; la antena (su luz pestañea), la parabólica, dos focos de estreno
-que barren el cielo y una alfombra cian con cordones desde el camino hasta la puerta. Al tocarlo, su vista previa trae el
+que barren el cielo y una alfombra roja con cordones dorados desde el camino hasta la puerta. Al tocarlo, su vista previa trae el
 canal por dentro, «Entrar al canal», «Prender la tele» y la programación (cada video se ve ahí mismo, en la tele del
 canal). En el menú tiene su propio
 botón, «Ver BiPlot.TV, el canal», y también está en la lista de la calle principal y en el recorrido guiado. Se entra
