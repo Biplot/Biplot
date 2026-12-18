@@ -60,7 +60,7 @@ se habla de integrantes, todos con placa y con el mismo trato.
 
 ## Qué hay en la oficina
 
-**La oficina.** Desde la calle se ve cerrada: el edificio con el isotipo y «BiPlot HQ» en el techo, ventanas encendidas y
+**La oficina.** Desde la calle se ve cerrada: el edificio en tinta, con el logotipo de la marca y «HQ» en el techo, ventanas encendidas y
 la puerta al fondo del pasaje. Se entra tocándola (o el pasaje), con «Entrar a la oficina» en la bienvenida y el menú, o
 con `#oficina`; se sale con «Salir a la calle», `Escape` o el botón atrás del navegador. Mientras está cerrada, su
 interior no se dibuja ni se anima. Adentro: la recepción con Plotty, la vitrina y, sobre el mesón, la libreta del primer capítulo de «Seis décadas» (la hoja
@@ -70,6 +70,17 @@ Tamandúa; el tubo "A producción", donde baja The Engine; la sala de diagnósti
 la **Sala de planos y máquinas** (The Architect y The Engine frente a frente en la mesa de dos, Atlas proyectando el
 mapa cuando pasa por ahí, y el tubo del plano que baja a los racks), **el set** donde graba Aby, el **laboratorio de métricas** y la **sala de
 reuniones**. La **Puerta 404** es una caja cerrada: nunca se abre.
+
+**La marca, ploteada.** Desde el reboot (diciembre de 2026), la oficina lleva la marca v2 de BiPlot (el kit «El
+Medidor»: tinta, papel y el cuarto rojo de la dona) sólo como ploteo y letreros, sin tocar a los personajes: el
+logotipo sobre el eje en el muro de la entrada y el eje pintado en papel por los dos muros; el vinilo esmerilado con el
+patrón de donas en todos los vidrios, a la altura de los ojos; las placas de las salas en tinta y papel; el logotipo en
+el set; el símbolo en su baldosa tinta en el tótem de Plotty; y un pendón con «Agenda tu diagnóstico» junto a la
+recepción. Los materiales son los de una oficina real, de noche: piso de madera cálida, muros tinta, escritorios de
+roble con costados blancos, metal negro, la estantería de madera oscura con libros de colores y plantas verdes en
+macetas de cerámica. Los trazados del logotipo y del símbolo van dentro de `escena.js` (`LOGO`, `LOGO_EJE`, `SIMB` y
+`marca()`) y, para el techo del edificio y el arco del pasaje, en `_herramientas/dibujos/barrio/marca.mjs`, copiados de
+los SVG del kit. El símbolo nunca va al lado del logotipo: su dona es la o de «BiPlot».
 
 **La calle principal.** Por delante de la oficina: un local por proyecto con sala dibujada a mano (Nu Home 360,
 Fundos 360, Haru 360 y Eleven 360, el pasaje a BiPlot HQ, Rumbo y Rococoro.studio), el local libre "Tu proyecto aquí" y
@@ -225,7 +236,7 @@ ilustraciones sin nombre. Bajo las diez fases de su tarjeta va también Atlas (`
 
 **BiPlot.TV, el canal de BiPlot.** No es un local de la calle: es un edificio propio al fondo de la plaza, junto a
 BiPlot HQ (`CANAL` y `canal()` en `barrio/barrio.mjs`). Tiene el televisor del canal y «BiPlot.TV» pintados en el techo,
-como el isotipo en el techo de la oficina; en el costado que mira al final de la calle, la pantalla gigante con el
+como el logotipo en el techo de la oficina; en el costado que mira al final de la calle, la pantalla gigante con el
 estreno; sobre la puerta, la marquesina con ampolletas; la antena (su luz pestañea), la parabólica, dos focos de estreno
 que barren el cielo y una alfombra cian con cordones desde el camino hasta la puerta. Al tocarlo, su vista previa trae el
 canal por dentro, «Entrar al canal», «Prender la tele» y la programación (cada video se ve ahí mismo, en la tele del
@@ -397,7 +408,7 @@ sólo para su vitrina.
 | `_herramientas/` | Scripts internos y las fuentes de los dibujos. **No se publican en biplot.cl** (Jekyll ignora carpetas con `_`) |
 
 Sin librerías ni build para la página: SVG, CSS y JavaScript planos. Lo único externo son las fuentes de Google Fonts
-(Inter, Space Grotesk y Space Mono; y, para los letreros y las barras y tarjetas de las salas propias, Cormorant Garamond
+(Inter, Space Grotesk y Space Mono; DM Sans y DM Mono, las de la marca v2, para el ploteo de la oficina; y, para los letreros y las barras y tarjetas de las salas propias, Cormorant Garamond
 (Nu Home y Fundos), Montserrat (Haru), Anton y Chakra Petch (Eleven) e Instrument Serif, Jost y UnifrakturMaguntia
 (Rococoro)). Al abrir la página sólo se dibujan el barrio y la oficina cerrada: el interior se
 dibuja y se anima al entrar, los videos se cargan al abrir la vista previa de su local, y las salas grandes y los

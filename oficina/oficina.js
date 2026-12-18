@@ -2667,7 +2667,7 @@
 
   /* ── Recorrido guiado: lo guía Atlas, que ve todo desde arriba ── */
   var GUIA = [
-    ['zona', 'oficina', 'BiPlot HQ', 'Desde la calle, la oficina se ve cerrada, con su isotipo en el techo. Adentro está el equipo que hace cada sistema: entremos.'],
+    ['zona', 'oficina', 'BiPlot HQ', 'Desde la calle, la oficina se ve cerrada, con su logotipo en el techo. Adentro está el equipo que hace cada sistema: entremos.'],
     ['zona', 'recepcion', 'Recepción', 'Entras y te recibe Plotty. Tres preguntas y te dice por dónde partir.'],
     ['zona', 'diagnostico', 'Sala de diagnóstico', 'Lupe hace el diagnóstico: el proceso real, los dolores en horas y pesos, y la línea base contra la que se mide todo.'],
     ['zona', 'planos', 'Planos y máquinas', 'The Architect traza el mapa y The Engine lo convierte en sistemas; cuando está listo, lo baja por el tubo a producción y enseña a usarlo.'],
