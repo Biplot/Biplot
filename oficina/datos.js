@@ -759,10 +759,12 @@
           textosDeEjemplo: true,
           cejaBiplot: 'Hecho en BiPlot',
           marca: { nombre: 'Rumbo', sub: 'by BiPlot', texto: 'Tu vida en un solo lugar: rituales, hábitos, metas, finanzas y amigos, con un elefante que crece contigo.' },
-          colores: { fondo: '#FFFFFF', fondo2: '#F4F5F2', tinta: '#111F31', tinta2: '#45505F', oro: '#3B6FB0', ceja: '#3B6FB0', cejaBurbuja: '#3B6FB0',
-            borde: '#D6D8D3', brillo: '59, 111, 176', sub: '#5F6975', pie: '#5F6975', velo: 'rgba(17,31,49,.06)', hover: '#33629C',
-            boton: '#3B6FB0', botonTinta: '#FFFFFF', botonPunto: '#FFFFFF' },
-          fuente: { familia: "'Space Grotesk', 'DejaVu Sans', sans-serif", peso: 700, espacio: '-.02em', titulo: '25px', sub: "500 11px/1.4 'Space Grotesk', sans-serif" },
+          /* Su tema Norte (repo Biplot/rumbo, css/styles.css): tinta índigo, el índigo de lo hecho y la aguja ámbar en el botón de
+             lo que sigue; títulos en Bricolage Grotesque y texto en Figtree */
+          colores: { fondo: '#FFFFFF', fondo2: '#EEF0F6', tinta: '#161A2E', tinta2: '#3E4461', oro: '#3949C9', ceja: '#3949C9', cejaBurbuja: '#3949C9',
+            borde: '#E1E4EE', brillo: '57, 73, 201', sub: '#5A6183', pie: '#5A6183', velo: 'rgba(22,26,46,.06)', hover: '#E9A02F',
+            boton: '#F4AE3D', botonTinta: '#161A2E', botonPunto: '#161A2E' },
+          fuente: { familia: "'Bricolage Grotesque', 'DejaVu Sans', sans-serif", peso: 800, espacio: '-.03em', titulo: '26px', sub: "500 11.5px/1.4 Figtree, sans-serif" },
           textos: { recorrer: 'Recorrer un día', recorrido: 'Un día con Rumbo', guia: 'Rumbo' },
           disenar: { texto: 'Abrir Rumbo', url: 'https://rumbo.biplot.cl' },
           guia: 'rmGuia',

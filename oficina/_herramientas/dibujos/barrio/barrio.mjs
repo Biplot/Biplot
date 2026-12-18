@@ -151,7 +151,8 @@ export function adentro(datos) {
   const acento = (id) => (datos.proyectos.find(p => p.id === id) || {}).acento || '#7FD8CF';
   const usados = new Set(), locales = {};
   for (const [id] of PRINCIPAL) {
-    const a = ADENTRO[id], c = id === 'archivo' ? MV.ROJO : id === 'libre' ? LIBRE : acento(id);
+    // (con el acento de su fachada si lo trae, como en la calle: el de Rumbo es el ámbar de su marca)
+    const a = ADENTRO[id], c = id === 'archivo' ? MV.ROJO : id === 'libre' ? LIBRE : (FACHADAS[id] && FACHADAS[id].acento) || acento(id);
     const r = porDentro((L) => { a.fn(L); frente(L, c, LETRERO[id], id === 'libre' || id === 'archivo' ? 124 : 104); }, a.quietos, a.caminan);
     r.usados.forEach(u => usados.add(u)); delete r.usados;
     locales[id] = r;

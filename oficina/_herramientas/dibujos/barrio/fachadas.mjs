@@ -8,6 +8,8 @@
 import { P } from './maqueta.mjs';
 import { W, D } from './locales.mjs';
 import { ETAPAS } from './salas-propias/elefantes.mjs';
+import { NORTE as N_RUMBO, LETRA_NORTE, LOGO_RUMBO } from './salas-propias/marca-rumbo.mjs';
+export { LOGO_RUMBO };
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const FUENTE = `font-family="'Space Grotesk','DejaVu Sans',sans-serif"`;
@@ -159,14 +161,8 @@ function fundos(E, x, y, h, c, k) {
 // Con la marca de la app (repo Biplot/rumbo): su logo, el bocado ámbar con la flecha sobre tinta índigo, y su tema
 // Norte (tinta índigo, la aguja ámbar de «lo que sigue» y el lavanda de la noche). Paneles en tinta, el nombre con su
 // lema, la aguja ámbar de punta a punta, el elefante de la app en la vitrina y un teléfono con su pantalla de Norte noche.
-const NORTE = { tinta: '#161A2E', noche: '#0C0F1E', panel: '#1C2242', junta: '#252C52', superficie: '#141932', indigo: '#3949C9', lavanda: '#8D9BFF', ambar: '#F4AE3D', ambarNoche: '#FFBE55', niebla: '#F5F6F4' };
-const BRICOLAGE = `font-family="'Bricolage Grotesque','DM Sans','DejaVu Sans',sans-serif"`;
-// El logo de Rumbo (assets/logo.svg de la app), en un cuadrado de s × s; id: el de su máscara (el bocado), único por uso
-export const LOGO_RUMBO = (s, id) => `<g transform="scale(${(s / 100).toFixed(3)})"><defs><mask id="${id}"><rect width="100" height="100" fill="#fff"/>` +
-  `<circle cx="72" cy="31" r="13" fill="#000"/><circle cx="59" cy="21" r="8.5" fill="#000"/><circle cx="82" cy="45" r="8.5" fill="#000"/></mask></defs>` +
-  `<rect width="100" height="100" rx="23" fill="${NORTE.tinta}"/><circle cx="48" cy="54" r="32" fill="${NORTE.ambar}" mask="url(#${id})"/>` +
-  `<path d="M32 72L54 50" stroke="${NORTE.tinta}" stroke-width="7.5" stroke-linecap="round"/><path d="M41 48H55V62" fill="none" stroke="${NORTE.tinta}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>` +
-  `<circle cx="73" cy="30" r="5.5" fill="${NORTE.lavanda}"/></g>`;
+const NORTE = N_RUMBO;
+const BRICOLAGE = `font-family="${LETRA_NORTE.titulo}"`;
 function rumbo(E, x, y, h, c, k) {
   const id = 'fa-rumbo', N = NORTE;
   let s = `<defs>${luz(id + '-luz', '#FFE9C4', '#F2C077')}</defs>`;
@@ -265,6 +261,6 @@ export const FACHADAS = {
   nuhome: { muros: { t: '#3A3D42', l: '#A87C52', r: '#7A5838' }, dibujar: nuhome },
   fundos: { muros: { t: '#4E4A44', l: '#A8987C', r: '#857760' }, dibujar: fundos },
   // Rumbo va con su ámbar (el de su logo) en el borde del techo y en el felpudo, en vez del acento de su ficha
-  rumbo: { muros: { t: '#2A3157', l: '#1C2242', r: '#141932' }, dibujar: rumbo, acento: '#F4AE3D' },
+  rumbo: { muros: { t: '#2A3157', l: '#1C2242', r: '#141932' }, dibujar: rumbo, acento: N_RUMBO.ambar },
   rococoro: { muros: { t: '#3A2228', l: '#4E2530', r: '#3A1B24' }, dibujar: rococoro }
 };
