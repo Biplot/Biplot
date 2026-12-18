@@ -1,12 +1,12 @@
 // BiPlot.TV, el canal de BiPlot: un edificio propio en la plaza, junto a BiPlot HQ (barrio.mjs). Un estudio de televisión
 // con su sala de estreno, donde están todos los videos de BiPlot. Al fondo a la izquierda, el cine: la pantalla grande con
 // el estreno (hoy «Un bocado a la vez», el capítulo de Rumbo), su telón y dos filas de butacas con público. Al medio, el set
-// de Aby y Felipe: la pared con la marca del canal, el escritorio, dos focos y dos cámaras. A la derecha, el camarín, que
+// de Aby: la pared con la marca del canal, el escritorio, dos focos y dos cámaras. A la derecha, el camarín, que
 // espera al próximo invitado: tu proyecto (el coral es sólo para eso). En el muro de la izquierda, cómo se hace un
 // capítulo (guion y look, animación y música, al aire) y el muro de pantallas, con un programa en cada una y su consola
 // adelante. En la entrada, la cartelera con la programación y el carro de las cabritas. Al medio, colgando sobre la
 // cancha como en la NBA, la pantalla del centro: las repeticiones del canal y el marcador, con sus anillos de luces.
-// Aby graba en el set y Felipe guía el recorrido: lo cuenta como si fuera un partido. Sus textos (tarjetas, burbujas y recorrido) están en datos.js
+// Aby graba en el set y guía el recorrido, con la cámara encendida. Sus textos (tarjetas, burbujas y recorrido) están en datos.js
 // (salas.tv.salaPropia).
 import { montar, base, registrar, planoXen, plantaAlta, silla, txt, mono, PELO, Z, PIEL, EA, r1 } from './comun.mjs';
 
@@ -348,7 +348,7 @@ export function salaTv(o = {}) {
     zona('estreno', { formas: [{ plano: [[SX, 0.03, SZ], [SX + SW, 0.03, SZ], [SX + SW, 0.03, SZ - SH], [SX, 0.03, SZ - SH]] }, { piso: [[1.55, 2.4], [4.65, 2.4], [4.65, 4.3], [1.55, 4.3]], alto: 1.0, soloToque: true }],
       lugar: [SX + SW / 2, 0.05, 2.62], guia: [4.7, 5.3] });
 
-    // ── El set de Aby y Felipe: la tarima, la pared con la marca, el escritorio, los focos y las cámaras ──
+    // ── El set de Aby: la tarima, la pared con la marca, el escritorio, los focos y las cámaras ──
     const TX = 6.6;
     L.caja(TX, 0.1, 0, 6.4, 2.9, 0.1, { t: '#1A2C40', l: '#132233', r: '#0F1B29' }, 2.0);
     L.linea([[TX, 3.0, 0.1], [TX + 6.4, 3.0, 0.1], [TX + 6.4, 0.1, 0.1]], CIAN, 1.8, 6.0, ' opacity=".75"');
@@ -356,7 +356,6 @@ export function salaTv(o = {}) {
     L.anim('loc-lampara', () => L.planoY(TX + 4.9, 0.04, 2.56, 100, 22, `<rect width="100" height="22" rx="5" fill="${NOCHE}" stroke="${CIAN}" stroke-width="1.6"/><circle cx="14" cy="11" r="5" fill="${CIAN}"/>` + mono(26, 15.5, 'AL AIRE', 11, NIEBLA, ' letter-spacing="1.5"'), -38.8));
     // El escritorio del noticiero: la cubierta blanca y el frente con la marca
     const EX = 8.3, EY = 1.35;
-    pj('aby', 9.35, 0.95, 0.1, 'd');
     L.caja(EX, EY, 0.1, 3.0, 0.6, 0.78, { t: '#F4F6F8', l: AZUL, r: '#0B2440' });
     L.planoY(EX + 0.12, EY + 0.601, 0.8, 276, 60, `<rect width="276" height="60" rx="3" fill="${AZUL}"/><rect y="50" width="276" height="4" fill="${CIAN}"/><g transform="translate(70 10)">${ISO_TV(30)}</g>` + MARCA(108, 34, 21), EX + 1.5 + EY + 0.62);
     L.caja(EX + 0.4, EY + 0.12, 0.88, 0.42, 0.3, 0.02, { t: '#DCE2E7', l: '#C9D4DF', r: '#B9C8D8' }, EX + EY + 1.1);
@@ -447,8 +446,8 @@ export function salaTv(o = {}) {
     // Al medio, colgando sobre la cancha: la pantalla del centro
     pantallaCentro(L, zona);
 
-    // Felipe guía el recorrido; mientras tanto, va y viene entre la entrada y el set
-    camina('felipe', o.felipe ? [[...o.felipe, 4], [17.4, 8.6, 2], [...o.felipe]] : [[16.6, 12.3, 3], [17.4, 8.6, 2], [12.6, 7.2, 2.5], [7.4, 6.8, 2.5], [12.6, 7.2], [17.4, 8.6]], { vel: 0.45 });
+    // Aby guía el recorrido, con la cámara encendida; mientras tanto, va y viene entre la entrada y el set
+    camina('aby', o.aby ? [[...o.aby, 4], [17.4, 8.6, 2], [...o.aby]] : [[16.6, 12.3, 3], [17.4, 8.6, 2], [12.6, 7.2, 2.5], [7.4, 6.8, 2.5], [12.6, 7.2], [17.4, 8.6]], { vel: 0.45 });
     return { id: 'tv', ancho: W, fondo: D };
   });
 }

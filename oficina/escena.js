@@ -544,14 +544,14 @@
         '<g fill="none" stroke="' + C.a700 + '" stroke-width="3"><rect x="14" y="16" width="36" height="18" rx="3"/><rect x="78" y="16" width="36" height="18" rx="3"/><rect x="142" y="16" width="36" height="18" rx="3"/><path d="M50 25H78M114 25H142M96 34V48H160"/></g>') +
       enPlano(planoZ(9.35, 2.18, 0.76), '<rect x="0" y="0" width="110" height="52" rx="6" fill="#1B222B"/><rect x="6" y="6" width="98" height="40" rx="3" fill="#0C3A48"/>' +
         '<path d="M14 34L32 20L50 28L68 12L92 22" stroke="' + NARANJO + '" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') +
-      '<polygon class="haz-atlas" points="' + pts([[6.3, 2.45, 1.72], [5.5, 2.76, 0.77], [7.4, 2.76, 0.77], [7.4, 2.12, 0.77]]) + '" fill="rgba(127,216,207,.16)"/>');
+      '<polygon class="haz-atlas apagado" points="' + pts([[6.3, 2.45, 1.72], [5.5, 2.76, 0.77], [7.4, 2.76, 0.77], [7.4, 2.12, 0.77]]) + '" fill="rgba(127,216,207,.16)"/>');
     tramos(agregar, 4, 0, 4, 4.6, ALTO_VIDRIO);
     tramos(agregar, 8, 0, 8, 1.3, ALTO_VIDRIO); tramos(agregar, 8, 3.3, 8, 4.6, ALTO_VIDRIO);
     tramos(agregar, 4, 4.6, 12, 4.6, ALTO_VIDRIO, [3.3, 4.7]);
     // la placa va después de la mesa en el orden de dibujo: está más cerca, sobre el vidrio del frente
     obj(10.6, 4.7, placa(6.2, 4.62, 360, 'PLANOS Y MÁQUINAS', [C.cian, NARANJO]));
 
-    /* ── El set: donde graban Aby y Felipe ── */
+    /* ── El set: donde graba Aby ── */
     muros += enPlano(planoY(12.3, 0, 2.2), '<rect x="0" y="0" width="340" height="176" rx="6" fill="' + C.a800 + '" stroke="#2A5A88" stroke-width="4"/>' +
       (function () { var s = ''; for (var yy = 18; yy < 170; yy += 26) for (var xx = 18; xx < 330; xx += 26) s += '<circle cx="' + xx + '" cy="' + yy + '" r="1.6" fill="#2A5A88"/>'; return s; })() +
       '<g transform="translate(118 30) scale(.9)">' + E.isotipo + '</g>' +
@@ -565,7 +565,7 @@
       [[-12, 5], [12, 5], [0, 9]].forEach(function (d) { s += '<line x1="' + r1(b[0]) + '" y1="' + r1(b[1] - 10) + '" x2="' + r1(b[0] + d[0]) + '" y2="' + r1(b[1] + d[1]) + '" stroke="' + C.a300 + '" stroke-width="2"/>'; });
       s += '<circle cx="' + r1(t[0]) + '" cy="' + r1(t[1] - 4) + '" r="34" fill="url(#halo-cian)"/><ellipse cx="' + r1(t[0]) + '" cy="' + r1(t[1] - 4) + '" rx="12" ry="16" fill="none" stroke="' + C.niebla + '" stroke-width="5"/>';
       obj(15.2, 2.3, s);
-      // Cámara en su trípode, mirando a Aby y Felipe
+      // Cámara en su trípode, mirando a Aby
       var c = P(14.9, 3.5, 1.05), cb = P(14.9, 3.5, 0);
       obj(14.9, 3.5, [[-11, 6], [9, 7], [-1, 11]].map(function (d) { return '<line x1="' + r1(c[0]) + '" y1="' + r1(c[1]) + '" x2="' + r1(cb[0] + d[0]) + '" y2="' + r1(cb[1] + d[1]) + '" stroke="' + C.a300 + '" stroke-width="2"/>'; }).join('') +
         caja(14.72, 3.38, 1.05, 0.36, 0.24, 0.22, { t: '#3A424E', l: '#2A3038', r: '#1E232A' }) + (function () { var q = P(14.8, 3.45, 1.3); return '<circle class="rec" cx="' + r1(q[0]) + '" cy="' + r1(q[1]) + '" r="2.6" fill="#E0524A"/>'; })());
@@ -868,16 +868,21 @@
 
     /* ── Actores ── */
     var POS = {
-      lupe: [18.2, 15.1], architect: [7.1, 1.5], celda: [10.4, 8.1], engine: [8.9, 1.5], grilla: [15.4, 8.1], bucle: [10.45, 12.05],
-      tamandua: [15.4, 12.05], faro: [22.9, 10.3], pepa: [1.95, 6.3], aby: [13.8, 2.5], felipe: [13.35, 1.55], atlas: [6.3, 2.45], plotty: [20.4, 15.25]
+      lupe: [18.2, 15.1], architect: [7.1, 1.5], engine: [8.9, 1.5], grilla: [15.4, 8.1], bucle: [10.45, 12.05],
+      tamandua: [15.4, 12.05], aby: [13.8, 2.5], atlas: [1.75, 7.2], plotty: [20.4, 15.25]
     };
     // Hacia dónde mira cada uno al partir (true: a la derecha)
-    var MIRA = { lupe: false, architect: true, celda: true, engine: false, grilla: true, bucle: true, tamandua: true, faro: false, pepa: true, aby: true, felipe: true, atlas: true, plotty: false };
+    var MIRA = { lupe: false, architect: true, engine: false, grilla: true, bucle: true, tamandua: true, aby: true, atlas: true, plotty: false };
     var RUTAS = {
       lupe: [[18.2, 15.1, 9], [18.0, 17.0], [6.3, 17.0], [6.3, 13.1], [4.5, 13.1, 7], [6.3, 13.1], [6.3, 17.0], [18.0, 17.0]],
-      celda: [[10.4, 8.1, 12], [11.0, 6.3], [17.9, 6.3], [18.0, 3.35, 7], [17.9, 6.3], [11.0, 6.3]],
+      // Bucle carga los datos en la estación de datos (E3) y construye en la de código (E5)
+      bucle: [[10.45, 12.05, 12], [10.5, 10.6], [10.4, 8.1, 9], [10.5, 10.6]],
+      // The Engine sale de las máquinas por la puerta y baja al tubo a poner en marcha cada entrega (E7)
+      engine: [[8.9, 1.5, 16], [11.3, 1.5], [11.3, 3.9], [8.4, 3.9], [8.4, 5.4], [11.0, 6.3], [22.4, 6.3], [22.6, 9.6, 8, 'despliega'], [22.4, 6.3], [11.0, 6.3], [8.4, 5.4], [8.4, 3.9], [11.3, 3.9], [11.3, 1.5]],
       tamandua: [[15.4, 12.05, 10], [16.0, 13.4], [11.2, 13.4, 3.5, 'toma'], [16.0, 13.4], [18.4, 11.6], [19.3, 11.55, 3.5, 'entrega'], [18.4, 11.6], [16.0, 13.4]],
-      pepa: [[1.95, 6.3, 8], [2.0, 9.6], [6.6, 9.55], [10.7, 9.45, 3, 'recoge'], [6.6, 9.55], [2.0, 9.6]]
+      // Atlas ordena la estantería (E9): recoge lo que sirve en las estaciones y, al pasar, proyecta el mapa en la mesa de dos
+      atlas: [[1.75, 7.2, 8], [1.9, 9.6], [6.6, 9.55], [10.7, 9.45, 3, 'recoge'], [6.6, 9.55], [6.6, 6.0], [7.65, 5.6], [7.65, 3.9], [6.3, 2.45, 9, 'proyecta'],
+        [7.65, 3.9], [7.65, 5.6], [3.2, 5.9], [1.75, 5.6, 5]]
     };
     var actores = {};
     E.ids.concat(E.mascotas).forEach(function (id) {
@@ -926,11 +931,19 @@
 
     /* ── Animación: recorridos ── */
     var VEL = 1.25, corriendo = false, ultimo = 0, raf = 0;
-    var eventos = { toma: function () {}, entrega: lanzar, recoge: function () {} };
+    var eventos = { toma: function () {}, entrega: lanzar, recoge: function () {}, despliega: lanzar, proyecta: proyectar };
+    // La entrega sube por el tubo; si The Engine está junto al tubo, se le prende la luz
     function lanzar() {
       var pq = svg.querySelector('#paquete'); if (!pq) return;
       pq.classList.remove('sube'); void pq.getBBox(); pq.classList.add('sube');
-      var luz = actores.faro.g; luz.classList.add('destello'); setTimeout(function () { luz.classList.remove('destello'); }, 1600);
+      var en = actores.engine; if (!en || Math.abs(en.x - 22.6) + Math.abs(en.y - 9.6) > 1.2) return;
+      en.g.classList.add('destello'); setTimeout(function () { en.g.classList.remove('destello'); }, 1600);
+    }
+    // Atlas proyecta el mapa sobre la mesa de dos mientras está ahí
+    function proyectar(a) {
+      var haz = svg.querySelector('.haz-atlas'); if (!haz) return;
+      haz.classList.remove('apagado'); clearTimeout(haz.t);
+      haz.t = setTimeout(function () { haz.classList.add('apagado'); }, Math.max(1, a.espera - 0.5) * 1000);
     }
     function paso(t) {
       if (!corriendo) return;

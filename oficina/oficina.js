@@ -43,13 +43,15 @@
         tapa: tapa ? { src: (/^\//.test(tapa.src) ? '..' : '') + tapa.src, alt: texto(tapa.alt, 400) } : null,
         // El video de la semana (video.mjs): su canal en BiPlot.TV
         video: video ? { h: '..' + video.h, v: '..' + video.v, poster: '..' + video.poster, dur: /^\d:\d\d$/.test(video.duracion || '') ? video.duracion : '' } : null,
-        // La nota de cada integrante (sólo de quien está en la oficina), con su cifra y el ancla de su sección
-        notas: (Array.isArray(e.notas) ? e.notas : []).filter(function (n) { return n && PERSONAL[n.firma] && /^[a-z]+$/.test(n.id || '') && texto(n.titular, 200); }).slice(0, 12).map(function (n) {
-          return { id: n.id, firma: n.firma, seccion: texto(n.seccion, 60), titular: texto(n.titular, 200),
+        // La nota de cada integrante (sólo de quien está en la oficina; la de quien salió, a quien tomó su trabajo), con su
+        // cifra y el ancla de su sección
+        notas: (Array.isArray(e.notas) ? e.notas : []).filter(function (n) { return n && PERSONAL[firmaDe(n)] && /^[a-z]+$/.test(n.id || '') && texto(n.titular, 200); }).slice(0, 12).map(function (n) {
+          return { id: n.id, firma: firmaDe(n), seccion: texto(n.seccion, 60), titular: texto(n.titular, 200),
             cifra: n.cifra && texto(n.cifra.valor, 24) ? { valor: texto(n.cifra.valor, 24), leyenda: texto(n.cifra.leyenda, 120) } : null };
         }) } : null
     };
   }
+  function firmaDe(n) { var R = D.relevos || {}; return PERSONAL[n.firma] ? n.firma : Object.prototype.hasOwnProperty.call(R, n.firma) ? R[n.firma] : n.firma; }
   // La nota de un integrante en la última edición (o null), y el enlace a su sección en la página de la edición
   function notaDe(firma) { var ed = DIARIO.edicion; return ed ? ed.notas.filter(function (n) { return n.firma === firma; })[0] || null : null; }
   function enlaceNota(n) { return DIARIO.edicion.url + (n.id === 'portada' ? '' : '#' + n.id); }
@@ -82,12 +84,12 @@
         '<span><b>N.º ' + esc(String(t.numero)) + ' · ' + esc(diaDiario(t.fecha)) + '</b>' + esc(t.titular) + '</span></a></li>';
     }).join('') + '</ol>';
   }
-  // En la pantalla del centro de BiPlot.TV, el marcador de la semana: el de Felipe en La Línea
+  // En la pantalla del centro de BiPlot.TV, el marcador de la semana: la sección «El marcador» de La Línea
   function marcadorLinea() {
-    var n = notaDe('felipe'); if (!n || n.id !== 'marcador') return '';
+    var ed = DIARIO.edicion, n = ed && ed.notas.filter(function (x) { return x.id === 'marcador'; })[0]; if (!n) return '';
     return '<div class="marcador-linea"><p class="ceja">El marcador de La Línea · N.º ' + esc(String(DIARIO.edicion.numero)) + '</p>' +
       (n.cifra ? '<p class="marcador-linea-cifra"><b>' + esc(n.cifra.valor) + '</b><span>' + esc(n.cifra.leyenda) + '</span></p>' : '') +
-      '<p>' + esc(n.titular) + '</p><a class="sp-btn negro" href="' + esc(enlaceNota(n)) + '">Leer lo que cuenta Felipe</a></div>';
+      '<p>' + esc(n.titular) + '</p><a class="sp-btn negro" href="' + esc(enlaceNota(n)) + '">Leer lo que cuenta ' + esc(PERSONAL[n.firma].nombre) + '</a></div>';
   }
   function diaDiario(iso) {
     var d = new Date(iso + 'T12:00:00Z');
@@ -98,7 +100,7 @@
     DIARIO = revisarDiario(d);
     pintarCintillo();
     avisarBienvenida();
-    // Lo que ya estaba abierto cuando llegó (un enlace directo, #felipe o #quiosco): se completa sin cerrarlo
+    // Lo que ya estaba abierto cuando llegó (un enlace directo, #aby o #quiosco): se completa sin cerrarlo
     if (abierto && abierto.tipo === 'zona' && abierto.id === 'quiosco') panelCuerpo.innerHTML = htmlZona('quiosco');
     else if (abierto && !panelCuerpo.querySelector('.globo-linea')) {
       var ancla = abierto.tipo === 'actor' ? panelCuerpo.querySelector('.ahora') : abierto.id === 'recepcion' ? panelCuerpo.querySelector('h2 + p') : null;
@@ -136,12 +138,12 @@
   // El Archivo también tiene su sala propia: el museo de BiPlot (salas.archivo.salaPropia en datos.js). Se entra como a la
   // sala de un proyecto, pero no es un caso (no está en las listas de casos); entre las salas vecinas va al final.
   var MUSEO = SALAS.archivo && SALAS.archivo.salaPropia && ORDEN_PRINCIPAL.indexOf('archivo') > -1 ? { id: 'archivo', nombre: SALAS.archivo.nombre, cliente: SALAS.archivo.nombre,
-    rubro: SALAS.archivo.sub, esencia: SALAS.archivo.esencia, salaPropia: SALAS.archivo.salaPropia, pines: [], puntos: [], enlaces: [], equipo: ['pepa'] } : null;
+    rubro: SALAS.archivo.sub, esencia: SALAS.archivo.esencia, salaPropia: SALAS.archivo.salaPropia, pines: [], puntos: [], enlaces: [], equipo: ['atlas'] } : null;
   function esMuseo(id) { return id === 'archivo' && !!MUSEO; }
   // BiPlot.TV, el canal de BiPlot (salas.tv.salaPropia en datos.js), en la plaza: todos los videos de BiPlot. No es un
   // local ni un caso: se toca como un lugar y se entra como a una sala; entre las salas vecinas va al final, después del museo.
   var CANAL = SALAS.tv && SALAS.tv.salaPropia && zonaPorId('tv') ? { id: 'tv', nombre: SALAS.tv.nombre, cliente: SALAS.tv.nombre,
-    rubro: SALAS.tv.sub, esencia: SALAS.tv.esencia, salaPropia: SALAS.tv.salaPropia, pines: [], puntos: [], enlaces: [], equipo: ['aby', 'felipe'] } : null;
+    rubro: SALAS.tv.sub, esencia: SALAS.tv.esencia, salaPropia: SALAS.tv.salaPropia, pines: [], puntos: [], enlaces: [], equipo: ['aby'] } : null;
   function esCanal(id) { return id === 'tv' && !!CANAL; }
   function salaDe(id) { return esMuseo(id) ? MUSEO : esCanal(id) ? CANAL : PROYECTOS[id]; }
   // El local libre de la calle principal también tiene la suya: la sala de ventas de BiPlot (proyectos.libre.salaPropia
@@ -648,8 +650,9 @@
     var interno = /^(\.\.\/|casos\/)/.test(url);
     return '<a class="bp-btn" href="' + esc(url) + '"' + (interno ? '' : ' target="_blank" rel="noopener"') + '>' + esc(t) + (interno ? '' : '<span class="ico" aria-hidden="true">' + icono('afuera') + '</span><span class="sr">(se abre en otra pestaña)</span>') + '</a>';
   }
+  // Sólo quien está en la oficina: el equipo de un proyecto puede llegar de afuera (la vitrina o el CRM)
   function chipsEquipo(ids, clase) {
-    return '<ul class="equipo' + (clase ? ' ' + clase : '') + '">' + ids.map(function (id) {
+    return '<ul class="equipo' + (clase ? ' ' + clase : '') + '">' + ids.filter(function (id) { return PERSONAL[id]; }).map(function (id) {
       var p = PERSONAL[id];
       return '<li><a href="#" data-abrir="actor:' + id + '">' + avatar(id) + '<span><b>' + esc(p.nombre) + '</b>' + esc(p.rol) + '</span></a></li>';
     }).join('') + '</ul>';
@@ -701,7 +704,7 @@
       '<svg class="ficha-placa" viewBox="0 0 300 190" aria-hidden="true">' + E.placaTarjeta(p, true, { isoSimple: true }).replace(/class="pj pj-/g, 'class="pj pj-retrato pj-') + '</svg></div>' +
       '<p class="bp-etiqueta">' + esc(p.rol) + (p.fases.length ? ' · ' + p.fases.join(' · ') : ' · ' + esc(p.placa)) + '</p>' +
       '<h2 id="panel-titulo" tabindex="-1">' + esc(p.nombre) + '</h2>' +
-      // Sin apellido, el apodo va solo (Felipe: «Le dicen Rodman»)
+      // Sin apellido, el apodo va solo («Le dicen …»)
       (p.completo ? '<p class="completo">' + esc(p.completo) + (p.alias ? ' · le dicen ' + esc(p.alias) : '') + '</p>' : p.alias ? '<p class="completo">Le dicen ' + esc(p.alias) + '</p>' : '') +
       '<p class="lema">' + esc(p.lema) + '</p>' +
       '<p class="ahora"><span class="pulso" aria-hidden="true"></span>Ahora: ' + esc(ahora) + '</p>' + globoLinea(id) +
@@ -754,7 +757,7 @@
       '<p class="bp-etiqueta">' + esc(S.etiqueta) + '</p><h2 id="panel-titulo" tabindex="-1">' + esc(S.titulo) + '</h2><p>' + esc(S.texto) + '</p>' +
       (MUSEO ? '<div class="acciones entrar-sala"><button type="button" class="bp-btn primario" data-entrar="archivo"><span class="ico" aria-hidden="true">' + icono('entrar') + '</span>Entrar al museo</button></div><h3>El fichero</h3>' : '') +
       htmlFichero(MUSEO ? 'h4' : 'h3', false) +
-      '<p class="nota">Los casos de referencia del núcleo (negocios ilustrativos, no clientes) están en la estantería.</p>' + chipsEquipo(['pepa']);
+      '<p class="nota">Los casos de referencia del núcleo (negocios ilustrativos, no clientes) están en la estantería.</p>' + chipsEquipo(['atlas']);
   }
   // BiPlot.TV desde la calle: el canal por dentro, el botón para entrar, la tele (se prende ahí mismo) y la programación,
   // que se ve directo con sonido
@@ -764,7 +767,7 @@
       '<p class="bp-etiqueta">' + esc(S.etiqueta) + '</p><h2 id="panel-titulo" tabindex="-1">' + esc(S.titulo) + '</h2><p>' + esc(S.texto) + '</p>' +
       '<div class="acciones entrar-sala"><button type="button" class="bp-btn primario" data-entrar="tv"><span class="ico" aria-hidden="true">' + icono('entrar') + '</span>Entrar al canal</button>' +
       '<button type="button" class="bp-btn" data-tele-prender="1"><span class="ico" aria-hidden="true">' + icono('tv') + '</span>Prender la tele</button></div>' +
-      '<h3>La programación</h3>' + htmlProgramas(programasTv(), false) + '<p class="nota">Cada video se abre en la tele del canal, con toda la programación: se cambia de canal sin salir. Sale en horizontal o en vertical, según tu pantalla.</p>' + chipsEquipo(['aby', 'felipe']);
+      '<h3>La programación</h3>' + htmlProgramas(programasTv(), false) + '<p class="nota">Cada video se abre en la tele del canal, con toda la programación: se cambia de canal sin salir. Sale en horizontal o en vertical, según tu pantalla.</p>' + chipsEquipo(['aby']);
   }
   // El quiosco de la plaza: la tapa de la última edición de La Línea, su titular y los de la portada, y el enlace para
   // leerla; sin edición, cuándo sale la próxima
@@ -773,14 +776,14 @@
     var cab = '<p class="bp-etiqueta">' + esc(S.etiqueta) + '</p><h2 id="panel-titulo" tabindex="-1">' + esc(S.titulo) + '</h2>';
     if (!ed) {
       return cab + '<p>' + esc(S.texto) + '</p><p class="quiosco-sale">' + esc(DIARIO.proxima ? 'El primer número sale el ' + diaDiario(DIARIO.proxima) + '.' : 'Sale los lunes.') + '</p>' +
-        '<div class="acciones"><a class="bp-btn" href="../diario/">Ver la hemeroteca</a></div>' + chipsEquipo(['aby', 'felipe']);
+        '<div class="acciones"><a class="bp-btn" href="../diario/">Ver la hemeroteca</a></div>' + chipsEquipo(['aby']);
     }
     return cab + '<div class="quiosco-ed">' +
       (ed.tapa ? '<a class="quiosco-tapa" href="' + esc(ed.url) + '"><img src="' + esc(ed.tapa.src) + '" alt="' + esc(ed.tapa.alt || 'La tapa de La Línea') + '" width="600" height="900" loading="lazy"></a>' : '') +
       '<div><p class="quiosco-fecha">N.º ' + esc(String(ed.numero)) + ' · ' + esc(diaDiario(ed.fecha)) + '</p><p class="quiosco-titular">' + esc(ed.titular) + '</p>' +
       (ed.titulares.length > 1 ? '<ul class="quiosco-mas">' + ed.titulares.slice(1).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>' +
       '<p>' + esc(S.texto) + '</p>' +
-      '<div class="acciones"><a class="bp-btn primario" href="' + esc(ed.url) + '">Leer la edición</a><a class="bp-btn" href="../diario/">Ediciones anteriores</a></div>' + chipsEquipo(['aby', 'felipe']);
+      '<div class="acciones"><a class="bp-btn primario" href="' + esc(ed.url) + '">Leer la edición</a><a class="bp-btn" href="../diario/">Ediciones anteriores</a></div>' + chipsEquipo(['aby']);
   }
   // El cintillo de la tele: los titulares de la última edición de La Línea, pasando abajo de la pantalla (quieto con
   // movimiento reducido). Sin edición, no sale
@@ -934,8 +937,8 @@
         '<p class="nota">En las reuniones te atiende una persona del equipo, con su nombre y su rol.</p>';
     }
     if (id === 'planos') return vistaSala('planos') + cab() + puntos() + chipsEquipo(['architect', 'engine', 'atlas']);
-    if (id === 'set') return vistaSala('set') + cab() + chipsEquipo(['aby', 'felipe']);
-    if (id === 'laboratorio') return vistaSala('laboratorio') + cab() + puntos() + chipsEquipo(['celda', 'lupe']);
+    if (id === 'set') return vistaSala('set') + cab() + chipsEquipo(['aby']);
+    if (id === 'laboratorio') return vistaSala('laboratorio') + cab() + puntos() + chipsEquipo(['lupe']);
     if (id === 'reuniones') return vistaSala('reuniones') + cab() + '<div class="acciones">' + botonChat('Agendar con Plotty') + '</div>';
     if (id === 'pasaje') return vistaSala('pasaje') + cab() + htmlDirectorio();
     if (id === 'archivo') return htmlArchivo();
@@ -951,7 +954,7 @@
             '<p class="links"><a href="' + esc(c.demo) + '">Ver la demo</a> · <a href="' + esc(c.caso) + '">Leer el caso</a></p></div></li>';
         }).join('') + '</ul><p class="nota">Son negocios ilustrativos, armados sobre la operación real de empresas de ese tamaño. No son clientes.</p>' +
         '<h3>También en la estantería</h3><ul class="otros">' + D.estanteria.map(function (x) { return '<li>' + enlaceExterno(x.texto, x.url) + '<span>' + esc(x.detalle) + '</span></li>'; }).join('') + '</ul>' +
-        chipsEquipo(['pepa']);
+        chipsEquipo(['atlas']);
     }
     if (id === 'muro') {
       return cab() + '<ul class="muro">' + E.ids.map(function (i) { var p = PERSONAL[i]; return '<li><a href="#" data-abrir="actor:' + i + '">' + avatar(i) + '<b>' + esc(p.nombre) + '</b><span>' + esc(p.rol) + '</span><span class="placa-mini">' + p.placa + '</span></a></li>'; }).join('') + '</ul>';
@@ -2122,7 +2125,7 @@
     if (q) { anillo(null); callarDe(q.getAttribute('data-quien'), true); }
     if (z && !propia.tarjeta && !propia.frente && !propia.recorrido) resaltarZona(null);
   });
-  // La burbuja de BiPlot lleva a su tarjeta; en el museo (que es todo de BiPlot, sin rincón aparte), al recorrido con Pepa
+  // La burbuja de BiPlot lleva a su tarjeta; en el museo (que es todo de BiPlot, sin rincón aparte), al recorrido con Atlas
   capaSala.addEventListener('click', function (e) {
     if (!propia || !e.target.closest('.burbuja.bp')) return;
     var bp = Object.keys(propia.zonas).filter(function (id) { return propia.zonas[id].d && propia.zonas[id].d.biplot; })[0];
@@ -2250,7 +2253,7 @@
   // Se prende en el video que se tocó, con toda la programación a mano (la cartelera de BiPlot.TV, en datos.js): se cambia
   // de canal con CH ▲▼, con los números o con la guía, y en el celular deslizando. Entre canal y canal, un golpe de
   // estática con el número del que entra (con movimiento reducido o la oficina en pausa, el corte es directo). Al terminar,
-  // Felipe anuncia el siguiente con su frase del recorrido y a los cinco segundos pasa solo. Marca lo visto, retoma donde
+  // Aby anuncia el siguiente con su frase del recorrido y a los cinco segundos pasa solo. Marca lo visto, retoma donde
   // quedaste y termina en el último canal, «Tu proyecto» (el cierre de la cartelera), con «Agenda tu diagnóstico».
   // En el computador es un televisor con su control remoto; en el celular (y en una tablet parada), la pantalla entera con
   // una barra abajo, y el video en vertical si el celular está parado.
@@ -2274,7 +2277,7 @@
   function minutos(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + dosCifras(s % 60); }
   function leerJson(k) { try { return JSON.parse(leer(k) || 'null'); } catch (e) { return null; } }
   function guardarJson(k, v) { guardar(k, JSON.stringify(v)); }
-  // Los canales: la programación, en el orden de la cartelera, con lo que dice Felipe de cada video en su recorrido; al
+  // Los canales: la programación, en el orden de la cartelera, con lo que dice Aby de cada video en su recorrido; al
   // final, el cierre de la cartelera (tu proyecto)
   function canalesTele() {
     var P = SALAS.tv.salaPropia, Z = P.zonas, R = {};
@@ -2310,7 +2313,8 @@
     }).join('');
   }
   function htmlTele() {
-    var F = CANALES[CANALES.length - 1], felipe = PERSONAL.felipe;
+    // Quien anuncia lo que sigue: la guía del recorrido de BiPlot.TV
+    var F = CANALES[CANALES.length - 1], idRelato = PERSONAL[SALAS.tv.salaPropia.guia] ? SALAS.tv.salaPropia.guia : 'aby', relator = PERSONAL[idRelato];
     var teclas = CANALES.map(function (c, k) {
       return '<button type="button" class="tele-tecla' + (c.tu ? ' es-tu' : '') + '" data-canal="' + k + '" aria-label="' + esc('Canal ' + c.n + ': ' + c.nombre) + '">' + c.n + '</button>';
     }).join('');
@@ -2337,7 +2341,7 @@
             '<div class="tele-sigue" role="status" hidden><div class="tele-sigue-cab"><span class="tele-ceja">A continuación · <b data-s="n"></b></span>' +
               '<span class="tele-cuenta" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle class="tele-cuenta-v" cx="18" cy="18" r="15.5"/></svg><b data-s="cuenta"></b></span></div>' +
               '<div class="tele-sigue-prog"><img data-s="mini" alt="" width="160" height="90"><span><b data-s="nombre"></b><small data-s="ceja"></small></span></div>' +
-              '<p class="tele-relato">' + avatar('felipe') + '<span><small>' + esc(felipe.nombre + ' · ' + felipe.rol) + '</small><q data-s="relato"></q></span></p>' +
+              '<p class="tele-relato">' + avatar(idRelato) + '<span><small>' + esc(relator.nombre + ' · ' + relator.rol) + '</small><q data-s="relato"></q></span></p>' +
               '<div class="tele-sigue-botones"><button type="button" class="bp-btn chico primario" data-tele="ya"><span class="ico" aria-hidden="true">' + icono('play') + '</span>Ver ahora</button>' +
               '<button type="button" class="bp-btn chico" data-tele="quedar">Quedarme aquí</button></div></div>' +
             '<div class="tele-retoma" role="status" hidden><span>Seguimos donde quedaste, en el <b data-r="t"></b></span><button type="button" class="bp-btn chico" data-tele="principio">Desde el principio</button></div>' +
@@ -2487,7 +2491,7 @@
     clearTimeout(r.t); r.t = setTimeout(function () { r.hidden = true; }, 6000);
   }
   function marcarVisto(c) { if (c && !c.tu && rep.vistos.indexOf(c.id) < 0) { rep.vistos.push(c.id); guardarJson('tv-vistos', rep.vistos); pintarTele(); } }
-  // Al terminar: el siguiente, anunciado por Felipe, con cinco segundos para quedarse
+  // Al terminar: el siguiente, anunciado por Aby, con cinco segundos para quedarse
   function mostrarSigue() {
     var s = CANALES[(rep.i + 1) % CANALES.length], el = tele.querySelector('.tele-sigue'), n = 5;
     el.querySelector('[data-s="n"]').textContent = dosCifras(s.n);
@@ -2666,15 +2670,13 @@
     ['zona', 'oficina', 'BiPlot HQ', 'Desde la calle, la oficina se ve cerrada, con su isotipo en el techo. Adentro está el equipo que hace cada sistema: entremos.'],
     ['zona', 'recepcion', 'Recepción', 'Entras y te recibe Plotty. Tres preguntas y te dice por dónde partir.'],
     ['zona', 'diagnostico', 'Sala de diagnóstico', 'Lupe hace el diagnóstico: el proceso real, los dolores en horas y pesos, y la línea base contra la que se mide todo.'],
-    ['zona', 'planos', 'Planos y máquinas', 'The Architect traza el mapa y The Engine lo convierte en sistemas. Una sola mesa, de punta a punta.'],
-    ['actor', 'celda', 'Celda · Datos y métricas', 'Abre tus planillas, encuentra lo que no cuadra y deja los datos listos.'],
+    ['zona', 'planos', 'Planos y máquinas', 'The Architect traza el mapa y The Engine lo convierte en sistemas; cuando está listo, lo baja por el tubo a producción y enseña a usarlo.'],
     ['actor', 'grilla', 'Grillo · Diseño', 'Dibuja la maqueta antes de construir, para que la pruebes con tu equipo.'],
-    ['actor', 'bucle', 'Bucle · Desarrollo', 'Construye por rebanadas: entregas cortas que funcionan solas.'],
+    ['actor', 'bucle', 'Bucle · Datos y desarrollo', 'Deja tus datos en orden y construye por rebanadas: entregas cortas que funcionan solas.'],
     ['actor', 'tamandua', 'Tamandúa · Validación', 'Prueba todo en cuatro pantallas y con cada perfil antes de que llegue a ti.'],
-    ['actor', 'faro', 'Faro · Puesta en marcha', 'Sube cada entrega a producción y enseña a usarla.'],
     ['zona', 'laboratorio', 'Laboratorio de métricas', 'A los 30, 60 y 90 días se mide contra la línea base. Si no bajó, se dice.'],
-    ['zona', 'estanteria', 'Estantería del núcleo', 'Pepa guarda aquí lo que sirve para el próximo. También están los casos de referencia.'],
-    ['zona', 'set', 'El set', 'Aquí graban Aby, la corresponsal, y Felipe, el rostro.'],
+    ['zona', 'estanteria', 'Estantería del núcleo', 'Aquí guardo lo que sirve para el próximo, libro por libro. También están los casos de referencia.'],
+    ['zona', 'set', 'El set', 'Aquí graba Aby, la corresponsal: pregunta lo que todos se preguntan.'],
     ['zona', 'pasaje', 'El pasaje', 'Por aquí se sale a la calle: un local por proyecto, con su nombre y su logo en el techo. Toca uno para abrirlo, ver qué hicimos y entrar a su sala.'],
     ['zona', 'nuhome', 'Nu Home 360', 'Casas modulares: del primer contacto a la entrega, en una sola plataforma.'],
     ['zona', 'fundos', 'Fundos 360', 'Venta de parcelas: el terreno sobre la mesa y el ciclo de venta completo.'],

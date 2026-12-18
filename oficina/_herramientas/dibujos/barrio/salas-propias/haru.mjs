@@ -184,8 +184,8 @@ export function salaHaru() {
     zona('recepcion', { formas: [{ piso: [[15.5, 11.8], [19.5, 11.8], [19.5, 13.7], [15.5, 13.7]], alto: 2.3 }], lugar: [18.5, 12.9, 2.6], guia: [15.2, 12.3] });
     lugar('entrada', 17.6, 13.1, 0.9);
 
-    // ── El rincón de BiPlot: Faro, que acompaña la puesta en marcha ──
-    kioscoBiPlot({ L, pj, zona }, 8.2, 12.45, 'faro', '§M§../../../assets/casos/haru-360-h.jpg');
+    // ── El rincón de BiPlot: Lupe, que hace el diagnóstico ──
+    kioscoBiPlot({ L, pj, zona }, 8.2, 12.45, 'lupe', '§M§../../../assets/casos/haru-360-h.jpg');
 
     return { id: 'haru', ancho: W, fondo: D };
   });

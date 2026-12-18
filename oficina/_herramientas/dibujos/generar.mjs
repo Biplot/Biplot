@@ -16,7 +16,7 @@
 // Uso, desde la raíz del repo:  node oficina/_herramientas/dibujos/generar.mjs
 //
 // Fuentes: cabezones/ (personajes de oficina), banda/ (personajes de ficha, redes y videos, en la línea de la banda;
-// ilustracion/ guarda a Aby y Felipe hasta su visto bueno) y barrio/ (la calle, sus
+// ilustracion/ guarda a Aby hasta su visto bueno) y barrio/ (la calle, sus
 // locales, las plantillas por rubro, la gente del barrio y las salas grandes).
 // Las medidas de cada cabezón (caja, centro y pies) están en cabezones/medidas.json.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -47,7 +47,9 @@ const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(0) + ' KB';
 // En la escena, 1 unidad de personaje = 4 unidades de dibujo: pies en (0, 0) y entre 200 y 260 de alto,
 // igual que el elenco anterior (la escena lo usa a 0,34 y la credencial a ~0,45).
 const ESCALA = 4;
-const IDS = ['lupe', 'architect', 'celda', 'engine', 'grilla', 'bucle', 'tamandua', 'faro', 'pepa', 'aby', 'felipe', 'atlas', 'plotty'];
+// El elenco de la oficina: siete integrantes y dos mascotas (desde el reboot; los dibujos de quienes salieron quedan en
+// cabezones/ y banda/, fuera de esta lista)
+const IDS = ['lupe', 'architect', 'engine', 'grilla', 'bucle', 'tamandua', 'aby', 'atlas', 'plotty'];
 const MASCOTAS = ['atlas', 'plotty'];
 const sprite = {}, alto = {}, ancho = {};
 for (const id of IDS) {
@@ -96,7 +98,7 @@ const elenco = CABECERA('elenco') + `/*
   function placaTarjeta(p, retrato, op) {
     var masc = MASCOTAS.indexOf(p.id) > -1, alto = ALTO[p.id] || 220, ancho = ANCHO[p.id] || 110;
     var k = Math.min(masc ? 0.9 : 0.46, (masc ? 96 : 104) / alto, 84 / ancho);
-    var arriba = { aby: 'PRENSA', felipe: 'PRENSA', atlas: 'MASCOTA', plotty: 'MASCOTA' }[p.id] || 'EQUIPO';
+    var arriba = { aby: 'PRENSA', atlas: 'MASCOTA', plotty: 'MASCOTA' }[p.id] || 'EQUIPO';
     var nombre = p.nombre, largo = nombre.length > 9;
     return '<g class="placa-grande">' +
       '<rect x="0" y="0" width="300" height="190" rx="16" fill="' + C.niebla + '"/>' +
@@ -140,8 +142,8 @@ console.log('elenco.js', kb(elenco));
 
 /* ───────── Ilustraciones de ficha ───────── */
 // En la línea de la banda (banda/): el dibujo de tres cuartos de cada uno, de 600 × 1260 (Plotty y Atlas, 600 × 600),
-// con sus letras en trazos. Aby y Felipe siguen con su dibujo aprobado (ilustracion/) hasta que den su visto bueno a su
-// versión nueva; PRENSA_BANDA=<carpeta> la muestra antes sin subirla (banda/ilustrar.mjs).
+// con sus letras en trazos. Aby sigue con su dibujo aprobado (ilustracion/) hasta que dé su visto bueno a su versión
+// nueva; PRENSA_BANDA=<carpeta> la muestra antes sin subirla (banda/ilustrar.mjs).
 const ILUS = {};
 const banda = await import('./banda/ilustrar.mjs');
 const prensaBanda = await banda.prensa();
@@ -150,18 +152,12 @@ for (const id of banda.idsBanda()) {
   ILUS[id] = { vb, svg: prefijar(svg, 'il-' + id) };
 }
 const ab = await import('./ilustracion/aby.mjs');
-const fe = await import('./ilustracion/felipe.mjs');
-if (!prensaBanda) {
-  ILUS.aby = { vb: '0 0 300 520', svg: prefijar(redondear(ab.abyUrbana()), 'il-aby') };
-  ILUS.felipe = { vb: '0 0 300 520', svg: prefijar(redondear(fe.felipe()), 'il-felipe') };
-}
+if (!prensaBanda) ILUS.aby = { vb: '0 0 300 520', svg: prefijar(redondear(ab.abyUrbana()), 'il-aby') };
 ILUS['aby-elegante'] = { vb: '0 0 300 520', svg: prefijar(redondear(ab.abyElegante()), 'il-abye') };
-ILUS['felipe-elegante'] = { vb: '0 0 300 520', svg: prefijar(redondear(fe.felipeElegante()), 'il-felipee') };
 // Recorte de la cabeza de cada ilustración (viewBox), para las caras del kit, del sitio y de los videos
-const CABEZA = { lupe: '160 218 305 305', architect: '140 14 320 320', celda: '145 238 310 310', engine: '140 66 320 320',
-  grilla: '155 20 290 290', bucle: '130 100 360 360', tamandua: '95 110 300 300', faro: '140 280 320 320', pepa: '192 352 250 250',
+const CABEZA = { lupe: '160 218 305 305', architect: '140 14 320 320', engine: '140 66 320 320',
+  grilla: '155 20 290 290', bucle: '130 100 360 360', tamandua: '95 110 300 300',
   aby: prensaBanda ? '155 202 290 290' : '84 46 132 132', 'aby-elegante': '84 46 132 132',
-  felipe: prensaBanda ? '180 168 280 280' : '88 38 128 128', 'felipe-elegante': '88 38 128 128',
   plotty: '120 60 360 360', atlas: '115 110 370 370' };
 for (const id of Object.keys(ILUS)) ILUS[id].cabeza = CABEZA[id];
 const ilus = CABECERA('ilustraciones') + `/*

@@ -516,7 +516,7 @@ function pieza(fn) {
   const obj = E.piezas.filter(p => p[0] >= -900).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(p => p[2]).join('');
   return { suelo, obj, usados };
 }
-// Tijeras grandes de inauguración, en la mano de Faro
+// Tijeras grandes de inauguración, en la mano de The Engine
 function tijeras(E, x, y, z, k) {
   const [px, py] = P(x, y, z);
   E.add(k ?? x + y + 0.5, `<g transform="translate(${r1(px)} ${r1(py)}) rotate(-20)"><path d="M0 0L26 -3L26 1Z" fill="#D5E2EE" stroke="#6B7A8C" stroke-width="1"/><path d="M0 2L25 7L24 10Z" fill="#B9C8D8" stroke="#6B7A8C" stroke-width="1"/><circle cx="-4" cy="-2" r="4" fill="none" stroke="#E0524A" stroke-width="2.4"/><circle cx="-4" cy="5" r="4" fill="none" stroke="#E0524A" stroke-width="2.4"/></g>`);
@@ -564,7 +564,7 @@ export function piezas() {
   extra.inauguracion = vista(porDentro((L, E) => {
     T.inauguracion(L, { color: '§C§' });
     tijeras(E, 2.5, 5.0, 1.0, 9.9);
-  }, [['faro', 2.05, 5.0, 0, 'd', EA, 9.6 + 2.05 * 0.01], ['dueno', 3.3, 5.3, 0, 'i', EA, 9.6 + 3.3 * 0.01]]));
+  }, [['engine', 2.05, 5.0, 0, 'd', EA, 9.6 + 2.05 * 0.01], ['dueno', 3.3, 5.3, 0, 'i', EA, 9.6 + 3.3 * 0.01]]));
   extra.placa90 = vista(porDentro((L) => T.placa90(L)));
   const fr = vista(porDentro((L) => frente(L, '§C§', '§N§', 124, true)));
   return {

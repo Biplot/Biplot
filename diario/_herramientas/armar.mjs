@@ -25,18 +25,16 @@ const BAJA = '{{ unsubscribe }}';
 const listaCaras = path.join(raiz, 'diario', '_herramientas', 'caras.json');
 const CARAS_FUERA = fs.existsSync(listaCaras) ? JSON.parse(fs.readFileSync(listaCaras, 'utf8')) : {};
 
-// Quién firma: los integrantes de la oficina (oficina/README.md), con su placa y su frase
+// Quién firma: los integrantes de la oficina (oficina/README.md), con su placa y su frase. Desde el reboot de la oficina
+// (diciembre de 2026) firman sólo quienes siguen en ella: las secciones de Celda, Felipe, Pepa y Faro pasaron a Lupe, Aby,
+// Atlas y The Engine. Grillo y Bucle firman cuando tengan su cara en anime (imagenes/caras/).
 const FIRMAS = {
   aby: { nombre: 'Aby', rol: 'La corresponsal', placa: 'PRENSA', frase: 'Tres, dos, uno… estamos al aire.' },
-  felipe: { nombre: 'Felipe', rol: 'El rostro', placa: 'PRENSA', frase: 'Pásala, que yo la cuento.' },
-  celda: { nombre: 'Celda', rol: 'Datos y métricas', placa: 'E3', frase: 'Si no cuadra, no avanza.' },
-  engine: { nombre: 'The Engine', rol: 'Ejecución y sistemas', placa: 'E4', frase: 'Lo que se repite, se automatiza.' },
+  engine: { nombre: 'The Engine', rol: 'Ejecución y puesta en marcha', placa: 'E4', frase: 'Lo que se repite, se automatiza.' },
   architect: { nombre: 'The Architect', rol: 'Estrategia y proyectos', placa: 'E2', frase: 'Si no se puede dibujar, no se puede construir.' },
   lupe: { nombre: 'Lupe', rol: 'Diagnóstico', placa: 'E1', frase: 'Lo que pides no siempre es lo que necesitas.' },
   tamandua: { nombre: 'Tamandúa', rol: 'Validación', placa: 'E6', frase: 'Si se puede romper, lo rompo yo antes.' },
-  pepa: { nombre: 'Pepa', rol: 'Cosecha', placa: 'E9', frase: 'Lo que sirve dos veces se guarda. Lo demás, se bota.' },
-  faro: { nombre: 'Faro', rol: 'Puesta en marcha', placa: 'E7', frase: 'No termina cuando se publica. Termina cuando se usa.' },
-  atlas: { nombre: 'Atlas', rol: 'Mascota de The Architect', placa: '360°', frase: 'Desde aquí arriba se ve todo.' },
+  atlas: { nombre: 'Atlas', rol: 'El bibliotecario', placa: '360°', frase: 'Desde aquí arriba se ve todo.' },
   plotty: { nombre: 'Plotty', rol: 'Recepción', placa: 'E0', frase: 'Tres preguntas. Prometo que no es un formulario.' },
 };
 
@@ -44,14 +42,14 @@ const FIRMAS = {
 // Las que no traiga la edición no salen (Mito o dato, Para guardar, A producción y Desde arriba van rotando).
 const SECCIONES = [
   { id: 'portada', kicker: 'Portada', firma: 'aby', importa: 'Por qué importa' },
-  { id: 'dato', kicker: 'Economía', nombre: ['El', 'dato'], firma: 'celda', importa: 'Para tu empresa' },
+  { id: 'dato', kicker: 'Economía', nombre: ['El', 'dato'], firma: 'lupe', importa: 'Para tu empresa' },
   { id: 'maquinas', kicker: 'IA y automatización', nombre: ['Las', 'máquinas'], firma: 'engine', importa: 'Qué cambia para una pyme' },
   { id: 'planos', kicker: 'Gestión de empresas', nombre: ['Sala de', 'planos'], firma: 'architect', importa: 'Para llevar' },
   { id: 'caso', kicker: 'Casos de éxito', nombre: ['El caso de', 'la semana'], firma: 'lupe' },
-  { id: 'marcador', kicker: 'Deporte', nombre: ['El', 'marcador'], firma: 'felipe', importa: 'La jugada' },
+  { id: 'marcador', kicker: 'Deporte', nombre: ['El', 'marcador'], firma: 'aby', importa: 'La jugada' },
   { id: 'mito', kicker: 'Verificación', nombre: ['¿Mito o', 'dato?'], firma: 'tamandua' },
-  { id: 'guardar', kicker: 'Herramientas', nombre: ['Para', 'guardar'], firma: 'pepa', importa: 'Para qué sirve' },
-  { id: 'lanzamientos', kicker: 'Emprendimiento', nombre: ['A', 'producción'], firma: 'faro', importa: 'Por qué importa' },
+  { id: 'guardar', kicker: 'Herramientas', nombre: ['Para', 'guardar'], firma: 'atlas', importa: 'Para qué sirve' },
+  { id: 'lanzamientos', kicker: 'Emprendimiento', nombre: ['A', 'producción'], firma: 'engine', importa: 'Por qué importa' },
   { id: 'mundo', kicker: 'Internacional', nombre: ['Desde', 'arriba'], firma: 'atlas', importa: 'Por qué importa' },
   { id: 'preguntas', kicker: 'Para cerrar', nombre: ['Tres', 'preguntas'], firma: 'plotty' },
 ];
@@ -580,7 +578,7 @@ function laminasDe(ed) {
     <p class="kicker">${esc(sd.kicker)} · ${esc(tituloPlano(sd.nombre))}</p>
     ${ed.dato.valor ? `<div class="cifra"><b>${esc(ed.dato.valor)}</b>${ed.dato.leyenda ? `<span>${esc(ed.dato.leyenda)}</span>` : ''}</div>` : ''}
     <h2 class="titular">${md(ed.dato.titular)}</h2>
-    ${dice('celda', sd.importa, ed.dato.importa)}
+    ${dice(sd.firma, sd.importa, ed.dato.importa)}
   </div>${pie(total.length + 1)}</section>`);
   }
   // El cierre: lo que no cupo en el carrusel, con quién lo firma
@@ -792,7 +790,7 @@ function videoHtml(ed) {
     esc_.push(`<section class="esc nota dato" id="dato" data-d="${VIDEO_D.dato}"><p class="kicker" data-entra="0.1" data-como="sube">${esc(sd.kicker)} · ${esc(tituloPlano(sd.nombre))}</p>
     <div class="fila">${ed.dato.valor ? `<div class="cifra" data-entra="0.35" data-como="golpe" data-son="impact"><b>${esc(ed.dato.valor)}</b>${ed.dato.leyenda ? `<span>${esc(ed.dato.leyenda)}</span>` : ''}</div>` : ''}
     <h2 class="titular ajusta" data-entra="0.9" data-como="sube">${md(ed.dato.titular)}</h2></div>
-    ${dice('celda', sd.importa, ed.dato.importa, 2.6)}</section>`);
+    ${dice(sd.firma, sd.importa, ed.dato.importa, 2.6)}</section>`);
   }
   const firmas = [...new Set(SECCIONES.filter((s) => (s.id === 'preguntas' ? lista(ed.preguntas).length : notasDe(ed, s.id).length)).map((s) => s.firma))].slice(0, 8);
   esc_.push(`<section class="esc fin" id="fin" data-d="${VIDEO_D.fin}"><p data-entra="0.1" data-como="sube">Léela completa</p>

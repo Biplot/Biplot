@@ -41,7 +41,7 @@
   var IMAGEN = /^https:\/\/[^\/?#]+\/api\/publico\/avances\/([a-z0-9]{8,40})\/imagen$/;
   var ORIGEN_CRM = CRM_OFICINA.replace(/^(https:\/\/[^\/]+).*$/, '$1');
   // Los integrantes que llevan las fases del motor: los únicos que puede nombrar el CRM
-  var QUIENES = [];
+  var QUIENES = [], RELEVOS = (D && D.relevos) || {};
   function tiene(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   // Un texto del CRM en una línea; null si no es texto, viene vacío (cuando no puede) o es demasiado largo
   function texto(v, max, vacio) {
@@ -57,10 +57,12 @@
     var etapa = texto(x.etapa, 60), integrante = x.integrante == null ? '' : texto(x.integrante, 80, true);
     var placa = x.placa == null || x.placa === '' ? '' : FASE.test(x.placa) ? x.placa : null;
     if (!etapa || integrante === null || placa === null || !Array.isArray(x.equipo) || !Array.isArray(x.modulos)) return null;
-    // El equipo: sólo integrantes conocidos, una vez cada uno y con su línea
+    // El equipo: sólo integrantes conocidos, una vez cada uno y con su línea. Quien ya no está en la oficina pasa a ser
+    // quien tomó su trabajo (datos.js, relevos)
     var equipo = [], vistos = {};
     x.equipo.forEach(function (m) {
-      var i = m && typeof m.id === 'string' ? QUIENES.indexOf(m.id) : -1, linea = i > -1 ? texto(m.linea, 200) : null;
+      var id = m && typeof m.id === 'string' ? (tiene(RELEVOS, m.id) ? RELEVOS[m.id] : m.id) : null;
+      var i = id ? QUIENES.indexOf(id) : -1, linea = i > -1 ? texto(m.linea, 200) : null;
       if (linea && !vistos[QUIENES[i]]) { vistos[QUIENES[i]] = true; equipo.push({ id: QUIENES[i], linea: linea }); }
     });
     // Los módulos liberados: su título, su texto (puede ir vacío) y su imagen, si es una del CRM

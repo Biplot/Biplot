@@ -91,8 +91,8 @@
   /* ── El equipo completo ── */
   function elenco(f) {
     var alto = f === '9x16';
-    // Once, en tres filas: la última termina con la dupla de PRENSA
-    var filas = [['lupe', 'architect', 'celda', 'engine'], ['grilla', 'bucle', 'tamandua', 'faro'], ['pepa', 'aby', 'felipe']];
+    // Los siete, en dos filas: la última termina con Aby, de PRENSA
+    var filas = [['lupe', 'architect', 'engine', 'grilla'], ['bucle', 'tamandua', 'aby']];
     var k = alto ? 0.47 : 0.45, dy = alto ? 290 : 272, y0 = 0, paso = alto ? 250 : 240, s = '';
     filas.forEach(function (fila, i) {
       fila.forEach(function (id, j) {
@@ -106,7 +106,7 @@
     });
     var h = y0 + filas.length * dy;
     return '<div class="k-halo"></div><p class="k-eyebrow">La oficina</p><h1 class="k-titulo">El equipo</h1>' +
-      '<p class="k-bajada">Once integrantes, uno por parte del trabajo. Los reconoces por su placa.</p>' +
+      '<p class="k-bajada">Siete integrantes, uno por parte del trabajo. Los reconoces por su placa.</p>' +
       '<svg class="k-grupo" viewBox="-540 -10 1080 ' + (h + 10) + '" aria-hidden="true">' + s + '</svg>' +
       pie(alto ? 'Conócelos en <b>biplot.cl/oficina</b>' : null);
   }
