@@ -4,19 +4,23 @@ Sitio de BiPlot — automatización de procesos hecha a la medida.
 
 Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
 
-- `index.html` — portada simple con la marca «El Medidor» (diciembre de 2026; se itera directo en producción). DM Sans
-  y DM Mono, en un solo archivo (estilos y script adentro, sin `assets/site.js`). Arriba, bajo la barra, el **selector
-  de tema de prueba** con diez temas para elegir (Monocromo, Papel, Niebla, Celeste, Aurora, Resaltador, Carbón,
-  Grafito, Bosque y Lavanda; parte en Papel): cada tema solo cambia las variables del comienzo del `<style>`, se
-  recuerda en el navegador (`localStorage` «biplot-tema») y también se puede abrir con `?tema=bosque` en la
-  dirección. Cuando se elija uno, se deja fijo y se quita el selector. Orden: titular, lo que hacemos (con «Atención por mensajería», que pide la
-  verificación de Meta), cómo trabajamos con una línea de precios sin montos, casos (cada uno enlaza a su sala),
-  preguntas, más de BiPlot (la oficina, La Línea y Rumbo) y contacto. Los archivos de la marca están en
-  `assets/marca/` (íconos, `manifest.webmanifest`, `og-portada.png` y las fotos de los casos), para no tocar los
-  íconos que usan la oficina, el diario y plotline. Mantiene los anclajes que usan otras páginas (`#contacto`,
-  `#metodologia`, `#faq`, `#precios`, `#oficina`, `#rumbo`, `#casos`, `#diario`, `#servicios`) y el pie legal. La
-  portada anterior (Cormorant y Mulish, video de fondo, el elefante que pasea) quedó en el historial de git
-  (`git show 35f8fce:index.html`); su `assets/site.js` y sus videos siguen en el repositorio.
+- `index.html` — portada «Estudio» con la marca «El Medidor» (elegida por Chris el 2026-12-18; se itera directo en
+  producción). DM Sans; estilos y script principal en el mismo archivo. Orden: titular con el video de Fundos 360, lo
+  que resolvemos, servicios (cinco, con íconos de Phosphor, MIT), «Más allá de la operación» (`#soluciones`), cómo
+  trabajamos con precios sin montos, casos (Fundos 360, Nu Home 360 y «Tu proyecto»; los dos primeros enlazan a su
+  sala), quiénes somos, más de BiPlot (la oficina, La Línea y Rumbo), preguntas y contacto.
+  - «Más allá de la operación» es un visor de proyectos (`assets/estudio/visor.js`, sin librerías): el tour 360 de
+    Fundos en WebGL (fotos en `assets/estudio/360/`, lotes y distancias reales en el JSON del HTML), la casa Rapel de
+    Nu Home y el perchero de Happy Thoughts en video, un CRM de ejemplo donde quien visita le escribe al asistente, y
+    Rumbo de verdad dentro de un celular. Los videos corren solo si se ven y nunca con «reducir movimiento».
+  - Rumbo corre desde `assets/estudio/rumbo-demo/`, una copia congelada de la app (sin servidor ni claves, `noindex`)
+    con la cuenta de ejemplo de Camila, que se rehace cada vez que se abre y queda solo en el navegador. Se carga
+    recién al llegar a su pestaña. Para actualizarla: `python3 _herramientas/rumbo-demo/armar.py ../rumbo`.
+  - Los archivos de la marca están en `assets/marca/` (íconos, `manifest.webmanifest`, `og-portada.png`), para no
+    tocar los íconos que usan la oficina, el diario y plotline. Mantiene los anclajes que usan otras páginas
+    (`#contacto`, `#metodologia`, `#faq`, `#precios`, `#oficina`, `#rumbo`, `#casos`, `#diario`, `#servicios`) y el
+    pie legal. La portada anterior (Cormorant y Mulish, video de fondo, el elefante que pasea) quedó en el historial
+    de git (`git show 35f8fce:index.html`); su `assets/site.js` y sus videos siguen en el repositorio.
 - `plotline.html` — recorrido "Cómo pensamos la automatización": el papel, la terminal, el enredo y el genérico, y al
   final «Hoy · BiPlot HQ» (la línea con alguien a cargo de cada tramo) y «Tu turno» (el local libre del barrio).
 - **Consultas**: el formulario de contacto de `index.html` abre WhatsApp como siempre y, en el mismo clic, manda la consulta a la bandeja de consultas de BiPlot (`assets/consulta.js`: nombre,
