@@ -17,7 +17,7 @@ import * as EN from './entorno.mjs';
 import { EA, caminante } from './salas-grandes.mjs';
 import { VISITANTES, medida } from './visitantes.mjs';
 import * as MV from './marca.mjs';
-import { FACHADAS } from './fachadas.mjs';
+import { FACHADAS, LOGO_RUMBO } from './fachadas.mjs';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const { W, D } = S;
@@ -60,7 +60,8 @@ const LOGO = {
   haru: (s) => `<image href="§M§logo-haru.webp" width="${s}" height="${s}"/>`,
   nuhome: (s) => `<rect width="${s}" height="${s}" rx="${r1(s * .16)}" fill="#1C1917"/><image href="§M§logo-nuhome.webp" x="${r1(s * .1)}" y="${r1(s * .2)}" width="${r1(s * .8)}" height="${r1(s * .565)}"/>`,
   eleven: (s) => `<rect width="${s}" height="${s}" rx="${r1(s * .16)}" fill="#17C3B2"/><text x="${r1(s / 2)}" y="${r1(s * .7)}" text-anchor="middle" ${FUENTE} font-weight="700" font-size="${r1(s * .56)}" fill="#0B1726">11</text>`,
-  rumbo: (s) => `<rect width="${s}" height="${s}" rx="${r1(s * .16)}" fill="#0E2A47" stroke="#3E9C95" stroke-width="${r1(s * .04)}"/><g transform="translate(${r1(s * .1)} ${r1(s * .22)}) scale(${r1(s / 62 * 100) / 100})"><path d="M26 18L26 -4" stroke="#F2F4F7" stroke-width="2.4"/><path d="M26 -4L48 3L26 10Z" fill="#17C3B2"/><path d="M2 38L26 18L46 34L34 40L26 32L16 42Z" fill="#DDF4F1"/></g>`,
+  // El logo de la app (repo Biplot/rumbo, assets/logo.svg): el bocado ámbar con la flecha, sobre tinta índigo
+  rumbo: (s) => LOGO_RUMBO(s, 'rb-techo'),
   // Rococoro: el abanico de su logo (el de su sitio, en assets/favicon.svg), sobre papel blanco
   rococoro: (s) => `<rect width="${s}" height="${s}" rx="${r1(s * .16)}" fill="#FCFCFA" stroke="#8F4151" stroke-width="${r1(s * .035)}"/><g transform="scale(${r1(s / 64 * 100) / 100})">` +
     `<g transform="translate(-8 -6.5) scale(.8)" fill="none" stroke="#151312" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 58L15.56 41.94M47.85 54.63L32 29.75M50 54L50 24.5M52.15 54.63L68 29.75M50 58L84.44 41.94"/><path d="M19.64 43.84A33.5 33.5 0 0 1 80.36 43.84"/>` +
@@ -449,7 +450,7 @@ function calle(datos) {
   // Los locales, cerrados, con el nombre y el logo de su empresa en el techo
   const zonas = [{ id: 'oficina', caja: [0, 0, 24, 20, HQ.alto], foco: [12, 10, 1.2], hq: true }];
   for (const [id, ox] of PRINCIPAL) {
-    const c = id === 'archivo' ? MV.ROJO : id === 'libre' ? LIBRE : acento(id), kLocal = ox + YF + W + D + 0.6;
+    const c = id === 'archivo' ? MV.ROJO : id === 'libre' ? LIBRE : (FACHADAS[id] && FACHADAS[id].acento) || acento(id), kLocal = ox + YF + W + D + 0.6;
     sueloLocal(E, ox, YF, c);
     if (id === 'archivo') {
       for (let p = 1; p <= 4; p++) E.bloque(kLocal + 0.001 * p, () => archivoCerrado(E, ox, YF, p, kLocal), 'local', `data-local="archivo" data-pisos="${p}"`);

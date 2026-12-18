@@ -7,6 +7,7 @@
 // La puerta queda al centro (x de 180 a 280), sobre el felpudo de cada local.
 import { P } from './maqueta.mjs';
 import { W, D } from './locales.mjs';
+import { ETAPAS } from './salas-propias/elefantes.mjs';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const FUENTE = `font-family="'Space Grotesk','DejaVu Sans',sans-serif"`;
@@ -155,28 +156,45 @@ function fundos(E, x, y, h, c, k) {
 }
 
 /* ───────── Rumbo: la app de BiPlot para ordenar lo personal ───────── */
-// Ladrillo pintado, una ventana redonda con la rosa de los vientos, la puerta en arco y una vitrina con forma de
-// teléfono que muestra la app.
+// Con la marca de la app (repo Biplot/rumbo): su logo, el bocado ámbar con la flecha sobre tinta índigo, y su tema
+// Norte (tinta índigo, la aguja ámbar de «lo que sigue» y el lavanda de la noche). Paneles en tinta, el nombre con su
+// lema, la aguja ámbar de punta a punta, el elefante de la app en la vitrina y un teléfono con su pantalla de Norte noche.
+const NORTE = { tinta: '#161A2E', noche: '#0C0F1E', panel: '#1C2242', junta: '#252C52', superficie: '#141932', indigo: '#3949C9', lavanda: '#8D9BFF', ambar: '#F4AE3D', ambarNoche: '#FFBE55', niebla: '#F5F6F4' };
+const BRICOLAGE = `font-family="'Bricolage Grotesque','DM Sans','DejaVu Sans',sans-serif"`;
+// El logo de Rumbo (assets/logo.svg de la app), en un cuadrado de s × s; id: el de su máscara (el bocado), único por uso
+export const LOGO_RUMBO = (s, id) => `<g transform="scale(${(s / 100).toFixed(3)})"><defs><mask id="${id}"><rect width="100" height="100" fill="#fff"/>` +
+  `<circle cx="72" cy="31" r="13" fill="#000"/><circle cx="59" cy="21" r="8.5" fill="#000"/><circle cx="82" cy="45" r="8.5" fill="#000"/></mask></defs>` +
+  `<rect width="100" height="100" rx="23" fill="${NORTE.tinta}"/><circle cx="48" cy="54" r="32" fill="${NORTE.ambar}" mask="url(#${id})"/>` +
+  `<path d="M32 72L54 50" stroke="${NORTE.tinta}" stroke-width="7.5" stroke-linecap="round"/><path d="M41 48H55V62" fill="none" stroke="${NORTE.tinta}" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>` +
+  `<circle cx="73" cy="30" r="5.5" fill="${NORTE.lavanda}"/></g>`;
 function rumbo(E, x, y, h, c, k) {
-  const id = 'fa-rumbo';
-  let s = `<defs>${luz(id + '-luz')}</defs>`;
-  s += `<rect width="${AN}" height="250" fill="#B9B2A6"/>` + hiladas(0, AN, 8, 238, 11, 26, '#A39C90', 1);
-  s += `<rect width="${AN}" height="8" fill="#2F3B3A"/><rect y="238" width="${AN}" height="12" fill="#57524C"/>`;
-  s += `<rect x="148" y="16" width="164" height="42" rx="21" fill="${c}"/><text x="230" y="45" text-anchor="middle" ${FUENTE} font-weight="700" font-size="24" letter-spacing="6" fill="#F4F7F6">RUMBO</text>`;
-  // La ventana redonda con la rosa de los vientos
-  s += `<circle cx="88" cy="146" r="60" fill="url(#${id}-luz)"/><path d="M88 94V198M36 146H140" stroke="#2A2D31" stroke-width="2" opacity=".35"/>` +
-    `<path d="M88 104L97 146H79Z" fill="#E0524A"/><path d="M88 188L97 146H79Z" fill="#F4F1EC"/><circle cx="88" cy="146" r="5" fill="#2A2D31"/>` +
-    `<circle cx="88" cy="146" r="60" fill="none" stroke="#2A2D31" stroke-width="9"/><circle cx="88" cy="146" r="60" fill="none" stroke="${c}" stroke-width="2.4"/>`;
-  // La puerta en arco, de madera
-  s += `<path d="M198 238V142A32 32 0 0 1 262 142V238Z" fill="#8A6240" stroke="#2A2D31" stroke-width="5"/><path d="M208 150A22 22 0 0 1 252 150V176H208Z" fill="url(#${id}-luz)"/>` +
-    `<circle cx="250" cy="200" r="3.4" fill="#D9C48A"/>`;
-  // La vitrina-teléfono con la app: los anillos del día y la lista de hábitos
-  s += `<rect x="316" y="70" width="92" height="156" rx="18" fill="#1F2124"/><rect x="325" y="84" width="74" height="128" rx="8" fill="#102B2A"/>` +
-    `<circle cx="362" cy="116" r="17" fill="none" stroke="#24474A" stroke-width="6"/><circle cx="362" cy="116" r="17" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="76 107" transform="rotate(-90 362 116)"/>` +
-    [0, 1, 2, 3].map((i) => `<circle cx="336" cy="${150 + i * 15}" r="4" fill="${i < 3 ? c : '#3A4A48'}"/><rect x="345" y="${147 + i * 15}" width="${[44, 32, 40, 26][i]}" height="6" rx="3" fill="#D9D4CC" opacity="${i < 3 ? 0.85 : 0.4}"/>`).join('') +
-    `<rect x="350" y="76" width="24" height="3" rx="1.5" fill="#3A3D42"/>`;
+  const id = 'fa-rumbo', N = NORTE;
+  let s = `<defs>${luz(id + '-luz', '#FFE9C4', '#F2C077')}</defs>`;
+  s += `<rect width="${AN}" height="250" fill="${N.panel}"/>` + tablas(0, AN, 8, 238, 46, N.junta, 2.4);
+  s += `<rect width="${AN}" height="8" fill="${N.tinta}"/><rect y="238" width="${AN}" height="12" fill="${N.noche}"/>`;
+  // El nombre: el logo, «Rumbo» y su lema; debajo, la aguja ámbar
+  s += `<g transform="translate(20 14)">${LOGO_RUMBO(50, id + '-logo')}</g>` +
+    `<text x="80" y="45" ${BRICOLAGE} font-weight="800" font-size="34" letter-spacing="-1" fill="${N.niebla}">Rumbo</text>` +
+    `<text x="81" y="64" ${BRICOLAGE} font-weight="600" font-size="13" letter-spacing=".5" fill="${N.lavanda}">un bocado a la vez</text>` +
+    `<path d="M18 79H436" stroke="${N.ambar}" stroke-width="3"/><path d="M428 73L440 79L428 85Z" fill="${N.ambar}"/>`;
+  // La vitrina del elefante: el de la app, sobre su pedestal índigo
+  s += `<rect x="18" y="90" width="160" height="136" fill="url(#${id}-luz)"/>` +
+    `<rect x="58" y="200" width="80" height="26" fill="${N.indigo}"/><rect x="58" y="200" width="80" height="5" fill="${N.lavanda}"/>` +
+    `<g transform="translate(${r1(98 - 128 * 0.44)} ${r1(201 - 222 * 0.44)}) scale(.44)">${ETAPAS[2]}</g>` +
+    `<rect x="18" y="90" width="160" height="136" fill="none" stroke="${N.noche}" stroke-width="6"/>` + brillo(18, 90, 160, 136);
+  // La puerta de vidrio, con su tirador ámbar
+  s += `<rect x="198" y="100" width="64" height="138" fill="url(#${id}-luz)" opacity=".8"/><rect x="198" y="100" width="64" height="138" fill="none" stroke="${N.noche}" stroke-width="6"/>` +
+    `<rect x="248" y="150" width="5" height="40" rx="2.5" fill="${N.ambar}"/>`;
+  // La vitrina del teléfono: Rumbo en Norte noche, con «Hoy», el anillo del día, los hábitos y el botón ámbar
+  s += `<rect x="282" y="90" width="160" height="136" fill="#2A3157"/>` +
+    `<rect x="318" y="94" width="88" height="128" rx="16" fill="${N.noche}" stroke="#39416A" stroke-width="2"/><rect x="325" y="104" width="74" height="110" rx="8" fill="${N.superficie}"/>` +
+    `<text x="331" y="119" ${BRICOLAGE} font-weight="800" font-size="11" fill="${N.niebla}">Hoy</text>` +
+    `<circle cx="385" cy="128" r="10" fill="none" stroke="${N.junta}" stroke-width="4"/><circle cx="385" cy="128" r="10" fill="none" stroke="${N.lavanda}" stroke-width="4" stroke-dasharray="44 63" transform="rotate(-90 385 128)"/>` +
+    [0, 1, 2].map((i) => `<rect x="331" y="${146 + i * 14}" width="7" height="7" rx="2" fill="${i < 2 ? N.lavanda : 'none'}" stroke="${N.lavanda}" stroke-width="1.2"/><rect x="342" y="${147 + i * 14}" width="${[44, 34, 40][i]}" height="5" rx="2.5" fill="#C3C8DE" opacity="${i < 2 ? 0.8 : 0.45}"/>`).join('') +
+    `<rect x="331" y="192" width="62" height="14" rx="7" fill="${N.ambarNoche}"/><rect x="345" y="197" width="34" height="4" rx="2" fill="${N.noche}"/>` +
+    `<rect x="282" y="90" width="160" height="136" fill="none" stroke="${N.noche}" stroke-width="6"/>` + brillo(282, 90, 160, 136);
   frente(E, x, y, h, s, k + 0.01);
-  macetas(E, [[x + 0.45, y + D + 0.3], [x + 2.95, y + D + 0.3]], k + 0.04);
+  macetas(E, [[x + 0.45, y + D + 0.3], [x + 3.0, y + D + 0.3]], k + 0.04, { t: N.junta, l: N.tinta });
 }
 
 /* ───────── Rococoro.studio: ropa de autor ───────── */
@@ -221,9 +239,9 @@ function maceteros(E, x, y, k, xs, madera) {
   }
 }
 // Macetas redondas con plantas altas
-function macetas(E, puntos, k) {
+function macetas(E, puntos, k, maceta = { t: '#8E887F', l: '#6A645D' }) {
   for (const [px, py] of puntos) {
-    E.cilindro(px, py, 0, 0.2, 0.34, '#8E887F', '#6A645D', k);
+    E.cilindro(px, py, 0, 0.2, 0.34, maceta.t, maceta.l, k);
     let g = '';
     for (const [dx, dz, r, col] of [[-0.08, 0.62, 8, '#3F7D45'], [0.08, 0.7, 8, '#4E8E52'], [0, 0.86, 7, '#6FA463'], [-0.05, 0.98, 5, '#4E8E52']]) {
       const [cx, cy] = en(px + dx, py, dz); g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"/>`;
@@ -246,6 +264,7 @@ export const FACHADAS = {
   eleven: { muros: { t: '#1E2124', l: '#1E2124', r: '#16181A' }, dibujar: eleven },
   nuhome: { muros: { t: '#3A3D42', l: '#A87C52', r: '#7A5838' }, dibujar: nuhome },
   fundos: { muros: { t: '#4E4A44', l: '#A8987C', r: '#857760' }, dibujar: fundos },
-  rumbo: { muros: { t: '#2F3B3A', l: '#B9B2A6', r: '#958E83' }, dibujar: rumbo },
+  // Rumbo va con su ámbar (el de su logo) en el borde del techo y en el felpudo, en vez del acento de su ficha
+  rumbo: { muros: { t: '#2A3157', l: '#1C2242', r: '#141932' }, dibujar: rumbo, acento: '#F4AE3D' },
   rococoro: { muros: { t: '#3A2228', l: '#4E2530', r: '#3A1B24' }, dibujar: rococoro }
 };
