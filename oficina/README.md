@@ -86,8 +86,9 @@ Afuera, lo de BiPlot va con los mismos materiales de noche: la calle, las vereda
 directorio, los edificios de BiPlot (la oficina, El Archivo y BiPlot.TV, en tinta con el rojo de la marca), el local que
 se arrienda y el sitio libre. Asfalto, veredas de hormigón, pasto y árboles verdes, faroles de metal negro con luz cálida,
 bancas de madera y una pileta de piedra (`NOCHE` y `deNoche()` en `_herramientas/dibujos/barrio/entorno.mjs`, y `CB` en
-`escena.js` para las calles que arma la página). **Las empresas no cambian**: sus locales, sus interiores y sus salas
-siguen con la paleta de siempre (`COL`), porque `deNoche()` la cambia sólo mientras se dibuja lo de BiPlot. Detrás de la
+`escena.js` para las calles que arma la página). **Las empresas no cambian por dentro**: sus interiores y sus salas
+siguen con la paleta de siempre (`COL`), porque `deNoche()` la cambia sólo mientras se dibuja lo de BiPlot; por fuera,
+cada una tiene su fachada (más abajo, en «La calle principal»). Detrás de la
 escena, el cielo es de noche (`--bp-fondo-noche`), con la cuadrícula en papel muy tenue; las salas siguen con
 `--bp-fondo-marca`.
 
@@ -96,7 +97,14 @@ Fundos 360, Haru 360 y Eleven 360, el pasaje a BiPlot HQ, Rumbo y Rococoro.studi
 **El Archivo**. La calle creció un local con Rococoro (el 1 de noviembre de 2026): el local libre y El Archivo se corrieron
 un lugar y la plaza ganó un tramo, con dos jacarandas, un árbol, una banca y un farol.
 Los locales se ven cerrados: el nombre corto de la empresa y su logo pintados en el techo, el borde del techo del color
-de su marca, su toldo y su letrero. **Al tocar uno se abre**: el techo se desvanece y se ve por dentro, un adelanto de
+de su marca y, por fuera, **una fachada propia de cada negocio** (`barrio/fachadas.mjs`): Haru, de madera quemada con
+alero de tejas, noren rojo y dos faroles de papel; Eleven, de planchas de metal negro con el nombre en neón y una
+vitrina con bicicletas de spinning, trotadora y saco de box; Nu Home, revestida en madera, con un pórtico de acero con
+forma de casa y la maqueta de una casa en la vitrina; Fundos, de piedra con la franja verde y las fichas de parcelas en
+venta en la vitrina; Rumbo, de ladrillo pintado con una ventana redonda con la rosa de los vientos y una vitrina con
+forma de teléfono que muestra la app; y Rococoro.studio, una boutique burdeos con el nombre en bronce y vitrinas en
+arco con maniquíes. Los locales de las calles por rubro llevan la fachada de siempre (vitrina, toldo y letrero del
+color del caso). **Al tocar uno se abre**: el techo se desvanece y se ve por dentro, un adelanto de
 su sala con su gente y alguien que camina entre los muebles (el vecino de la derecha, que lo taparía, se vuelve
 transparente mientras tanto); vuelve a cerrarse al cerrar su panel, al salir de su sala o al entrar a la oficina. La
 calle es tranquila: dos personas caminando por la vereda, el repartidor, una clienta en el directorio y, en la plaza

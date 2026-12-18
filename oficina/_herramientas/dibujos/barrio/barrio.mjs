@@ -17,6 +17,7 @@ import * as EN from './entorno.mjs';
 import { EA, caminante } from './salas-grandes.mjs';
 import { VISITANTES, medida } from './visitantes.mjs';
 import * as MV from './marca.mjs';
+import { FACHADAS } from './fachadas.mjs';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const { W, D } = S;
@@ -182,7 +183,9 @@ function cerrado(E, x, y, cs, k) {
   const h = 2.5, c = cs.c, estado = cs.estado || 'abierto';
   // El que se arrienda es de BiPlot (el sitio para tu proyecto) y va de noche, como la calle; las empresas, como siempre
   const libre = estado === 'arriendo';
-  const muroF = libre ? '#6A645D' : '#2B4C70', muroD = libre ? '#4E4A44' : '#1F3B5A', techoC = libre ? '#3A3D42' : '#2E5A85';
+  // Las empresas de la calle principal tienen su propia fachada (fachadas.mjs); las de las calles por rubro, la de siempre
+  const fa = estado === 'abierto' && cs.fachada ? FACHADAS[cs.fachada] : null;
+  const muroF = libre ? '#6A645D' : fa ? fa.muros.l : '#2B4C70', muroD = libre ? '#4E4A44' : fa ? fa.muros.r : '#1F3B5A', techoC = libre ? '#3A3D42' : fa ? fa.muros.t : '#2E5A85';
   const add = (dk, svg) => E.add(k + dk, svg);
   E.caja(x, y, 0, W, D, h, { t: techoC, l: muroF, r: muroD }, k);
   // El pretil, del color de la marca (punteado si se arrienda, amarillo si está en obra)
@@ -192,18 +195,19 @@ function cerrado(E, x, y, cs, k) {
   add(0.0015, `<g transform="matrix(.32,.16,-.32,.16,${r1(tx)},${r1(ty)})">${techo(cs, estado)}</g>`);
   // El equipo de aire, atrás a la derecha (fuera del cuadro pintado)
   if (estado !== 'obra') E.caja(x + W - 1.25, y + 0.22, h, 0.8, 0.5, 0.3, libre ? { t: '#A9A39B', l: '#8E887F', r: '#77726A' } : { t: '#8FA3B8', l: '#6B7A8C', r: '#5B6B7F' }, k + 0.002);
+  if (fa) fa.dibujar(E, x, y, h, c, k);
   const vidrio = estado === 'arriendo' ? '#14161B' : estado === 'diagnostico' ? '#E8DFC8' : estado === 'obra' ? '#3A4A5C' : '#FFE7B0';
-  add(0.01, E.poly([[x + 0.3, y + D + 0.002, 0.15], [x + W - 0.3, y + D + 0.002, 0.15], [x + W - 0.3, y + D + 0.002, 1.3], [x + 0.3, y + D + 0.002, 1.3]], `fill="${vidrio}" opacity="${estado === 'abierto' || estado === 'inauguracion' ? 0.62 : 0.9}"`) +
+  if (!fa) add(0.01, E.poly([[x + 0.3, y + D + 0.002, 0.15], [x + W - 0.3, y + D + 0.002, 0.15], [x + W - 0.3, y + D + 0.002, 1.3], [x + 0.3, y + D + 0.002, 1.3]], `fill="${vidrio}" opacity="${estado === 'abierto' || estado === 'inauguracion' ? 0.62 : 0.9}"`) +
     [1.2, 2.3, 3.4].map(dx => E.poly([[x + dx, y + D + 0.003, 0.15], [x + dx, y + D + 0.003, 1.3]], `stroke="${muroF}" stroke-width="2.4"`)).join('') +
     E.poly([[x + 2.0, y + D + 0.004, 0.15], [x + 2.6, y + D + 0.004, 0.15], [x + 2.6, y + D + 0.004, 1.1], [x + 2.0, y + D + 0.004, 1.1]], `fill="${tono(muroF, 0.3)}"`));
   add(0.011, [0.8, 2.2, 3.4].map(dy => E.poly([[x + W + 0.002, y + dy, 0.6], [x + W + 0.002, y + dy + 0.6, 0.6], [x + W + 0.002, y + dy + 0.6, 1.3], [x + W + 0.002, y + dy, 1.3]], `fill="${estado === 'arriendo' ? '#14161B' : '#FFE7B0'}" opacity="${estado === 'arriendo' ? 0.8 : 0.4}"`)).join(''));
-  if (estado !== 'arriendo' && estado !== 'obra') add(0.02, E.poly([[x + 0.2, y + D, 1.52], [x + W - 0.2, y + D, 1.52], [x + W - 0.2, y + D + 0.5, 1.28], [x + 0.2, y + D + 0.5, 1.28]], `fill="${c}"`) + E.poly([[x + 0.2, y + D + 0.5, 1.28], [x + W - 0.2, y + D + 0.5, 1.28], [x + W - 0.2, y + D + 0.5, 1.18], [x + 0.2, y + D + 0.5, 1.18]], `fill="${tono(c, 0.25)}"`));
+  if (!fa && estado !== 'arriendo' && estado !== 'obra') add(0.02, E.poly([[x + 0.2, y + D, 1.52], [x + W - 0.2, y + D, 1.52], [x + W - 0.2, y + D + 0.5, 1.28], [x + 0.2, y + D + 0.5, 1.28]], `fill="${c}"`) + E.poly([[x + 0.2, y + D + 0.5, 1.28], [x + W - 0.2, y + D + 0.5, 1.28], [x + W - 0.2, y + D + 0.5, 1.18], [x + 0.2, y + D + 0.5, 1.18]], `fill="${tono(c, 0.25)}"`));
   const letrero = estado === 'arriendo' ? 'SE ARRIENDA' : estado === 'obra' ? 'EN OBRA' : estado === 'diagnostico' ? 'PRÓXIMAMENTE' : cs.n;
   const fs = marca(letrero) ? '§NF:23:19:15§' : letrero.length > 12 ? 15 : letrero.length > 9 ? 19 : 23;
   const fondo = estado === 'arriendo' ? '#1F2328' : estado === 'obra' ? '#E0B341' : estado === 'diagnostico' ? '#F4ECD8' : c;
   const tinta = estado === 'arriendo' ? MV.PAPEL : estado === 'obra' || estado === 'diagnostico' ? '#0B1726' : '#FFFFFF';
   const [sx, sy] = P(x + 0.35, y + D + 0.005, 2.3);
-  add(0.03, `<g transform="matrix(.32,.16,0,.39,${r1(sx)},${r1(sy)})"><rect width="${(W - 0.7) * 100}" height="56" rx="8" fill="${fondo}"${estado === 'arriendo' ? ' stroke="rgba(246,248,251,.6)" stroke-width="4" stroke-dasharray="10 7"' : ''}/>` +
+  if (!fa) add(0.03, `<g transform="matrix(.32,.16,0,.39,${r1(sx)},${r1(sy)})"><rect width="${(W - 0.7) * 100}" height="56" rx="8" fill="${fondo}"${estado === 'arriendo' ? ' stroke="rgba(246,248,251,.6)" stroke-width="4" stroke-dasharray="10 7"' : ''}/>` +
     `<text x="${(W - 0.7) * 50}" y="37" text-anchor="middle" ${FUENTE} font-weight="700" font-size="${fs}" letter-spacing="1.5" fill="${tinta}"${marca(letrero) ? ' §NTL:0:350§' : ''}>${letrero}</text></g>`);
   if (cs.mano && estado === 'abierto') { const [ex, ey] = P(x + W - 0.5, y + D + 0.01, 2.2); add(0.031, `<path transform="translate(${r1(ex)} ${r1(ey)}) scale(.9)" d="M0 -8L2.4 -2.6L8 -2.4L3.6 1.2L5 7L0 3.8L-5 7L-3.6 1.2L-8 -2.4L-2.4 -2.6Z" fill="#F2F4F7" stroke="#0B1726" stroke-width="1"/>`); }
   if (estado === 'obra') {
@@ -450,7 +454,7 @@ function calle(datos) {
     if (id === 'archivo') {
       for (let p = 1; p <= 4; p++) E.bloque(kLocal + 0.001 * p, () => archivoCerrado(E, ox, YF, p, kLocal), 'local', `data-local="archivo" data-pisos="${p}"`);
     } else {
-      E.bloque(kLocal + 0.001, () => cerrado(E, ox, YF, { n: LETRERO[id], c, logo: LOGO[id], estado: id === 'libre' ? 'arriendo' : 'abierto', mano: id !== 'libre' }, kLocal), 'local', `data-local="${id}"`);
+      E.bloque(kLocal + 0.001, () => cerrado(E, ox, YF, { n: LETRERO[id], c, logo: LOGO[id], estado: id === 'libre' ? 'arriendo' : 'abierto', mano: id !== 'libre', fachada: id }, kLocal), 'local', `data-local="${id}"`);
     }
     zonas.push({ id, caja: [ox, YF, ox + W, YF + D, 2.5], foco: [ox + W / 2, YF + D / 2, 1.0] });
   }
