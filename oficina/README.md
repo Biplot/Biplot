@@ -19,8 +19,7 @@ sus enlaces y el equipo que la hizo. Las mismas piezas sirven para Instagram y p
 
 Siete integrantes, cada uno con placa, y dos mascotas. En la oficina son cabezones en vector, con el mismo trazo de la
 escena; en las fichas, en redes y en los videos, ilustraciones en la línea de la banda (tinta a mano, color plano y su
-número chico en la camiseta), dibujadas en `_herramientas/dibujos/banda/`. Coral no aparece en ningún dibujo: sigue
-reservado para "Agenda tu diagnóstico". Aby, de PRENSA, sigue con su ilustración aprobada
+número chico en la camiseta), dibujadas en `_herramientas/dibujos/banda/`. Coral no aparece en ningún dibujo. Aby, de PRENSA, sigue con su ilustración aprobada
 (`_herramientas/dibujos/ilustracion/`) hasta que se apruebe su versión en la línea de la banda. Tiene además un
 vestuario de gala para contenido y redes: su cabezón en `_herramientas/dibujos/cabezones/` y su ilustración en
 `ilustraciones.js` (`aby-elegante`).
@@ -92,6 +91,17 @@ cada una tiene su fachada (más abajo, en «La calle principal»). Detrás de la
 escena, el cielo es de noche (`--bp-fondo-noche`), con la cuadrícula en papel muy tenue; las salas siguen con
 `--bp-fondo-marca`.
 
+**La interfaz, en la línea de la portada.** Todo lo que no es dibujo (la barra, el panel «Recorrer», las tarjetas, el
+chat, la tele y sus controles) va con la marca v2 como la portada de biplot.cl. La barra es la de la portada: papel, el
+logotipo en tinta con su cuarto rojo, «La oficina», «Volver al sitio» y «Agenda tu diagnóstico» en la píldora tinta. Los
+paneles van en la tinta oscura de las fichas de la portada (`#0D1C4A` sobre `#0B1533`), con DM Sans y DM Mono, textos
+en papel, enlaces y acentos en cielo (`#9DC3FF`), el foco en el amarillo del resaltador (`#FFE14D`) y los botones en
+píldora: el principal en papel con letra tinta, los demás con contorno. «Agenda tu diagnóstico» va en una píldora blanca
+dentro de los paneles y en tinta sobre la barra; el rojo se guarda para la señal de cliente calificado del chat. La
+credencial de cada integrante (`placaTarjeta()` en `_herramientas/dibujos/generar.mjs`) lleva el logotipo y el isotipo v2
+(los de `assets/marca/`). Los tokens están en `:root` de `oficina.css` (`--bp-*`, más `--tinta`, `--papel`, `--cuad`,
+`--rojo`, `--res`, `--lapiz` y `--cielo`); las salas propias siguen con sus colores (`--p-*`, desde `datos.js`).
+
 **La calle principal.** Por delante de la oficina: un local por proyecto con sala dibujada a mano (Nu Home 360,
 Fundos 360, Haru 360 y Eleven 360, el pasaje a BiPlot HQ, Rumbo y Rococoro.studio), el local libre "Tu proyecto aquí" y
 **El Archivo**. La calle creció un local con Rococoro (el 1 de noviembre de 2026): el local libre y El Archivo se corrieron
@@ -161,7 +171,7 @@ los tres modelos en maqueta, la recepción con su felpudo y, chico, el rincón d
 - Abajo va la barra de Nu Home: su marca, «Casas modulares. Pasa, recorre la casa piloto y conversa con nuestras
   asesoras.», **Diseñar la mía** (el cotizador, en otra pestaña) y **Recorrer con una asesora**. «Hablar con una asesora»
   aparece sólo cuando esté el WhatsApp de Nu Home en `datos.js` (hoy `null`, pendiente). Los contactos de Nu Home nunca
-  van al WhatsApp de BiPlot; el coral sigue reservado para «Agenda tu diagnóstico» de BiPlot.
+  van al WhatsApp de BiPlot; «Agenda tu diagnóstico» queda sólo para BiPlot.
 - **Recorrer con una asesora**: la cámara va zona por zona (la entrada, la casa piloto, la asesoría, las terminaciones,
   el taller, el salón y el rincón de BiPlot), la asesora se para junto a cada una y dice lo suyo, y la barra lleva
   «Anterior», «Ver más» (abre la tarjeta de esa zona), «Siguiente» y la ×. Sin animación con «reducir movimiento».
@@ -251,7 +261,7 @@ Atlas flotando encima, que proyecta el mapa y ve todo el panorama; un local pilo
 enlace biplot.cl/oficina/tu-empresa; en los muros, «Así avanza tu proyecto» (cuatro etapas, diez fases, el entregable de
 cada una, el local de la calle en cada estado y Atlas, que ve las diez a la vez), la lista de precios y la promesa (siete
 compromisos) y la ventana a la calle, con un botón a la sala de cada vecino; al fondo, la mesa de Lupe, donde termina el
-recorrido y está «Agenda tu diagnóstico» (el único coral de la sala). Todo lo que dice sale del sitio: el diagnóstico desde
+recorrido y está «Agenda tu diagnóstico» (el único botón para agendar de la sala). Todo lo que dice sale del sitio: el diagnóstico desde
 $0, la respuesta en menos de 48 horas hábiles, las diez fases y la medición a los 30, 60 y 90 días; quienes la visitan son
 ilustraciones sin nombre. Bajo las diez fases de su tarjeta va también Atlas (`atlas: true` en la zona).
 
@@ -271,8 +281,8 @@ de televisión con su sala de estreno:
 
 - **El cine**, con la pantalla grande del estreno, su telón y dos filas de butacas con público.
 - **El set** de Aby: la pared con la marca del canal, el escritorio, dos focos y dos cámaras.
-- **El camarín**, que espera al próximo invitado: la silla de director dice «Tu proyecto» y aquí está el único coral de
-  la sala, «Agenda tu diagnóstico».
+- **El camarín**, que espera al próximo invitado: la silla de director dice «Tu proyecto» y aquí está el único botón para
+  agendar de la sala, «Agenda tu diagnóstico».
 - En el muro, **«Así se hace un capítulo»** (guion y look, animación y música, al aire; se abre de frente); a su lado,
   **la columna de los capítulos** de Nu Home y de Fundos, tres pantallas una sobre otra; y el **muro de pantallas**, un
   monitor por video de BiPlot y de los casos, en el orden de los canales de la tele, con su consola.
@@ -311,7 +321,7 @@ hacia abajo. Entre canal y canal hay un tercio de segundo de estática con el n�
 canal con su nombre, como en la tele (se esconde solo). Al terminar un video, Aby anuncia el siguiente con su frase
 del recorrido («A continuación») y a los cinco segundos pasa solo; «Quedarme aquí» lo detiene. El último canal, el 11,
 es «Tu proyecto», que todavía no sale al aire: una carta de ajuste en los
-colores de la marca con «Agenda tu diagnóstico», el único coral de la tele. Cada video lleva los botones de su tarjeta
+colores de la marca con «Agenda tu diagnóstico», el único botón para agendar de la tele. Cada video lleva los botones de su tarjeta
 (su sala, «Descargar Rumbo», BiPlot HQ o Plotty), en el borde de la tele o sobre la barra. La tele marca lo visto (en el
 control y en la guía) y, si se cerró a la mitad, la próxima vez sigue desde ahí («Seguimos donde quedaste», con «Desde el
 principio»); lo visto y dónde quedó se guardan sólo en ese navegador. «Prender la tele» (el primer botón de la barra del
@@ -416,7 +426,7 @@ sólo para su vitrina.
 | `crm.js` | La conexión con el CRM: antes de dibujar, trae lo que liberaron los socios para cada sala (a lo más 3 segundos, sólo desde biplot.cl), lo revisa y lo deja en su proyecto (ver «Conexión con el CRM») |
 | `escena.js` | La oficina isométrica y su barrio: arma la calle principal, las calles por rubro (con el techo de cada caso) y El Archivo desde `datos.js`; la oficina cerrada que se abre, los locales que se abren al tocarlos, zonas, vitrina, los recorridos del equipo y la gente que camina (por la vereda, dentro de un local abierto y en las salas) |
 | `oficina.js` | Interfaz: cámara (arrastrar, rueda, pellizco, teclado), entrar y salir de la oficina, menú con el barrio y su buscador, el local abierto con su vista previa, la sala de cada empresa, El Archivo, recorrido guiado, paneles, chat, videos (la tele de BiPlot.TV) y enlaces directos |
-| `oficina.css` | Estilos con los tokens oscuros de la marca y todas las animaciones |
+| `oficina.css` | Estilos con los tokens de la marca v2 (la barra en papel, los paneles en tinta oscura) y todas las animaciones |
 | `elenco.js` | *Generado.* Los cabezones de la oficina y la credencial (lo usan la oficina y el kit) |
 | `barrio.js` | *Generado.* La oficina cerrada y la calle principal (locales con su techo, la plaza con el edificio de BiPlot.TV, pasaje, El Archivo), y las piezas de las calles por rubro: el local cerrado en cada estado, el dibujo de cada rubro y la gente de paso |
 | `locales.js` | *Generado.* Cada local por dentro, como se ve al abrirlo: los de la calle principal y el de un caso según su plantilla o su estado, con su gente y quien camina; se carga al abrir el primer local (o con el mouse encima de uno) |
@@ -430,7 +440,7 @@ sólo para su vitrina.
 | `_herramientas/` | Scripts internos y las fuentes de los dibujos. **No se publican en biplot.cl** (Jekyll ignora carpetas con `_`) |
 
 Sin librerías ni build para la página: SVG, CSS y JavaScript planos. Lo único externo son las fuentes de Google Fonts
-(Inter, Space Grotesk y Space Mono; DM Sans y DM Mono, las de la marca v2, para el ploteo de la oficina; y, para los letreros y las barras y tarjetas de las salas propias, Cormorant Garamond
+(DM Sans y DM Mono, las de la marca v2, para la interfaz y el ploteo de la oficina; Inter, Space Grotesk y Space Mono, que quedan para el kit y las piezas anteriores; y, para los letreros y las barras y tarjetas de las salas propias, Cormorant Garamond
 (Nu Home y Fundos), Montserrat (Haru), Anton y Chakra Petch (Eleven) e Instrument Serif, Jost y UnifrakturMaguntia
 (Rococoro)). Al abrir la página sólo se dibujan el barrio y la oficina cerrada: el interior se
 dibuja y se anima al entrar, los videos se cargan al abrir la vista previa de su local, y las salas grandes y los

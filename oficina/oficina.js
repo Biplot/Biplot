@@ -452,10 +452,10 @@
   function lugar(id) {
     var pr = PROYECTOS[id];
     if (id === 'pasaje') return { id: id, nombre: SALAS.pasaje.nombre, sub: SALAS.pasaje.sub, estado: 'lugar' };
-    if (id === 'archivo') return { id: id, nombre: SALAS.archivo.nombre, sub: (MUSEO ? 'Museo de BiPlot · ' : '') + (BARRIO ? BARRIO.total : 0) + ' casos, por rubro', estado: 'lugar', color: '#7FD8CF' };
-    if (id === 'libre' || /^libre-/.test(id)) return { id: id, nombre: PROYECTOS.libre.nombre, sub: 'Local disponible', estado: 'libre', color: '#7FD8CF', libre: true };
-    if (id === 'tv' && CANAL) return { id: id, nombre: SALAS.tv.nombre, sub: SALAS.tv.sub + ' · ' + programasTv().length + ' videos', estado: 'lugar', color: '#17C3B2' };
-    if (id === 'quiosco') return { id: id, nombre: SALAS.quiosco.nombre, sub: SALAS.quiosco.sub, estado: 'lugar', color: '#17C3B2' };
+    if (id === 'archivo') return { id: id, nombre: SALAS.archivo.nombre, sub: (MUSEO ? 'Museo de BiPlot · ' : '') + (BARRIO ? BARRIO.total : 0) + ' casos, por rubro', estado: 'lugar', color: '#9DC3FF' };
+    if (id === 'libre' || /^libre-/.test(id)) return { id: id, nombre: PROYECTOS.libre.nombre, sub: 'Local disponible', estado: 'libre', color: '#9DC3FF', libre: true };
+    if (id === 'tv' && CANAL) return { id: id, nombre: SALAS.tv.nombre, sub: SALAS.tv.sub + ' · ' + programasTv().length + ' videos', estado: 'lugar', color: '#9DC3FF' };
+    if (id === 'quiosco') return { id: id, nombre: SALAS.quiosco.nombre, sub: SALAS.quiosco.sub, estado: 'lugar', color: '#9DC3FF' };
     if (!pr) return null;
     return { id: id, nombre: nombreCaso(pr), sub: pr.permiso === 'rubro' ? 'Caso sin nombre' : pr.rubro, estado: estadoDe(pr), chip: chipCaso(pr), color: pr.acento };
   }
@@ -468,7 +468,7 @@
   function itemLugar(l, calle) {
     var pr = PROYECTOS[l.id], rubro = pr && pr.calle ? rubroTxt(pr.calle) : '';
     return '<li data-estado="' + l.estado + '" data-busca="' + esc(normal([l.nombre, l.sub, l.chip, rubro, calle].join(' '))) + '"><button type="button" data-tipo="zona" data-id="' + esc(l.id) + '">' +
-      (l.estado === 'lugar' && !l.color ? '<span class="punto lugar" aria-hidden="true"></span>' : '<span class="punto' + (l.libre ? ' libre' : '') + '" style="background:' + esc(l.color || '#35679A') + '" aria-hidden="true"></span>') +
+      (l.estado === 'lugar' && !l.color ? '<span class="punto lugar" aria-hidden="true"></span>' : '<span class="punto' + (l.libre ? ' libre' : '') + '" style="background:' + esc(l.color || '#3A4F8F') + '" aria-hidden="true"></span>') +
       '<span class="mt"><b>' + esc(l.nombre) + '</b><span>' + esc(l.sub || '') + '</span></span>' + (l.chip ? '<span class="chip-mini">' + esc(l.chip) + '</span>' : '') + '</button></li>';
   }
   function construirMenu() {
@@ -732,7 +732,7 @@
     return '<div class="directorio">' + callesDelBarrio().map(function (c) {
       return '<section><h3>' + esc(c.nombre) + '</h3><ul class="lugares">' + c.ids.filter(function (id) { return id !== 'pasaje'; }).map(function (id) {
         var l = lugar(id); if (!l) return '';
-        return '<li><a href="#" data-abrir="zona:' + esc(id) + '"><span class="punto' + (l.libre ? ' libre' : '') + '" style="background:' + esc(l.color || '#35679A') + '" aria-hidden="true"></span><span class="mt"><b>' + esc(l.nombre) + '</b><span>' + esc(l.sub || '') + '</span></span>' + (l.chip ? '<span class="chip-mini">' + esc(l.chip) + '</span>' : '') + '</a></li>';
+        return '<li><a href="#" data-abrir="zona:' + esc(id) + '"><span class="punto' + (l.libre ? ' libre' : '') + '" style="background:' + esc(l.color || '#3A4F8F') + '" aria-hidden="true"></span><span class="mt"><b>' + esc(l.nombre) + '</b><span>' + esc(l.sub || '') + '</span></span>' + (l.chip ? '<span class="chip-mini">' + esc(l.chip) + '</span>' : '') + '</a></li>';
       }).join('') + '</ul></section>';
     }).join('') + '</div>';
   }
@@ -745,7 +745,7 @@
         var st = p.permiso === 'archivo' ? 'Sólo en El Archivo' : chipCaso(p);
         var accion = p.permiso === 'archivo' ? '' : enMuseo && tieneSala(p.id) ? '<button type="button" class="ir-sala" data-sala-ir="' + esc(p.id) + '">Entrar a su sala</button>' :
           '<a href="#" data-abrir="zona:' + esc(p.id) + '">Ver el local</a>';
-        return '<li data-busca="' + esc(normal(nombreCaso(p) + ' ' + p.rubro + ' ' + o[1])) + '"><span class="punto" style="background:' + esc(p.acento || '#35679A') + '" aria-hidden="true"></span><span class="mt"><b>' + esc(nombreCaso(p)) + '</b><span>' + esc(p.permiso === 'rubro' ? 'Caso sin nombre' : p.rubro) + ' · ' + esc(st) + '</span>' + accion + '</span></li>';
+        return '<li data-busca="' + esc(normal(nombreCaso(p) + ' ' + p.rubro + ' ' + o[1])) + '"><span class="punto" style="background:' + esc(p.acento || '#3A4F8F') + '" aria-hidden="true"></span><span class="mt"><b>' + esc(nombreCaso(p)) + '</b><span>' + esc(p.permiso === 'rubro' ? 'Caso sin nombre' : p.rubro) + ' · ' + esc(st) + '</span>' + accion + '</span></li>';
       }).join('') + '</ul></section>' : '';
     }).join('');
     return '<div class="menu-busca archivo-busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" placeholder="Busca por nombre o rubro" aria-label="Buscar en El Archivo" autocomplete="off"></div>' +
@@ -870,7 +870,7 @@
     var Lc = window.Locales, zn = zonaPorId(id); if (!Lc || !zn) return null;
     var pintar = function (o) { return function (s) { return window.Escena.pintar(s, o); }; };
     if (Lc.principal[id]) return { M: Lc.principal[id], pintar: conMedios };
-    if (zn.libre) return { M: window.Escena.juntar([Lc.interior.arriendo, Lc.frente]), pintar: pintar({ color: '#7FD8CF', nombre: 'SE ARRIENDA' }) };
+    if (zn.libre) return { M: window.Escena.juntar([Lc.interior.arriendo, Lc.frente]), pintar: pintar({ color: '#9DC3FF', nombre: 'SE ARRIENDA' }) };
     var pr = PROYECTOS[id]; if (!pr) return null;
     var est = estadoDe(pr), partes = [est === 'abierto' || est === 'inauguracion' ? Lc.interior[pr.plantilla] || Lc.interior.basica : Lc.interior[est] || Lc.interior.basica, Lc.frente];
     if (est === 'inauguracion') partes.push(Lc.extra.inauguracion);
@@ -1634,14 +1634,14 @@
       '<h3 id="sala-tarjeta-t" tabindex="-1">' + esc(pr.nombre) + ' <span class="chip">' + esc(pr.corto || pr.estado) + '</span></h3>' +
       '<p class="tarjeta-sub">' + esc(pr.cliente) + ' · ' + esc(pr.rubro) + '</p><p>' + esc(pr.resumen) + '</p>' +
       '<div class="tarjeta-botones"><button type="button" class="bp-btn primario" data-hq="1"><span class="ico" aria-hidden="true">' + icono('entrar') + '</span>Pasar a BiPlot HQ</button></div>' +
-      (pines.length ? '<section class="tarjeta-bloque" style="--acento:#17C3B2"><h4>Lo que construimos</h4><div class="visor" aria-live="polite"></div>' +
+      (pines.length ? '<section class="tarjeta-bloque" style="--acento:#9DC3FF"><h4>Lo que construimos</h4><div class="visor" aria-live="polite"></div>' +
         '<div class="tira-bp" role="group" aria-label="' + esc('Pantallas de ' + pr.nombre) + '">' + pines.map(function (p, i) {
           return '<button type="button" data-pantalla="' + i + '" aria-pressed="false">' + (p[3] ? '<img src="' + MEDIOS + esc(p[3]) + '.webp" alt="" loading="lazy" width="160" height="90">' : '') + '<span>' + esc(nombreModulo(p[0])) + '</span></button>';
         }).join('') + '</div>' + (pr.nota ? '<p class="nota">' + esc(pr.nota) + '</p>' : '') + '</section>' : '') +
       (pr.media ? '<section class="tarjeta-bloque"><h4>Míralo funcionar</h4>' + htmlMedia(pr) + '</section>' : '') +
       '<section class="tarjeta-bloque"><h4>Lo que resolvimos</h4><ul class="puntos">' + pr.puntos.map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ul></section>' +
       (pr.enlaces.length ? '<section class="tarjeta-bloque"><h4>Visítalos</h4>' + pr.enlaces.map(function (l) {
-        return '<a class="sala-enlace" style="--acento:#17C3B2" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span>' + esc(l.texto) + '<small>' + esc(l.url.replace(/^https?:\/\//, '')) + '</small></span><span class="ico" aria-hidden="true">' + icono('afuera') + '</span><span class="sr">(se abre en otra pestaña)</span></a>';
+        return '<a class="sala-enlace" style="--acento:#9DC3FF" href="' + esc(l.url) + '" target="_blank" rel="noopener"><span>' + esc(l.texto) + '<small>' + esc(l.url.replace(/^https?:\/\//, '')) + '</small></span><span class="ico" aria-hidden="true">' + icono('afuera') + '</span><span class="sr">(se abre en otra pestaña)</span></a>';
       }).join('') + '</section>' : '') +
       '<section class="tarjeta-bloque"><h4>El equipo que lo hizo</h4>' + chipsEquipo(pr.equipo) + '</section>' +
       '<section class="tarjeta-bloque"><h4>Resultados</h4><ol class="medicion"><li><b>Día 30</b><span>Pendiente</span></li><li><b>Día 60</b><span>Pendiente</span></li><li><b>Día 90</b><span>Pendiente</span></li></ol><p class="nota">' + esc(pr.medicion || '') + '</p></section>' +
