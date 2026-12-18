@@ -56,7 +56,8 @@ están en `SECCIONES` y `FIRMAS`, al comienzo de `_herramientas/armar.mjs`, y c�
 (una página que no trae ninguna de sus secciones no sale, y las que siguen corren su número). Las frases son las de la oficina
 (`oficina/README.md`); la de Aby, como allá, es de ejemplo hasta que ella la apruebe. Desde el reboot de la oficina
 (diciembre de 2026) firman sólo quienes siguen en ella: El dato pasó de Celda a Lupe, El marcador de Felipe a Aby, Para
-guardar de Pepa a Atlas y A producción de Faro a The Engine. Las ediciones anteriores quedan como salieron, con su firma.
+guardar de Pepa a Atlas y A producción de Faro a The Engine. Las ediciones anteriores quedan como salieron, con su firma:
+`armar.mjs` las arma con las firmas de entonces (`REBOOT` y `ANTES`), así que «Diario · verificar» las sigue encontrando iguales.
 Grillo y Bucle pueden firmar cuando tengan su cara en anime.
 
 ## Las reglas de la redacción
