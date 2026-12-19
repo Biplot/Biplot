@@ -274,8 +274,8 @@ píldora papel sobre la mesa de Lupe y en tinta en sus tarjetas claras. La barra
 conserva su orbe y su haz menta; los vecinos, su color (Rumbo, el ámbar de su marca Norte, como su fachada).
 
 **BiPlot.TV, el canal de BiPlot.** No es un local de la calle: es un edificio propio al fondo de la plaza, junto a
-BiPlot HQ (`CANAL` y `canal()` en `barrio/barrio.mjs`). Por fuera va con la marca v2 (tinta, papel y rojo; adentro
-sigue la paleta del canal). Tiene el televisor del canal (`TV_ICONO`, con el «play» rojo) y «BiPlot.TV» pintados en el techo,
+BiPlot HQ (`CANAL` y `canal()` en `barrio/barrio.mjs`). Va con la marca v2 (tinta, papel y rojo), por fuera y por
+dentro. Tiene el televisor del canal (`TV_ICONO`, con el «play» rojo) y «BiPlot.TV» pintados en el techo,
 como el logotipo en el techo de la oficina; en el costado que mira al final de la calle, la pantalla gigante con el
 estreno; sobre la puerta, la marquesina con ampolletas; la antena (su luz pestañea), la parabólica, dos focos de estreno
 que barren el cielo y una alfombra roja con cordones dorados desde el camino hasta la puerta. Al tocarlo, su vista previa trae el
@@ -307,6 +307,13 @@ Cada pantalla abre su tarjeta con su video, sin sonido; «Ver con sonido» prend
 del canal parte con «Prender la tele» y después «Recorrer con Aby»: Aby guía el recorrido de quince paradas, con la
 cámara encendida. Sus frases son de ejemplo hasta
 que ella las apruebe; el público, el operador y las visitas son ilustraciones sin nombre.
+
+Por dentro también va en la marca v2, como el edificio: el estudio en la noche (el piso, los muros, el telón, las
+butacas y la consola), el cielo donde la v1 tenía cian y menta (la cinta del set, los anillos de luces, el marcador, el
+filete y el círculo de la cancha), el lápiz sobre lo claro («Así se hace un capítulo» y la cartelera, en papel) y DM Sans y
+DM Mono en sus letreros. El televisor del canal es el mismo del techo (`ISO_TV`, con el «play» rojo) y «.TV» va en rojo.
+El rojo es sólo para la marca y para tu proyecto: la estrella del camarín, su luz en el piso y, en el marcador, «¿Entras a
+la cancha?». Sus tarjetas van en la noche con el cielo, y los botones, en la píldora papel con el punto rojo.
 
 **La programación** son diez videos, en este orden: BiPlot en 30 segundos, «Pasa, la oficina está abierta» (el teaser
 del equipo), la visita de Plotty, Fundos, Haru y Nu Home 360, los capítulos de Nu Home («Del plano a la máquina» y
