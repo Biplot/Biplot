@@ -131,7 +131,7 @@ oficina, está el edificio de **BiPlot.TV**, el canal de BiPlot (más abajo).
 | Eleven 360 | El 11 de su sala y ELEVEN | La trotadora, las pesas y el torniquete; el instructor recorre | Su vista previa, con su sala dibujada |
 | Rumbo | Su logo (el bocado ámbar con la flecha) y RUMBO | En Norte noche: el camino del día 1 al 30 hasta la escalera, la rosa de los vientos con la aguja ámbar y su lema; la corredora lo recorre | Su vista previa, con su sala dibujada |
 | Rococoro.studio | El abanico de su logo y ROCOCORO | Su portada, la colección colgada y el probador con el maniquí que lleva la cabeza de la Directora; ella recorre su tienda | Su vista previa, con su sala dibujada |
-| Tu proyecto aquí | «Se arrienda · Tu proyecto aquí», punteado | El local disponible; una visita lo recorre | La sala de ventas dibujada, «Entrar a la sala de ventas» y la conversación con Plotty |
+| Tu proyecto aquí | «Se arrienda · Tu proyecto aquí», punteado | El local disponible, el de BiPlot, en la marca v2 (el punteado cielo y «Agenda tu diagnóstico» en píldora papel); una visita lo recorre | La sala de ventas dibujada, «Entrar a la sala de ventas» y la conversación con Plotty |
 | El Archivo | Su carpeta de colores y EL ARCHIVO | Los estantes de carpetas; alguien busca un caso | El museo dibujado, «Entrar al museo» y el fichero con todos los casos |
 
 Eleven 360 lleva la marca de su sala mientras no tengamos su logo oficial (va en `media/salas/` y en `LOGO`,
@@ -618,9 +618,9 @@ previa de Haru, su sala, la calle al volver, la oficina por dentro y una ficha).
 
 **Las caras del sitio.** `node oficina/_herramientas/exportar-kit.mjs --caras` deja en `assets/oficina/caras/` la cara
 de cada integrante que lleva una fase del motor (Plotty, Atlas y el equipo, sin Aby), en WebP de 160 × 160 con el círculo y el
-fondo transparente (la pieza `cara-<id>` del kit). El sitio principal las usa en «Cómo trabajamos» y en BiPlot HQ.
-Su círculo (`.k-cara` en `kit/kit.css`) sigue con los colores de antes porque las usa `plotline.html`; se pasa a v2 junto
-con esa página.
+fondo transparente (la pieza `cara-<id>` del kit). Las usa `plotline.html`, en «Hoy · BiPlot HQ». Su círculo (`.k-cara`
+en `kit/kit.css`) es el de la v2: fondo `#1B2D6E` y anillo cielo. Las de Celda, Faro y Pepa no se regeneran (ya no están
+en el equipo) y quedan con el círculo anterior, porque sólo las usan los bocetos de `_herramientas/propuestas/`.
 
 **Carruseles de marca.** Las piezas de varias láminas viven en `_herramientas/instagram/`: una página por pieza, donde
 cada `.lamina` es una imagen de 1080 × 1350. Se exportan a PNG con

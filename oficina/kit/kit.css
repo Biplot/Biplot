@@ -89,7 +89,7 @@
 .f-9x16.p-motor .k-pie { bottom: 270px; }
 
 /* Las caras redondas (las del motor y la cara sola, para el sitio: el círculo llena la pieza y lo de afuera queda transparente) */
-.k-cara { display: block; width: 144px; height: 144px; border-radius: 50%; overflow: hidden; background: #17446F; border: 4px solid rgba(127, 216, 207, .45); }
+.k-cara { display: block; width: 144px; height: 144px; border-radius: 50%; overflow: hidden; background: #1B2D6E; border: 4px solid rgba(157, 195, 255, .45); }
 .k-cara svg { display: block; width: 100%; height: 100%; }
 .f-cara { background: transparent; }
 .f-cara::before { display: none; }

@@ -314,12 +314,13 @@ export function rumbo(L) {
 }
 
 // ───────── Sala libre · Tu proyecto aquí ─────────
+// Es el local de BiPlot que se ofrece, así que va con la marca v2: trazo cielo y la píldora papel con letra tinta.
 export function libre(L, o = {}) {
   base(L, '#0F3350');
-  L.piso(0, 0, `<g stroke="rgba(127,216,207,.18)" stroke-width="2">${[50, 100, 150, 200, 250, 300, 350, 400].map(x => `<path d="M${x} 0V430"/>`).join('')}${[50, 100, 150, 200, 250, 300, 350, 400].map(y => `<path d="M0 ${y}H460"/>`).join('')}</g>` +
-    `<rect x="120" y="110" width="220" height="200" fill="none" stroke="#7FD8CF" stroke-width="5" stroke-dasharray="14 10" class="loc-contorno"/>`, -55);
-  L.planoY(0.3, 0.02, 1.75, 330, 128, `<rect width="330" height="84" rx="8" fill="rgba(127,216,207,.06)" stroke="#7FD8CF" stroke-width="4" stroke-dasharray="12 9"/>` + txt(24, 54, 'TU PROYECTO AQUÍ', 28, '#7FD8CF', '', 282) +
-    `<rect x="0" y="96" width="190" height="32" rx="16" fill="#FF6B4A"/>` + txt(16, 118, 'Agenda tu diagnóstico', 15, '#0B1726', '', 158));
+  L.piso(0, 0, `<g stroke="rgba(157,195,255,.16)" stroke-width="2">${[50, 100, 150, 200, 250, 300, 350, 400].map(x => `<path d="M${x} 0V430"/>`).join('')}${[50, 100, 150, 200, 250, 300, 350, 400].map(y => `<path d="M0 ${y}H460"/>`).join('')}</g>` +
+    `<rect x="120" y="110" width="220" height="200" fill="none" stroke="#9DC3FF" stroke-width="5" stroke-dasharray="14 10" class="loc-contorno"/>`, -55);
+  L.planoY(0.3, 0.02, 1.75, 330, 128, `<rect width="330" height="84" rx="8" fill="rgba(157,195,255,.06)" stroke="#9DC3FF" stroke-width="4" stroke-dasharray="12 9"/>` + txt(24, 54, 'TU PROYECTO AQUÍ', 28, '#9DC3FF', '', 282) +
+    `<rect x="0" y="96" width="190" height="32" rx="16" fill="#F6F8FB"/>` + txt(16, 118, 'Agenda tu diagnóstico', 15, '#182A66', '', 158));
   L.planoX(3.9, 1.5, 200, 40, mono(0, 26, 'SALA DISPONIBLE', 18, '#35679A', ` textLength="180" lengthAdjust="spacingAndGlyphs"`));
   L.caja(1.85, 1.7, 0, 0.95, 0.95, 0.55, { t: '#17446F', l: '#0F3558', r: '#0B2B45' });
   L.caja(2.02, 1.87, 0.55, 0.6, 0.6, 0.45, { t: '#C9A27A', l: '#A8845E', r: '#8C6D4A' }, 4.5);

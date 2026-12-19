@@ -22,7 +22,12 @@ Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
     pie legal. La portada anterior (Cormorant y Mulish, video de fondo, el elefante que pasea) quedó en el historial
     de git (`git show 35f8fce:index.html`); su `assets/site.js` y sus videos siguen en el repositorio.
 - `plotline.html` — recorrido "Cómo pensamos la automatización": el papel, la terminal, el enredo y el genérico, y al
-  final «Hoy · BiPlot HQ» (la línea con alguien a cargo de cada tramo) y «Tu turno» (el local libre del barrio).
+  final «Hoy · BiPlot HQ» (la línea con alguien a cargo de cada tramo) y «Tu turno» (el local libre del barrio). Lo que es
+  de BiPlot va en la marca v2: la interfaz fija (botones, el dial, «Agenda un diagnóstico», el foco), esos dos capítulos y
+  las transiciones hacia ellos (DM Sans y DM Mono, la noche `#0D1C4A`/`#0B1533`, la línea cielo y el punto rojo). Las
+  cuatro épocas conservan los colores y las letras de su tiempo. Los clips de esas dos transiciones (`assets/flatten.mp4`,
+  3↔4, y `assets/handoff.mp4`, 4↔5) son los de Higgsfield con la línea pasada de turquesa a cielo con
+  `python3 _herramientas/plotline/recolorear-clips.py` (se corre sobre el clip original; ver el script).
 - **Consultas**: el formulario de contacto de `index.html` abre WhatsApp como siempre y, en el mismo clic, manda la consulta a la bandeja de consultas de BiPlot (`assets/consulta.js`: nombre,
   correo si lo dejó, mensaje y las etiquetas `utm_*` de la dirección por la que entró la persona, guardadas en
   `sessionStorage` al llegar). Plotty, en la oficina, usa el mismo script. Si la bandeja no responde, WhatsApp abre
@@ -33,7 +38,8 @@ Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
   (`visita-plotty-h.mp4` y `visita-plotty-v.mp4`, con sus pósters; ver la sección de la visita en `oficina/README.md`) y
   dos recortes de los dibujos de la oficina: `oficina-adentro.webp` (el equipo en sus estaciones; se vuelve a sacar con
   `node oficina/_herramientas/fotografiar-adentro.mjs <salida.png>` y se pasa a WebP con calidad 78) y `local-libre.webp`
-  (el local «Tu proyecto aquí»).
+  (el local «Tu proyecto aquí» abierto; se vuelve a sacar con `node oficina/_herramientas/fotografiar-libre.mjs <salida.png>`,
+  a 1600 × 900 y también a WebP con calidad 78; la curva de «Tu turno» termina en su entrada, en el punto 618, 772).
 - `diario/` — **La Línea**, el diario de BiPlot: un newsletter que es un diario de verdad, armado como tomo de manga (una
   tapa a color donde el equipo actúa la noticia de la semana y, adentro, capítulos en blanco y negro con paneles, tramas y
   globos, y las caras del equipo dibujadas en anime), con secciones firmadas por el equipo de la oficina (IA, gestión, casos
