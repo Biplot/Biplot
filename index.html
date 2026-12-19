@@ -101,28 +101,37 @@ p{margin:0}
 .e-bajada{text-align:center;font-size:clamp(18px,2vw,22px);color:var(--s);max-width:44ch;margin:18px auto 0;line-height:1.45}
 
 /* lo que construimos: bloques de servicio */
-.e-blq{list-style:none;margin:clamp(36px,5vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.e-b{background:var(--gris);border-radius:24px;padding:24px 22px 18px;display:flex;flex-direction:column;min-height:250px}
-.e-b .ico{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;color:var(--tinta);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #E3E9F2}
-.e-b .ico svg{width:24px;height:24px;display:block}
-.e-b h3{font-size:20px;line-height:1.2;letter-spacing:-.015em;margin-top:18px}
-.e-b p{margin-top:8px;font-size:15px;line-height:1.45;color:var(--s)}
-.e-b .pie{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
-.e-b .pie small{font-size:13px;color:var(--s)}
-.e-b .pie small a{color:inherit;text-underline-offset:2px}
-.e-b .pie small a:hover{color:var(--tinta)}
-.e-b .e-lnk{font-size:16px;font-weight:600}
-.e-b.auto{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding:0;overflow:hidden}
-.e-b.auto .tx{padding:24px 22px 18px;display:flex;flex-direction:column}
-.e-b.auto>img{width:100%;height:100%;object-fit:cover;object-position:88% center}
-.e-b .mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}
-.e-b .mini img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#E3E9F2}
-.e-b .vista{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-top:16px;box-shadow:0 0 0 1px #E3E9F2;background:#E3E9F2}
-.e-b.combo{grid-column:1/-1;background:var(--res);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 36px;align-items:start;padding:28px 26px;min-height:0}
-.e-b.combo h3{margin-top:0;font-size:clamp(24px,2.6vw,30px)}
-.e-b.combo p{color:#2A3560;max-width:46ch}
-.e-b.combo .e-pill{margin-top:14px;min-height:48px}
-.e-b.combo :focus-visible{outline-color:var(--lapiz)}
+.e-serv.e-sec{padding-block:clamp(56px,6vw,76px)}
+.e-serv .e-bajada{max-width:none}
+.e-blq{list-style:none;margin:clamp(28px,3.4vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.e-b{background:var(--gris);border-radius:20px;padding:12px 12px 8px;display:flex;flex-direction:column}
+.e-b h3{font-size:18px;line-height:1.2;letter-spacing:-.015em;margin:16px 4px 0}
+.e-b p{margin:6px 4px 0;font-size:14.5px;line-height:1.45;color:var(--s)}
+.e-b .e-lnk{font-size:15.5px;font-weight:600;margin:auto 4px 0;padding-top:6px}
+.e-b .vista{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1px #E3E9F2;background:#E3E9F2}
+.e-b .vista.ar{object-position:50% 22%}
+.e-b .mini{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+.e-b .mini img{width:100%;height:100%;min-height:0;object-fit:cover;background:#E3E9F2}
+.e-combo{margin-top:12px;background:var(--res);border-radius:20px;padding:16px 16px 16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap}
+.e-combo h3{font-size:21px;letter-spacing:-.015em}
+.e-combo p{margin-top:2px;font-size:15px;color:#2A3560}
+.e-combo .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 14px}
+.e-combo .e-pill{min-height:46px}
+.e-combo :focus-visible{outline-color:var(--lapiz)}
+@media (min-width:1080px) and (max-height:740px){
+  .e-serv.e-sec{padding-block:36px 40px}
+  .e-serv .e-tit{font-size:52px}
+  .e-serv .e-bajada{margin-top:10px;font-size:18px}
+  .e-blq{margin-top:22px}
+  .e-b .vista,.e-b .mini{aspect-ratio:2/1}
+  .e-b h3{margin-top:12px}
+  .e-combo{padding-block:12px}
+}
+@media (max-width:1079px){
+  .e-blq{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1*var(--lado));padding:2px var(--lado) 6px;scroll-padding-inline:var(--lado)}
+  .e-blq::-webkit-scrollbar{display:none}
+  .e-b{flex:0 0 min(74vw,272px);scroll-snap-align:start}
+}
 .e-elige{display:flex;flex-wrap:wrap;gap:8px}
 .e-elige button{font-size:15px;font-weight:500;color:var(--tinta);background:transparent;border:1.5px solid var(--tinta);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;transition:background-color .2s,color .2s}
 .e-elige button[aria-pressed=true]{background:var(--tinta);color:#fff}
@@ -502,7 +511,6 @@ p{margin:0}
   .e-sit-meta{padding:.6em 1.2em}
   .e-sit-crm{padding:1.2em}
   .e-sit-col{overflow:visible}
-  .e-blq{grid-template-columns:repeat(2,minmax(0,1fr))}
   .e-specs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
 }
 @media (max-width:760px){
@@ -564,11 +572,8 @@ p{margin:0}
   .e-flechas{align-self:flex-end}
 }
 @media (max-width:640px){
-  .e-blq{grid-template-columns:minmax(0,1fr);gap:10px}
-  .e-b{min-height:0}
-  .e-b.auto,.e-b.combo{grid-column:auto;grid-template-columns:minmax(0,1fr)}
-  .e-b.auto>img{height:200px;order:-1}
-  .e-b.combo{padding:24px 22px;gap:16px}
+  .e-combo{padding:20px;flex-direction:column;align-items:stretch}
+  .e-combo .ctl{justify-content:flex-start}
 }
 @media (max-width:480px){
   .e-specs{grid-template-columns:minmax(0,1fr)}
@@ -610,65 +615,58 @@ p{margin:0}
     </div>
   </section>
 
-  <section class="e-sec" id="servicios" aria-labelledby="servicios-h">
+  <section class="e-sec e-serv" id="servicios" aria-labelledby="servicios-h">
     <div class="in">
       <h2 class="e-tit" id="servicios-h">Lo que construimos.</h2>
       <p class="e-bajada">Parte por uno y suma el resto cuando quieras: todo queda conectado.</p>
       <ul class="e-blq">
-        <li class="e-b auto">
-          <div class="tx">
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></svg></span>
-            <h3>Automatización y gestión</h3>
-            <p>Sistemas hechos para tu proceso: CRM, cobranza, reportes y paneles que se llenan solos.</p>
-            <div class="pie"><small>Como Fundos 360 y Nu Home 360</small><a class="e-lnk" href="#casos">Ver casos</a></div>
-          </div>
-          <img src="assets/estudio/c-nuhome.webp" alt="Una casa de Nu Home y, en el celular, el portal donde su cliente sigue la fabricación" width="1040" height="760" loading="lazy">
+        <li class="e-b">
+          <img class="vista ar" src="assets/estudio/c-nuhome.webp" alt="Una casa de Nu Home y, en el celular, el portal donde su cliente sigue la fabricación" width="1040" height="760" loading="lazy">
+          <h3>Automatización y gestión</h3>
+          <p>Sistemas hechos para tu proceso: CRM, cobranza, reportes y paneles que se llenan solos.</p>
+          <a class="e-lnk" href="#casos">Ver casos</a>
         </li>
         <li class="e-b">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32,32,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22A16,16,0,0,1,179.31,121.37ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z"/></svg></span>
+          <img class="vista" src="assets/estudio/v-asistente.webp" alt="El asistente de WhatsApp de ejemplo agenda una visita para el sábado a las 11:00 y deja la tarjeta en «Visita agendada» del CRM, con su resumen" width="768" height="432" loading="lazy">
           <h3>Integraciones</h3>
           <p>Tus herramientas conversan: WhatsApp con un asistente, el SII, tus planillas y tu sitio.</p>
-          <img class="vista" src="assets/estudio/v-asistente.webp" alt="El asistente de WhatsApp de ejemplo agenda una visita para el sábado a las 11:00 y deja la tarjeta en «Visita agendada» del CRM, con su resumen" width="768" height="432" loading="lazy">
-          <div class="pie"><a class="e-lnk" href="#soluciones" data-ir="e-v-t3">Prueba el asistente</a></div>
+          <a class="e-lnk" href="#soluciones" data-ir="e-v-t3">Prueba el asistente</a>
         </li>
         <li class="e-b">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg></span>
+          <div class="mini"><img src="assets/estudio/m-fundos.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-rapel.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-auto.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-perchero.webp" alt="" width="384" height="216" loading="lazy"></div>
           <h3>Experiencias 3D</h3>
           <p>Tours 360, casas que se arman desde el plano, autos por dentro y tiendas que se recorren.</p>
-          <div class="mini"><img src="assets/estudio/m-fundos.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-rapel.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-auto.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-perchero.webp" alt="" width="384" height="216" loading="lazy"></div>
-          <div class="pie"><a class="e-lnk" href="#soluciones" data-ir="e-v-t1">Recórrelas</a></div>
+          <a class="e-lnk" href="#soluciones" data-ir="e-v-t1">Recórrelas</a>
         </li>
         <li class="e-b">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg></span>
+          <img class="vista" src="assets/estudio/v-sitio.webp" alt="Un sitio de parcelas de ejemplo: el lote 14 aparece reservado apenas se reserva en el CRM" width="768" height="432" loading="lazy">
           <h3>Sitios web</h3>
           <p>Sitios conectados a tu operación: cada formulario entra como lead y lo disponible se actualiza solo.</p>
-          <img class="vista" src="assets/estudio/v-sitio.webp" alt="Un sitio de parcelas de ejemplo: el lote 14 aparece reservado apenas se reserva en el CRM" width="768" height="432" loading="lazy">
-          <div class="pie"><small><a href="https://fundosinmobiliaria.com/" target="_blank" rel="noopener">fundosinmobiliaria.com</a> y <a href="https://www.casasnuhome.com/" target="_blank" rel="noopener">casasnuhome.com</a></small><a class="e-lnk" href="#soluciones" data-ir="e-v-t7">Mira cómo se conecta</a></div>
+          <a class="e-lnk" href="#sitios">Ver los sitios</a>
         </li>
         <li class="e-b">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"/></svg></span>
+          <img class="vista" src="assets/estudio/v-leads.webp" alt="El CRM de ejemplo con tres leads nuevos que llegaron desde una campaña en Meta" width="768" height="432" loading="lazy">
           <h3>Marketing y leads</h3>
           <p>Campañas en Meta que dejan cada contacto en tu CRM con su campaña, para saber cuál vende.</p>
-          <img class="vista" src="assets/estudio/v-leads.webp" alt="El CRM de ejemplo con tres leads nuevos que llegaron desde una campaña en Meta" width="768" height="432" loading="lazy">
-          <div class="pie"><a class="e-lnk" href="#soluciones" data-ir="e-v-t7">Ver cómo llegan</a></div>
-        </li>
-        <li class="e-b combo">
-          <div>
-            <h3>¿Necesitas más de uno?</h3>
-            <p>Casi siempre van juntos: el sitio trae el lead, el sistema lo atiende y el panel te dice qué campaña vendió. Marca lo tuyo y lo cotizamos como un solo proyecto.</p>
-          </div>
-          <div data-combo>
-            <div class="e-elige" role="group" aria-label="Lo que necesitas">
-              <button type="button" aria-pressed="false" data-s="un sistema de gestión">Automatización</button>
-              <button type="button" aria-pressed="false" data-s="integraciones">Integraciones</button>
-              <button type="button" aria-pressed="false" data-s="una experiencia 3D">3D</button>
-              <button type="button" aria-pressed="true" data-s="un sitio web">Sitio web</button>
-              <button type="button" aria-pressed="true" data-s="campañas en Meta">Marketing</button>
-            </div>
-            <button type="button" class="e-pill" data-cotizar>Cotizar esta combinación</button>
-          </div>
+          <a class="e-lnk" href="#soluciones" data-ir="e-v-t7">Ver cómo llegan</a>
         </li>
       </ul>
+      <div class="e-combo">
+        <div class="tx">
+          <h3>¿Necesitas más de uno?</h3>
+          <p>Marca lo tuyo y lo cotizamos como un solo proyecto.</p>
+        </div>
+        <div class="ctl" data-combo>
+          <div class="e-elige" role="group" aria-label="Lo que necesitas">
+            <button type="button" aria-pressed="false" data-s="un sistema de gestión">Automatización</button>
+            <button type="button" aria-pressed="false" data-s="integraciones">Integraciones</button>
+            <button type="button" aria-pressed="false" data-s="una experiencia 3D">3D</button>
+            <button type="button" aria-pressed="true" data-s="un sitio web">Sitio web</button>
+            <button type="button" aria-pressed="true" data-s="campañas en Meta">Marketing</button>
+          </div>
+          <button type="button" class="e-pill" data-cotizar>Cotizar esta combinación</button>
+        </div>
+      </div>
     </div>
   </section>
 
