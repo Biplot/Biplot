@@ -447,7 +447,7 @@ sólo para su vitrina.
 | `locales.js` | *Generado.* Cada local por dentro, como se ve al abrirlo: los de la calle principal y el de un caso según su plantilla o su estado, con su gente y quien camina; se carga al abrir el primer local (o con el mouse encima de uno) |
 | `salas.js` | *Generado.* La sala grande de cada empresa, con su gente, quienes caminan y sus puntos (una sala propia, en vez de puntos, trae sus lugares, sus zonas y dónde está su gente); se carga (después de `locales.js`) al entrar a la primera sala o con la primera vista previa sin video |
 | `ilustraciones.js` | *Generado.* Las ilustraciones de ficha; se cargan recién al abrir la primera ficha |
-| `<sala>/index.html` | *Generado.* La página para compartir cada sala (`fundos/`, `haru/`, `eleven/`, `nuhome/`, `rumbo/`, `rococoro/`, `archivo/` el museo, `libre/` la sala de ventas y `tv/` el canal): su vista previa y el paso a la oficina |
+| `<sala>/index.html` | *Generado.* La página para compartir cada sala (`fundos/`, `haru/`, `eleven/`, `nuhome/`, `rumbo/`, `rococoro/`, `archivo/` el museo, `libre/` la sala de ventas y `tv/` el canal): su vista previa y el paso a la oficina, en la marca v2 (la noche, el papel, el cielo y el favicon de `assets/marca/`) |
 | `kit/` | Galería y plantilla de las piezas de Instagram y de cada sala (`?pieza=sala-haru&formato=og`) |
 | `kit/png/` | Los PNG exportados (32 archivos) |
 | `casos/` | Copias publicables de las demos y documentos de los casos de referencia del núcleo |

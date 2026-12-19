@@ -272,8 +272,8 @@ console.log('salas.js', kb(salasJs), '·', Object.keys(salas).join(', '), '·', 
 
 /* ───────── Páginas para compartir cada sala ───────── */
 // Quien pega biplot.cl/oficina/haru en un chat ve la imagen de la sala; quien lo abre llega a la oficina, en esa sala.
+// Van en la marca v2, como la oficina: la noche, el papel y el cielo, con el favicon del sitio (assets/marca/).
 const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const ICONO = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2A47'/%3E%3Cpath d='M9 8 V24 H25' stroke='%233f6da0' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='20.5' r='2.2' fill='%2317C3B2'/%3E%3Ccircle cx='16' cy='17' r='2.2' fill='%2317C3B2'/%3E%3Ccircle cx='23' cy='11' r='2.8' fill='%23FF6B4A'/%3E%3C/svg%3E`;
 // Las visitas con Vercel Web Analytics, sin cookies (las direcciones van sin parámetros ni #fragmento), como en cada página
 // publicada; fuera queda la del canal (oficina/tv), igual que en el sitio
 const VISITAS = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};va("beforeSend",function(e){var u=new URL(e.url);u.search="";u.hash="";e.url=u.toString();return e});</script>
@@ -302,7 +302,7 @@ ${canal ? '' : VISITAS}<meta name="viewport" content="width=device-width, initia
 <title>${escHtml(titulo)}</title>
 <!-- Generado por _herramientas/dibujos/generar.mjs desde datos.js. No se edita a mano. -->
 <meta name="description" content="${escHtml(desc)}">
-<meta name="theme-color" content="#0E2A47">
+<meta name="theme-color" content="#0D1C4A">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BiPlot">
@@ -316,16 +316,18 @@ ${canal ? '' : VISITAS}<meta name="viewport" content="width=device-width, initia
 <meta property="og:image:alt" content="${escHtml(`${museo ? `${pr.nombre}, el museo de BiPlot, dibujado` : ventas ? 'La sala de ventas de BiPlot dibujada' : canal ? `${pr.nombre}, el canal de BiPlot, dibujado` : `La sala de ${pr.nombre} dibujada`}, con su gente. ${pr.esencia}`)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${img}">
-<link rel="icon" href="${ICONO}">
+<link rel="icon" href="../../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/marca/apple-touch-icon.png">
 <script>location.replace('../' + location.search + '#${id}');</script>
 <style>
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: #0E2A47; color: #F2F4F7;
-  font: 16px/1.5 Inter, "Segoe UI", system-ui, sans-serif; text-align: center; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: #0D1C4A; color: #F6F8FB;
+  font: 16px/1.5 "DM Sans", "Segoe UI", system-ui, sans-serif; text-align: center; }
 main { max-width: 600px; }
 img { display: block; width: 100%; height: auto; border-radius: 12px; }
-h1 { margin: 20px 0 6px; font: 700 32px/1.1 "Space Grotesk", "Segoe UI", system-ui, sans-serif; }
-p { margin: 0 0 16px; color: #B9C8D8; }
-a { color: #17C3B2; font-weight: 600; }
+h1 { margin: 20px 0 6px; font: 700 32px/1.1 "DM Sans", "Segoe UI", system-ui, sans-serif; letter-spacing: -.02em; }
+p { margin: 0 0 16px; color: #C6D0E8; }
+a { color: #9DC3FF; font-weight: 700; }
 </style>
 </head>
 <body>
