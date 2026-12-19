@@ -16,7 +16,7 @@ Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
   - Rumbo corre desde `assets/estudio/rumbo-demo/`, una copia congelada de la app (sin servidor ni claves, `noindex`)
     con la cuenta de ejemplo de Camila, que se rehace cada vez que se abre y queda solo en el navegador. Se carga
     recién al llegar a su pestaña. Para actualizarla: `python3 _herramientas/rumbo-demo/armar.py ../rumbo`.
-  - Los archivos de la marca están en `assets/marca/` (íconos, `manifest.webmanifest`, `og-portada.png`), para no
+  - Los archivos de la marca están en `assets/marca/` (íconos, `manifest.webmanifest`, `og-biplot.png`), para no
     tocar los íconos que usan la oficina, el diario y plotline. Mantiene los anclajes que usan otras páginas
     (`#contacto`, `#metodologia`, `#faq`, `#precios`, `#oficina`, `#rumbo`, `#casos`, `#diario`, `#servicios`) y el
     pie legal. La portada anterior (Cormorant y Mulish, video de fondo, el elefante que pasea) quedó en el historial
