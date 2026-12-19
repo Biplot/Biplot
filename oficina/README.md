@@ -264,6 +264,10 @@ compromisos) y la ventana a la calle, con un botón a la sala de cada vecino; al
 recorrido y está «Agenda tu diagnóstico» (el único botón para agendar de la sala). Todo lo que dice sale del sitio: el diagnóstico desde
 $0, la respuesta en menos de 48 horas hábiles, las diez fases y la medición a los 30, 60 y 90 días; quienes la visitan son
 ilustraciones sin nombre. Bajo las diez fases de su tarjeta va también Atlas (`atlas: true` en la zona).
+Como es de BiPlot, va en la marca v2: tinta, noche, cielo y lápiz, el isotipo y el logotipo v2 (de
+`barrio/marca.mjs`) en el pendón, la promesa y la maqueta, DM Sans y DM Mono en sus letreros, «Agenda tu diagnóstico» en
+píldora papel sobre la mesa de Lupe y en tinta en sus tarjetas claras. La barra va en la noche con la píldora papel. Atlas
+conserva su orbe y su haz menta; los vecinos, su color (Rumbo, el ámbar de su marca Norte, como su fachada).
 
 **BiPlot.TV, el canal de BiPlot.** No es un local de la calle: es un edificio propio al fondo de la plaza, junto a
 BiPlot HQ (`CANAL` y `canal()` en `barrio/barrio.mjs`). Por fuera va con la marca v2 (tinta, papel y rojo; adentro
@@ -487,7 +491,9 @@ camina sólo mientras se ve.
   `{ url, texto }` a otra página, `{ chat: true }` a Plotty y, sólo en la sala de BiPlot (el museo), `{ cta: true }` a
   «Agenda tu diagnóstico». Una tarjeta también puede traer las diez fases (`fases: true`), una línea de tiempo
   (`hitos`), el fichero (`fichero: true`) o la pantalla de otro caso (`caso` e `imagen`); la barra puede llevar sus
-  propios botones (`barra`) y sus colores (`coloresBarra`). Sus dibujos se generan sin redondear los planos (lo
+  propios botones (`barra`) y sus colores (`coloresBarra`). «Agenda tu diagnóstico» es la píldora blanca de la interfaz;
+  una sala de fondo claro puede traer la suya en `colores` (`cta`, `ctaTinta`, `ctaHover`, `ctaActivo`), como la sala de
+  ventas, que la lleva en tinta. Sus dibujos se generan sin redondear los planos (lo
   pintado en muros y pisos no se tuerce) ni la escala de su gente; las demás salas, los locales y el barrio siguen con un
   decimal, como siempre (ahí lo pintado en un muro o en el piso se corre un poco: se ve al acercarse a sus bordes).
 - **Quien camina** (en un local o en una sala) va con `camina(id, ruta)` en vez de `pj(…)`: la ruta son paradas
