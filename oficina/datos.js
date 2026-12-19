@@ -169,13 +169,14 @@
         esencia: 'Seis décadas, la misma línea: del papel a lo que construimos hoy.',
         salaPropia: {
           marca: { nombre: 'El Archivo', sub: 'MUSEO DE BIPLOT', texto: 'Seis décadas, la misma línea: una pieza de cada época y de cada desarrollo. Al final, tu turno.' },
-          colores: { fondo: '#FBFAF7', fondo2: '#EEEBE5', tinta: '#0E2A47', tinta2: '#2F3A46', oro: '#17C3B2', ceja: '#0B6F66', cejaBurbuja: '#0B6F66',
-            borde: '#E4E0D8', brillo: '23, 195, 178', sub: '#0B6F66', pie: '#5B6776', velo: 'rgba(14, 42, 71, .06)', hover: '#12375E',
-            boton: '#0E2A47', botonTinta: '#FFFFFF', botonPunto: '#17C3B2' },
-          // La barra va en azul, con el botón cian; las tarjetas, como las cédulas de un museo
-          coloresBarra: { fondo: '#0E2A47', tinta: '#F2F4F7', tinta2: '#C9D4DF', sub: '#7FD8CF', borde: 'rgba(127, 216, 207, .35)', ceja: '#7FD8CF',
-            velo: 'rgba(255, 255, 255, .08)', hover: '#3FD3C4', boton: '#17C3B2', botonTinta: '#062B27', botonPunto: '#062B27' },
-          fuente: { familia: "'Space Grotesk', 'DejaVu Sans', sans-serif", peso: 700, espacio: '.06em', titulo: '25px', sub: "700 10.5px/1.4 'Space Mono', monospace" },
+          colores: { fondo: '#F6F8FB', fondo2: '#EEF2F8', tinta: '#182A66', tinta2: '#2F3A5C', oro: '#2F5FD0', ceja: '#2F5FD0', cejaBurbuja: '#2F5FD0',
+            borde: '#D3DEEC', brillo: '47, 95, 208', sub: '#2F5FD0', pie: '#5B6787', velo: 'rgba(24, 42, 102, .06)', hover: '#13245A',
+            boton: '#182A66', botonTinta: '#FFFFFF', botonPunto: '#E23A2E', cta: '#182A66', ctaTinta: '#FFFFFF', ctaHover: '#21357C', ctaActivo: '#12204F' },
+          // Es de BiPlot: va en la marca v2, como la sala de ventas. La barra, en la noche con la píldora papel; las tarjetas,
+          // como las cédulas de un museo, en papel con el lápiz
+          coloresBarra: { fondo: '#0D1C4A', tinta: '#F6F8FB', tinta2: '#C6D0E8', sub: '#9DC3FF', borde: 'rgba(157, 195, 255, .35)', ceja: '#9DC3FF',
+            velo: 'rgba(255, 255, 255, .08)', hover: '#DCE8FF', boton: '#F6F8FB', botonTinta: '#182A66', botonPunto: '#E23A2E' },
+          fuente: { familia: "'DM Sans', 'DejaVu Sans', sans-serif", peso: 700, espacio: '-.02em', titulo: '25px', sub: "500 10.5px/1.4 'DM Mono', monospace" },
           textos: { recorrer: 'Recorrer con Atlas', recorrido: 'Recorrido con Atlas', guia: 'Atlas · Cosecha' },
           barra: ['recorrer', { zona: 'fichero', texto: 'Todos los casos' }],
           guia: 'atlas',
@@ -189,7 +190,7 @@
           ],
           zonas: {
             recepcion: { nombre: 'La entrada', ceja: 'El Archivo · Museo de BiPlot', titulo: 'Seis décadas, la misma línea',
-              texto: 'La línea del piso parte color papel, como en 1985, y va tomando el color de cada época hasta volverse cian en BiPlot HQ. Después vuelve por una pieza de cada desarrollo, en el orden en que llegaron, y termina en tu turno.',
+              texto: 'La línea del piso parte color papel, como en 1985, y va tomando el color de cada época hasta volverse azul cielo en BiPlot HQ. Después vuelve por una pieza de cada desarrollo, en el orden en que llegaron, y termina en tu turno.',
               botones: ['recorrer', { zona: 'fichero', texto: 'Todos los casos' }] },
             papel: { nombre: 'La libreta', ceja: '1985 · El papel', titulo: 'Antes de todo esto, había una libreta',
               texto: 'Planillas a mano, un clip para no perder la hoja y una corrección en rojo sobre el número que no cuadraba. Así seguía operando, hasta hace muy poco, casi cualquier pyme de servicios: un cuaderno, WhatsApp, un Excel y la memoria de una sola persona sosteniendo el proceso completo.',
