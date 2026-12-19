@@ -38,13 +38,13 @@ personajes ni logos de ninguna serie o editorial.
 | Sección | Firma | Qué trae |
 |---|---|---|
 | Portada | Aby (PRENSA) | Las tres noticias de la semana, la primera a todo lo ancho con su «¡Último minuto!», y la nota de la redacción |
-| El dato · Economía | Lupe (E1) | Un número explicado; la UF, el dólar, el IPSA y el cobre van en «Mercados», al comienzo del capítulo 1 |
+| El dato · Economía | Bucle (E3) | Un número explicado; la UF, el dólar, el IPSA y el cobre van en «Mercados», al comienzo del capítulo 1 |
 | Las máquinas · IA y automatización | The Engine (E4) | IA y automatización aterrizadas: «Qué cambia para una pyme» |
 | Sala de planos · Gestión | The Architect (E2) | Una idea de gestión con evidencia: «Para llevar» |
 | El caso de la semana | Lupe (E1) | Una tira de tres paneles: lo que pasaba, lo que cambiaron y lo que pasó, con cifras |
 | El marcador · Deporte | Aby (PRENSA) | Contado como un partido, en paneles con líneas de acción y su «¡DON!», y «Lo que viene» |
 | ¿Mito o dato? | Tamandúa (E6) | Una afirmación que circula, con su timbre: mito, dato o a medias |
-| Para guardar | Atlas (E9) | Una herramienta o un recurso que sirve dos veces |
+| Para guardar | Grillo (E5) | Una herramienta o un recurso que sirve dos veces |
 | A producción · Emprendimiento | The Engine (E7) | Lanzamientos y emprendimiento |
 | Desde arriba · Internacional | Atlas (360°) | El mundo en pocas líneas |
 | Tres preguntas | Plotty (E0) | Los pasatiempos; en la web, las soluciones de cabeza, como en el diario; en el correo, al pie |
@@ -58,8 +58,10 @@ están en `SECCIONES` y `FIRMAS`, al comienzo de `_herramientas/armar.mjs`, y c�
 (diciembre de 2026) firman sólo quienes siguen en ella: El dato pasó de Celda a Lupe, El marcador de Felipe a Aby, Para
 guardar de Pepa a Atlas y A producción de Faro a The Engine. Las ediciones anteriores quedan como salieron, con su firma:
 `armar.mjs` las arma con las firmas de entonces (`REBOOT` y `ANTES`), así que «Diario · verificar» las sigue encontrando iguales.
-Grillo (`grilla`) y Bucle ya tienen su cara en anime (desde el 19-12), pero todavía no firman ninguna sección: para que
-firmen hay que darles una en `FIRMAS` y `SECCIONES`, con la fecha desde la que firman, igual que con el reboot.
+Grillo (`grilla`) y Bucle firman desde que tienen su cara en anime (19-12): El dato pasó de Lupe a Bucle, que carga
+los datos de los proyectos (E3), y Para guardar de Atlas a Grillo, que prueba cada botón con el pulgar. Lupe se queda con
+El caso de la semana y Atlas con Desde arriba. Como después del reboot no había salido ninguna edición, firman desde el
+reboot mismo y no hizo falta otra fecha de corte.
 
 ## Las reglas de la redacción
 
