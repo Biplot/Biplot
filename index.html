@@ -78,6 +78,7 @@ p{margin:0}
 .e-hero{text-align:center;padding-top:clamp(48px,8vw,96px);overflow:clip}
 .e-hero h1{font-size:clamp(46px,9.4vw,112px);letter-spacing:-.04em}
 .e-hero .sub{font-size:clamp(19px,2.2vw,26px);line-height:1.35;color:var(--s);max-width:30ch;margin:22px auto 0;font-weight:500}
+@media (min-width:760px){.e-hero .sub{max-width:none}.e-hero .sub span{display:block}}
 .e-ctas{display:flex;gap:10px 28px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:30px}
 .e-mac{width:min(100%,1000px);margin:clamp(44px,6vw,72px) auto 0;transform-origin:50% 0}
 .e-pant{position:relative;background:#0A0C12;border-radius:22px 22px 6px 6px;padding:2.2% 2.2% 2.8%;box-shadow:inset 0 0 0 2px #2A2F3B,0 50px 90px -40px rgba(24,42,102,.55)}
@@ -487,7 +488,7 @@ p{margin:0}
   <section class="e-hero" id="hero" aria-labelledby="hero-h">
     <div class="in">
       <h1 id="hero-h">Tu operación, medida.</h1>
-      <p class="sub">Medimos lo que tu equipo repite y lo convertimos en un sistema que lo hace solo.</p>
+      <p class="sub"><span>Primero entendemos cómo trabaja tu equipo.</span> <span>Después construimos el sistema que lo ordena.</span></p>
       <div class="e-ctas"><a class="e-pill" href="#contacto">Agenda 45 minutos</a><a class="e-lnk" href="#casos">Ver casos</a></div>
       <div class="e-mac">
         <div class="e-pant"><video data-auto muted loop playsinline preload="none" poster="assets/portada/sistema-portada.webp" src="assets/portada/sistema-portada.mp4" width="1440" height="900" aria-label="Recorrido por un sistema de gestión hecho por BiPlot: una orden de trabajo pasa por solicitud, visita, presupuesto, ejecución y cobro, luego el panel y el mismo sistema con las etapas de otros negocios"></video></div>
