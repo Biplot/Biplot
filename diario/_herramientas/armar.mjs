@@ -10,6 +10,7 @@
 // (PAGINAS) están aquí; el JSON trae sólo lo de esa semana. Las caras (en anime, como la tapa) y la tapa se dibujan con
 // IA; imagenes.mjs las baja al repo y saca el ícono de Rumbo. Cómo se escribe el JSON está en diario/README.md.
 import fs from 'node:fs'; import path from 'node:path';
+import { marca, LOGO } from '../../oficina/_herramientas/dibujos/barrio/marca.mjs';
 
 const raiz = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 const carpetaEd = path.join(raiz, 'diario', '_herramientas', 'ediciones');
@@ -28,7 +29,7 @@ const CARAS_FUERA = fs.existsSync(listaCaras) ? JSON.parse(fs.readFileSync(lista
 // Quién firma: los integrantes de la oficina (oficina/README.md), con su placa y su frase. Desde el reboot de la oficina
 // (REBOOT) firman sólo quienes siguen en ella: las secciones de Celda, Felipe, Pepa y Faro pasaron a Lupe, Aby, Atlas y
 // The Engine. Las ediciones de antes se quedan como salieron, con sus firmas de entonces (ANTES, más abajo).
-// Grillo y Bucle firman cuando tengan su cara en anime (imagenes/caras/).
+// Grillo (grilla) y Bucle ya tienen su cara en anime (imagenes/caras/), pero todavía no tienen sección que firmar.
 const REBOOT = '2026-12-18';
 const FIRMAS = {
   aby: { nombre: 'Aby', rol: 'La corresponsal', placa: 'PRENSA', frase: 'Tres, dos, uno… estamos al aire.' },
@@ -136,8 +137,10 @@ const tapaSrc = (ed, base) => (/^https:\/\//.test(ed.tapa.src) ? ed.tapa.src : b
 const tapaSrcCorreo = (ed) => (/^https:\/\//.test(ed.tapa.src) ? ed.tapa.src : `${SITIO}/diario/${ed.tapa.src}`);
 
 // ---------- La web ----------
-const ISOTIPO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FAFAF7"/><path d="M9 8 V24 H25" fill="none" stroke="#0B0B0B" stroke-width="1.7" stroke-linecap="round"/><polyline points="10.5,20.5 15,16.5 19,18 23,11" fill="none" stroke="#0B0B0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/><circle cx="10.5" cy="20.5" r="1.8" fill="#0B0B0B"/><circle cx="15" cy="16.5" r="1.8" fill="#0B0B0B"/><circle cx="19" cy="18" r="1.8" fill="#0B0B0B"/><circle cx="23" cy="11" r="2.3" fill="#FF6B4A"/></svg>';
-const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0B0B'/%3E%3Cpath d='M9 8 V24 H25' stroke='%23FAFAF7' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='20.5' r='2.2' fill='%23FAFAF7'/%3E%3Ccircle cx='16' cy='17' r='2.2' fill='%23FAFAF7'/%3E%3Ccircle cx='23' cy='11' r='2.8' fill='%23FF6B4A'/%3E%3C/svg%3E";
+// La marca v2 de BiPlot (kit «El Medidor»): el logotipo en papel, con el arco rojo de la o, sobre la barra negra del
+// manga; el favicon y la imagen para compartir son los del sitio (assets/marca/)
+const LOGOTIPO = `<svg class="logo" viewBox="0 0 474 150" role="img" aria-label="BiPlot">${marca(LOGO, 0, 0, 474, '#FAFAF7')}</svg>`;
+const IMAGEN_SITIO = `${SITIO}/assets/marca/og-biplot.png`;
 const FUENTES_WEB = 'https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Bangers&family=Archivo+Narrow:wght@400;600;700&family=Patrick+Hand&family=IBM+Plex+Mono:wght@400;600&display=swap';
 
 function cabezaHtml({ titulo: t, descripcion, url, base, noindex, imagen }) {
@@ -155,9 +158,11 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="theme-co
 <meta property="og:title" content="${esc(t)}">
 <meta property="og:description" content="${esc(descripcion)}">
 <meta property="og:url" content="${esc(url)}">
-<meta property="og:image" content="${esc(imagen || `${SITIO}/assets/og-image.png`)}">
+<meta property="og:image" content="${esc(imagen || IMAGEN_SITIO)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${FAVICON}">
+<link rel="icon" href="${base}../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${base}../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${base}../assets/marca/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${FUENTES_WEB}" rel="stylesheet">
@@ -166,7 +171,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta name="theme-co
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div>
-  <a href="${base}../" aria-label="BiPlot, inicio">${ISOTIPO}<span class="marca">BiPlot</span></a>
+  <a href="${base}../" aria-label="BiPlot, inicio">${LOGOTIPO}</a>
   <nav aria-label="Diario"><a href="${base}">Hemeroteca</a><a href="${base}../oficina/">BiPlot HQ</a></nav>
 </div></header>
 `;
