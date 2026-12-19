@@ -7,34 +7,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plotline: cómo pensamos la automatización</title>
 <meta name="description" content="Un recorrido por seis décadas de cómo se ha visto un proceso de negocio, desde el papel hasta la oficina de BiPlot. La misma línea, contada con herramientas distintas.">
-<meta name="theme-color" content="#0E2A47">
+<meta name="theme-color" content="#182A66">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="BiPlot">
 <meta property="og:locale" content="es_CL">
 <meta property="og:title" content="Plotline: cómo pensamos la automatización">
 <meta property="og:description" content="Un recorrido por seis décadas de cómo se ha visto un proceso de negocio, del papel a BiPlot.">
 <meta property="og:url" content="https://biplot.cl/plotline.html">
-<meta property="og:image" content="https://biplot.cl/assets/og-image.png">
+<meta property="og:image" content="https://biplot.cl/assets/marca/og-portada.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Plotline: cómo pensamos la automatización">
 <meta name="twitter:description" content="Del papel a BiPlot: la misma línea, contada con herramientas distintas.">
-<meta name="twitter:image" content="https://biplot.cl/assets/og-image.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="twitter:image" content="https://biplot.cl/assets/marca/og-portada.png">
+<link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png">
+<link rel="manifest" href="assets/marca/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2A47'/%3E%3Cpath d='M9 8 V24 H25' stroke='%233f6da0' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='20.5' r='2.2' fill='%2317C3B2'/%3E%3Ccircle cx='16' cy='17' r='2.2' fill='%2317C3B2'/%3E%3Ccircle cx='23' cy='11' r='2.8' fill='%23FF6B4A'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/marca/favicon-32.png" sizes="32x32" type="image/png">
 <style>
 :root{
-  --bp-blue:#0E2A47;
-  --bp-cyan:#17C3B2;
-  --bp-coral:#FF6B4A;
-  --bp-ink:#1C1C1E;
-  --bp-fog:#F2F4F7;
-  --bp-white:#FFFFFF;
+  /* marca v2 «El Medidor»: sólo para lo de BiPlot (la interfaz fija, «Hoy» y «Tu turno»);
+     las eras 0 a 3 conservan los colores y las letras de su época */
+  --tinta:#182A66;
+  --papel:#F6F8FB;
+  --rojo:#E23A2E;
+  --res:#FFE14D;
+  --lapiz:#2F5FD0;
+  --cielo:#9DC3FF;
+  --noche:#0D1C4A;
+  --noche2:#0B1533;
+  --texto-noche:#C6D0E8;
+  --foco:var(--res);
   --ease:cubic-bezier(.22,.9,.3,1);
 }
 *{box-sizing:border-box}
@@ -44,9 +51,11 @@ img{max-width:100%;display:block}
 h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
-.skip-link{position:absolute;left:8px;top:-60px;background:var(--bp-cyan);color:#04211d;padding:10px 16px;border-radius:8px;z-index:999;transition:top .25s var(--ease);text-decoration:none;font-weight:600}
+.skip-link{position:absolute;left:8px;top:-60px;background:var(--tinta);color:#fff;padding:10px 18px;border-radius:999px;z-index:999;transition:top .25s var(--ease);text-decoration:none;font:600 .9rem 'DM Sans',sans-serif}
 .skip-link:focus{top:8px}
-:focus-visible{outline:2px solid var(--bp-cyan);outline-offset:3px}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+/* en las eras claras (el papel y el genérico) el foco amarillo no se ve: va en lápiz */
+#ch0,#ch3{--foco:var(--lapiz)}
 
 html,body{height:100%}
 body{overflow:hidden}
@@ -90,10 +99,10 @@ body{overflow:hidden}
   display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;
   transition:background .3s var(--ease),transform .3s var(--ease),opacity .3s var(--ease);
 }
-.pl-nav-btn:hover:not(:disabled){background:var(--bp-cyan);color:#04211d;transform:scale(1.08)}
+.pl-nav-btn:hover:not(:disabled){background:var(--papel);color:var(--tinta);transform:scale(1.08)}
 .pl-nav-btn:disabled{opacity:.3;cursor:default}
 .pl-nav-btn svg{width:18px;height:18px}
-.pl-counter{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#e8e6df;letter-spacing:.05em;min-width:40px;text-align:center}
+.pl-counter{font-family:'DM Mono',monospace;font-size:.78rem;color:#e8e6df;letter-spacing:.05em;min-width:40px;text-align:center}
 
 /* ============ FIXED CHROME ============ */
 .dial{
@@ -107,9 +116,9 @@ body{overflow:hidden}
   position:relative;
 }
 .dial button:hover{transform:scale(1.25)}
-.dial button.active{background:var(--bp-cyan);border-color:var(--bp-cyan);box-shadow:0 0 0 4px rgba(23,195,178,.25)}
+.dial button.active{background:var(--cielo);border-color:var(--cielo);box-shadow:0 0 0 4px rgba(157,195,255,.25)}
 .dial button .lbl{
-  position:absolute;right:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:'JetBrains Mono',monospace;
+  position:absolute;right:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:'DM Mono',monospace;
   font-size:.68rem;color:#fff;background:rgba(0,0,0,.7);padding:4px 9px;border-radius:6px;opacity:0;pointer-events:none;
   transition:opacity .25s var(--ease);
 }
@@ -118,8 +127,9 @@ body{overflow:hidden}
 
 .persist-cta{
   position:fixed;left:20px;bottom:20px;z-index:60;
-  background:var(--bp-coral);color:#2b0f08;font-weight:700;font-family:'Inter',sans-serif;font-size:.85rem;
-  padding:12px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(255,107,74,.35);
+  background:var(--tinta);color:#fff;font-weight:600;font-family:'DM Sans',sans-serif;font-size:.88rem;
+  padding:12px 20px;border-radius:999px;text-decoration:none;
+  box-shadow:0 0 0 1px rgba(157,195,255,.38),0 8px 24px rgba(11,21,51,.35);
   transition:transform .3s var(--ease);
 }
 .persist-cta:hover{transform:translateY(-3px)}
@@ -131,7 +141,7 @@ body{overflow:hidden}
   display:flex;align-items:center;justify-content:center;cursor:pointer;
 }
 .sound-toggle svg{width:17px;height:17px}
-.back-home{position:fixed;top:20px;right:64px;z-index:60;font-family:'JetBrains Mono',monospace;font-size:.72rem;
+.back-home{position:fixed;top:20px;right:64px;z-index:60;font-family:'DM Mono',monospace;font-size:.72rem;
   color:#e8e6df;text-decoration:none;background:rgba(10,10,10,.55);backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.15);padding:10px 14px;border-radius:999px;letter-spacing:.06em}
 @media (max-width:820px){.back-home{display:none}}
@@ -260,8 +270,8 @@ body{overflow:hidden}
 @keyframes cardGrow{0%,52%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
 
 /* 3↔4, genérico → BiPlot: una etiqueta plana centrada se despega como calcomanía
-   y revela el brillo real de la marca debajo */
-.static-overlay .tr-glow{inset:0;margin:auto;width:60vw;height:60vh;background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(23,195,178,.95), transparent 70%);filter:blur(10px)}
+   y revela el brillo real de la marca debajo (cielo, como la línea de la v2) */
+.static-overlay .tr-glow{inset:0;margin:auto;width:60vw;height:60vh;background:radial-gradient(ellipse 60% 60% at 50% 50%, rgba(157,195,255,.95), transparent 70%);filter:blur(10px)}
 .static-overlay .tr-sticker{
   inset:0;margin:auto;width:min(52vw,440px);height:min(42vh,280px);border-radius:14px;
   background:#eef1f6;box-shadow:0 20px 50px rgba(40,60,90,.25);transform-origin:0 0;
@@ -282,13 +292,13 @@ body{overflow:hidden}
 }
 
 /* 4↔5, BiPlot → cierre: la curva de la marca cruza la pantalla llevando el punto
-   coral consigo, y lo entrega al capítulo siguiente */
+   rojo consigo, y lo entrega al capítulo siguiente */
 .static-overlay .tr-curve{inset:auto;top:50%;left:0;right:0;height:120px;transform:translateY(-50%)}
 .static-overlay .tr-curve svg{width:100%;height:100%;overflow:visible}
-.static-overlay .tr-curve path{fill:none;stroke:var(--bp-cyan);stroke-width:3;stroke-dasharray:640;stroke-dashoffset:640;filter:drop-shadow(0 0 6px rgba(23,195,178,.85))}
+.static-overlay .tr-curve path{fill:none;stroke:var(--cielo);stroke-width:3;stroke-dasharray:640;stroke-dashoffset:640;filter:drop-shadow(0 0 6px rgba(157,195,255,.85))}
 .static-overlay .tr-dot{
-  width:13px;height:13px;border-radius:50%;background:var(--bp-coral);top:50%;left:0;margin:-6px 0 0 -6px;
-  box-shadow:0 0 12px rgba(255,107,74,.9);
+  width:13px;height:13px;border-radius:50%;background:var(--rojo);top:50%;left:0;margin:-6px 0 0 -6px;
+  box-shadow:0 0 12px rgba(226,58,46,.9);
   offset-path:path('M0 150 C 120 150, 160 60, 280 90 S 460 150, 600 40');offset-distance:0%;offset-rotate:0deg;
 }
 .static-overlay.mode-handoff .tr-curve{display:block;animation:handoffShow .82s steps(1) both}
@@ -431,52 +441,53 @@ body{overflow:hidden}
    CHAPTER 4 — BIPLOT, HOY
    ============================================================ */
 #ch4{
-  background:radial-gradient(ellipse 120% 100% at 50% 0%, #16375c 0%, #0E2A47 55%, #081a2e 100%);
-  color:#F2F4F7;
+  background:radial-gradient(120% 90% at 50% -5%, #1B2D6E 0%, var(--noche) 52%, var(--noche2) 100%);
+  color:var(--papel);font-family:'DM Sans',sans-serif;
 }
-#ch4 .chapter-tag{color:var(--bp-cyan)}
-#ch4 h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,3.4rem);color:#fff}
-#ch4 .lede{margin-top:14px;color:#A9B7C6;font-size:1.02rem;line-height:1.6;max-width:60ch}
+#ch4 .chapter-tag,#ch5 .chapter-tag{font-family:'DM Mono',monospace;font-weight:500;color:var(--cielo);opacity:.9}
+#ch4 h2{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-.025em;font-size:clamp(2rem,5vw,3.4rem);color:#fff}
+#ch4 .lede{margin-top:14px;color:var(--texto-noche);font-size:1.02rem;line-height:1.6;max-width:60ch}
 /* el capítulo entero cabe en una pantalla (sin desplazarse) */
 #ch4.chapter{padding-top:82px;padding-bottom:100px}
-@media (max-width:560px){#ch4.chapter{padding-top:112px}}
+/* en el celular se desplaza: el espacio de abajo deja los botones por encima del «Agenda un diagnóstico» fijo */
+@media (max-width:560px){#ch4.chapter{padding-top:112px;padding-bottom:150px}}
 #ch4 .lm{margin-top:clamp(14px,2.4vh,26px);--lm-foto:26vh}
 .ch4-cta{margin-top:clamp(16px,2.4vh,26px);display:flex;gap:14px;flex-wrap:wrap}
-.btn{font-family:'Inter',sans-serif;font-weight:600;font-size:.92rem;text-decoration:none;padding:14px 26px;border-radius:999px;display:inline-flex;transition:transform .3s var(--ease)}
+.btn{font-family:'DM Sans',sans-serif;font-weight:600;font-size:.95rem;text-decoration:none;padding:14px 26px;border-radius:999px;display:inline-flex;transition:transform .3s var(--ease)}
 .btn:hover{transform:translateY(-3px)}
-.btn.primary{background:var(--bp-coral);color:#2b0f08}
-.btn.ghost{background:rgba(242,244,247,.08);color:#fff;border:1px solid rgba(242,244,247,.28)}
-.btn.accent{background:var(--bp-cyan);color:#04211d}
+/* sobre la noche, la píldora es papel con letra tinta; la otra, sólo el contorno */
+.btn.primary,.btn.accent{background:var(--papel);color:var(--tinta)}
+.btn.ghost{background:rgba(246,248,251,.06);color:#fff;border:1px solid rgba(157,195,255,.38)}
 
 /* ============================================================
    CHAPTER 5 — TU PROCESO
    ============================================================ */
-#ch5{background:#081a2e;color:#F2F4F7;text-align:center}
-#ch5 .chapter-tag{color:var(--bp-cyan);left:50%;transform:translateX(-50%);text-align:center}
-#ch5 h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4.4vw,2.8rem)}
-#ch5 .lede{margin:18px auto 0;color:#A9B7C6;max-width:52ch}
+#ch5{background:var(--noche2);color:var(--papel);text-align:center;font-family:'DM Sans',sans-serif}
+#ch5 .chapter-tag{left:50%;transform:translateX(-50%);text-align:center}
+#ch5 h2{font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:-.025em;font-size:clamp(1.8rem,4.4vw,2.8rem)}
+#ch5 .lede{margin:18px auto 0;color:var(--texto-noche);max-width:52ch}
 #ch5 .tu-local{margin:32px auto 0;max-width:760px}
 #ch5 .final-cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
 /* La línea del motor: las diez fases, cada una con quien la lleva, sobre la foto de la oficina */
-.lm{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(23,195,178,.25);background:#081a2e;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.lm{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(157,195,255,.22);background:var(--noche2);box-shadow:0 24px 60px rgba(0,0,0,.4)}
 .lm-foto{position:relative;height:var(--lm-foto,24vh);min-height:130px}
 .lm-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
-.lm-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,46,0) 35%,rgba(8,26,46,.92) 88%,#081a2e)}
+.lm-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,51,0) 35%,rgba(11,21,51,.92) 88%,#0B1533)}
 .lm-pista{position:relative;margin:-58px 34px 0;padding:52px 0 46px}
 .lm-via{position:relative;aspect-ratio:1000/60}
-.lm-via svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(23,195,178,.55))}
-.lm-trazo{fill:none;stroke:#17C3B2;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.22,.9,.3,1) .2s}
+.lm-via svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(157,195,255,.5))}
+.lm-trazo{fill:none;stroke:var(--cielo);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.22,.9,.3,1) .2s}
 .lm.in .lm-trazo,.in .lm .lm-trazo,.pl-active .lm .lm-trazo{stroke-dashoffset:0}
 .lm-fases{list-style:none;margin:0;padding:0;position:absolute;inset:0}
 .lm-fases li{position:absolute;transform:translate(-50%,-47px);display:flex;flex-direction:column;align-items:center;text-align:center;width:88px}
 .lm-caras{display:flex;height:34px}
 .lm-caras img{width:34px;height:34px;display:block}
 .lm-caras img + img{margin-left:-12px}
-.lm-fases i{width:12px;height:12px;margin-top:7px;border-radius:50%;background:#17C3B2;box-shadow:0 0 0 3px #081a2e,0 0 12px rgba(23,195,178,.8)}
-.lm-fases b{margin-top:7px;font:700 .7rem/1 'JetBrains Mono',monospace;color:#17C3B2;letter-spacing:.04em}
-.lm-nom{margin-top:3px;font:500 .72rem/1.2 'Inter',sans-serif;color:#A9B7C6}
-.lm-fin{position:absolute;width:16px;height:16px;border-radius:50%;background:#FF6B4A;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(255,107,74,.25),0 0 18px rgba(255,107,74,.7)}
+.lm-fases i{width:12px;height:12px;margin-top:7px;border-radius:50%;background:var(--cielo);box-shadow:0 0 0 3px var(--noche2),0 0 12px rgba(157,195,255,.7)}
+.lm-fases b{margin-top:7px;font:500 .7rem/1 'DM Mono',monospace;color:var(--cielo);letter-spacing:.04em}
+.lm-nom{margin-top:3px;font:500 .74rem/1.2 'DM Sans',sans-serif;color:var(--texto-noche)}
+.lm-fin{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--rojo);transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(226,58,46,.25),0 0 18px rgba(226,58,46,.7)}
 .lm-compacto .lm-foto{height:auto;aspect-ratio:2/1;min-height:0}
 .lm-compacto .lm-pista{margin:-44px 22px 0;padding:44px 0 26px}
 .lm-compacto .lm-nom{display:none}
@@ -492,13 +503,13 @@ body{overflow:hidden}
   .lm-fases i{width:9px;height:9px;margin-top:6px}
   .lm-fases b{font-size:.58rem;margin-top:5px}
 }
-/* El local libre: la línea termina en su puerta, en el punto coral */
-.tu-local{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid rgba(23,195,178,.25);box-shadow:0 24px 60px rgba(0,0,0,.4);background:#081a2e}
+/* El local libre: la línea termina en su puerta, en el punto rojo */
+.tu-local{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid rgba(157,195,255,.22);box-shadow:0 24px 60px rgba(0,0,0,.4);background:var(--noche2)}
 .tu-local img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tu-local svg{position:absolute;inset:0;width:100%;height:100%}
-.tu-local .curve-draw{fill:none;stroke:#17C3B2;stroke-width:9;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;filter:drop-shadow(0 0 8px rgba(23,195,178,.7));transition:stroke-dashoffset 1.6s cubic-bezier(.22,.9,.3,1)}
+.tu-local .curve-draw{fill:none;stroke:var(--cielo);stroke-width:9;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;filter:drop-shadow(0 0 8px rgba(157,195,255,.65));transition:stroke-dashoffset 1.6s cubic-bezier(.22,.9,.3,1)}
 .tu-local.in .curve-draw,.in .tu-local .curve-draw,.pl-active .tu-local .curve-draw,.tu-local .curve-draw.in{stroke-dashoffset:0}
-.tl-halo{fill:rgba(255,107,74,.25);transform-box:fill-box;transform-origin:center;animation:tlHalo 2.2s ease-out infinite}
+.tl-halo{fill:rgba(226,58,46,.28);transform-box:fill-box;transform-origin:center;animation:tlHalo 2.2s ease-out infinite}
 @keyframes tlHalo{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.lm-trazo,.tu-local .curve-draw{transition:none;stroke-dashoffset:0}.tl-halo{animation:none}}
 
@@ -677,7 +688,7 @@ body{overflow:hidden}
     </div>
   </section>
 
-  <!-- CAPÍTULO 5 — TU TURNO: la línea termina en el local libre del barrio, en el punto coral -->
+  <!-- CAPÍTULO 5 — TU TURNO: la línea termina en el local libre del barrio, en el punto rojo -->
   <section class="chapter" id="ch5" data-chapter="5">
     <span class="chapter-tag">tu turno</span>
     <div class="chapter-inner">
@@ -688,7 +699,7 @@ body{overflow:hidden}
         <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <path class="curve-draw" id="finalCurve" pathLength="900" d="M-20 884 C 150 884, 250 770, 380 806 S 528 808, 618 772"/>
           <circle class="tl-halo" cx="618" cy="772" r="34"/>
-          <circle cx="618" cy="772" r="16" fill="#FF6B4A" stroke="#0B1726" stroke-width="5"/>
+          <circle cx="618" cy="772" r="16" fill="#E23A2E" stroke="#0B1533" stroke-width="5"/>
         </svg>
       </div>
       <div class="final-cta rv">

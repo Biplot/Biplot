@@ -98,7 +98,7 @@
      backward with .reverse. */
   const TRANSITION_MODES = { '0-1': 'paper', '1-2': 'burst', '2-3': 'converge', '3-4': 'sticker', '4-5': 'handoff' };
   const ALL_MODES = ['paper', 'burst', 'converge', 'sticker', 'handoff'];
-  const CANVAS_BG = { ch0: '#e8dfc8', ch1: '#020604', ch2: '#150523', ch3: '#eef1f6', ch4: '#0E2A47', ch5: '#081a2e' };
+  const CANVAS_BG = { ch0: '#e8dfc8', ch1: '#020604', ch2: '#150523', ch3: '#eef1f6', ch4: '#0D1C4A', ch5: '#0B1533' };
   const DURATION = 1050;                 // whole transition
   const veil = document.getElementById('plVeil');
 
