@@ -183,6 +183,9 @@ html:has(.e-carro[open]){overflow:hidden}
 .e-carro .listo h3{font-size:22px}
 .e-carro .listo p{color:var(--s);line-height:1.5;margin:8px 0 20px}
 .e-carro .listo .e-pill{width:auto;align-self:flex-start}
+.e-carro .agenda{margin-top:8px}
+.e-carro .agenda h3{font-size:19px;letter-spacing:-.01em}
+.e-carro .agenda p{margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--s)}
 
 /* más allá de la operación: visor de proyectos */
 .e-sol{--foco:var(--res);background:#0B1533;color:#fff;padding-block:clamp(80px,11vw,140px);scroll-margin-top:-11px}
@@ -969,24 +972,28 @@ html:has(.e-carro[open]){overflow:hidden}
     <h3 class="suma" data-suma>Suma también</h3>
     <ul class="sug" data-sug></ul>
     <div class="fin">
-      <p>Lo cotizamos todo como un solo proyecto. La primera conversación no tiene costo.</p>
+      <p>Lo cotizamos todo como un solo proyecto, en una reunión de 45 minutos sin costo.</p>
       <button type="button" class="e-pill" data-carro-sig disabled>Cotizar</button>
     </div>
   </div>
   <form class="paso" data-paso="datos" hidden novalidate>
     <button type="button" class="volver" data-carro-volver><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>Tu cotización</button>
     <p class="resumen" data-resumen></p>
+    <div class="agenda">
+      <h3 id="agenda-h">Agenda la reunión</h3>
+      <p>45 minutos, sin costo. Te escribimos por WhatsApp para coordinar el día y la hora.</p>
+    </div>
     <label><span>Nombre</span><input name="name" type="text" required minlength="2" autocomplete="name" placeholder="Tu nombre"></label>
     <label><span>Empresa <small>(opcional)</small></span><input name="empresa" type="text" autocomplete="organization" placeholder="Nombre de tu empresa"></label>
     <label><span>Correo <small>(opcional)</small></span><input name="email" type="email" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
     <label><span>¿Algo que debamos saber? <small>(opcional)</small></span><textarea name="message" rows="3" placeholder="Ej.: hoy los pedidos llegan por WhatsApp y los anotamos en una planilla"></textarea></label>
     <label class="hp" aria-hidden="true">Sitio web<input name="sitio" type="text" tabindex="-1" autocomplete="off"></label>
-    <button class="e-pill" type="submit">Enviar por WhatsApp</button>
+    <button class="e-pill" type="submit">Agendar por WhatsApp</button>
     <p class="e-fine">Al tocar el botón, tu cotización queda guardada en BiPlot (aunque no la envíes por WhatsApp), solo para responderte. <a href="privacidad/">Política de privacidad</a>.</p>
   </form>
   <div class="paso listo" data-paso="ok" hidden role="status" tabindex="-1">
-    <h3>Te abrimos WhatsApp con tu cotización</h3>
-    <p>Solo presiona enviar en WhatsApp. Te respondemos dentro de 48 horas hábiles.</p>
+    <h3>Te abrimos WhatsApp para agendar</h3>
+    <p>Solo presiona enviar en WhatsApp y coordinamos por ahí el día y la hora de la reunión.</p>
     <button type="button" class="e-pill" data-carro-cerrar>Seguir viendo</button>
   </div>
 </dialog>
@@ -1132,8 +1139,9 @@ if(carro&&btnCarro&&typeof carro.showModal==='function'){
     const val=n=>{const el=f2.elements.namedItem(n);return el&&el.value?el.value.trim():''};
     const name=val('name'),empresa=val('empresa'),email=val('email'),message=val('message');
     const nombres=sel.map(id=>info[id].n);
-    if(window.BiplotConsulta)window.BiplotConsulta.enviar({nombre:name,correo:email,empresa,mensaje:'Cotización: '+nombres.join(', ')+'.'+(message?'\n\n'+message:''),origen:'landing',sitio:val('sitio')});
+    if(window.BiplotConsulta)window.BiplotConsulta.enviar({nombre:name,correo:email,empresa,mensaje:'Cotización: '+nombres.join(', ')+'.\nQuiere agendar una reunión de 45 minutos.'+(message?'\n\n'+message:''),origen:'landing',sitio:val('sitio')});
     let text='Hola BiPlot 👋, soy '+name+(empresa?', de '+empresa:'')+'. Quiero cotizar'+(sel.length>1?' como un solo proyecto':'')+':\n'+nombres.map(n=>'• '+n).join('\n');
+    text+='\n\nMe gustaría agendar una reunión de 45 minutos para revisarlo.';
     if(message)text+='\n\n'+message;
     if(email)text+='\n\nMi correo: '+email;
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank','noopener');
