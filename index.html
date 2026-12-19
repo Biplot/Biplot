@@ -118,7 +118,7 @@ p{margin:0}
 .e-sol-tit{font-size:clamp(36px,6vw,72px);max-width:14ch}
 .e-sol-baj{font-size:clamp(18px,2vw,22px);line-height:1.45;color:#B9C3DE;max-width:46ch;margin-top:18px}
 .e-visor{display:flex;flex-direction:column;gap:18px;margin-top:clamp(40px,5vw,64px)}
-.e-v-lista{order:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:6px}
+.e-v-lista{order:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:6px}
 .e-v-lista [role=tab]{display:grid;gap:3px;align-content:start;text-align:left;background:none;border:0;padding:0;color:#8D9AC0;cursor:pointer;font:inherit;min-width:0}
 .e-v-lista img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#142049;opacity:.5;outline:2px solid transparent;outline-offset:3px;transition:opacity .25s,outline-color .25s;margin-bottom:9px}
 .e-v-lista b{font-size:15px;font-weight:600;color:#AEB9D8;line-height:1.25}
@@ -273,8 +273,8 @@ p{margin:0}
 .e-visor:-webkit-full-screen .e-v-esc>video{object-fit:contain}
 .e-visor:fullscreen .e-tour{touch-action:none}
 .e-visor:-webkit-full-screen .e-tour{touch-action:none}
-.e-visor:fullscreen .e-v-lista{grid-template-columns:repeat(5,minmax(0,150px));margin-top:0}
-.e-visor:-webkit-full-screen .e-v-lista{grid-template-columns:repeat(5,minmax(0,150px));margin-top:0}
+.e-visor:fullscreen .e-v-lista{grid-template-columns:repeat(6,minmax(0,150px));margin-top:0}
+.e-visor:-webkit-full-screen .e-v-lista{grid-template-columns:repeat(6,minmax(0,150px));margin-top:0}
 .e-visor:fullscreen .e-v-lista img{margin-bottom:6px;border-radius:10px}
 .e-visor:-webkit-full-screen .e-v-lista img{margin-bottom:6px;border-radius:10px}
 .e-visor:fullscreen .e-v-lista span{display:none}
@@ -527,6 +527,7 @@ p{margin:0}
           <button type="button" role="tab" id="e-v-t2" aria-controls="e-v-p2" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-rapel.webp" alt="" width="384" height="216" loading="lazy"><b>Casa en 3D</b><span>Nu Home, casa Rapel</span></button>
           <button type="button" role="tab" id="e-v-t3" aria-controls="e-v-p3" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-crm.webp" alt="" width="384" height="216" loading="lazy"><b>CRM con asistente</b><span>Para probar</span></button>
           <button type="button" role="tab" id="e-v-t4" aria-controls="e-v-p4" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-perchero.webp" alt="" width="384" height="216" loading="lazy"><b>Tienda 3D</b><span>Happy Thoughts</span></button>
+          <button type="button" role="tab" id="e-v-t6" aria-controls="e-v-p6" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-auto.webp" alt="" width="384" height="216" loading="lazy"><b>Auto por dentro</b><span>Para automotoras</span></button>
           <button type="button" role="tab" id="e-v-t5" aria-controls="e-v-p5" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-rumbo.webp" alt="" width="384" height="216" loading="lazy"><b>App propia</b><span>Rumbo</span></button>
         </div>
         <div class="e-v-pan" role="tabpanel" id="e-v-p1" aria-labelledby="e-v-t1">
@@ -585,6 +586,13 @@ p{margin:0}
             <video id="e-vid-perchero" data-auto muted loop playsinline preload="none" width="1280" height="720" poster="assets/estudio/s-perchero-poster.webp" src="assets/estudio/s-perchero.mp4" aria-label="Perchero 3D del showroom de Happy Thoughts: las poleras se deslizan por la barra y se balancean en sus perchas"></video>
           </div>
           <div class="e-v-pie"><p>Tiendas que se recorren como un local: un perchero 3D que se desliza con el dedo, cada prenda en su percha y su ficha a un toque.</p><p class="ej">Como el showroom que hicimos para Happy Thoughts.</p></div>
+        </div>
+        <div class="e-v-pan" role="tabpanel" id="e-v-p6" aria-labelledby="e-v-t6" hidden>
+          <div class="e-v-cab"><h3>Un auto, sistema por sistema<span>Suspensión, transmisión, frenos y habitáculo</span></h3><div class="e-v-ctrl"><button type="button" class="e-v-btn" data-pausa="e-vid-auto" aria-pressed="false">Pausar</button><button type="button" class="e-v-btn" data-pantalla hidden>Pantalla completa</button></div></div>
+          <div class="e-v-esc">
+            <video id="e-vid-auto" data-auto muted loop playsinline preload="none" width="1280" height="720" poster="assets/estudio/s-auto-poster.webp" src="assets/estudio/s-auto.mp4" aria-label="Un auto que se vuelve transparente y muestra, una a una, la suspensión, la transmisión, los frenos y el habitáculo"></video>
+          </div>
+          <div class="e-v-pie"><p>El auto se vuelve transparente y destaca cada pieza, para que tu cliente entienda lo que compra antes de ir a verlo.</p><p class="ej">Imágenes referenciales.</p></div>
         </div>
         <div class="e-v-pan" role="tabpanel" id="e-v-p5" aria-labelledby="e-v-t5" hidden>
           <div class="e-v-cab"><h3>Rumbo<span>Es la app de verdad: úsala aquí mismo</span></h3><div class="e-v-ctrl"><button type="button" class="e-v-btn" data-rb-reinicio>Volver a empezar</button><button type="button" class="e-v-btn" data-pantalla hidden>Pantalla completa</button></div></div>
