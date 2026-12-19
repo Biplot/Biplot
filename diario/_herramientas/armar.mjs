@@ -29,7 +29,9 @@ const CARAS_FUERA = fs.existsSync(listaCaras) ? JSON.parse(fs.readFileSync(lista
 // Quién firma: los integrantes de la oficina (oficina/README.md), con su placa y su frase. Desde el reboot de la oficina
 // (REBOOT) firman sólo quienes siguen en ella: las secciones de Celda, Felipe, Pepa y Faro pasaron a Lupe, Aby, Atlas y
 // The Engine. Las ediciones de antes se quedan como salieron, con sus firmas de entonces (ANTES, más abajo).
-// Grillo (grilla) y Bucle ya tienen su cara en anime (imagenes/caras/), pero todavía no tienen sección que firmar.
+// Grillo (grilla) y Bucle firman desde que tienen su cara en anime (imagenes/caras/): El dato pasó de Lupe a Bucle, que
+// carga los datos (E3), y Para guardar de Atlas a Grillo, que prueba cada botón. Como después del reboot no había salido
+// ninguna edición, firman desde el reboot mismo.
 const REBOOT = '2026-12-18';
 const FIRMAS = {
   aby: { nombre: 'Aby', rol: 'La corresponsal', placa: 'PRENSA', frase: 'Tres, dos, uno… estamos al aire.' },
@@ -39,6 +41,8 @@ const FIRMAS = {
   tamandua: { nombre: 'Tamandúa', rol: 'Validación', placa: 'E6', frase: 'Si se puede romper, lo rompo yo antes.' },
   atlas: { nombre: 'Atlas', rol: 'El bibliotecario', placa: '360°', frase: 'Desde aquí arriba se ve todo.' },
   plotty: { nombre: 'Plotty', rol: 'Recepción', placa: 'E0', frase: 'Tres preguntas. Prometo que no es un formulario.' },
+  bucle: { nombre: 'Bucle', rol: 'Datos y desarrollo', placa: 'E3', frase: 'Rebanada chica, entrega segura.' },
+  grilla: { nombre: 'Grillo', rol: 'Diseño', placa: 'E5', frase: 'Si hay que explicarlo, está mal diseñado.' },
   // Firmaron hasta el reboot: sólo salen en las ediciones de antes
   felipe: { nombre: 'Felipe', rol: 'El rostro', placa: 'PRENSA', frase: 'Pásala, que yo la cuento.' },
   celda: { nombre: 'Celda', rol: 'Datos y métricas', placa: 'E3', frase: 'Si no cuadra, no avanza.' },
@@ -50,13 +54,13 @@ const FIRMAS = {
 // Las que no traiga la edición no salen (Mito o dato, Para guardar, A producción y Desde arriba van rotando).
 const SECCIONES = [
   { id: 'portada', kicker: 'Portada', firma: 'aby', importa: 'Por qué importa' },
-  { id: 'dato', kicker: 'Economía', nombre: ['El', 'dato'], firma: 'lupe', importa: 'Para tu empresa' },
+  { id: 'dato', kicker: 'Economía', nombre: ['El', 'dato'], firma: 'bucle', importa: 'Para tu empresa' },
   { id: 'maquinas', kicker: 'IA y automatización', nombre: ['Las', 'máquinas'], firma: 'engine', importa: 'Qué cambia para una pyme' },
   { id: 'planos', kicker: 'Gestión de empresas', nombre: ['Sala de', 'planos'], firma: 'architect', importa: 'Para llevar' },
   { id: 'caso', kicker: 'Casos de éxito', nombre: ['El caso de', 'la semana'], firma: 'lupe' },
   { id: 'marcador', kicker: 'Deporte', nombre: ['El', 'marcador'], firma: 'aby', importa: 'La jugada' },
   { id: 'mito', kicker: 'Verificación', nombre: ['¿Mito o', 'dato?'], firma: 'tamandua' },
-  { id: 'guardar', kicker: 'Herramientas', nombre: ['Para', 'guardar'], firma: 'atlas', importa: 'Para qué sirve' },
+  { id: 'guardar', kicker: 'Herramientas', nombre: ['Para', 'guardar'], firma: 'grilla', importa: 'Para qué sirve' },
   { id: 'lanzamientos', kicker: 'Emprendimiento', nombre: ['A', 'producción'], firma: 'engine', importa: 'Por qué importa' },
   { id: 'mundo', kicker: 'Internacional', nombre: ['Desde', 'arriba'], firma: 'atlas', importa: 'Por qué importa' },
   { id: 'preguntas', kicker: 'Para cerrar', nombre: ['Tres', 'preguntas'], firma: 'plotty' },
