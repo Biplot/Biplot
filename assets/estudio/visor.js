@@ -1,5 +1,5 @@
 /* BiPlot · portada «Estudio»: «Más allá de la operación», el visor de proyectos.
-   Tour 360 de Fundos (WebGL, sin librerías), CRM de ejemplo con asistente y Rumbo de verdad
+   Tour 360 de Fundos (WebGL, sin librerías), CRM de ejemplo con asistente, sitio conectado a su CRM y Rumbo de verdad
    (una copia congelada de la app en assets/estudio/rumbo-demo/, con una cuenta de ejemplo y sin servidor).
    El video de cada pestaña lo maneja la portada (index.html): corre solo si se ve y nunca con «reducir movimiento». */
 (() => {
@@ -338,6 +338,68 @@ document.querySelectorAll('[data-crm]').forEach(r=>{
   fijas.forEach(([c])=>preparar(c));
   r.closest('.e-v-pan')?.querySelector('[data-crm-reinicio]')?.addEventListener('click',reiniciar);
   vacio();contar();inicio();
+});
+
+/* Estudio: sitio conectado. Un sitio de parcelas de ejemplo y su CRM: el formulario del sitio crea el lead,
+   el de Meta llega con su campaña y el lote que se reserva en el CRM aparece reservado en el sitio */
+document.querySelectorAll('[data-sitio]').forEach(r=>{
+  const q=s=>r.querySelector(s);
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const LOTES=[11,12,13,14,15,16,17,18],META=['Ignacio Pardo','Valentina Soto','Rodrigo Lagos'];
+  const lotes=q('[data-lotes]'),form=q('[data-form]'),nota=q('[data-nota]'),aviso=q('[data-aviso]'),meta=q('[data-meta]');
+  const nombre=form.elements.namedItem('nombre');
+  let st;
+  const inicio=()=>({res:new Set([12,17]),sel:null,recien:null,meta:0,id:3,leads:[
+    {id:1,nom:'Tomás Fuentes',det:'Lote 15, desde el sitio, ayer',lote:15,col:'nuevo'},
+    {id:2,nom:'Camila Rojas',det:'Lote 12, reservado el lunes',lote:12,col:'res'},
+    {id:3,nom:'Martín Araya',det:'Lote 17, reservado el martes',lote:17,col:'res'}]});
+  const decir=(t,ok)=>{nota.textContent=t;nota.classList.toggle('ok',!!ok)};
+  function pintarSitio(){
+    const libres=LOTES.filter(n=>!st.res.has(n)).length;
+    q('[data-quedan]').textContent=libres?'Quedan '+libres+' de 8 lotes disponibles':'No quedan lotes disponibles';
+    lotes.innerHTML=LOTES.map(n=>{const x=st.res.has(n);return '<button type="button" class="e-sit-lote'+(st.recien===n?' recien':'')+'" data-l="'+n+'"'+(x?' disabled':'')+' aria-pressed="'+(st.sel===n)+'"><b>Lote '+n+'</b><span>'+(x?'Reservado':'5.000 m²')+'</span></button>'}).join('');
+    form.hidden=st.sel===null;
+    if(st.sel!==null)q('[data-form-t]').textContent='Lote '+st.sel+', 5.000 m². Te llamamos para visitarlo.';
+  }
+  function pintarCrm(){
+    const card=l=>'<article class="e-sit-card'+(l.marca?' marca':'')+'"><b>'+esc(l.nom)+'</b><span'+(l.meta?' class="meta"':'')+'>'+esc(l.det)+'</span>'+(l.col==='nuevo'&&l.lote&&!st.res.has(l.lote)?'<button type="button" data-r="'+l.id+'">Reservar lote '+l.lote+'</button>':'')+'</article>';
+    ['nuevo','res'].forEach(c=>{const ls=st.leads.filter(l=>l.col===c).reverse();q('[data-c='+c+']').innerHTML=ls.map(card).join('');q('[data-n='+c+']').textContent=ls.length});
+    meta.disabled=st.meta>=META.length;meta.textContent=meta.disabled?'Ya llegaron los de hoy':'Llega un lead de Meta';
+  }
+  const marcar=l=>{st.leads.forEach(x=>{x.marca=x===l})};
+  function reiniciar(){st=inicio();nombre.value='Josefa Muñoz';decir('Toca un lote disponible.');aviso.textContent='';pintarSitio();pintarCrm()}
+  lotes.addEventListener('click',e=>{
+    const b=e.target.closest('[data-l]');if(!b||b.disabled)return;
+    st.sel=+b.dataset.l;st.recien=null;decir('');pintarSitio();
+    lotes.querySelector('[data-l="'+st.sel+'"]').focus({preventScroll:true});
+  });
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const nom=(nombre.value.trim()||'Josefa Muñoz').slice(0,40),lote=st.sel,l={id:++st.id,nom,det:'Lote '+lote+', desde el sitio, recién',lote,col:'nuevo'};
+    st.leads.push(l);marcar(l);st.sel=null;
+    aviso.textContent='Entró el lead de '+nom+' por el lote '+lote+', con origen «Sitio web».';
+    decir('Listo, '+nom.split(' ')[0]+'. Te llamamos hoy.',true);
+    pintarSitio();pintarCrm();
+    q('[data-r="'+l.id+'"]')?.focus({preventScroll:true});
+  });
+  q('[data-c=nuevo]').addEventListener('click',e=>{
+    const b=e.target.closest('[data-r]');if(!b)return;
+    const l=st.leads.find(x=>x.id===+b.dataset.r);if(!l)return;
+    l.col='res';l.det='Lote '+l.lote+', reservado recién';marcar(l);st.res.add(l.lote);st.recien=l.lote;
+    if(st.sel===l.lote)st.sel=null;
+    aviso.textContent='Reservaste el lote '+l.lote+' en el CRM. En el sitio ya aparece reservado.';
+    decir('El lote '+l.lote+' se acaba de reservar.',true);
+    pintarSitio();pintarCrm();
+  });
+  meta.addEventListener('click',()=>{
+    if(st.meta>=META.length)return;
+    const l={id:++st.id,nom:META[st.meta++],det:'Campaña Verano, desde Meta',lote:null,col:'nuevo',meta:true};
+    st.leads.push(l);marcar(l);
+    aviso.textContent='Entró el lead de '+l.nom+' desde tu anuncio en Meta, con su campaña.';
+    pintarCrm();
+  });
+  r.closest('.e-v-pan')?.querySelector('[data-sitio-reinicio]')?.addEventListener('click',reiniciar);
+  reiniciar();
 });
 
 /* Estudio: Rumbo de verdad dentro del celular. La app corre en modo local (rumbo-demo/) con una cuenta de ejemplo

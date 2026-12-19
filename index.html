@@ -100,25 +100,39 @@ p{margin:0}
 .e-tit{font-size:clamp(36px,6vw,72px);text-align:center;max-width:16ch;margin:0 auto}
 .e-bajada{text-align:center;font-size:clamp(18px,2vw,22px);color:var(--s);max-width:44ch;margin:18px auto 0;line-height:1.45}
 
-/* servicios */
-.e-serv{list-style:none;margin:clamp(36px,5vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.e-serv li{background:var(--gris);border-radius:24px;padding:24px 22px 26px;display:flex;flex-direction:column}
-.e-serv .ico{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--tinta);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #E3E9F2}
-.e-serv .ico svg{width:24px;height:24px;display:block}
-.e-serv h3{font-size:18px;line-height:1.25;letter-spacing:-.015em;margin-top:18px}
-.e-serv p{margin-top:8px;font-size:15px;line-height:1.45;color:var(--s)}
-.e-serv .res{background:var(--res)}
-.e-serv .res p{color:#2A3560}
-.e-serv .res .ico{background:rgba(255,255,255,.55);box-shadow:none}
-.e-serv .e-dias{margin-top:auto;padding-top:14px;display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:28px;letter-spacing:-.03em;line-height:1;color:var(--tinta);white-space:nowrap}
-.e-serv .e-dias small{font-size:14px;letter-spacing:0;font-weight:600}
+/* lo que construimos: bloques de servicio */
+.e-blq{list-style:none;margin:clamp(36px,5vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.e-b{background:var(--gris);border-radius:24px;padding:24px 22px 18px;display:flex;flex-direction:column;min-height:250px}
+.e-b .ico{width:46px;height:46px;flex:none;border-radius:50%;background:#fff;color:var(--tinta);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #E3E9F2}
+.e-b .ico svg{width:24px;height:24px;display:block}
+.e-b h3{font-size:20px;line-height:1.2;letter-spacing:-.015em;margin-top:18px}
+.e-b p{margin-top:8px;font-size:15px;line-height:1.45;color:var(--s)}
+.e-b .pie{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+.e-b .pie small{font-size:13px;color:var(--s)}
+.e-b .e-lnk{font-size:16px;font-weight:600}
+.e-b.auto{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding:0;overflow:hidden}
+.e-b.auto .tx{padding:24px 22px 18px;display:flex;flex-direction:column}
+.e-b.auto>img{width:100%;height:100%;object-fit:cover;object-position:88% center}
+.e-b .mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}
+.e-b .mini img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#E3E9F2}
+.e-b .vista{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-top:16px;box-shadow:0 0 0 1px #E3E9F2;background:#E3E9F2}
+.e-b.combo{grid-column:1/-1;background:var(--res);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 36px;align-items:start;padding:28px 26px;min-height:0}
+.e-b.combo h3{margin-top:0;font-size:clamp(24px,2.6vw,30px)}
+.e-b.combo p{color:#2A3560;max-width:46ch}
+.e-b.combo .e-pill{margin-top:14px;min-height:48px}
+.e-b.combo :focus-visible{outline-color:var(--lapiz)}
+.e-elige{display:flex;flex-wrap:wrap;gap:8px}
+.e-elige button{font-size:15px;font-weight:500;color:var(--tinta);background:transparent;border:1.5px solid var(--tinta);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;transition:background-color .2s,color .2s}
+.e-elige button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.e-elige button:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.e-elige button{transition:none}}
 
 /* más allá de la operación: visor de proyectos */
 .e-sol{--foco:var(--res);background:#0B1533;color:#fff;padding-block:clamp(80px,11vw,140px);scroll-margin-top:-11px}
 .e-sol-tit{font-size:clamp(36px,6vw,72px);max-width:14ch}
 .e-sol-baj{font-size:clamp(18px,2vw,22px);line-height:1.45;color:#B9C3DE;max-width:46ch;margin-top:18px}
 .e-visor{display:flex;flex-direction:column;gap:18px;margin-top:clamp(40px,5vw,64px)}
-.e-v-lista{order:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:6px}
+.e-v-lista{order:2;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:6px}
 .e-v-lista [role=tab]{display:grid;gap:3px;align-content:start;text-align:left;background:none;border:0;padding:0;color:#8D9AC0;cursor:pointer;font:inherit;min-width:0}
 .e-v-lista img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#142049;opacity:.5;outline:2px solid transparent;outline-offset:3px;transition:opacity .25s,outline-color .25s;margin-bottom:9px}
 .e-v-lista b{font-size:15px;font-weight:600;color:#AEB9D8;line-height:1.25}
@@ -230,6 +244,67 @@ p{margin:0}
 .e-crm-opc button:disabled{opacity:.4;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.e-crm-msgs p{animation:none}.e-crm-msgs .esc i{animation:none;opacity:.6}}
 
+/* Sitio conectado: un sitio de ejemplo y su CRM lado a lado. Todo en em, sobre una base que sigue el ancho del escenario */
+.e-v-esc.sit{background:#F6F8FB;container-type:inline-size}
+.e-sit{--foco:var(--lapiz);position:absolute;inset:0;font-size:1.3cqi;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#F6F8FB;color:var(--tinta);text-align:left;line-height:1.35}
+.e-sit [hidden]{display:none!important}
+.e-sit button{cursor:pointer}
+.e-sit button:active{transform:scale(.98)}
+.e-sit-web{display:flex;flex-direction:column;min-height:0;background:#fff;border-right:1px solid var(--cuad)}
+.e-sit-barra{padding:.6em 1em;background:#F6F8FB;border-bottom:1px solid #E3E9F2}
+.e-sit-barra span{display:block;background:#fff;border-radius:999px;padding:.3em 1em;font-size:.9em;color:var(--suave);box-shadow:inset 0 0 0 1px #E3E9F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-sit-c{flex:1;min-height:0;overflow:auto;padding:1.5em 1.8em;display:flex;flex-direction:column;gap:.85em}
+.e-sit-marca{display:flex;justify-content:space-between;align-items:baseline;gap:.8em}
+.e-sit-marca b{font-size:1.1em;font-weight:600;letter-spacing:-.01em}
+.e-sit-marca span{font-size:.85em;color:var(--suave)}
+.e-sit h4{margin:0;font-size:1.9em;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.e-sit-quedan{font-size:.95em;color:var(--suave);margin-top:-.45em}
+.e-sit-lotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55em}
+.e-sit-lote{font:inherit;text-align:left;display:grid;align-content:center;gap:.1em;padding:.55em .75em;min-height:max(44px,3.8em);border-radius:.85em;border:1.5px solid var(--cuad);background:#fff;color:var(--tinta);transition:border-color .2s}
+.e-sit-lote b{font-size:1.05em;font-weight:600;line-height:1.2}
+.e-sit-lote span{font-size:.8em;color:var(--suave);line-height:1.2}
+.e-sit-lote:hover:not([disabled]){border-color:var(--tinta)}
+.e-sit-lote[aria-pressed=true]{border-color:var(--lapiz);box-shadow:inset 0 0 0 1px var(--lapiz)}
+.e-sit-lote[disabled]{background:#EEF1F6;border-color:#EEF1F6;color:var(--suave);cursor:default}
+.e-sit-lote.recien{background:var(--res);border-color:var(--res);color:var(--tinta);animation:e-sit-res .9s ease-out}
+.e-sit-lote.recien span{color:#2A3560}
+@keyframes e-sit-res{from{background:#fff;border-color:var(--cuad)}}
+.e-sit-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.5em .7em;align-items:end;padding-top:.85em;border-top:1px solid #E3E9F2}
+.e-sit-form .t{grid-column:1/-1;font-size:.95em;font-weight:600}
+.e-sit-form label{display:grid;gap:.25em;font-size:.8em;font-weight:600;color:var(--suave)}
+.e-sit-form input{font-weight:400;font-size:max(16px,1.3em);color:var(--tinta);border:1.5px solid var(--cuad);border-radius:.6em;padding:.3em .6em;min-height:2.5em;background:#fff;width:100%}
+.e-sit-form input:focus{outline:2px solid var(--lapiz);outline-offset:1px;border-color:var(--lapiz)}
+.e-sit-form input[readonly]{background:#F6F8FB;color:var(--suave)}
+.e-sit-form button{font-weight:600;background:var(--tinta);color:#fff;border:0;border-radius:999px;padding:.55em 1.3em;min-height:max(44px,2.9em);white-space:nowrap}
+.e-sit-form button:hover{background:#21357C}
+.e-sit-nota{font-size:.95em;color:var(--suave);padding-top:.85em;border-top:1px solid #E3E9F2;min-height:2.3em}
+.e-sit-nota.ok{color:var(--tinta);font-weight:600}
+.e-sit-meta{display:flex;align-items:center;justify-content:space-between;gap:.4em 1em;flex-wrap:wrap;padding:.55em 1.8em;border-top:1px solid #E3E9F2;font-size:.9em;color:var(--suave);background:#fff}
+.e-sit-meta button{font-weight:600;color:var(--tinta);background:#fff;border:1.5px solid var(--tinta);border-radius:999px;padding:.35em 1.1em;min-height:max(40px,2.7em)}
+.e-sit-meta button:hover:not([disabled]){background:var(--tinta);color:#fff}
+.e-sit-meta button[disabled]{opacity:.5;cursor:default;transform:none}
+.e-sit-crm{display:flex;flex-direction:column;min-height:0;padding:1.5em 1.7em}
+.e-sit-cab{display:flex;align-items:baseline;justify-content:space-between;gap:.6em;padding-bottom:.75em;margin-bottom:.9em;border-bottom:1px solid var(--cuad)}
+.e-sit-cab b{font-size:1.2em;font-weight:600}
+.e-sit-cab span{font-size:.85em;color:var(--suave)}
+.e-sit-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75em;flex:1;min-height:0}
+.e-sit-col{display:flex;flex-direction:column;gap:.55em;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.e-sit-col>div{display:flex;flex-direction:column;gap:.55em}
+.e-sit-ct{font-size:.9em;font-weight:600;color:var(--suave);display:flex;justify-content:space-between}
+.e-sit-ct i{font-style:normal;font-variant-numeric:tabular-nums}
+.e-sit-card{display:grid;gap:.2em;background:#fff;border:1px solid var(--cuad);border-radius:.85em;padding:.7em .8em}
+.e-sit-card b{font-size:1em;font-weight:600;line-height:1.2}
+.e-sit-card span{font-size:.88em;line-height:1.3;color:var(--suave)}
+.e-sit-card span.meta{color:var(--lapiz);font-weight:600}
+.e-sit-card button{justify-self:start;margin-top:.35em;font-size:.88em;font-weight:600;color:var(--tinta);background:#fff;border:1.5px solid var(--tinta);border-radius:999px;padding:.3em .9em;min-height:max(36px,2.4em)}
+.e-sit-card button:hover{background:var(--tinta);color:#fff}
+.e-sit-card.marca{background:#FFF9D6;border-color:var(--res);animation:e-sit-entra .5s cubic-bezier(.16,1,.3,1)}
+@keyframes e-sit-entra{from{opacity:0;transform:translateY(-.4em)}}
+.e-sit-aviso{font-size:.9em;color:var(--suave);margin-top:.8em;min-height:2.6em}
+@container (max-width:640px){.e-sit-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.e-sit-form button{grid-column:1/-1}}
+@container (max-width:440px){.e-sit-lotes{grid-template-columns:repeat(2,minmax(0,1fr))}.e-sit-form{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.e-sit-card.marca,.e-sit-lote.recien{animation:none}.e-sit button:active{transform:none}}
+
 /* Rumbo */
 .e-v-esc.rb{aspect-ratio:16/10;max-height:max(540px,calc(100svh - 120px));background:radial-gradient(120% 90% at 30% 50%,#1C2B66,#101A42 70%)}
 .e-rumbo{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;gap:6%;padding:26px 6%}
@@ -271,10 +346,12 @@ p{margin:0}
 .e-visor:-webkit-full-screen .e-v-pie{display:none}
 .e-visor:fullscreen .e-v-esc>video{object-fit:contain}
 .e-visor:-webkit-full-screen .e-v-esc>video{object-fit:contain}
+.e-visor:fullscreen .e-sit{font-size:min(1.3cqi,calc((100vh - 230px)/42))}
+.e-visor:-webkit-full-screen .e-sit{font-size:min(1.3cqi,calc((100vh - 230px)/42))}
 .e-visor:fullscreen .e-tour{touch-action:none}
 .e-visor:-webkit-full-screen .e-tour{touch-action:none}
-.e-visor:fullscreen .e-v-lista{grid-template-columns:repeat(6,minmax(0,150px));margin-top:0}
-.e-visor:-webkit-full-screen .e-v-lista{grid-template-columns:repeat(6,minmax(0,150px));margin-top:0}
+.e-visor:fullscreen .e-v-lista{grid-template-columns:repeat(7,minmax(0,150px));margin-top:0}
+.e-visor:-webkit-full-screen .e-v-lista{grid-template-columns:repeat(7,minmax(0,150px));margin-top:0}
 .e-visor:fullscreen .e-v-lista img{margin-bottom:6px;border-radius:10px}
 .e-visor:-webkit-full-screen .e-v-lista img{margin-bottom:6px;border-radius:10px}
 .e-visor:fullscreen .e-v-lista span{display:none}
@@ -396,20 +473,19 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.e-pill,.e-tile,.e-faq summary::after{transition:none}.e-tile:hover{transform:none}}
 
 @media (max-width:1000px){
-  .e-serv{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .e-serv li{grid-column:span 2}
-  .e-serv li:nth-child(n+4){grid-column:span 3}
+  .e-v-esc.sit{aspect-ratio:auto}
+  .e-sit{position:relative;inset:auto;font-size:15px;grid-template-columns:minmax(0,1fr)}
+  .e-sit-web{border-right:0;border-bottom:1px solid var(--cuad)}
+  .e-sit-c{overflow:visible;padding:1.2em}
+  .e-sit-meta{padding:.6em 1.2em}
+  .e-sit-crm{padding:1.2em}
+  .e-sit-col{overflow:visible}
+  .e-blq{grid-template-columns:repeat(2,minmax(0,1fr))}
   .e-specs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
 }
 @media (max-width:760px){
   .e-nav nav{display:none}
   .e-nav .in{justify-content:space-between}
-  .e-serv{grid-template-columns:minmax(0,1fr);gap:10px}
-  .e-serv li,.e-serv li:nth-child(n+4){grid-column:auto;display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px;align-items:start;padding:18px 18px 20px}
-  .e-serv .ico{grid-row:span 3}
-  .e-serv h3{margin-top:2px;font-size:18px}
-  .e-serv p{margin-top:4px}
-  .e-serv .e-dias{grid-column:2;padding-top:10px;font-size:24px}
   .e-v-lista{order:0;display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--lado));padding:4px var(--lado) 2px;scroll-padding-inline:var(--lado)}
   .e-v-lista::-webkit-scrollbar{display:none}
   .e-v-lista [role=tab]{flex:none;width:148px}
@@ -464,6 +540,13 @@ p{margin:0}
   .e-pie-casos{flex-direction:column-reverse;align-items:flex-start}
   .e-flechas{align-self:flex-end}
 }
+@media (max-width:640px){
+  .e-blq{grid-template-columns:minmax(0,1fr);gap:10px}
+  .e-b{min-height:0}
+  .e-b.auto,.e-b.combo{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+  .e-b.auto>img{height:200px;order:-1}
+  .e-b.combo{padding:24px 22px;gap:16px}
+}
 @media (max-width:480px){
   .e-specs{grid-template-columns:minmax(0,1fr)}
   .e-datos{flex-direction:column;align-items:center}
@@ -506,13 +589,61 @@ p{margin:0}
 
   <section class="e-sec" id="servicios" aria-labelledby="servicios-h">
     <div class="in">
-      <h2 class="e-tit" id="servicios-h">Cinco formas de dejar de repetir.</h2>
-      <ul class="e-serv">
-        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M232.07,186.76a80,80,0,0,0-62.5-114.17A80,80,0,1,0,23.93,138.76l-7.27,24.71a16,16,0,0,0,19.87,19.87l24.71-7.27a80.39,80.39,0,0,0,25.18,7.35,80,80,0,0,0,108.34,40.65l24.71,7.27a16,16,0,0,0,19.87-19.86ZM62,159.5a8.28,8.28,0,0,0-2.26.32L32,168l8.17-27.76a8,8,0,0,0-.63-6,64,64,0,1,1,26.26,26.26A8,8,0,0,0,62,159.5Zm153.79,28.73L224,216l-27.76-8.17a8,8,0,0,0-6,.63,64.05,64.05,0,0,1-85.87-24.88A79.93,79.93,0,0,0,174.7,89.71a64,64,0,0,1,41.75,92.48A8,8,0,0,0,215.82,188.23Z"/></svg></span><h3>Atención por mensajería</h3><p>Asistentes de IA que atienden a tus clientes por WhatsApp, conectados a tu sistema.</p></li>
-        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg></span><h3>Dashboards a medida</h3><p>Un panel que responde las preguntas que tu negocio realmente hace.</p></li>
-        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32,32,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22A16,16,0,0,1,179.31,121.37ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z"/></svg></span><h3>Integración de sistemas</h3><p>Conectamos las herramientas que ya usas para que dejen de vivir aisladas.</p></li>
-        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M245.66,74.34l-32-32a8,8,0,0,0-11.32,11.32L220.69,72H208c-49.33,0-61.05,28.12-71.38,52.92-9.38,22.51-16.92,40.59-49.48,42.84a40,40,0,1,0,.1,16c43.26-2.65,54.34-29.15,64.14-52.69C161.41,107,169.33,88,208,88h12.69l-18.35,18.34a8,8,0,0,0,11.32,11.32l32-32A8,8,0,0,0,245.66,74.34ZM48,200a24,24,0,1,1,24-24A24,24,0,0,1,48,200Z"/></svg></span><h3>Automatización de procesos</h3><p>Cobranza, reportes y seguimiento hechos por el sistema, no por una persona.</p></li>
-        <li class="res"><span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg></span><h3>Acompañamiento continuo</h3><p>Ajustamos el sistema cuando tu negocio cambia, y volvemos a medir.</p><p class="e-dias">30 60 90 <small>días</small></p></li>
+      <h2 class="e-tit" id="servicios-h">Lo que construimos.</h2>
+      <p class="e-bajada">Parte por uno y suma el resto cuando quieras: todo queda conectado.</p>
+      <ul class="e-blq">
+        <li class="e-b auto">
+          <div class="tx">
+            <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></svg></span>
+            <h3>Automatización y gestión</h3>
+            <p>Sistemas hechos para tu proceso: CRM, cobranza, reportes y paneles que se llenan solos.</p>
+            <div class="pie"><small>Como Fundos 360 y Nu Home 360</small><a class="e-lnk" href="#casos">Ver casos</a></div>
+          </div>
+          <img src="assets/estudio/c-nuhome.webp" alt="Una casa de Nu Home y, en el celular, el portal donde su cliente sigue la fabricación" width="1040" height="760" loading="lazy">
+        </li>
+        <li class="e-b">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32,32,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22A16,16,0,0,1,179.31,121.37ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z"/></svg></span>
+          <h3>Integraciones</h3>
+          <p>Tus herramientas conversan: WhatsApp con un asistente, el SII, tus planillas y tu sitio.</p>
+          <div class="pie"><a class="e-lnk" href="#soluciones" data-ir="e-v-t3">Prueba el asistente</a></div>
+        </li>
+        <li class="e-b">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg></span>
+          <h3>Experiencias 3D</h3>
+          <p>Tours 360, casas que se arman desde el plano, autos por dentro y tiendas que se recorren.</p>
+          <div class="mini"><img src="assets/estudio/m-fundos.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-rapel.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-auto.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-perchero.webp" alt="" width="384" height="216" loading="lazy"></div>
+          <div class="pie"><a class="e-lnk" href="#soluciones" data-ir="e-v-t1">Recórrelas</a></div>
+        </li>
+        <li class="e-b">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg></span>
+          <h3>Sitios web</h3>
+          <p>Sitios conectados a tu operación: cada formulario entra como lead y lo disponible se actualiza solo.</p>
+          <img class="vista" src="assets/estudio/v-sitio.webp" alt="Un sitio de parcelas de ejemplo: el lote 14 aparece reservado apenas se reserva en el CRM" width="768" height="432" loading="lazy">
+          <div class="pie"><small>fundosinmobiliaria.com y casasnuhome.com</small><a class="e-lnk" href="#soluciones" data-ir="e-v-t7">Mira cómo se conecta</a></div>
+        </li>
+        <li class="e-b">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"/></svg></span>
+          <h3>Marketing y leads</h3>
+          <p>Campañas en Meta que dejan cada contacto en tu CRM con su campaña, para saber cuál vende.</p>
+          <img class="vista" src="assets/estudio/v-leads.webp" alt="El CRM de ejemplo con tres leads nuevos que llegaron desde una campaña en Meta" width="768" height="432" loading="lazy">
+          <div class="pie"><a class="e-lnk" href="#soluciones" data-ir="e-v-t7">Ver cómo llegan</a></div>
+        </li>
+        <li class="e-b combo">
+          <div>
+            <h3>¿Necesitas más de uno?</h3>
+            <p>Casi siempre van juntos: el sitio trae el lead, el sistema lo atiende y el panel te dice qué campaña vendió. Marca lo tuyo y lo cotizamos como un solo proyecto.</p>
+          </div>
+          <div data-combo>
+            <div class="e-elige" role="group" aria-label="Lo que necesitas">
+              <button type="button" aria-pressed="false" data-s="un sistema de gestión">Automatización</button>
+              <button type="button" aria-pressed="false" data-s="integraciones">Integraciones</button>
+              <button type="button" aria-pressed="false" data-s="una experiencia 3D">3D</button>
+              <button type="button" aria-pressed="true" data-s="un sitio web">Sitio web</button>
+              <button type="button" aria-pressed="true" data-s="campañas en Meta">Marketing</button>
+            </div>
+            <button type="button" class="e-pill" data-cotizar>Cotizar esta combinación</button>
+          </div>
+        </li>
       </ul>
     </div>
   </section>
@@ -525,9 +656,10 @@ p{margin:0}
         <div class="e-v-lista" role="tablist" aria-label="Proyectos">
           <button type="button" role="tab" id="e-v-t1" aria-controls="e-v-p1" aria-selected="true"><img src="assets/estudio/m-fundos.webp" alt="" width="384" height="216" loading="lazy"><b>Tour 360</b><span>Fundos de Malalcahuello</span></button>
           <button type="button" role="tab" id="e-v-t2" aria-controls="e-v-p2" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-rapel.webp" alt="" width="384" height="216" loading="lazy"><b>Casa en 3D</b><span>Nu Home, casa Rapel</span></button>
-          <button type="button" role="tab" id="e-v-t3" aria-controls="e-v-p3" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-crm.webp" alt="" width="384" height="216" loading="lazy"><b>CRM con asistente</b><span>Para probar</span></button>
-          <button type="button" role="tab" id="e-v-t4" aria-controls="e-v-p4" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-perchero.webp" alt="" width="384" height="216" loading="lazy"><b>Tienda 3D</b><span>Happy Thoughts</span></button>
           <button type="button" role="tab" id="e-v-t6" aria-controls="e-v-p6" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-auto.webp" alt="" width="384" height="216" loading="lazy"><b>Auto por dentro</b><span>Para automotoras</span></button>
+          <button type="button" role="tab" id="e-v-t4" aria-controls="e-v-p4" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-perchero.webp" alt="" width="384" height="216" loading="lazy"><b>Tienda 3D</b><span>Happy Thoughts</span></button>
+          <button type="button" role="tab" id="e-v-t3" aria-controls="e-v-p3" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-crm.webp" alt="" width="384" height="216" loading="lazy"><b>CRM con asistente</b><span>Para probar</span></button>
+          <button type="button" role="tab" id="e-v-t7" aria-controls="e-v-p7" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-sitio.webp" alt="" width="384" height="216" loading="lazy"><b>Sitio conectado</b><span>Fundos y Nu Home</span></button>
           <button type="button" role="tab" id="e-v-t5" aria-controls="e-v-p5" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-rumbo.webp" alt="" width="384" height="216" loading="lazy"><b>App propia</b><span>Rumbo</span></button>
         </div>
         <div class="e-v-pan" role="tabpanel" id="e-v-p1" aria-labelledby="e-v-t1">
@@ -579,6 +711,39 @@ p{margin:0}
             </div>
           </div>
           <div class="e-v-pie"><p>El asistente responde por WhatsApp a cualquier hora, agenda la visita y deja la tarjeta en su columna, con un resumen para tu equipo.</p><p class="ej">Datos de ejemplo. Es el asistente que conectamos al CRM de Nu Home 360.</p></div>
+        </div>
+        <div class="e-v-pan" role="tabpanel" id="e-v-p7" aria-labelledby="e-v-t7" hidden>
+          <div class="e-v-cab"><h3>Sitio conectado<span>Lo que pasa en tu sitio llega a tu sistema, y al revés</span></h3><div class="e-v-ctrl"><button type="button" class="e-v-btn" data-sitio-reinicio>Volver a empezar</button><button type="button" class="e-v-btn" data-pantalla hidden>Pantalla completa</button></div></div>
+          <div class="e-v-esc sit">
+            <div class="e-sit" data-sitio>
+              <div class="e-sit-web">
+                <div class="e-sit-barra"><span>parcelaselarrayan.cl</span></div>
+                <div class="e-sit-c">
+                  <div class="e-sit-marca"><b>Parcelas El Arrayán</b><span>Proyecto de ejemplo</span></div>
+                  <h4>Elige tu lote</h4>
+                  <p class="e-sit-quedan" data-quedan></p>
+                  <div class="e-sit-lotes" data-lotes role="group" aria-label="Lotes de Parcelas El Arrayán"></div>
+                  <form class="e-sit-form" data-form hidden>
+                    <p class="t" data-form-t></p>
+                    <label>Nombre<input name="nombre" value="Josefa Muñoz" maxlength="40" autocomplete="off"></label>
+                    <label>Teléfono<input name="fono" value="+56 9 5555 0123" readonly></label>
+                    <button type="submit">Quiero visitarlo</button>
+                  </form>
+                  <p class="e-sit-nota" data-nota></p>
+                </div>
+                <div class="e-sit-meta"><span>También llegan de tus anuncios</span><button type="button" data-meta>Llega un lead de Meta</button></div>
+              </div>
+              <div class="e-sit-crm">
+                <div class="e-sit-cab"><b>Leads</b><span>Datos de ejemplo</span></div>
+                <div class="e-sit-cols">
+                  <div class="e-sit-col"><p class="e-sit-ct">Nuevos <i data-n="nuevo"></i></p><div data-c="nuevo"></div></div>
+                  <div class="e-sit-col"><p class="e-sit-ct">Reservados <i data-n="res"></i></p><div data-c="res"></div></div>
+                </div>
+                <p class="e-sit-aviso" data-aviso aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+          <div class="e-v-pie"><p>Así trabajan los sitios que hicimos para Fundos y Nu Home: cada formulario crea el lead en su CRM. En el de Fundos, además, el plano muestra en vivo los lotes disponibles.</p><p class="ej">Datos de ejemplo.</p></div>
         </div>
         <div class="e-v-pan" role="tabpanel" id="e-v-p4" aria-labelledby="e-v-t4" hidden>
           <div class="e-v-cab"><h3>Showroom de Happy Thoughts<span>Perchero 3D</span></h3><div class="e-v-ctrl"><button type="button" class="e-v-btn" data-pausa="e-vid-perchero" aria-pressed="false">Pausar</button><button type="button" class="e-v-btn" data-pantalla hidden>Pantalla completa</button></div></div>
@@ -764,8 +929,30 @@ for(const c of $$('[data-carril]')){
   });
 }
 
+// servicios: cada bloque abre su pestaña en el visor de proyectos
+$$('[data-ir]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.dataset.ir);if(t&&t.getAttribute('aria-selected')!=='true')t.click()}));
+
 // contacto: la consulta queda en la bandeja de BiPlot y se abre WhatsApp en el mismo clic
 const form=$('#contactForm');
+let cotiza='';
+// servicios: la combinación marcada queda escrita en el mensaje de contacto
+const combo=$('[data-combo]');
+if(combo){
+  const bs=[...combo.querySelectorAll('[data-s]')];
+  bs.forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))));
+  combo.querySelector('[data-cotizar]').addEventListener('click',()=>{
+    const s=bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.s);
+    const y=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+    const t=s.length?'Quiero cotizar '+y(s)+(s.length>1?', como un solo proyecto.':'.'):'Quiero ver qué me conviene construir primero.';
+    const ta=form.elements.namedItem('message'),antes=ta.value.trim();
+    const resto=cotiza&&antes.startsWith(cotiza)?antes.slice(cotiza.length).trim():antes;
+    ta.value=resto?t+'\n\n'+resto:t;cotiza=t;
+    if(!form.hidden){
+      $('#contacto').scrollIntoView({behavior:reducir.matches?'auto':'smooth'});
+      if(matchMedia('(pointer:fine)').matches)form.elements.namedItem('name').focus({preventScroll:true});
+    }
+  });
+}
 form.addEventListener('submit',e=>{
   e.preventDefault();
   if(!form.checkValidity()){form.reportValidity(); return;}
@@ -775,7 +962,7 @@ form.addEventListener('submit',e=>{
   let text='Hola BiPlot 👋';
   if(name) text+=', soy '+name;
   text+='. Quiero agendar 45 minutos.';
-  if(message) text+='\n\nLo que se repite en mi equipo: '+message;
+  if(message) text+=(cotiza&&message.startsWith(cotiza)?'\n\n':'\n\nLo que se repite en mi equipo: ')+message;
   if(email) text+='\n\nMi correo: '+email;
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank','noopener');
   form.hidden=true;
