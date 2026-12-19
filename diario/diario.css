@@ -41,7 +41,7 @@ h1,h2,h3,h4{font-weight:400}
   font:700 .8rem/1.2 var(--texto);letter-spacing:.08em;text-transform:uppercase}
 .barra a{text-decoration:none;display:inline-flex;align-items:center;gap:.55rem}
 .barra svg{width:24px;height:24px;flex:none}
-.barra .marca{font:400 1rem/1 var(--titulo);letter-spacing:0;text-transform:none}
+.barra svg.logo{width:auto;height:19px}
 .barra nav{display:flex;gap:1.2rem}
 
 /* ===== El tomo: la tapa y las hojas ===== */
