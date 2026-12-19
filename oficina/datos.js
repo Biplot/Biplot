@@ -287,11 +287,12 @@
         esencia: 'Los capítulos, la oficina y los casos, en video.',
         salaPropia: {
           marca: { nombre: 'BiPlot.TV', sub: 'EL CANAL DE BIPLOT', texto: 'Los capítulos, la oficina y los casos, en video. Hoy se estrena «Un bocado a la vez».' },
-          // Oscura, como una sala de cine: las tarjetas en azul noche, el cian para los botones
-          colores: { fondo: '#0B1726', fondo2: '#12375E', tinta: '#F2F4F7', tinta2: '#C9D4DF', oro: '#17C3B2', ceja: '#7FD8CF', cejaBurbuja: '#0B6F66',
-            borde: 'rgba(127, 216, 207, .35)', brillo: '23, 195, 178', sub: '#7FD8CF', pie: '#8FA3B8', velo: 'rgba(255, 255, 255, .08)', hover: '#3FD3C4',
-            boton: '#17C3B2', botonTinta: '#062B27', botonPunto: '#062B27' },
-          fuente: { familia: "'Space Grotesk', 'DejaVu Sans', sans-serif", peso: 700, espacio: '-.01em', titulo: '25px', sub: "700 10.5px/1.4 'Space Mono', monospace" },
+          // Oscura, como una sala de cine, y de BiPlot: en la marca v2. Las tarjetas en la noche, con el cielo; los botones, en
+          // la píldora papel con el punto rojo
+          colores: { fondo: '#0D1C4A', fondo2: '#1B2D6E', tinta: '#F6F8FB', tinta2: '#C6D0E8', oro: '#9DC3FF', ceja: '#9DC3FF', cejaBurbuja: '#2F5FD0',
+            borde: 'rgba(157, 195, 255, .35)', brillo: '157, 195, 255', sub: '#9DC3FF', pie: '#8E9AC0', velo: 'rgba(255, 255, 255, .08)', hover: '#DCE8FF',
+            boton: '#F6F8FB', botonTinta: '#182A66', botonPunto: '#E23A2E' },
+          fuente: { familia: "'DM Sans', 'DejaVu Sans', sans-serif", peso: 700, espacio: '-.02em', titulo: '25px', sub: "500 10.5px/1.4 'DM Mono', monospace" },
           textos: { recorrer: 'Recorrer con Aby', recorrido: 'Recorrido con Aby', guia: 'Aby · La corresponsal' },
           barra: [{ tele: true, texto: 'Prender la tele' }, 'recorrer'],
           guia: 'aby',

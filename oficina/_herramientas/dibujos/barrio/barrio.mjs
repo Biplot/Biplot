@@ -305,7 +305,7 @@ function plaza(E, pj) {
 /* ───────── BiPlot.TV en la plaza ───────── */
 // El canal de BiPlot no es un local más: es de BiPlot, y se nota desde la calle. Es un edificio propio al fondo de la
 // plaza, hermano de BiPlot HQ (se eligió entre tres: el estudio, una pantalla gigante al aire libre y una torre).
-// Desde el reboot, el canal va con la marca v2 por fuera: tinta, papel y el rojo (adentro sigue su paleta de canal)
+// Desde el reboot, el canal va con la marca v2: tinta, papel y el rojo, por fuera y por dentro (salas-propias/tv.mjs)
 const TVC = { cian: MV.ROJO, menta: '#FFE2B0', azul: MV.TINTA, noche: '#0B1726', niebla: MV.PAPEL, luz: '#FFF1CF', vidrio: '#FFE2B0', cordon: '#C9A24A', alfombra: '#B8322A' };
 const MUROS_TV = { t: '#22315A', l: '#1B2846', r: '#16213B' };
 const FUENTE_V2 = `font-family="'DM Sans','DejaVu Sans',sans-serif"`;
