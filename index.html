@@ -135,7 +135,7 @@ p{margin:0}
   .e-blq::-webkit-scrollbar{display:none}
   .e-b{flex:0 0 min(74vw,272px);scroll-snap-align:start}
 }
-@media (prefers-reduced-motion:reduce){.e-add{transition:none}}
+@media (prefers-reduced-motion:reduce){.e-add,.e-carro .op span{transition:none}}
 
 /* el carrito de la cotización */
 .e-carro-btn{position:relative;flex:none;width:44px;height:44px;margin-right:-12px;border:0;border-radius:50%;background:transparent;color:var(--tinta);display:grid;place-items:center;cursor:pointer}
@@ -183,6 +183,27 @@ html:has(.e-carro[open]){overflow:hidden}
 .e-carro .listo h3{font-size:22px}
 .e-carro .listo p{color:var(--s);line-height:1.5;margin:8px 0 20px}
 .e-carro .listo .e-pill{width:auto;align-self:flex-start}
+.e-carro .listo b{color:var(--tinta);font-weight:600}
+.e-carro .agenda{margin-top:8px}
+.e-carro .agenda h3{font-size:19px;letter-spacing:-.01em}
+.e-carro .agenda p{margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--s)}
+.e-carro fieldset{border:0;margin:0;padding:0;min-width:0}
+.e-carro legend{padding:0;margin-bottom:8px;font-weight:600;font-size:14.5px}
+.e-carro legend small{font-weight:400;color:var(--s)}
+.e-carro .op{display:grid;gap:8px}
+.e-carro .dias .op{grid-template-columns:repeat(6,minmax(0,1fr))}
+.e-carro .horas .op{grid-template-columns:repeat(5,minmax(0,1fr))}
+.e-carro form .op label{position:relative;display:block;cursor:pointer}
+.e-carro form .op input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
+.e-carro .op span{display:grid;place-items:center;min-height:44px;border:1px solid #C3CDDF;border-radius:12px;background:#fff;color:var(--tinta);font:600 15px/1.1 var(--sans);font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,border-color .15s}
+.e-carro .dias span{gap:3px;padding:9px 0}
+.e-carro .dias span small{font-weight:500;font-size:12px;color:var(--s)}
+.e-carro .dias span b{font-size:19px;line-height:1}
+.e-carro .op label:hover span{border-color:var(--tinta)}
+.e-carro .op input:checked+span{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.e-carro .op input:checked+span small{color:#C9D3EA}
+.e-carro .op input:focus-visible+span{outline:3px solid #9DBBF5;outline-offset:1px}
+.e-carro .falta{margin:-4px 0 0;padding:9px 12px;border-radius:10px;background:var(--res);color:var(--tinta);font-size:14.5px;font-weight:600}
 
 /* más allá de la operación: visor de proyectos */
 .e-sol{--foco:var(--res);background:#0B1533;color:#fff;padding-block:clamp(80px,11vw,140px);scroll-margin-top:-11px}
@@ -969,24 +990,37 @@ html:has(.e-carro[open]){overflow:hidden}
     <h3 class="suma" data-suma>Suma también</h3>
     <ul class="sug" data-sug></ul>
     <div class="fin">
-      <p>Lo cotizamos todo como un solo proyecto. La primera conversación no tiene costo.</p>
+      <p>Lo cotizamos todo como un solo proyecto, en una reunión de 45 minutos sin costo.</p>
       <button type="button" class="e-pill" data-carro-sig disabled>Cotizar</button>
     </div>
   </div>
   <form class="paso" data-paso="datos" hidden novalidate>
     <button type="button" class="volver" data-carro-volver><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>Tu cotización</button>
     <p class="resumen" data-resumen></p>
+    <div class="agenda">
+      <h3 id="agenda-h">Agenda la reunión</h3>
+      <p>45 minutos, sin costo. Elige cuándo te acomoda y te confirmamos por WhatsApp.</p>
+    </div>
+    <fieldset class="dias"><legend>Día</legend><div class="op" data-dias></div></fieldset>
+    <fieldset class="horas"><legend>Hora <small>(hora de Chile)</small></legend><div class="op">
+      <label><input type="radio" name="hora" value="09:30"><span>9:30</span></label>
+      <label><input type="radio" name="hora" value="11:00"><span>11:00</span></label>
+      <label><input type="radio" name="hora" value="12:30"><span>12:30</span></label>
+      <label><input type="radio" name="hora" value="15:00"><span>15:00</span></label>
+      <label><input type="radio" name="hora" value="16:30"><span>16:30</span></label>
+    </div></fieldset>
+    <p class="falta" data-falta role="alert" hidden>Elige un día y una hora para la reunión.</p>
     <label><span>Nombre</span><input name="name" type="text" required minlength="2" autocomplete="name" placeholder="Tu nombre"></label>
     <label><span>Empresa <small>(opcional)</small></span><input name="empresa" type="text" autocomplete="organization" placeholder="Nombre de tu empresa"></label>
     <label><span>Correo <small>(opcional)</small></span><input name="email" type="email" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
-    <label><span>¿Algo que debamos saber? <small>(opcional)</small></span><textarea name="message" rows="3" placeholder="Ej.: hoy los pedidos llegan por WhatsApp y los anotamos en una planilla"></textarea></label>
+    <label><span>¿Algo que debamos saber? <small>(opcional)</small></span><textarea name="message" rows="2" placeholder="Ej.: hoy los pedidos llegan por WhatsApp y los anotamos en una planilla"></textarea></label>
     <label class="hp" aria-hidden="true">Sitio web<input name="sitio" type="text" tabindex="-1" autocomplete="off"></label>
-    <button class="e-pill" type="submit">Enviar por WhatsApp</button>
+    <button class="e-pill" type="submit">Agendar por WhatsApp</button>
     <p class="e-fine">Al tocar el botón, tu cotización queda guardada en BiPlot (aunque no la envíes por WhatsApp), solo para responderte. <a href="privacidad/">Política de privacidad</a>.</p>
   </form>
   <div class="paso listo" data-paso="ok" hidden role="status" tabindex="-1">
-    <h3>Te abrimos WhatsApp con tu cotización</h3>
-    <p>Solo presiona enviar en WhatsApp. Te respondemos dentro de 48 horas hábiles.</p>
+    <h3>Te abrimos WhatsApp para agendar</h3>
+    <p>Solo presiona enviar en WhatsApp. Te confirmamos por ahí la reunión del <b data-cuando></b>, junto con tu cotización.</p>
     <button type="button" class="e-pill" data-carro-cerrar>Seguir viendo</button>
   </div>
 </dialog>
@@ -1120,23 +1154,51 @@ if(carro&&btnCarro&&typeof carro.showModal==='function'){
   carro.addEventListener('click',e=>{if(e.target!==carro)return;const r=carro.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cerrar()});
   $$('[data-carro-cerrar]',carro).forEach(b=>b.addEventListener('click',cerrar));
   const frase=()=>'Quiero cotizar '+y(sel.map(id=>info[id].s))+(sel.length>1?', como un solo proyecto.':'.');
+  // agenda: los próximos seis días hábiles en hora de Chile (sin fines de semana ni feriados de fecha fija)
+  const FERIADOS=['01-01','05-01','05-21','08-15','09-18','09-19','11-01','12-08','12-25'];
+  const fecha=o=>new Intl.DateTimeFormat('es-CL',{...o,timeZone:'UTC'});
+  const fSem=fecha({weekday:'short'}),fMes=fecha({month:'short'}),fSemL=fecha({weekday:'long'}),fMesL=fecha({month:'long'});
+  const corto=t=>t.replace('.','');
+  const diasEl=$('[data-dias]',carro),falta=$('[data-falta]',carro);
+  function armarDias(){
+    const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    const d=new Date(hoy+'T12:00:00Z'),antes=(f2.querySelector('[name=dia]:checked')||{}).value,lista=[];
+    while(lista.length<6){
+      d.setUTCDate(d.getUTCDate()+1);
+      const w=d.getUTCDay(),iso=d.toISOString().slice(0,10);
+      if(w>0&&w<6&&!FERIADOS.includes(iso.slice(5)))lista.push([iso,new Date(d)]);
+    }
+    diasEl.replaceChildren(...lista.map(([iso,x])=>{
+      const l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');
+      i.type='radio';i.name='dia';i.value=iso;i.checked=iso===antes;
+      i.dataset.largo=fSemL.format(x)+' '+x.getUTCDate()+' de '+fMesL.format(x);i.setAttribute('aria-label',i.dataset.largo);
+      const a=document.createElement('small'),b=document.createElement('b'),c=document.createElement('small');
+      a.textContent=corto(fSem.format(x));b.textContent=x.getUTCDate();c.textContent=corto(fMes.format(x));
+      s.setAttribute('aria-hidden','true');s.append(a,b,c);l.append(i,s);return l;
+    }));
+  }
+  f2.addEventListener('change',e=>{if(e.target.type==='radio'&&f2.querySelector('[name=dia]:checked')&&f2.querySelector('[name=hora]:checked'))falta.hidden=true});
   sig.addEventListener('click',()=>{
     if(!sel.length)return;
-    $('[data-resumen]',carro).textContent=frase();ir('datos');
-    f2.elements.namedItem('name').focus();
+    $('[data-resumen]',carro).textContent=frase();armarDias();falta.hidden=true;ir('datos');
+    (f2.querySelector('[name=dia]:checked')||f2.querySelector('[name=dia]')).focus();
   });
   $('[data-carro-volver]',carro).addEventListener('click',()=>{ir('lista');pintar();sig.focus()});
   f2.addEventListener('submit',e=>{
     e.preventDefault();
+    const dia=f2.querySelector('[name=dia]:checked'),hora=f2.querySelector('[name=hora]:checked');
+    if(!dia||!hora){falta.hidden=false;f2.querySelector(dia?'[name=hora]':'[name=dia]').focus();return}
     if(!f2.checkValidity()){f2.reportValidity();return}
     const val=n=>{const el=f2.elements.namedItem(n);return el&&el.value?el.value.trim():''};
     const name=val('name'),empresa=val('empresa'),email=val('email'),message=val('message');
-    const nombres=sel.map(id=>info[id].n);
-    if(window.BiplotConsulta)window.BiplotConsulta.enviar({nombre:name,correo:email,empresa,mensaje:'Cotización: '+nombres.join(', ')+'.'+(message?'\n\n'+message:''),origen:'landing',sitio:val('sitio')});
+    const nombres=sel.map(id=>info[id].n),cuando=dia.dataset.largo+' a las '+hora.value.replace(/^0/,'');
+    if(window.BiplotConsulta)window.BiplotConsulta.enviar({nombre:name,correo:email,empresa,mensaje:'Cotización: '+nombres.join(', ')+'.\nReunión: '+cuando+' (hora de Chile).'+(message?'\n\n'+message:''),origen:'landing',sitio:val('sitio')});
     let text='Hola BiPlot 👋, soy '+name+(empresa?', de '+empresa:'')+'. Quiero cotizar'+(sel.length>1?' como un solo proyecto':'')+':\n'+nombres.map(n=>'• '+n).join('\n');
+    text+='\n\nMe acomoda reunirnos el '+cuando+' (hora de Chile).';
     if(message)text+='\n\n'+message;
     if(email)text+='\n\nMi correo: '+email;
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank','noopener');
+    $('[data-cuando]',carro).textContent=cuando;
     sel=[];guardar();pintar();f2.reset();
     ir('ok');pasos.ok.focus();
   });
