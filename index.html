@@ -112,12 +112,16 @@ p{margin:0}
 .e-b .vista.ar{object-position:50% 22%}
 .e-b .mini{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
 .e-b .mini img{width:100%;height:100%;min-height:0;object-fit:cover;background:#E3E9F2}
-.e-combo{margin-top:12px;background:var(--res);border-radius:20px;padding:16px 16px 16px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap}
-.e-combo h3{font-size:21px;letter-spacing:-.015em}
-.e-combo p{margin-top:2px;font-size:15px;color:#2A3560}
-.e-combo .ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 14px}
-.e-combo .e-pill{min-height:46px}
-.e-combo :focus-visible{outline-color:var(--lapiz)}
+.e-add{margin:10px 0 2px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:999px;border:1.5px solid var(--tinta);background:#fff;color:var(--tinta);font:600 15px/1 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
+.e-add svg{width:17px;height:17px;flex:none}
+.e-add .ok,.e-add .si{display:none}
+.e-add:hover{background:#EEF2F8}
+.e-add[aria-pressed=true]{background:var(--tinta);color:#fff}
+.e-add[aria-pressed=true]:hover{background:#21357C}
+.e-add[aria-pressed=true] .ok,.e-add[aria-pressed=true] .si{display:inline}
+.e-add[aria-pressed=true] .mas,.e-add[aria-pressed=true] .no{display:none}
+.e-add:active{transform:scale(.98)}
+.e-vuela{position:fixed;z-index:30;margin:0;pointer-events:none;border-radius:10px;object-fit:cover;box-shadow:0 12px 30px -10px rgba(11,21,51,.5)}
 @media (min-width:1080px) and (max-height:740px){
   .e-serv.e-sec{padding-block:36px 40px}
   .e-serv .e-tit{font-size:52px}
@@ -125,18 +129,60 @@ p{margin:0}
   .e-blq{margin-top:22px}
   .e-b .vista,.e-b .mini{aspect-ratio:2/1}
   .e-b h3{margin-top:12px}
-  .e-combo{padding-block:12px}
 }
 @media (max-width:1079px){
   .e-blq{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1*var(--lado));padding:2px var(--lado) 6px;scroll-padding-inline:var(--lado)}
   .e-blq::-webkit-scrollbar{display:none}
   .e-b{flex:0 0 min(74vw,272px);scroll-snap-align:start}
 }
-.e-elige{display:flex;flex-wrap:wrap;gap:8px}
-.e-elige button{font-size:15px;font-weight:500;color:var(--tinta);background:transparent;border:1.5px solid var(--tinta);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;transition:background-color .2s,color .2s}
-.e-elige button[aria-pressed=true]{background:var(--tinta);color:#fff}
-.e-elige button:active{transform:scale(.98)}
-@media (prefers-reduced-motion:reduce){.e-elige button{transition:none}}
+@media (prefers-reduced-motion:reduce){.e-add{transition:none}}
+
+/* el carrito de la cotización */
+.e-carro-btn{position:relative;flex:none;width:44px;height:44px;margin-right:-12px;border:0;border-radius:50%;background:transparent;color:var(--tinta);display:grid;place-items:center;cursor:pointer}
+.e-carro-btn:hover{background:rgba(24,42,102,.07)}
+.e-carro-btn svg{width:23px;height:23px}
+.e-carro-btn .n{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--tinta);color:#fff;font:700 11.5px/19px var(--sans);text-align:center;box-shadow:0 0 0 2px #fff}
+.e-carro-btn .n[hidden]{display:none}
+html:has(.e-carro[open]){overflow:hidden}
+.e-carro{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100%);max-width:100%;height:100dvh;max-height:100dvh;border:0;padding:0;background:#fff;color:var(--tinta);box-shadow:-30px 0 80px -30px rgba(11,21,51,.45);overflow:auto;overscroll-behavior:contain}
+.e-carro[open]{display:flex;flex-direction:column}
+.e-carro::backdrop{background:rgba(11,21,51,.42)}
+.e-carro [hidden]{display:none!important}
+.e-carro .cab{position:sticky;top:0;z-index:1;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:16px 14px 14px 24px;border-bottom:1px solid #E6ECF4}
+.e-carro .cab h2{font-size:22px;letter-spacing:-.02em}
+.e-carro .x{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--tinta);display:grid;place-items:center;cursor:pointer}
+.e-carro .x:hover{background:#EEF2F8}
+.e-carro .x svg{width:20px;height:20px}
+.e-carro .paso{padding:20px 24px 28px;display:flex;flex-direction:column;flex:1}
+.e-carro .items,.e-carro .sug{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.e-carro .it{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 6px 10px 10px;border-radius:16px;background:var(--gris)}
+.e-carro .it img{width:72px;height:44px;object-fit:cover;border-radius:8px;background:#E3E9F2}
+.e-carro .it b{font-size:16px;line-height:1.25}
+.e-carro .it button{min-height:40px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--lapiz);font:600 14px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.e-carro .it button:hover{background:#E7ECF3}
+.e-carro .it button svg{width:15px;height:15px}
+.e-carro .sug .it{background:#fff;box-shadow:inset 0 0 0 1px #E3E9F2}
+.e-carro .vacio{color:var(--s);font-size:15px;line-height:1.5;margin-bottom:6px}
+.e-carro .suma{font-size:15px;color:var(--s);font-weight:600;margin:26px 0 10px}
+.e-carro .vacio+.suma{margin-top:10px}
+.e-carro .fin{margin-top:auto;padding-top:26px}
+.e-carro .fin p{font-size:14px;line-height:1.5;color:var(--s);margin-bottom:12px}
+.e-carro .e-pill{width:100%;min-height:50px}
+.e-carro .e-pill:disabled{opacity:.4;cursor:not-allowed}
+.e-carro form{gap:14px}
+.e-carro form label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.e-carro form label small{font-weight:400;color:var(--s)}
+.e-carro form input,.e-carro form textarea{font:400 16px var(--sans);border:1px solid #C3CDDF;border-radius:12px;padding:12px 14px;color:var(--tinta);width:100%;background:#fff}
+.e-carro form textarea{min-height:92px;resize:vertical}
+.e-carro form ::placeholder{color:#6B7499;opacity:1}
+.e-carro form input:focus-visible,.e-carro form textarea:focus-visible{outline:3px solid #9DBBF5;outline-offset:0;border-color:var(--lapiz)}
+.e-carro .volver{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:40px;margin:-8px 0 0 -10px;padding:0 12px 0 6px;border:0;border-radius:999px;background:transparent;color:var(--lapiz);font:600 15px var(--sans);cursor:pointer}
+.e-carro .volver:hover{background:#EEF2F8}
+.e-carro .volver svg{width:16px;height:16px}
+.e-carro .resumen{font-size:15px;line-height:1.5;color:#2A3560;background:var(--gris);border-radius:14px;padding:12px 14px}
+.e-carro .listo h3{font-size:22px}
+.e-carro .listo p{color:var(--s);line-height:1.5;margin:8px 0 20px}
+.e-carro .listo .e-pill{width:auto;align-self:flex-start}
 
 /* más allá de la operación: visor de proyectos */
 .e-sol{--foco:var(--res);background:#0B1533;color:#fff;padding-block:clamp(80px,11vw,140px);scroll-margin-top:-11px}
@@ -516,6 +562,7 @@ p{margin:0}
 @media (max-width:760px){
   .e-webs{grid-template-columns:minmax(0,1fr);gap:56px}
   .e-nav nav{display:none}
+  .e-carro-btn{margin:0 -14px 0 auto}
   .e-nav .in{justify-content:space-between}
   .e-v-lista{order:0;display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--lado));padding:4px var(--lado) 2px;scroll-padding-inline:var(--lado)}
   .e-v-lista::-webkit-scrollbar{display:none}
@@ -572,8 +619,6 @@ p{margin:0}
   .e-flechas{align-self:flex-end}
 }
 @media (max-width:640px){
-  .e-combo{padding:20px;flex-direction:column;align-items:stretch}
-  .e-combo .ctl{justify-content:flex-start}
 }
 @media (max-width:480px){
   .e-specs{grid-template-columns:minmax(0,1fr)}
@@ -591,6 +636,7 @@ p{margin:0}
     <nav aria-label="Secciones">
       <a href="#servicios">Servicios</a><a href="#soluciones">Proyectos</a><a href="#metodologia">Cómo trabajamos</a><a href="#casos">Casos</a><a href="#mas">Más de BiPlot</a><a href="#faq">Preguntas</a>
     </nav>
+    <button type="button" class="e-carro-btn" data-carro-abrir aria-label="Tu cotización, sin servicios" aria-haspopup="dialog"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M104,216a16,16,0,1,1-16-16A16,16,0,0,1,104,216Zm88-16a16,16,0,1,0,16,16A16,16,0,0,0,192,200ZM239.71,74.14l-25.64,92.28A24.06,24.06,0,0,1,191,184H92.16A24.06,24.06,0,0,1,69,166.42L33.92,40H16a8,8,0,0,1,0-16H40a8,8,0,0,1,7.71,5.86L57.19,64H232a8,8,0,0,1,7.71,10.14ZM221.47,80H61.64l22.81,82.14A8,8,0,0,0,92.16,168H191a8,8,0,0,0,7.71-5.86Z"/></svg><span class="n" data-carro-n hidden>0</span></button>
     <a class="e-pill" href="#contacto">Agenda 45 minutos</a>
   </div>
 </header>
@@ -618,54 +664,44 @@ p{margin:0}
   <section class="e-sec e-serv" id="servicios" aria-labelledby="servicios-h">
     <div class="in">
       <h2 class="e-tit" id="servicios-h">Lo que construimos.</h2>
-      <p class="e-bajada">Parte por uno y suma el resto cuando quieras: todo queda conectado.</p>
+      <p class="e-bajada">Agrega lo que necesitas y lo cotizamos como un solo proyecto: todo queda conectado.</p>
       <ul class="e-blq">
-        <li class="e-b">
+        <li class="e-b" data-srv="gestion" data-s="un sistema de gestión" data-n="Automatización y gestión">
           <img class="vista ar" src="assets/estudio/c-nuhome.webp" alt="Una casa de Nu Home y, en el celular, el portal donde su cliente sigue la fabricación" width="1040" height="760" loading="lazy">
           <h3>Automatización y gestión</h3>
           <p>Sistemas hechos para tu proceso: CRM, cobranza, reportes y paneles que se llenan solos.</p>
           <a class="e-lnk" href="#casos">Ver casos</a>
+          <button type="button" class="e-add" data-add aria-pressed="false" aria-label="Agregar Automatización y gestión a tu cotización"><svg class="mas" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><svg class="ok" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="no">Agregar</span><span class="si">Agregado</span></button>
         </li>
-        <li class="e-b">
+        <li class="e-b" data-srv="integraciones" data-s="integraciones" data-n="Integraciones">
           <img class="vista" src="assets/estudio/v-asistente.webp" alt="El asistente de WhatsApp de ejemplo agenda una visita para el sábado a las 11:00 y deja la tarjeta en «Visita agendada» del CRM, con su resumen" width="768" height="432" loading="lazy">
           <h3>Integraciones</h3>
           <p>Tus herramientas conversan: WhatsApp con un asistente, el SII, tus planillas y tu sitio.</p>
           <a class="e-lnk" href="#soluciones" data-ir="e-v-t3">Prueba el asistente</a>
+          <button type="button" class="e-add" data-add aria-pressed="false" aria-label="Agregar Integraciones a tu cotización"><svg class="mas" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><svg class="ok" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="no">Agregar</span><span class="si">Agregado</span></button>
         </li>
-        <li class="e-b">
+        <li class="e-b" data-srv="3d" data-s="una experiencia 3D" data-n="Experiencias 3D">
           <div class="mini"><img src="assets/estudio/m-fundos.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-rapel.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-auto.webp" alt="" width="384" height="216" loading="lazy"><img src="assets/estudio/m-perchero.webp" alt="" width="384" height="216" loading="lazy"></div>
           <h3>Experiencias 3D</h3>
           <p>Tours 360, casas que se arman desde el plano, autos por dentro y tiendas que se recorren.</p>
           <a class="e-lnk" href="#soluciones" data-ir="e-v-t1">Recórrelas</a>
+          <button type="button" class="e-add" data-add aria-pressed="false" aria-label="Agregar Experiencias 3D a tu cotización"><svg class="mas" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><svg class="ok" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="no">Agregar</span><span class="si">Agregado</span></button>
         </li>
-        <li class="e-b">
+        <li class="e-b" data-srv="web" data-s="un sitio web" data-n="Sitios web">
           <img class="vista" src="assets/estudio/v-sitio.webp" alt="Un sitio de parcelas de ejemplo: el lote 14 aparece reservado apenas se reserva en el CRM" width="768" height="432" loading="lazy">
           <h3>Sitios web</h3>
           <p>Sitios conectados a tu operación: cada formulario entra como lead y lo disponible se actualiza solo.</p>
           <a class="e-lnk" href="#sitios">Ver los sitios</a>
+          <button type="button" class="e-add" data-add aria-pressed="false" aria-label="Agregar Sitios web a tu cotización"><svg class="mas" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><svg class="ok" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="no">Agregar</span><span class="si">Agregado</span></button>
         </li>
-        <li class="e-b">
+        <li class="e-b" data-srv="marketing" data-s="campañas en Meta" data-n="Marketing y leads">
           <img class="vista" src="assets/estudio/v-leads.webp" alt="El CRM de ejemplo con tres leads nuevos que llegaron desde una campaña en Meta" width="768" height="432" loading="lazy">
           <h3>Marketing y leads</h3>
           <p>Campañas en Meta que dejan cada contacto en tu CRM con su campaña, para saber cuál vende.</p>
           <a class="e-lnk" href="#soluciones" data-ir="e-v-t7">Ver cómo llegan</a>
+          <button type="button" class="e-add" data-add aria-pressed="false" aria-label="Agregar Marketing y leads a tu cotización"><svg class="mas" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg><svg class="ok" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span class="no">Agregar</span><span class="si">Agregado</span></button>
         </li>
       </ul>
-      <div class="e-combo">
-        <div class="tx">
-          <h3>¿Necesitas más de uno?</h3>
-          <p>Marca lo tuyo y lo cotizamos como un solo proyecto.</p>
-        </div>
-        <div class="ctl" data-combo>
-          <div class="e-elige" role="group" aria-label="Lo que necesitas">
-            <button type="button" aria-pressed="false" data-s="un sistema de gestión">Automatización</button>
-            <button type="button" aria-pressed="false" data-s="integraciones">Integraciones</button>
-            <button type="button" aria-pressed="false" data-s="una experiencia 3D">3D</button>
-            <button type="button" aria-pressed="true" data-s="un sitio web">Sitio web</button>
-            <button type="button" aria-pressed="true" data-s="campañas en Meta">Marketing</button>
-          </div>
-          <button type="button" class="e-pill" data-cotizar>Cotizar esta combinación</button>
-        </div>
       </div>
     </div>
   </section>
@@ -925,6 +961,36 @@ p{margin:0}
   </section>
 </main>
 
+<dialog class="e-carro" id="carro" aria-labelledby="carro-h">
+  <div class="cab"><h2 id="carro-h">Tu cotización</h2><button type="button" class="x" data-carro-cerrar aria-label="Cerrar"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
+  <div class="paso" data-paso="lista">
+    <ul class="items" data-items></ul>
+    <p class="vacio" data-vacio>Todavía no agregas servicios. Elige los que necesitas.</p>
+    <h3 class="suma" data-suma>Suma también</h3>
+    <ul class="sug" data-sug></ul>
+    <div class="fin">
+      <p>Lo cotizamos todo como un solo proyecto. La primera conversación no tiene costo.</p>
+      <button type="button" class="e-pill" data-carro-sig disabled>Cotizar</button>
+    </div>
+  </div>
+  <form class="paso" data-paso="datos" hidden novalidate>
+    <button type="button" class="volver" data-carro-volver><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>Tu cotización</button>
+    <p class="resumen" data-resumen></p>
+    <label><span>Nombre</span><input name="name" type="text" required minlength="2" autocomplete="name" placeholder="Tu nombre"></label>
+    <label><span>Empresa <small>(opcional)</small></span><input name="empresa" type="text" autocomplete="organization" placeholder="Nombre de tu empresa"></label>
+    <label><span>Correo <small>(opcional)</small></span><input name="email" type="email" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
+    <label><span>¿Algo que debamos saber? <small>(opcional)</small></span><textarea name="message" rows="3" placeholder="Ej.: hoy los pedidos llegan por WhatsApp y los anotamos en una planilla"></textarea></label>
+    <label class="hp" aria-hidden="true">Sitio web<input name="sitio" type="text" tabindex="-1" autocomplete="off"></label>
+    <button class="e-pill" type="submit">Enviar por WhatsApp</button>
+    <p class="e-fine">Al tocar el botón, tu cotización queda guardada en BiPlot (aunque no la envíes por WhatsApp), solo para responderte. <a href="privacidad/">Política de privacidad</a>.</p>
+  </form>
+  <div class="paso listo" data-paso="ok" hidden role="status" tabindex="-1">
+    <h3>Te abrimos WhatsApp con tu cotización</h3>
+    <p>Solo presiona enviar en WhatsApp. Te respondemos dentro de 48 horas hábiles.</p>
+    <button type="button" class="e-pill" data-carro-cerrar>Seguir viendo</button>
+  </div>
+</dialog>
+
 <footer class="e-pie">
   <div class="in">
     <div class="top">
@@ -981,27 +1047,103 @@ for(const c of $$('[data-carril]')){
 // servicios: cada bloque abre su pestaña en el visor de proyectos
 $$('[data-ir]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.dataset.ir);if(t&&t.getAttribute('aria-selected')!=='true')t.click()}));
 
+// servicios: el carrito de la cotización (agregar, revisar y enviar desde el panel)
+const carro=$('#carro'), btnCarro=$('[data-carro-abrir]');
+if(carro&&btnCarro&&typeof carro.showModal==='function'){
+  const tiles=$$('[data-srv]'), info={};
+  tiles.forEach(t=>{const im=t.querySelector('img');info[t.dataset.srv]={n:t.dataset.n,s:t.dataset.s,img:im?im.getAttribute('src'):'',im,t}});
+  const LLAVE='biplot-cotizacion';
+  let sel=[];
+  try{sel=JSON.parse(localStorage.getItem(LLAVE)||'[]').filter(id=>info[id])}catch(e){sel=[]}
+  const guardar=()=>{try{localStorage.setItem(LLAVE,JSON.stringify(sel))}catch(e){}};
+  const nEl=$('[data-carro-n]'), items=$('[data-items]',carro), sug=$('[data-sug]',carro), vacio=$('[data-vacio]',carro), suma=$('[data-suma]',carro), sig=$('[data-carro-sig]',carro), f2=$('form',carro);
+  const pasos={lista:$('[data-paso=lista]',carro),datos:$('[data-paso=datos]',carro),ok:$('[data-paso=ok]',carro)};
+  const y=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+  const svg=d=>'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>';
+  const MAS='M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z';
+  function fila(id,dentro){
+    const d=info[id],li=document.createElement('li');li.className='it';li.dataset.id=id;
+    const im=document.createElement('img');im.src=d.img;im.alt='';im.width=72;im.height=44;
+    const b=document.createElement('b');b.textContent=d.n;
+    const bt=document.createElement('button');bt.type='button';
+    if(dentro){bt.textContent='Quitar'}else{bt.innerHTML=svg(MAS);bt.append('Agregar')}
+    bt.setAttribute('aria-label',(dentro?'Quitar ':'Agregar ')+d.n);
+    bt.addEventListener('click',()=>{dentro?quitar(id):poner(id);const otro=carro.querySelector('[data-id="'+id+'"] button');(otro||sig).focus()});
+    li.append(im,b,bt);return li;
+  }
+  function pintar(){
+    const n=sel.length;
+    nEl.textContent=n;nEl.hidden=!n;
+    btnCarro.setAttribute('aria-label','Tu cotización, '+(n?n+(n>1?' servicios':' servicio'):'sin servicios'));
+    tiles.forEach(t=>t.querySelector('[data-add]').setAttribute('aria-pressed',String(sel.includes(t.dataset.srv))));
+    items.replaceChildren(...sel.map(id=>fila(id,true)));
+    const resto=Object.keys(info).filter(id=>!sel.includes(id));
+    sug.replaceChildren(...resto.map(id=>fila(id,false)));
+    vacio.hidden=!!n;suma.hidden=!resto.length;suma.textContent=n?'Suma también':'Lo que construimos';
+    sig.disabled=!n;sig.textContent=n?'Cotizar '+(n>1?n+' servicios':'1 servicio'):'Cotizar';
+  }
+  const poner=id=>{if(!sel.includes(id)){sel.push(id);guardar();pintar()}};
+  const quitar=id=>{sel=sel.filter(x=>x!==id);guardar();pintar()};
+  // la imagen del servicio vuela al carrito y el número salta: así se ve adónde fue
+  function vuela(im){
+    if(reducir.matches||!im)return Promise.resolve();
+    const a=im.getBoundingClientRect(),z=btnCarro.getBoundingClientRect();
+    if(!a.width||!z.width||a.bottom<0||a.top>innerHeight)return Promise.resolve();
+    const c=document.createElement('img');c.src=im.currentSrc||im.src;c.alt='';c.className='e-vuela';
+    Object.assign(c.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
+    document.body.append(c);
+    const dx=z.left+z.width/2-(a.left+a.width/2),dy=z.top+z.height/2-(a.top+a.height/2);
+    return c.animate([{transform:'none',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale(.1)',opacity:.4}],{duration:700,easing:'cubic-bezier(.5,0,.2,1)'}).finished.then(()=>c.remove(),()=>c.remove());
+  }
+  const salto=()=>{if(!reducir.matches)nEl.animate([{transform:'scale(1)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'})};
+  tiles.forEach(t=>t.querySelector('[data-add]').addEventListener('click',()=>{
+    const id=t.dataset.srv;
+    if(sel.includes(id)){quitar(id);return}
+    poner(id);nEl.style.visibility='hidden';
+    vuela(info[id].im).then(()=>{nEl.style.visibility='';salto()});
+  }));
+  const ir=p=>Object.entries(pasos).forEach(([k,el])=>{el.hidden=k!==p});
+  let volverA=null,cerrando=false;
+  function abrir(){
+    volverA=document.activeElement;ir('lista');pintar();carro.showModal();
+    if(!reducir.matches)carro.animate([{transform:'translateX(100%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
+  }
+  function cerrar(){
+    if(cerrando||!carro.open)return;
+    if(reducir.matches){carro.close();return}
+    cerrando=true;
+    carro.animate([{transform:'none'},{transform:'translateX(100%)'}],{duration:260,easing:'cubic-bezier(.5,0,.75,0)'}).finished.then(()=>{carro.close();cerrando=false},()=>{carro.close();cerrando=false});
+  }
+  btnCarro.addEventListener('click',abrir);
+  carro.addEventListener('cancel',e=>{e.preventDefault();cerrar()});
+  carro.addEventListener('close',()=>{if(volverA&&volverA.focus)volverA.focus({preventScroll:true})});
+  carro.addEventListener('click',e=>{if(e.target!==carro)return;const r=carro.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cerrar()});
+  $$('[data-carro-cerrar]',carro).forEach(b=>b.addEventListener('click',cerrar));
+  const frase=()=>'Quiero cotizar '+y(sel.map(id=>info[id].s))+(sel.length>1?', como un solo proyecto.':'.');
+  sig.addEventListener('click',()=>{
+    if(!sel.length)return;
+    $('[data-resumen]',carro).textContent=frase();ir('datos');
+    f2.elements.namedItem('name').focus();
+  });
+  $('[data-carro-volver]',carro).addEventListener('click',()=>{ir('lista');pintar();sig.focus()});
+  f2.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!f2.checkValidity()){f2.reportValidity();return}
+    const val=n=>{const el=f2.elements.namedItem(n);return el&&el.value?el.value.trim():''};
+    const name=val('name'),empresa=val('empresa'),email=val('email'),message=val('message');
+    const nombres=sel.map(id=>info[id].n);
+    if(window.BiplotConsulta)window.BiplotConsulta.enviar({nombre:name,correo:email,empresa,mensaje:'Cotización: '+nombres.join(', ')+'.'+(message?'\n\n'+message:''),origen:'landing',sitio:val('sitio')});
+    let text='Hola BiPlot 👋, soy '+name+(empresa?', de '+empresa:'')+'. Quiero cotizar'+(sel.length>1?' como un solo proyecto':'')+':\n'+nombres.map(n=>'• '+n).join('\n');
+    if(message)text+='\n\n'+message;
+    if(email)text+='\n\nMi correo: '+email;
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank','noopener');
+    sel=[];guardar();pintar();f2.reset();
+    ir('ok');pasos.ok.focus();
+  });
+  pintar();
+}
 // contacto: la consulta queda en la bandeja de BiPlot y se abre WhatsApp en el mismo clic
 const form=$('#contactForm');
-let cotiza='';
-// servicios: la combinación marcada queda escrita en el mensaje de contacto
-const combo=$('[data-combo]');
-if(combo){
-  const bs=[...combo.querySelectorAll('[data-s]')];
-  bs.forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))));
-  combo.querySelector('[data-cotizar]').addEventListener('click',()=>{
-    const s=bs.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.dataset.s);
-    const y=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
-    const t=s.length?'Quiero cotizar '+y(s)+(s.length>1?', como un solo proyecto.':'.'):'Quiero ver qué me conviene construir primero.';
-    const ta=form.elements.namedItem('message'),antes=ta.value.trim();
-    const resto=cotiza&&antes.startsWith(cotiza)?antes.slice(cotiza.length).trim():antes;
-    ta.value=resto?t+'\n\n'+resto:t;cotiza=t;
-    if(!form.hidden){
-      $('#contacto').scrollIntoView({behavior:reducir.matches?'auto':'smooth'});
-      if(matchMedia('(pointer:fine)').matches)form.elements.namedItem('name').focus({preventScroll:true});
-    }
-  });
-}
 form.addEventListener('submit',e=>{
   e.preventDefault();
   if(!form.checkValidity()){form.reportValidity(); return;}
@@ -1011,7 +1153,7 @@ form.addEventListener('submit',e=>{
   let text='Hola BiPlot 👋';
   if(name) text+=', soy '+name;
   text+='. Quiero agendar 45 minutos.';
-  if(message) text+=(cotiza&&message.startsWith(cotiza)?'\n\n':'\n\nLo que se repite en mi equipo: ')+message;
+  if(message) text+='\n\nLo que se repite en mi equipo: '+message;
   if(email) text+='\n\nMi correo: '+email;
   window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank','noopener');
   form.hidden=true;
