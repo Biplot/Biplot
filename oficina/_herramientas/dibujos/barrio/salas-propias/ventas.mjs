@@ -4,29 +4,41 @@
 // sala de espera y, al fondo, la mesa de Lupe, donde se agenda el diagnóstico. Plotty recibe en la entrada y guía el
 // recorrido; Atlas flota sobre la maqueta y proyecta el mapa: no tiene una fase, ve las diez a la vez. Todo lo que dice sale del sitio y de datos.js: el diagnóstico desde $0, la respuesta en menos de 48 horas
 // hábiles, las diez fases con alguien a cargo, la medición a los 30, 60 y 90 días y el local y la sala de cada proyecto.
-// El coral es sólo para «Agenda tu diagnóstico» (y el punto final del isotipo).
-import { montar, base, registrar, planoXen, silla, plantaAlta, txt, mono, PELO, Z, PIEL, EA, r1 } from './comun.mjs';
+// Es de BiPlot, así que va en la marca v2 («El Medidor»): tinta, noche, cielo, lápiz y papel, el isotipo y el logotipo con su
+// arco rojo, y DM Sans y DM Mono en los letreros. «Agenda tu diagnóstico» es la píldora papel, como en el local de la calle.
+// Atlas (su orbe y su haz) y los vecinos conservan sus colores; Rumbo, el ámbar de su marca Norte, como su fachada.
+import { montar, base, registrar, planoXen, silla, plantaAlta, texto, PELO, Z, PIEL, EA, r1 } from './comun.mjs';
+import { marca, LOGO, SIMB } from '../marca.mjs';
+import { NORTE } from './marca-rumbo.mjs';
 import * as S from '../locales.mjs';
 import * as T from '../plantillas.mjs';
 
-// La paleta de BiPlot: su azul, el cian, la menta del local libre, el papel y, sólo para agendar, el coral
-const AZUL = '#0E2A47', NOCHE = '#0B1726', CIAN = '#17C3B2', MENTA = '#7FD8CF', ACERO = '#35679A', PAPEL = '#FBFAF7', NIEBLA = '#F2F4F7';
-const CEJA = '#0B6F66', GRIS = '#C9D4DF', SUAVE = '#5B6776', CORAL = '#FF6B4A';
+// La paleta v2 de BiPlot: la tinta, la noche, el cielo (lo que en la v1 era cian y menta), el lápiz y el papel
+const AZUL = '#182A66', NOCHE = '#0B1533', CIAN = '#9DC3FF', MENTA = '#9DC3FF', PAPEL = '#F6F8FB', NIEBLA = '#F2F4F7';
+const CEJA = '#2F5FD0', GRIS = '#C6D0E8', SUAVE = '#5B6787';
+const CIELO_CANTOS = { l: '#7FA3DD', r: '#6788C4' };   // los costados de lo que lleva el cielo arriba
+// Las letras de BiPlot (DM Mono no tiene 700: va en 500)
+const txt = texto(`'DM Sans','DejaVu Sans',sans-serif`);
+const mono = texto(`'DM Mono','DejaVu Sans Mono',monospace`, 500);
+// El orbe de Atlas es suyo: conserva su vidrio menta y su plasma cian
+const ORBE_VIDRIO = '#7FD8CF', ORBE_PLASMA = '#17C3B2';
 const BLANCO = { t: '#FFFFFF', l: '#EEF1F3', r: '#DCE2E7' };
-const MARINO = { t: '#17446F', l: '#0F3558', r: '#0B2B45' };
+const MARINO = { t: '#24387A', l: '#1B2D6E', r: '#13245A' };
 const ROBLE = { t: '#D2B48C', l: '#B8986E', r: '#9C7F57' };
 const TELA = { t: '#3F6F9E', l: '#2F5A86', r: '#244A70' };
 // Los colores de los vecinos (su acento, el de datos.js) y el de «tu marca» (el de la plantilla básica)
-const VECINOS = [['NU HOME', '#E0B341', NOCHE], ['FUNDOS', '#6FAF6B', NOCHE], ['HARU', '#E0524A', '#FFFFFF'], ['ELEVEN', '#17C3B2', NOCHE], ['RUMBO', '#3E9C95', '#FFFFFF'], ['ROCOCORO', '#8F4151', '#FFFFFF']];
+const VECINOS = [['NU HOME', '#E0B341', NOCHE], ['FUNDOS', '#6FAF6B', NOCHE], ['HARU', '#E0524A', '#FFFFFF'], ['ELEVEN', '#17C3B2', NOCHE], ['RUMBO', NORTE.ambar, NOCHE], ['ROCOCORO', '#8F4151', '#FFFFFF']];
 const TU_MARCA = '#8E6BB8';
 
-// El isotipo de BiPlot (la línea con su punto final coral), de 22 × 22
-const ISOTIPO = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect width="22" height="22" rx="5" fill="${AZUL}" stroke="${CIAN}" stroke-width="1.6"/>` +
-  `<path d="M5 5V17H18" stroke="#3F6DA0" stroke-width="1.4" fill="none"/><circle cx="7" cy="14" r="1.8" fill="${CIAN}"/><circle cx="11" cy="11" r="1.8" fill="${CIAN}"/><circle cx="16.5" cy="6.5" r="2.2" fill="${CORAL}"/></g>`;
+// El isotipo v2 de BiPlot (la b con su arco rojo), en su cuadro tinta, como el favicon: de 22 × 22
+const ISOTIPO = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect width="22" height="22" rx="5" fill="${AZUL}" stroke="rgba(157,195,255,.45)" stroke-width="1"/>` +
+  marca(SIMB, 6.2, 3.4, 9.6, PAPEL) + '</g>';
+// El logotipo v2 (BiPlot, con el arco rojo de la o), de ese ancho, con el color de la letra
+const LOGOTIPO = (x, y, ancho, color = PAPEL) => marca(LOGO, x, y, ancho, color);
 // El orbe de Atlas (vidrio, anillos, un globo de líneas y su corazón de plasma), de radio r
-const ORBE = (x, y, r) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="rgba(127,216,207,.16)" stroke="${MENTA}" stroke-width="${r1(r * 0.09)}"/>` +
-  `<ellipse rx="${r}" ry="${r1(r * 0.36)}" fill="none" stroke="${MENTA}" stroke-width="${r1(r * 0.06)}" opacity=".8"/><ellipse rx="${r1(r * 0.42)}" ry="${r}" fill="none" stroke="${MENTA}" stroke-width="${r1(r * 0.06)}" opacity=".6"/>` +
-  `<ellipse rx="${r1(r * 1.35)}" ry="${r1(r * 0.3)}" fill="none" stroke="${CIAN}" stroke-width="${r1(r * 0.07)}" transform="rotate(-18)"/><circle r="${r1(r * 0.3)}" fill="${CIAN}"/><circle r="${r1(r * 0.14)}" fill="#DDF4F1"/></g>`;
+const ORBE = (x, y, r) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="rgba(127,216,207,.16)" stroke="${ORBE_VIDRIO}" stroke-width="${r1(r * 0.09)}"/>` +
+  `<ellipse rx="${r}" ry="${r1(r * 0.36)}" fill="none" stroke="${ORBE_VIDRIO}" stroke-width="${r1(r * 0.06)}" opacity=".8"/><ellipse rx="${r1(r * 0.42)}" ry="${r}" fill="none" stroke="${ORBE_VIDRIO}" stroke-width="${r1(r * 0.06)}" opacity=".6"/>` +
+  `<ellipse rx="${r1(r * 1.35)}" ry="${r1(r * 0.3)}" fill="none" stroke="${ORBE_PLASMA}" stroke-width="${r1(r * 0.07)}" transform="rotate(-18)"/><circle r="${r1(r * 0.3)}" fill="${ORBE_PLASMA}"/><circle r="${r1(r * 0.14)}" fill="#DDF4F1"/></g>`;
 // Texto en varias líneas
 const lineas = (x, y, ls, fs, color, alto, f = txt, extra = '') => ls.map((l, i) => f(x, r1(y + i * alto), l, fs, color, extra)).join('');
 const visto = (x, y, s = 1) => `<path d="M${x} ${y}l${r1(4 * s)} ${r1(4 * s)}l${r1(8 * s)} ${r1(-9 * s)}" fill="none" stroke="${CIAN}" stroke-width="${r1(2.6 * s)}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -38,7 +50,7 @@ function fachada(x, y, estado) {
   let s = `<g transform="translate(${x} ${y})"><rect x="0" y="${h - 6}" width="${w}" height="6" fill="#2A5A88"/><rect x="8" y="8" width="${w - 16}" height="${h - 14}" fill="#15395E"/>`;
   s += `<rect x="8" y="2" width="${w - 16}" height="10" fill="#0B2B45"/>`;
   if (estado === 'arriendo') {
-    s += `<rect x="20" y="24" width="${w - 40}" height="${h - 38}" rx="4" fill="rgba(127,216,207,.08)" stroke="${MENTA}" stroke-width="2.4" stroke-dasharray="8 6"/>` +
+    s += `<rect x="20" y="24" width="${w - 40}" height="${h - 38}" rx="4" fill="rgba(157,195,255,.08)" stroke="${MENTA}" stroke-width="2.4" stroke-dasharray="8 6"/>` +
       mono(w / 2, 58, 'SE ARRIENDA', 13, MENTA, ' text-anchor="middle" letter-spacing="1"');
   } else if (estado === 'diagnostico') {
     s += `<rect x="18" y="22" width="${w - 36}" height="${h - 34}" fill="#3A4A5C"/>` +
@@ -67,7 +79,7 @@ const ETAPAS = [
   ['04', 'Puesta en marcha', 'E7 · E8 · E9', 'abierto', ['La medición del día 30, 60 y 90,', 'contra tu línea base.']]
 ];
 const AVANCE_A = 1200, AVANCE_H = 452;
-const AVANCE = `<rect width="${AVANCE_A}" height="${AVANCE_H}" rx="14" fill="${AZUL}"/><rect x="10" y="10" width="${AVANCE_A - 20}" height="${AVANCE_H - 20}" rx="9" fill="none" stroke="rgba(127,216,207,.3)" stroke-width="1.5"/>` +
+const AVANCE = `<rect width="${AVANCE_A}" height="${AVANCE_H}" rx="14" fill="${AZUL}"/><rect x="10" y="10" width="${AVANCE_A - 20}" height="${AVANCE_H - 20}" rx="9" fill="none" stroke="rgba(157,195,255,.3)" stroke-width="1.5"/>` +
   mono(44, 58, 'ASÍ AVANZA TU PROYECTO', 22, MENTA, ' letter-spacing="3"') +
   txt(AVANCE_A - 44, 58, 'Cuatro etapas, diez fases, alguien a cargo de cada una', 19, GRIS, ' text-anchor="end" font-weight="500"') +
   ETAPAS.map(([n, nombre, cod, estado, ent], i) => {
@@ -79,7 +91,7 @@ const AVANCE = `<rect width="${AVANCE_A}" height="${AVANCE_H}" rx="14" fill="${A
       mono(x, 334, 'ENTREGABLE', 12, MENTA, ' letter-spacing="2"') + lineas(x, 358, ent, 16.5, '#E6ECF2', 22, txt, ' font-weight="500"');
   }).join('') +
   // Atlas no tiene una fase: las ve todas a la vez, por encima de las cuatro etapas
-  `<rect x="44" y="392" width="${AVANCE_A - 88}" height="42" rx="21" fill="rgba(127,216,207,.1)" stroke="${MENTA}" stroke-width="1.6" stroke-dasharray="6 5"/>` +
+  `<rect x="44" y="392" width="${AVANCE_A - 88}" height="42" rx="21" fill="rgba(157,195,255,.1)" stroke="${MENTA}" stroke-width="1.6" stroke-dasharray="6 5"/>` +
   ORBE(72, 413, 13) + mono(96, 419, 'ATLAS · 360°', 14, MENTA, ' letter-spacing="2"') +
   txt(236, 419, 'No tiene una fase: ve las diez a la vez. Recorre tu proceso y marca dónde se pierden las horas.', 16.5, '#FFFFFF', ' font-weight="500"');
 
@@ -122,7 +134,7 @@ const PROMESA = `<rect width="${PROMESA_A}" height="${PROMESA_H}" fill="#8B6A4E"
     return mono(x, y, n + '.', 12.5, CEJA, ' letter-spacing="1"') + lineas(x + 92, y, ls, 16, '#2F3A46', 20, txt, ' font-weight="500"');
   }).join('') +
   `<path d="M620 306Q640 284 656 302T690 294T724 304T760 288" fill="none" stroke="${AZUL}" stroke-width="2.4" stroke-linecap="round"/><path d="M600 314H880" stroke="${AZUL}" stroke-width="1.2"/>` +
-  ISOTIPO(894, 290, 1.2) + txt(600, 334, 'BiPlot', 15, AZUL);
+  LOGOTIPO(600, 323, 62, AZUL);
 
 // La ventana a la calle: los vecinos, cada uno con su marca en el techo, al atardecer (1200 × 420)
 const VENTANA_A = 1200, VENTANA_H = 420;
@@ -131,7 +143,7 @@ const VENTANA = (() => {
     `<rect width="${VENTANA_A}" height="${VENTANA_H}" fill="url(#vt-cielo)"/>`;
   s += [[90, 40], [300, 70], [520, 30], [760, 58], [980, 36], [1120, 80]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#FFFFFF" opacity=".7"/>`).join('');
   // Atrás, BiPlot HQ con sus ventanas encendidas
-  s += `<rect x="470" y="96" width="260" height="190" fill="#12375E"/><rect x="470" y="88" width="260" height="10" fill="${CIAN}"/>` +
+  s += `<rect x="470" y="96" width="260" height="190" fill="#1B2D6E"/><rect x="470" y="88" width="260" height="10" fill="${CIAN}"/>` +
     Array.from({ length: 18 }, (_, i) => `<rect x="${488 + (i % 6) * 40}" y="${112 + Math.floor(i / 6) * 34}" width="24" height="18" fill="${i % 4 ? '#F2C14E' : '#5B86B0'}" opacity=".85"/>`).join('') +
     txt(600, 82, 'BIPLOT HQ', 18, '#FFFFFF', ' text-anchor="middle" letter-spacing="3"');
   // Los locales de la calle principal, cada uno con su letrero
@@ -150,7 +162,7 @@ const VENTANA = (() => {
   // La vereda, los árboles, los faroles y la calzada
   s += `<rect y="336" width="${VENTANA_A}" height="18" fill="#2A5A88"/><rect y="354" width="${VENTANA_A}" height="${VENTANA_H - 354}" fill="#1D4A72"/>` +
     `<path d="M0 388H${VENTANA_A}" stroke="#F2F4F7" stroke-width="3" stroke-dasharray="26 22" opacity=".6"/>` +
-    ENTRE.map((x) => `<path d="M${x} 336V296" stroke="#4A3F2E" stroke-width="4"/><circle cx="${x}" cy="284" r="20" fill="#168A86"/><circle cx="${x - 9}" cy="292" r="13" fill="#0A8A7E"/>`).join('') +
+    ENTRE.map((x) => `<path d="M${x} 336V296" stroke="#4A3F2E" stroke-width="4"/><circle cx="${x}" cy="284" r="20" fill="#3E7A4E"/><circle cx="${x - 9}" cy="292" r="13" fill="#2F6340"/>`).join('') +
     [140, 1060].map((x) => `<path d="M${x} 336V250" stroke="#0B1726" stroke-width="3.4"/><path d="M${x} 250H${x + 18}" stroke="#0B1726" stroke-width="3"/><ellipse cx="${x + 18}" cy="256" rx="8" ry="4" fill="#FFF1CF"/><ellipse cx="${x + 18}" cy="268" rx="26" ry="10" fill="#FFF1CF" opacity=".25"/>`).join('');
   // El marco de la ventana y el reflejo del vidrio
   s += `<path d="M90 0L30 ${VENTANA_H}H70L130 0ZM700 0L640 ${VENTANA_H}H660L720 0Z" fill="#FFFFFF" opacity=".12"/>` +
@@ -179,14 +191,14 @@ const PX = 0.25, PY = 8.45;
 
 export function salaVentas() {
   return montar(({ E, L, pj, camina, lugar, zona }) => {
-    // Piso de cemento pulido en paños grandes, muros blancos con el filete cian
+    // Piso de cemento pulido en paños grandes, muros blancos con el filete cielo
     let panos = '';
     for (let i = 1; i < 9; i++) panos += `<path d="M${i * 200} 0V1300" stroke="#DCE3E8" stroke-width="3"/>`;
     for (let j = 1; j < 7; j++) panos += `<path d="M0 ${j * 200}H1800" stroke="#DCE3E8" stroke-width="3"/>`;
     base(E, L, { W, D, HM, piso: '#EDF1F3', dibujo: panos, muroY: '#F7F8F6', muroX: '#EDF1F0', zocalo: AZUL, tope: '#D6DCE3', canto: '#C9D1D9', filete: CIAN });
     // Al medio del piso, el sitio libre: el mismo contorno punteado del local de la calle
-    L.piso(6.3, 8.2, `<rect x="6" y="6" width="368" height="288" rx="14" fill="rgba(127,216,207,.10)" stroke="${MENTA}" stroke-width="6" stroke-dasharray="18 13"/>` +
-      txt(190, 138, 'TU PROYECTO AQUÍ', 34, '#5FBDB3', ' text-anchor="middle" letter-spacing="2"') + mono(190, 182, 'ESTE ESPACIO ESPERA EL PRÓXIMO', 15, '#5FBDB3', ' text-anchor="middle" letter-spacing="1.5"'), -54);
+    L.piso(6.3, 8.2, `<rect x="6" y="6" width="368" height="288" rx="14" fill="rgba(47,95,208,.06)" stroke="${MENTA}" stroke-width="6" stroke-dasharray="18 13"/>` +
+      txt(190, 138, 'TU PROYECTO AQUÍ', 34, CEJA, ' text-anchor="middle" letter-spacing="2"') + mono(190, 182, 'ESTE ESPACIO ESPERA EL PRÓXIMO', 15, CEJA, ' text-anchor="middle" letter-spacing="1.5"'), -54);
 
     // ── Así avanza tu proyecto: el mural de las cuatro etapas, con el local de la calle en cada una ──
     L.planoY(0.7, 0.02, 2.5, 580, 218, enMuro(AVANCE, AVANCE_A, 580), -39);
@@ -221,21 +233,21 @@ export function salaVentas() {
     // ── La maqueta del barrio: la calle principal, con el sitio libre entre Rococoro y El Archivo ──
     L.caja(6.0, 3.6, 0, 4.8, 2.8, 0.7, BLANCO, 8.4 + 5.0);
     L.caja(5.94, 3.54, 0.7, 4.92, 2.92, 0.06, { t: '#FFFFFF', l: '#D5DEE8', r: '#B9C8D8' }, 8.4 + 5.02);
-    L.caja(6.15, 3.72, 0.76, 4.5, 2.56, 0.04, { t: '#12344F', l: '#0E2A47', r: '#0B2240' }, 8.4 + 5.04);
+    L.caja(6.15, 3.72, 0.76, 4.5, 2.56, 0.04, { t: '#16245A', l: '#0D1C4A', r: '#0B1533' }, 8.4 + 5.04);
     // la vereda y la calzada, con su línea
     L.piso(6.15, 5.3, `<rect width="450" height="16" fill="#2A5A88"/><rect y="16" width="450" height="44" fill="#1D4A72"/><path d="M8 38H442" stroke="#F2F4F7" stroke-width="2" stroke-dasharray="10 9" opacity=".7"/>`, 8.4 + 5.05, 0.805);
     // los locales, cada uno con su color en el techo; al medio, BiPlot HQ, y el sitio libre marcado (todo lo de encima de
     // la maqueta va después de su base y antes de quienes la miran)
     const km = (x) => 13.5 + x * 0.02;
-    const fila = [['nuhome', '#E0B341'], ['fundos', '#6FAF6B'], ['haru', '#E0524A'], ['eleven', '#17C3B2'], ['hq', null], ['rumbo', '#3E9C95'], ['rococoro', '#8F4151'], ['libre', null], ['archivo', '#7FD8CF']];
+    const fila = [['nuhome', '#E0B341'], ['fundos', '#6FAF6B'], ['haru', '#E0524A'], ['eleven', '#17C3B2'], ['hq', null], ['rumbo', NORTE.ambar], ['rococoro', '#8F4151'], ['libre', null], ['archivo', '#E23A2E']];
     fila.forEach(([id, c], i) => {
       const x = 6.27 + i * 0.485;
       if (id === 'hq') {
-        L.caja(x - 0.02, 3.86, 0.8, 0.46, 1.1, 0.78, { t: AZUL, l: '#17446F', r: '#0F3558' }, km(x));
-        L.caja(x - 0.02, 3.86, 1.58, 0.46, 1.1, 0.03, { t: CIAN, l: '#0A8A7E', r: '#087066' }, km(x) + 0.001);
+        L.caja(x - 0.02, 3.86, 0.8, 0.46, 1.1, 0.78, { t: AZUL, l: MARINO.l, r: MARINO.r }, km(x));
+        L.caja(x - 0.02, 3.86, 1.58, 0.46, 1.1, 0.03, { t: CIAN, ...CIELO_CANTOS }, km(x) + 0.001);
         for (let f = 0; f < 3; f++) L.add(km(x) + 0.002, L.poly([[x + 0.05, 4.961, 0.95 + f * 0.2], [x + 0.37, 4.961, 0.95 + f * 0.2], [x + 0.37, 4.961, 1.05 + f * 0.2], [x + 0.05, 4.961, 1.05 + f * 0.2]], `fill="#F2C14E" opacity=".85"`));
       } else if (id === 'libre') {
-        L.piso(x, 4.3, `<rect x="2" y="2" width="38" height="62" rx="4" fill="rgba(127,216,207,.3)" stroke="${MENTA}" stroke-width="3" stroke-dasharray="6 5"/>`, km(x), 0.81);
+        L.piso(x, 4.3, `<rect x="2" y="2" width="38" height="62" rx="4" fill="rgba(157,195,255,.3)" stroke="${MENTA}" stroke-width="3" stroke-dasharray="6 5"/>`, km(x), 0.81);
         L.caja(x + 0.2, 4.95, 0.8, 0.03, 0.03, 0.42, { t: NIEBLA, l: '#C9D1D9', r: '#AEB8C2' }, km(x) + 0.001);
         L.planoY(x - 0.04, 4.99, 1.3, 56, 20, `<rect width="56" height="20" rx="5" fill="${MENTA}"/>` + mono(28, 13.8, 'TU LOCAL', 9.4, NOCHE, ' text-anchor="middle"'), km(x) + 0.002);
       } else {
@@ -246,7 +258,7 @@ export function salaVentas() {
     // los árboles de la vereda de enfrente
     for (const x of [6.5, 7.6, 8.7, 9.8, 10.4]) {
       L.cil(x, 6.05, 0.8, 0.018, 0.14, '#4A3F2E', '#4A3F2E', km(x) + 0.1);
-      const [cx, cy] = L.P(x, 6.05, 1.02); L.add(km(x) + 0.101, `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="6.5" fill="#168A86"/><circle cx="${r1(cx - 2.5)}" cy="${r1(cy - 2)}" r="4" fill="#1FA39E"/>`);
+      const [cx, cy] = L.P(x, 6.05, 1.02); L.add(km(x) + 0.101, `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="6.5" fill="#3E7A4E"/><circle cx="${r1(cx - 2.5)}" cy="${r1(cy - 2)}" r="4" fill="#4E8A55"/>`);
     }
     L.planoY(7.4, 6.404, 0.58, 200, 26, `<rect width="200" height="26" rx="4" fill="${AZUL}"/>` + mono(100, 17.6, 'LA CALLE PRINCIPAL', 11, MENTA, ' text-anchor="middle" letter-spacing="2"'), 8.4 + 6.4 + 0.1);
     // Atlas flota sobre la maqueta y proyecta el mapa de la calle: ve todo el panorama
@@ -287,12 +299,12 @@ export function salaVentas() {
     L.caja(13.55, 4.35, 0, 0.08, 0.75, 0.7, MARINO, 14.2 + 4.7 - 0.4);
     L.caja(15.07, 4.35, 0, 0.08, 0.75, 0.7, MARINO, 14.2 + 4.7 - 0.1);
     L.caja(13.6, 5.02, 0.08, 1.52, 0.06, 0.56, MARINO, 14.36 + 5.05);
-    L.planoY(13.72, 5.084, 0.55, 128, 34, `<rect width="128" height="30" rx="15" fill="${CORAL}"/>` + txt(64, 20.5, 'Agenda tu diagnóstico', 11.5, NOCHE, ' text-anchor="middle"'), 14.36 + 5.06);
+    L.planoY(13.72, 5.084, 0.55, 128, 34, `<rect width="128" height="30" rx="15" fill="${PAPEL}"/>` + txt(64, 20.5, 'Agenda tu diagnóstico', 11.5, AZUL, ' text-anchor="middle"'), 14.36 + 5.06);
     L.caja(13.5, 4.3, 0.7, 1.7, 0.85, 0.05, BLANCO, 14.35 + 4.73);
     // sobre la mesa: el portátil con la radiografía, la libreta de planillas, el cronómetro y el cartel de la primera sesión
     L.caja(13.85, 4.45, 0.75, 0.46, 0.3, 0.02, { t: '#AEB8C2', l: '#8F9AA6', r: '#77828E' }, 14.35 + 4.73 + 0.02);
     L.planoY(13.85, 4.47, 1.06, 46, 29, `<rect width="46" height="29" rx="2" fill="${NOCHE}"/><rect x="2" y="2" width="42" height="25" fill="${AZUL}"/>` + mono(4.5, 8.4, 'RADIOGRAFÍA', 3.6, MENTA) +
-      [[5, 18, 8], [12, 14, 12], [19, 10, 16], [26, 16, 10], [33, 12, 14]].map(([x, y, h]) => `<rect x="${x}" y="${y}" width="4.6" height="${h - 2}" fill="${x === 19 ? '#F2C14E' : CIAN}"/>`).join(''), 14.35 + 4.73 + 0.03);
+      [[5, 18, 8], [12, 14, 12], [19, 10, 16], [26, 16, 10], [33, 12, 14]].map(([x, y, h]) => `<rect x="${x}" y="${y}" width="4.6" height="${h - 2}" fill="${x === 19 ? '#FFE14D' : CIAN}"/>`).join(''), 14.35 + 4.73 + 0.03);
     L.piso(14.45, 4.62, `<rect width="30" height="24" rx="1.5" fill="#F4ECD8"/><path d="M15 0V24" stroke="#C9BFA8" stroke-width=".8"/>` + [5, 9, 13, 17, 21].map((v) => `<path d="M3 ${v}H12M18 ${v}H27" stroke="#9C8E72" stroke-width=".7"/>`).join(''), 14.35 + 4.73 + 0.04, 0.755);
     L.cil(14.95, 4.55, 0.75, 0.06, 0.03, '#E6ECF2', '#AEB8C2', 14.35 + 4.73 + 0.05);
     L.planoY(14.52, 5.0, 0.97, 60, 20, `<rect width="60" height="20" rx="3" fill="${AZUL}"/>` + mono(30, 8.4, 'PRIMERA SESIÓN', 5.2, MENTA, ' text-anchor="middle"') + txt(30, 16, 'sin costo', 6.4, '#FFFFFF', ' text-anchor="middle"'), 14.35 + 5.0 + 0.06);
@@ -302,12 +314,12 @@ export function salaVentas() {
 
     // ── La entrada: Plotty y su tótem de las tres preguntas, el pendón y el felpudo ──
     L.caja(15.75, 8.5, 0, 0.6, 0.4, 1.3, MARINO, 16.05 + 8.7 + 0.2);
-    L.caja(15.75, 8.5, 1.3, 0.6, 0.4, 0.04, { t: CIAN, l: '#0A8A7E', r: '#087066' }, 16.05 + 8.7 + 0.21);
+    L.caja(15.75, 8.5, 1.3, 0.6, 0.4, 0.04, { t: CIAN, ...CIELO_CANTOS }, 16.05 + 8.7 + 0.21);
     L.planoY(15.8, 8.904, 1.22, 50, 78, `<rect width="50" height="78" rx="4" fill="${NOCHE}"/><rect x="3" y="3" width="44" height="72" rx="2" fill="${AZUL}"/>` +
       mono(25, 14, '¿POR DÓNDE', 5.2, MENTA, ' text-anchor="middle"') + mono(25, 21, 'PARTIR?', 5.2, MENTA, ' text-anchor="middle"') + txt(25, 38, '3', 17, '#FFFFFF', ' text-anchor="middle"') +
-      txt(25, 47, 'preguntas', 6.4, '#FFFFFF', ' text-anchor="middle"') + [55, 62, 69].map((v, i) => `<rect x="9" y="${v - 4}" width="32" height="5" rx="2.5" fill="${i ? '#1B4670' : CIAN}"/>`).join(''), 16.05 + 8.9 + 0.22);
+      txt(25, 47, 'preguntas', 6.4, '#FFFFFF', ' text-anchor="middle"') + [55, 62, 69].map((v, i) => `<rect x="9" y="${v - 4}" width="32" height="5" rx="2.5" fill="${i ? '#2A3F86' : CIAN}"/>`).join(''), 16.05 + 8.9 + 0.22);
     L.caja(17.15, 10.12, 0, 0.8, 0.2, 0.07, { t: '#AEB8C2', l: '#8F9AA6', r: '#77828E' }, 17.55 + 10.2);
-    L.planoY(17.2, 10.2, 2.02, 70, 190, `<rect width="70" height="190" fill="${AZUL}"/>` + ISOTIPO(24, 16, 1) + txt(35, 58, 'BiPlot', 14, '#FFFFFF', ' text-anchor="middle"') +
+    L.planoY(17.2, 10.2, 2.02, 70, 190, `<rect width="70" height="190" fill="${AZUL}"/>` + ISOTIPO(24, 16, 1) + LOGOTIPO(14, 47, 42) +
       mono(35, 76, 'SALA DE', 6.4, MENTA, ' text-anchor="middle" letter-spacing="1"') + mono(35, 85, 'VENTAS', 6.4, MENTA, ' text-anchor="middle" letter-spacing="1"') +
       `<path d="M14 98H56" stroke="${CIAN}" stroke-width="1.4"/>` + lineas(35, 116, ['Primera', 'sesión', 'sin costo'], 9.5, '#FFFFFF', 12, txt, ' text-anchor="middle"') +
       `<rect x="10" y="160" width="50" height="16" rx="8" fill="none" stroke="${MENTA}" stroke-width="1.2"/>` + mono(35, 171, 'biplot.cl', 6, MENTA, ' text-anchor="middle"'), 17.55 + 10.21);

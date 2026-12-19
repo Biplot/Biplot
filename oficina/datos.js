@@ -895,7 +895,7 @@
       },
       {
         id: 'libre', nombre: 'Tu proyecto aquí', cliente: '', rubro: 'Local disponible', estado: 'Disponible', libre: true, corto: 'Disponible',
-        acento: '#7FD8CF',
+        acento: '#9DC3FF',
         esencia: 'El local que espera al próximo proyecto.',
         resumen: 'Este local está esperando un proyecto. Cuéntale a Plotty cómo trabajas hoy: son tres preguntas y te dice por dónde partir.',
         puntos: [], enlaces: [], equipo: [], media: null,
@@ -906,12 +906,13 @@
            el panorama: además de la E9 (ordena la estantería), ve las diez a la vez (atlas: true suma su fila bajo las diez fases). */
         salaPropia: {
           marca: { nombre: 'Tu proyecto aquí', sub: 'SALA DE VENTAS DE BIPLOT', texto: 'Mira cómo se vería tu local, cómo avanza tu proyecto y cuánto cuesta. La primera sesión es sin costo.' },
-          colores: { fondo: '#FBFAF7', fondo2: '#EEF1F0', tinta: '#0E2A47', tinta2: '#2F3A46', oro: '#17C3B2', ceja: '#0B6F66', cejaBurbuja: '#0B6F66',
-            borde: '#DCE3E8', brillo: '23, 195, 178', sub: '#0B6F66', pie: '#5B6776', velo: 'rgba(14, 42, 71, .06)', hover: '#12375E',
-            boton: '#0E2A47', botonTinta: '#FFFFFF', botonPunto: '#17C3B2' },
-          coloresBarra: { fondo: '#0E2A47', tinta: '#F2F4F7', tinta2: '#C9D4DF', sub: '#7FD8CF', borde: 'rgba(127, 216, 207, .35)', ceja: '#7FD8CF',
-            velo: 'rgba(255, 255, 255, .08)', hover: '#3FD3C4', boton: '#17C3B2', botonTinta: '#062B27', botonPunto: '#062B27' },
-          fuente: { familia: "'Space Grotesk', 'DejaVu Sans', sans-serif", peso: 700, espacio: '-.01em', titulo: '25px', sub: "700 10.5px/1.4 'Space Mono', monospace" },
+          colores: { fondo: '#F6F8FB', fondo2: '#EEF2F8', tinta: '#182A66', tinta2: '#2F3A5C', oro: '#2F5FD0', ceja: '#2F5FD0', cejaBurbuja: '#2F5FD0',
+            borde: '#D3DEEC', brillo: '47, 95, 208', sub: '#2F5FD0', pie: '#5B6787', velo: 'rgba(24, 42, 102, .06)', hover: '#13245A',
+            boton: '#182A66', botonTinta: '#FFFFFF', botonPunto: '#E23A2E', cta: '#182A66', ctaTinta: '#FFFFFF', ctaHover: '#21357C', ctaActivo: '#12204F' },
+          // Es de BiPlot: va en la marca v2. La barra, en la noche con la píldora papel; las tarjetas, en papel con el lápiz
+          coloresBarra: { fondo: '#0D1C4A', tinta: '#F6F8FB', tinta2: '#C6D0E8', sub: '#9DC3FF', borde: 'rgba(157, 195, 255, .35)', ceja: '#9DC3FF',
+            velo: 'rgba(255, 255, 255, .08)', hover: '#DCE8FF', boton: '#F6F8FB', botonTinta: '#182A66', botonPunto: '#E23A2E' },
+          fuente: { familia: "'DM Sans', 'DejaVu Sans', sans-serif", peso: 700, espacio: '-.02em', titulo: '25px', sub: "500 10.5px/1.4 'DM Mono', monospace" },
           textos: { recorrer: 'Recorrer con Plotty', recorrido: 'Recorrido con Plotty', guia: 'Plotty · Recepción' },
           barra: ['recorrer', { zona: 'precios', texto: 'Lista de precios' }],
           guia: 'plotty',

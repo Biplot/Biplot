@@ -1241,7 +1241,9 @@
     c = c || {};
     [['--p-fondo', c.fondo], ['--p-fondo-2', c.fondo2], ['--p-tinta', c.tinta], ['--p-tinta-2', c.tinta2], ['--p-oro', c.oro], ['--p-ceja', c.ceja],
       ['--p-ceja-burbuja', c.cejaBurbuja], ['--p-borde', c.borde], ['--p-brillo', c.brillo], ['--p-sub', c.sub], ['--p-pie', c.pie], ['--p-velo', c.velo],
-      ['--p-hover', c.hover], ['--p-btn-fondo', c.boton], ['--p-btn-tinta', c.botonTinta], ['--p-btn-punto', c.botonPunto]
+      ['--p-hover', c.hover], ['--p-btn-fondo', c.boton], ['--p-btn-tinta', c.botonTinta], ['--p-btn-punto', c.botonPunto],
+      // «Agenda tu diagnóstico» es la píldora blanca de la interfaz (para lo oscuro): una sala clara puede traer la suya
+      ['--bp-cta', c.cta], ['--bp-cta-texto', c.ctaTinta], ['--bp-cta-hover', c.ctaHover], ['--bp-cta-activo', c.ctaActivo]
     ].forEach(function (t) { if (t[1]) el.style.setProperty(t[0], t[1]); else el.style.removeProperty(t[0]); });
   }
   // Arma lo que va encima del dibujo: lo que se ilumina, las zonas y la gente que habla (botones de verdad, en el orden
