@@ -2,30 +2,39 @@
 // una sola línea en el piso («Seis décadas, la misma línea», el sitio). Adelante, las épocas, de derecha a izquierda como
 // se entra: 1985 la libreta, 1990 la terminal, 1998 el software de caja, 2015 el portátil con sus tres palabras y hoy las
 // diez fases de BiPlot HQ (sin vidrio: sigue abierto). La línea parte color papel en el atril de la entrada y va tomando
-// el color de cada época hasta volverse cian en hoy; da una sola vuelta, frente al primer plano de la oficina, y vuelve
+// el color de cada época hasta volverse cielo en hoy (el azul de BiPlot); da una sola vuelta, frente al primer plano de la oficina, y vuelve
 // por la fila de atrás, con una pieza de cada desarrollo en el orden en que llegaron a biplot.cl (la escritura de Fundos
 // 360, el QR de la mesa de Haru 360, el módulo de Nu Home 360, la huella de Eleven 360 y el elefante de Rumbo). Termina en
-// el punto coral, frente al pedestal libre: tu turno. En los muros, la línea de tiempo de 2026 y el nombre del museo; a la
+// el punto rojo, frente al pedestal libre: tu turno. En los muros, la línea de tiempo de 2026 y el nombre del museo; a la
 // izquierda, el fichero con todos los casos por rubro, BiPlot HQ el día que abrió, el primer plano de la oficina y los
 // diseños anteriores de The Architect y The Engine; en el fondo, junto al fichero, la primera oficina, en dos pisos, y
 // debajo los tomos de La Línea, el diario de BiPlot. Lo
 // cuida Atlas (Cosecha), que vuela: «Lo que sirve dos veces se guarda». Sus
-// textos (tarjetas, burbujas y recorrido) están en datos.js (salas.archivo.salaPropia).
-import { montar, base, registrar, planoXen, plantaAlta, txt, mono, PELO, Z, PIEL, EA, r1 } from './comun.mjs';
+// textos (tarjetas, burbujas y recorrido) están en datos.js (salas.archivo.salaPropia). Va en la línea v2 de BiPlot («El
+// Medidor»): la tinta, el cielo, el lápiz, el papel y el rojo del punto; las piezas guardan los colores de su época y de
+// su empresa.
+import { montar, base, registrar, planoXen, plantaAlta, texto, PELO, Z, PIEL, EA, r1 } from './comun.mjs';
+import { marca, LOGO } from '../marca.mjs';
 import { ETAPAS } from './elefantes.mjs';
 import { grabador, marco3d } from './vitrina3d.mjs';
 
-const AZUL = '#0E2A47', AZUL2 = '#12375E', CIAN = '#17C3B2', CIAN2 = '#7FD8CF', TINTA = '#13202E', GRIS = '#5B6776', CORAL = '#FF6B4A';
-const MURO = '#F1EEE8', MURO2 = '#E4E0D8';
+// La paleta v2 de BiPlot: la tinta, la noche, el cielo (lo que en la v1 era cian), el lápiz (el cielo sobre lo claro),
+// el papel y el rojo del punto
+const AZUL = '#182A66', AZUL2 = '#1B2D6E', CIAN = '#9DC3FF', CIAN2 = '#9DC3FF', LAPIZ = '#2F5FD0', TINTA = '#2F3A5C', GRIS = '#5B6787', ROJO = '#E23A2E';
+const PAPEL = '#F6F8FB', MURO = '#F4F6F9', MURO2 = '#E3E9F1';
+const CIELO_CANTOS = { l: '#7FA3DD', r: '#6788C4' };   // los costados de lo que lleva el cielo arriba
+// Las letras de BiPlot (DM Mono no tiene 700: va en 500)
+const txt = texto(`'DM Sans','DejaVu Sans',sans-serif`);
+const mono = texto(`'DM Mono','DejaVu Sans Mono',monospace`, 500);
 // Los colores de cada época, los mismos del sitio (plotline.html)
 const EPOCA = { papel: '#E8DFC8', hoja: '#F4ECD8', lapiz: '#3A2F1C', rojo: '#A4241A', fosforo: '#5FF0D0', fosforo2: '#3FAE94', pantalla: '#040A08',
   neon: '#FF6BD6', neon2: '#00F6FF', morado: '#150523', ventana: '#1A1030', barra: '#241640', azul: '#2B57D6', celeste: '#E8EDFB', gris: '#DBE1E8' };
-const BLANCO = { t: '#FFFFFF', l: '#ECE9E3', r: '#D9D5CD' };
-const ZOCALO = { t: '#D9D5CD', l: '#C9C4BA', r: '#B7B1A6' };
+const BLANCO = { t: '#FFFFFF', l: '#EEF1F3', r: '#DCE2E7' };
+const ZOCALO = { t: '#DCE2E7', l: '#C9D1D9', r: '#B5BFCB' };
 const ROBLE = { t: '#C9AE86', l: '#B0936A', r: '#957955' };
 const NOGAL = { t: '#8C6A4A', l: '#735538', r: '#5E452D' };
 const BEIGE = { t: '#EDE6D3', l: '#DCD3BC', r: '#C8BEA4' };
-const MARINO = { t: '#1B3A5C', l: AZUL, r: '#081A2D' };
+const MARINO = { t: '#24387A', l: '#1B2D6E', r: '#13245A' };
 const W = 20, D = 14, HM = 2.6;
 
 // La grilla: seis columnas y dos filas. Adelante las épocas (hoy en la primera columna); atrás los desarrollos y, en la
@@ -42,7 +51,7 @@ registrar({
 
 // La luz de cada pieza, en el piso: una mancha tibia que se apaga hacia los bordes
 const LUZ = `<defs><radialGradient id="ar-luz"><stop offset="0" stop-color="#FFF1CF" stop-opacity=".30"/><stop offset=".55" stop-color="#FFF1CF" stop-opacity=".12"/><stop offset="1" stop-color="#FFF1CF" stop-opacity="0"/></radialGradient></defs>`;
-const ESPERA3D = `<defs><radialGradient id="ar-espera3d"><stop offset="0" stop-color="#7FD8CF" stop-opacity=".6"/><stop offset="1" stop-color="#7FD8CF" stop-opacity="0"/></radialGradient></defs>`;
+const ESPERA3D = `<defs><radialGradient id="ar-espera3d"><stop offset="0" stop-color="${CIAN}" stop-opacity=".6"/><stop offset="1" stop-color="${CIAN}" stop-opacity="0"/></radialGradient></defs>`;
 const luz = (L, x, y, r = 1.1) => L.piso(x - r, y - r, `<circle cx="${r * 100}" cy="${r * 100}" r="${r * 100}" fill="url(#ar-luz)"/>`, -30, 0.012);
 
 // Contenido 2D sobre un plano cualquiera (una hoja inclinada, la pantalla de un portátil): o es la esquina de arriba a la
@@ -124,12 +133,12 @@ const FASES = [[5, 83.3], [15, 71.7], [25, 76.7], [35, 61.7], [45, 66.7], [55, 5
 const TABLERO = (() => {
   const a = 212, h = 84, x = (p) => r1(8 + p * (a - 16) / 100), y = (p) => r1(22 + (p - 11.7) * 0.62);
   const lin = [[0, 86.7], ...FASES, [100, 11.7]].map(([px, py]) => [x(px), y(py)]), pts = lin.map((q) => q.join(',')).join(' ');
-  return `<rect width="${a}" height="${h}" rx="3" fill="${AZUL}"/><rect x="3" y="3" width="${a - 6}" height="${h - 6}" rx="2" fill="none" stroke="rgba(127,216,207,.3)" stroke-width=".8"/>` +
+  return `<rect width="${a}" height="${h}" rx="3" fill="${AZUL}"/><rect x="3" y="3" width="${a - 6}" height="${h - 6}" rx="2" fill="none" stroke="rgba(157,195,255,.3)" stroke-width=".8"/>` +
     mono(8, 13, 'LA MISMA LÍNEA · DIEZ FASES', 6.2, CIAN2, ' letter-spacing=".6"') + mono(a - 46, 13, 'BIPLOT HQ', 6.2, '#FFFFFF', ' letter-spacing=".6"') +
-    `<polygon points="${pts} ${lin.at(-1)[0]},70 ${lin[0][0]},70" fill="${CIAN}" fill-opacity=".16"/><path d="M${lin[0][0]} 70H${lin.at(-1)[0]}" stroke="rgba(127,216,207,.35)" stroke-width=".8"/>` +
+    `<polygon points="${pts} ${lin.at(-1)[0]},70 ${lin[0][0]},70" fill="${CIAN}" fill-opacity=".16"/><path d="M${lin[0][0]} 70H${lin.at(-1)[0]}" stroke="rgba(157,195,255,.35)" stroke-width=".8"/>` +
     `<polyline points="${pts}" fill="none" stroke="${CIAN}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>` +
-    FASES.map(([px, py], i) => `<circle cx="${x(px)}" cy="${y(py)}" r="3.4" fill="${CIAN}" stroke="#FFFFFF" stroke-width="1.2"/>` + mono(x(px) - 4.6, 79, 'E' + i, 5.4, '#F2F4F7')).join('') +
-    `<circle cx="${x(100)}" cy="${y(11.7)}" r="3" fill="none" stroke="${CIAN2}" stroke-width="1.2"/>`;
+    FASES.map(([px, py], i) => `<circle cx="${x(px)}" cy="${y(py)}" r="3.4" fill="${CIAN}" stroke="#FFFFFF" stroke-width="1.2"/>` + mono(x(px) - 4.6, 79, 'E' + i, 5.4, PAPEL)).join('') +
+    `<circle cx="${x(100)}" cy="${y(11.7)}" r="3" fill="none" stroke="${ROJO}" stroke-width="1.2"/>`;
 })();
 
 // Hoy, de frente: el proceso completo, la misma línea con el nombre de cada fase (los de datos.js, fases)
@@ -138,16 +147,16 @@ const partir = (n) => { const i = n.lastIndexOf(' ', Math.ceil(n.length / 2) + 1
 const PROCESO = (() => {
   const a = 1000, h = 440, base = 350, x = (p) => r1(60 + p * (a - 120) / 100), y = (p) => r1(96 + (p - 11.7) * 3.3);
   const lin = [[0, 86.7], ...FASES, [100, 11.7]].map(([px, py]) => [x(px), y(py)]), pts = lin.map((q) => q.join(',')).join(' ');
-  return `<rect width="${a}" height="${h}" rx="14" fill="${AZUL}"/><rect x="10" y="10" width="${a - 20}" height="${h - 20}" rx="9" fill="none" stroke="rgba(127,216,207,.3)" stroke-width="1.5"/>` +
-    mono(40, 52, 'LA MISMA LÍNEA · DIEZ FASES', 16, CIAN2, ' letter-spacing="2"') + mono(a - 40, 52, 'BIPLOT HQ', 16, '#FFFFFF', ' letter-spacing="2" text-anchor="end"') +
-    `<polygon points="${pts} ${lin.at(-1)[0]},${base} ${lin[0][0]},${base}" fill="${CIAN}" fill-opacity=".14"/><path d="M${lin[0][0]} ${base}H${lin.at(-1)[0]}" stroke="rgba(127,216,207,.35)" stroke-width="2"/>` +
-    FASES.map(([px, py]) => `<path d="M${x(px)} ${r1(y(py) + 12)}V${base}" stroke="rgba(127,216,207,.22)" stroke-width="1.5" stroke-dasharray="3 5"/>`).join('') +
+  return `<rect width="${a}" height="${h}" rx="14" fill="${AZUL}"/><rect x="10" y="10" width="${a - 20}" height="${h - 20}" rx="9" fill="none" stroke="rgba(157,195,255,.3)" stroke-width="1.5"/>` +
+    mono(40, 52, 'LA MISMA LÍNEA · DIEZ FASES', 16, CIAN2, ' letter-spacing="2"') + marca(LOGO, a - 40 - 34 - 70, r1(52 - 148 * 70 / 474), 70, PAPEL) + mono(a - 40, 52, 'HQ', 16, PAPEL, ' letter-spacing="2" text-anchor="end"') +
+    `<polygon points="${pts} ${lin.at(-1)[0]},${base} ${lin[0][0]},${base}" fill="${CIAN}" fill-opacity=".14"/><path d="M${lin[0][0]} ${base}H${lin.at(-1)[0]}" stroke="rgba(157,195,255,.35)" stroke-width="2"/>` +
+    FASES.map(([px, py]) => `<path d="M${x(px)} ${r1(y(py) + 12)}V${base}" stroke="rgba(157,195,255,.22)" stroke-width="1.5" stroke-dasharray="3 5"/>`).join('') +
     `<polyline points="${pts}" fill="none" stroke="${CIAN}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>` +
     FASES.map(([px, py], i) => {
       const cx = x(px), [l1, l2] = partir(NOMBRES_FASES[i]);
       return `<circle cx="${cx}" cy="${y(py)}" r="10" fill="${CIAN}" stroke="#FFFFFF" stroke-width="3.5"/>` + mono(cx, base + 30, 'E' + i, 15, CIAN2, ' text-anchor="middle"') +
         txt(cx, base + 52, l1, 12.5, '#FFFFFF', ' text-anchor="middle"') + (l2 ? txt(cx, base + 68, l2, 12.5, '#FFFFFF', ' text-anchor="middle"') : '');
-    }).join('') + `<circle cx="${x(100)}" cy="${y(11.7)}" r="8" fill="none" stroke="${CIAN2}" stroke-width="3"/>`;
+    }).join('') + `<circle cx="${x(100)}" cy="${y(11.7)}" r="8" fill="none" stroke="${ROJO}" stroke-width="3"/>`;
 })();
 
 // La línea de tiempo del muro: fechas reales del historial de biplot.cl
@@ -167,12 +176,12 @@ const HITOS = [
 const TIEMPO_FRENTE = (() => {
   const a = 1280, h = 290, y0 = 172, x = (i) => r1(130 + i * (a - 260) / (HITOS.length - 1));
   return `<rect width="${a}" height="${h}" rx="14" fill="${MURO}"/><rect x="10" y="10" width="${a - 20}" height="${h - 20}" rx="9" fill="none" stroke="${MURO2}" stroke-width="2"/>` +
-    txt(48, 56, 'ASÍ CRECIÓ BIPLOT', 26, AZUL, ' letter-spacing="2"') + mono(a - 48, 56, '2026', 18, '#0B6F66', ' letter-spacing="2" text-anchor="end"') +
+    txt(48, 56, 'ASÍ CRECIÓ BIPLOT', 26, AZUL, ' letter-spacing="2"') + mono(a - 48, 56, '2026', 18, LAPIZ, ' letter-spacing="2" text-anchor="end"') +
     `<path d="M48 ${y0}H${a - 48}" stroke="${AZUL}" stroke-width="5" stroke-linecap="round"/>` +
     HITOS.map(([f, t, sub], i) => {
       const cx = x(i), arriba = i % 2 === 0, yT = arriba ? 96 : 218;
       return `<path d="M${cx} ${arriba ? 146 : 185}V${arriba ? 159 : 198}" stroke="${AZUL}" stroke-width="1.8"/>` +
-        `<circle cx="${cx}" cy="${y0}" r="11" fill="${i === 1 || i === 2 || i === 4 ? CIAN : AZUL}" stroke="#FFFFFF" stroke-width="3.5"/>` +
+        `<circle cx="${cx}" cy="${y0}" r="11" fill="${i === 1 || i === 2 || i === 4 ? LAPIZ : AZUL}" stroke="#FFFFFF" stroke-width="3.5"/>` +
         mono(cx, yT, f, 13, GRIS, ' letter-spacing="1" text-anchor="middle"') + txt(cx, yT + 22, t, 16.5, AZUL, ' text-anchor="middle"') +
         txt(cx, yT + 41, sub, 13, GRIS, ' font-weight="500" text-anchor="middle"');
     }).join('');
@@ -180,8 +189,8 @@ const TIEMPO_FRENTE = (() => {
 
 // ───────── La línea del piso: una sola, del mismo grosor ─────────
 // Parte color papel en el atril de la entrada y va tomando el color de cada época (el fósforo de la terminal, el neón del
-// software, el azul del genérico) hasta volverse cian en hoy. Da una sola vuelta, a la izquierda, pasa frente a cada
-// desarrollo y termina en el punto coral, frente al pedestal libre. Un punto frente a cada pieza, del color de su tramo.
+// software, el azul del genérico) hasta volverse cielo en hoy. Da una sola vuelta, a la izquierda, pasa frente a cada
+// desarrollo y termina en el punto rojo, frente al pedestal libre. Un punto frente a cada pieza, del color de su tramo.
 const mezcla = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('').toUpperCase();
 function lineaDelPiso(tono) {
   const epocas = tono === 'dos'
@@ -197,16 +206,16 @@ function lineaDelPiso(tono) {
     trazo(frente, 'url(#ar-epocas)', 8) + trazo(vuelta, CIAN, 8) +
     epocas.map(([x, c]) => `<circle cx="${r1(x * 100)}" cy="${y1}" r="13" fill="${c}" stroke="${AZUL}" stroke-width="4"/>`).join('') +
     COL.slice(0, 5).map((x) => `<circle cx="${r1(x * 100)}" cy="${y2}" r="11" fill="${CIAN}" stroke="${AZUL}" stroke-width="4"/>`).join('') +
-    `<circle cx="${xf}" cy="${y2}" r="32" fill="${CORAL}" opacity=".2"/><circle cx="${xf}" cy="${y2}" r="17" fill="${CORAL}" stroke="${AZUL}" stroke-width="5"/>`;
+    `<circle cx="${xf}" cy="${y2}" r="32" fill="${ROJO}" opacity=".2"/><circle cx="${xf}" cy="${y2}" r="17" fill="${ROJO}" stroke="${AZUL}" stroke-width="5"/>`;
 }
 
 export function salaArchivo(o = {}) {
   return montar(({ E, L, pj, camina, lugar, zona }) => {
-    // Piso de concreto pulido, azul pizarra, en paños grandes; muros de galería con el zócalo azul y el filete cian
+    // Piso de concreto pulido, azul noche, en paños grandes; muros de galería en papel, con el zócalo tinta y el filete cielo
     let panos = '';
-    for (let i = 1; i < 10; i++) panos += `<path d="M${i * 200} 0V1400" stroke="#2A3C51" stroke-width="3"/>`;
-    for (let j = 1; j < 7; j++) panos += `<path d="M0 ${j * 200}H2000" stroke="#2A3C51" stroke-width="3"/>`;
-    base(E, L, { W, D, HM, piso: '#233447', dibujo: LUZ + panos, muroY: MURO, muroX: MURO2, zocalo: AZUL, tope: '#D5D0C6', canto: '#C9C3B8', filete: CIAN });
+    for (let i = 1; i < 10; i++) panos += `<path d="M${i * 200} 0V1400" stroke="#273A73" stroke-width="3"/>`;
+    for (let j = 1; j < 7; j++) panos += `<path d="M0 ${j * 200}H2000" stroke="#273A73" stroke-width="3"/>`;
+    base(E, L, { W, D, HM, piso: '#1F2F5E', dibujo: LUZ + panos, muroY: MURO, muroX: MURO2, zocalo: AZUL, tope: '#D6DCE3', canto: '#C9D1D9', filete: CIAN });
     L.piso(0, 0, lineaDelPiso(o.tono), -29.5, 0.01);
 
     // Cada vitrina se toca entera; la guía se para adelante, a su izquierda. Lo que es una imagen (la pantalla de hoy, la
@@ -222,11 +231,11 @@ export function salaArchivo(o = {}) {
 
     // ── El muro de atrás: la línea de tiempo, sobre los desarrollos, y el nombre del museo ──
     const LT = 1280, XT = 3.4;
-    const TIEMPO = `<rect width="${LT}" height="170" fill="${MURO}"/>` + txt(0, 26, 'ASÍ CRECIÓ BIPLOT', 24, AZUL, ' letter-spacing="2"') + mono(292, 26, '2026', 16, CIAN, ' letter-spacing="2"') +
+    const TIEMPO = `<rect width="${LT}" height="170" fill="${MURO}"/>` + txt(0, 26, 'ASÍ CRECIÓ BIPLOT', 24, AZUL, ' letter-spacing="2"') + mono(292, 26, '2026', 16, LAPIZ, ' letter-spacing="2"') +
       `<path d="M10 96H${LT - 10}" stroke="${AZUL}" stroke-width="4" stroke-linecap="round"/>` +
       HITOS.map(([f, t, s], i) => {
         const x = 40 + i * ((LT - 80) / (HITOS.length - 1)), arriba = i % 2 === 0, yT = arriba ? 58 : 128;
-        return `<path d="M${x} ${arriba ? 70 : 104}V${arriba ? 88 : 122}" stroke="${AZUL}" stroke-width="1.6"/><circle cx="${x}" cy="96" r="9" fill="${i === 1 || i === 2 || i === 4 ? CIAN : AZUL}" stroke="#FFFFFF" stroke-width="3"/>` +
+        return `<path d="M${x} ${arriba ? 70 : 104}V${arriba ? 88 : 122}" stroke="${AZUL}" stroke-width="1.6"/><circle cx="${x}" cy="96" r="9" fill="${i === 1 || i === 2 || i === 4 ? LAPIZ : AZUL}" stroke="#FFFFFF" stroke-width="3"/>` +
           mono(x - 60, yT - 14, f, 10, GRIS, ' letter-spacing=".8"') + txt(x - 60, yT, t, 12.5, AZUL) + txt(x - 60, yT + 14, s, 10, GRIS, ' font-weight="500"');
       }).join('');
     L.planoY(XT, 0.02, 2.35, LT, 170, TIEMPO, -39);
@@ -234,7 +243,7 @@ export function salaArchivo(o = {}) {
       frente: { svg: TIEMPO_FRENTE, ancho: 1280, alto: 290 } });
 
     L.planoY(16.7, 0.02, 2.4, 310, 175, `<rect width="310" height="175" fill="${MURO}"/>` + txt(0, 52, 'EL ARCHIVO', 44, AZUL, ' letter-spacing="3"') +
-      mono(2, 78, 'MUSEO DE BIPLOT', 15, CIAN, ' letter-spacing="3"') + `<rect x="2" y="94" width="64" height="4" fill="${CIAN}"/>` +
+      mono(2, 78, 'MUSEO DE BIPLOT', 15, LAPIZ, ' letter-spacing="3"') + `<rect x="2" y="94" width="64" height="4" fill="${ROJO}"/>` +
       txt(2, 128, '«Lo que sirve dos veces', 15, TINTA, ' font-weight="500"') + txt(2, 148, 'se guarda.»', 15, TINTA, ' font-weight="500"') + mono(2, 168, 'ATLAS · COSECHA', 10, GRIS, ' letter-spacing="1"'), -39);
 
     // ── El muro de la izquierda: el fichero con todos los casos por rubro, BiPlot HQ el día que abrió, donde la línea da
@@ -258,10 +267,10 @@ export function salaArchivo(o = {}) {
       frente: { img: 'archivo-hq-apertura', ancho: 1225, alto: 753, alt: 'BiPlot HQ el 25 de septiembre de 2026, en isométrico: la recepción con Plotty, el muro del personal, la estantería del núcleo, el motor en la pared y una sala por proyecto (Nu Home 360, Fundos 360, Haru 360, Eleven 360 y Rumbo)', pie: 'BiPlot HQ · 25 sep 2026' } });
 
     const yp = (LF + LC) / 2 + 1.5;
-    const PLANO_HQ = `<rect width="300" height="160" fill="#F8F6F1"/><rect x="10" y="10" width="280" height="140" fill="${AZUL2}"/>` +
-      Array.from({ length: 13 }, (_, i) => `<path d="M${10 + i * 22} 10V150" stroke="#2B5580" stroke-width=".8"/>`).join('') + Array.from({ length: 7 }, (_, i) => `<path d="M10 ${10 + i * 22}H290" stroke="#2B5580" stroke-width=".8"/>`).join('') +
+    const PLANO_HQ = `<rect width="300" height="160" fill="${PAPEL}"/><rect x="10" y="10" width="280" height="140" fill="${AZUL2}"/>` +
+      Array.from({ length: 13 }, (_, i) => `<path d="M${10 + i * 22} 10V150" stroke="#2E4590" stroke-width=".8"/>`).join('') + Array.from({ length: 7 }, (_, i) => `<path d="M10 ${10 + i * 22}H290" stroke="#2E4590" stroke-width=".8"/>`).join('') +
       `<path d="M150 42L230 82L150 122L70 82Z" fill="none" stroke="#FFFFFF" stroke-width="2.4"/><path d="M150 42V62M230 82V96M70 82V96M150 122V136M70 96L150 136L230 96" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>` +
-      `<path d="M110 62L150 82L190 62M150 82V122" stroke="#7FD8CF" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>` +
+      `<path d="M110 62L150 82L190 62M150 82V122" stroke="${CIAN}" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>` +
       mono(18, 30, 'BIPLOT HQ · PLANO', 11, '#FFFFFF', ' letter-spacing="1.5"') + mono(208, 142, '25·09·2026', 9, CIAN2);
     L.planoX(yp, 2.3, 300, 160, PLANO_HQ, -38.8);
     L.planoX(yp, 0.62, 300, 20, mono(0, 14, 'EL PRIMER PLANO DE LA OFICINA', 11, GRIS, ' letter-spacing="1.2"'), -38.5);
@@ -283,7 +292,7 @@ export function salaArchivo(o = {}) {
     zona('primera', { formas: [{ plano: [[xo, 0.03, 1.05], [xo + 2.2, 0.03, 1.05], [xo + 2.2, 0.03, 2.38], [xo, 0.03, 2.38]] }], lugar: [xo + 1.1, 0.05, 2.58], guia: [xo + 1.1, 1.5],
       frente: { img: 'archivo-primera-oficina', ancho: 1400, alto: 820, alt: 'La primera oficina de BiPlot HQ, el 25 de septiembre de 2026, en isométrico y en dos pisos: abajo, el equipo (la recepción con Plotty, el muro del equipo, la mesa de dos, el set y el tubo a producción); arriba, una sala por proyecto (Nu Home 360, Fundos 360, Haru 360, Eleven 360 y Rumbo) y la sala libre', pie: 'BiPlot HQ · 25 sep 2026' } });
     // Debajo, los tomos de La Línea, el diario de BiPlot: un mueble bajo con un tomo por número, en blanco y negro como
-    // el manga y el de la semana en cian (la lista de los publicados va en su tarjeta, desde diario/ultima.json)
+    // el manga y el de la semana en cielo (la lista de los publicados va en su tarjeta, desde diario/ultima.json)
     L.caja(1.0, 0.06, 0, 2.1, 0.38, 0.3, NOGAL, 1.3);
     L.caja(0.98, 0.04, 0.3, 2.14, 0.42, 0.03, ROBLE, 1.32);
     L.planoY(1.08, 0.441, 0.24, 190, 16, mono(0, 11, 'LA LÍNEA · LOS TOMOS', 9.5, '#F4ECD8', ' letter-spacing="1.4"'), 1.34);
@@ -293,7 +302,7 @@ export function salaArchivo(o = {}) {
       L.caja(x, 0.12, 0.33, 0.062, 0.2, alto, { t: '#E8E6E0', l: c, r: c === '#0B0B0B' ? '#000000' : '#B7B1A6' }, 1.4 + i * 0.002);
     });
     // Un sujetalibros y, al lado, dos tomos acostados
-    L.caja(1.14 + LOMOS.length * 0.075, 0.12, 0.33, 0.02, 0.2, 0.18, { t: CIAN2, l: CIAN, r: '#0A8A7E' }, 1.44);
+    L.caja(1.14 + LOMOS.length * 0.075, 0.12, 0.33, 0.02, 0.2, 0.18, { t: CIAN, ...CIELO_CANTOS }, 1.44);
     L.caja(2.42, 0.12, 0.33, 0.2, 0.2, 0.03, { t: '#FAFAF7', l: '#0B0B0B', r: '#D4D4CE' }, 1.45);
     L.caja(2.43, 0.13, 0.36, 0.18, 0.18, 0.03, { t: '#0B0B0B', l: '#FAFAF7', r: '#6E6E68' }, 1.46);
     zona('hemeroteca', { formas: [{ piso: [[0.98, 0.04], [3.12, 0.04], [3.12, 0.46], [0.98, 0.46]], alto: 0.62 }], lugar: [2.05, 0.3, 0.82], guia: [2.7, 1.5] });
@@ -408,9 +417,9 @@ export function salaArchivo(o = {}) {
     pieza('rumbo', COL[4], FONDO, 1.75, vRumbo);
     pj('nino', COL[4] + 0.95, FONDO - 0.2, 0, 'i', EA * 0.72);
 
-    // Tu turno: el pedestal libre, sin vidrio, con una luz que lo espera; la línea termina en su punto coral
+    // Tu turno: el pedestal libre, sin vidrio, con una luz que lo espera; la línea termina en su punto rojo
     const vTurno = expo(COL[5], FONDO, ['TU TURNO', 'Tu proyecto'], (h, L) => { if (L.tres) L.piso(COL[5] - 0.34, FONDO - 0.34, `<circle cx="34" cy="34" r="34" fill="url(#ar-espera3d)"/>`, 0, h + 0.004); }, { vidrio: false });
-    { const [cx, cy] = L.P(COL[5], FONDO, 0.98); L.add(COL[5] + FONDO + 0.3, `<defs><radialGradient id="ar-espera"><stop offset="0" stop-color="#7FD8CF" stop-opacity=".55"/><stop offset="1" stop-color="#7FD8CF" stop-opacity="0"/></radialGradient></defs><ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="26" ry="13" fill="url(#ar-espera)"/>`); }
+    { const [cx, cy] = L.P(COL[5], FONDO, 0.98); L.add(COL[5] + FONDO + 0.3, `<defs><radialGradient id="ar-espera"><stop offset="0" stop-color="${CIAN}" stop-opacity=".55"/><stop offset="1" stop-color="${CIAN}" stop-opacity="0"/></radialGradient></defs><ellipse cx="${r1(cx)}" cy="${r1(cy)}" rx="26" ry="13" fill="url(#ar-espera)"/>`); }
     zona('tuproyecto', { formas: [{ piso: [[COL[5] - 0.5, FONDO - 0.5], [COL[5] + 0.5, FONDO - 0.5], [COL[5] + 0.5, FONDO + 0.5], [COL[5] - 0.5, FONDO + 0.5]], alto: 1.3 },
       { piso: [[COL[5] - 0.35, LC - 0.25], [COL[5] + 0.35, LC - 0.25], [COL[5] + 0.35, LC + 0.25], [COL[5] - 0.35, LC + 0.25]], alto: 0.05 }], lugar: [COL[5], FONDO, 1.5], guia: [r1(COL[5] - 0.95), r1(FONDO + 0.7)],
       frente: vTurno });
@@ -418,7 +427,7 @@ export function salaArchivo(o = {}) {
     // ── La entrada: el atril donde parte la línea, con el libro de visitas ──
     const ka = 19.25 + LF + 0.3;
     L.caja(19.0, LF - 0.2, 0, 0.5, 0.4, 1.02, MARINO, ka);
-    L.caja(18.98, LF - 0.22, 1.02, 0.54, 0.44, 0.04, { t: CIAN, l: '#0A8A7E', r: '#087066' }, ka + 0.01);
+    L.caja(18.98, LF - 0.22, 1.02, 0.54, 0.44, 0.04, { t: CIAN, ...CIELO_CANTOS }, ka + 0.01);
     L.planoY(19.05, LF + 0.201, 0.9, 40, 34, `<rect width="40" height="34" rx="2" fill="${AZUL}"/>` + mono(4, 12, 'EL ARCHIVO', 4.6, CIAN2, ' letter-spacing=".3"') + txt(4, 22, 'Entrada', 6.4, '#FFFFFF') + txt(4, 29.5, 'libre', 6.4, '#FFFFFF'), ka + 0.02);
     L.caja(19.08, LF - 0.12, 1.06, 0.3, 0.24, 0.02, { t: EPOCA.hoja, l: '#E4D8BE', r: '#CFC1A3' }, ka + 0.03);
     L.linea([[19.23, LF - 0.12, 1.085], [19.23, LF + 0.12, 1.085]], '#C9B99A', 0.8, ka + 0.04);

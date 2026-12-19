@@ -234,11 +234,11 @@ la calle («Entrar al museo»), con `#archivo`, desde las salas vecinas (va entr
 una sola línea en el piso («Seis décadas, la misma línea»), del mismo grosor todo el camino. Adelante, las épocas, de
 derecha a izquierda como se entra (1985 la libreta, 1990 la terminal, 1998 el software de caja, 2015 el portátil con sus
 tres palabras y hoy las diez fases de BiPlot HQ, sin vidrio); cada una lleva a su capítulo del sitio (`plotline.html#ch0`
-a `#ch4`). La línea parte color papel en el atril de la entrada y va tomando el color de cada época hasta volverse cian
-en hoy; da una sola vuelta, frente al primer plano de la oficina, y vuelve por la fila de atrás, con una pieza de cada
+a `#ch4`). La línea parte color papel en el atril de la entrada y va tomando el color de cada época hasta volverse
+cielo en hoy (el azul de BiPlot); da una sola vuelta, frente al primer plano de la oficina, y vuelve por la fila de atrás, con una pieza de cada
 desarrollo en el orden en que llegaron a biplot.cl (la escritura de Fundos 360, el QR de Haru 360, el módulo de Nu Home
 360, la huella de Eleven 360 y el elefante de Rumbo), cada una con su pantalla real y «Entrar a su sala». Termina en el
-punto coral del pedestal libre: tu turno, el único lugar con «Agenda tu diagnóstico». En los muros, la línea de tiempo de
+punto rojo del pedestal libre: tu turno, el único lugar con «Agenda tu diagnóstico». En los muros, la línea de tiempo de
 2026 (con las fechas del historial del sitio), el fichero con todos los casos por rubro y su buscador (también en la
 barra: «Todos los casos»), entre el fichero y el primer plano, un cuadro con BiPlot HQ el día que abrió (el 25 de
 septiembre, con una sala por proyecto adentro; en la imagen, el letrero de una mesa va en blanco) y, donde termina el
@@ -249,7 +249,11 @@ línea de tiempo, **la primera oficina** (`media/salas/archivo-primera-oficina.w
 baja con el equipo y el piso 1 con una sala por proyecto, fotografiados sin interfaz desde su versión del 25 de septiembre
 (en el historial de git); la planta que estaba frente a ese tramo del muro pasó a la esquina. La línea de tiempo llega al 7 de
 octubre (BiPlot.TV y el dúo renovado). El piso no lleva textos: los años van en las cédulas. Lo cuida Atlas, que guía volando el recorrido de
-catorce paradas (los diseños anteriores y la primera oficina van después de hoy), con cuatro visitas. Su barra va en azul, con «Recorrer con Atlas» en cian, y sus tarjetas, como las cédulas de un museo.
+catorce paradas (los diseños anteriores y la primera oficina van después de hoy), con cuatro visitas. Es de BiPlot, así que va en la marca v2, como la sala de ventas:
+el piso en azul noche, los muros en papel, el nombre del museo con el lápiz y la raya roja, las cédulas en tinta con el
+cielo, el atril y los bordes en cielo, el logotipo sobre las diez fases (vistas de frente) y el punto rojo donde sigue la
+línea; las piezas guardan los colores de su época y de su empresa, y Atlas, los suyos. Su barra va en la noche, con la
+píldora papel, y sus tarjetas, como las cédulas de un museo, en papel con el lápiz y «Agenda tu diagnóstico» en tinta.
 
 **La sala de ventas de BiPlot.** El local libre de la calle principal («Se arrienda · Tu proyecto aquí») también tiene su
 sala propia (su dibujo en `barrio/salas-propias/ventas.mjs`; sus textos en `datos.js`, en `proyectos` → `libre` →
