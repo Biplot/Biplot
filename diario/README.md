@@ -58,7 +58,8 @@ están en `SECCIONES` y `FIRMAS`, al comienzo de `_herramientas/armar.mjs`, y c�
 (diciembre de 2026) firman sólo quienes siguen en ella: El dato pasó de Celda a Lupe, El marcador de Felipe a Aby, Para
 guardar de Pepa a Atlas y A producción de Faro a The Engine. Las ediciones anteriores quedan como salieron, con su firma:
 `armar.mjs` las arma con las firmas de entonces (`REBOOT` y `ANTES`), así que «Diario · verificar» las sigue encontrando iguales.
-Grillo y Bucle pueden firmar cuando tengan su cara en anime.
+Grillo (`grilla`) y Bucle ya tienen su cara en anime (desde el 19-12), pero todavía no firman ninguna sección: para que
+firmen hay que darles una en `FIRMAS` y `SECCIONES`, con la fecha desde la que firman, igual que con el reboot.
 
 ## Las reglas de la redacción
 
@@ -127,9 +128,13 @@ en la tapa) y en el blanco y negro del manga (tinta, negros planos y trama de pu
 en la web y en el correo. Se dibujaron con IA a partir de las fichas del equipo (`biplot.cl/oficina/kit/png/ficha-<id>-4x5.png`)
 con la tapa de la N.º 0 como referencia de estilo: un retrato de busto, cuadrado, con su rasgo y su objeto (la pelota
 de Felipe, el taladro de The Engine, la lupa de Lupe, el farol de Faro…) sobre rayos cian, y después la misma imagen
-pasada a blanco y negro. Sin letras ni números en la imagen, salvo la placa «360°» de Atlas. Atlas no tiene ficha
+pasada a blanco y negro. Sin letras ni números en la imagen, salvo la placa «360°» de Atlas y el «</>» de Bucle. Atlas no tiene ficha
 publicada, así que su referencia fue su cara de cómic del diario, pedida al repo (que es público) por
 `raw.githubusercontent.com`; para rehacerla, sirve igual su cara a color (`caras/color/atlas.jpg`).
+Grillo y Bucle se dibujaron el 19-12 desde sus fichas, con la cara a color de Tamandúa como referencia de estilo (y la
+de blanco y negro de Tamandúa para pasarlos al manga): Grillo con su libreta azul y el pulgar arriba, los dos lápices en
+el pelo, el audífono y la huincha de bufanda, sin el 5 de la jardinera; Bucle con su taza y la cadena del «</>» (lo
+único escrito en su imagen), sin el KILO 5 de la camiseta. El pelo cian de Grillo queda en blanco con trama suave.
 
 - `diario/imagenes/caras/<id>.jpg`: la de blanco y negro, 320 × 320, la que usa el diario.
 - `diario/imagenes/caras/color/<id>.jpg`: la de color, 640 × 640: la usan las láminas para redes.

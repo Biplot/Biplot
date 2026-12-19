@@ -29,7 +29,7 @@ const CARAS_FUERA = fs.existsSync(listaCaras) ? JSON.parse(fs.readFileSync(lista
 // Quién firma: los integrantes de la oficina (oficina/README.md), con su placa y su frase. Desde el reboot de la oficina
 // (REBOOT) firman sólo quienes siguen en ella: las secciones de Celda, Felipe, Pepa y Faro pasaron a Lupe, Aby, Atlas y
 // The Engine. Las ediciones de antes se quedan como salieron, con sus firmas de entonces (ANTES, más abajo).
-// Grillo y Bucle firman cuando tengan su cara en anime (imagenes/caras/).
+// Grillo (grilla) y Bucle ya tienen su cara en anime (imagenes/caras/), pero todavía no tienen sección que firmar.
 const REBOOT = '2026-12-18';
 const FIRMAS = {
   aby: { nombre: 'Aby', rol: 'La corresponsal', placa: 'PRENSA', frase: 'Tres, dos, uno… estamos al aire.' },
