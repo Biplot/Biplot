@@ -382,7 +382,8 @@ que se juegan); y el canje de premios, cuyo premio mayor es «tu diagnóstico» 
 izquierda, la fila de máquinas: una por minijuego (`MAQUINAS`, en el orden de los pasos, con su pantalla, su marquesina
 y su color), y cada una se juega suelta, fuera de La visita, con `play/#juego=<id>` (su intro, su demostración y su
 «por qué este paso»; al terminar, «Volver a la sala de juegos» o «Jugar La visita completa»; no toca lo que llevas en
-La visita). Después vienen dos «próximamente» (una tapada y otra que se está armando). En el medio, el hockey de aire
+La visita). Es otra cosa que `play/juego/?j=<id>` (más abajo), la de la portada y de biplot.cl/play/<id>: ésa muestra el
+minijuego solo, sin su paso, y no vuelve a la sala. Después vienen dos «próximamente» (una tapada y otra que se está armando). En el medio, el hockey de aire
 (The Architect contra The Engine, 2–2), la garra con los peluches de Plotty y los pufs; a la entrada, la máquina de
 fichas («gratis, sin registro») con «Cómo se juega». Plotty la recorre volando.
 
@@ -410,7 +411,8 @@ página lleva `<base href="../">` para que las rutas de los juegos sigan sirvien
 «Otro minijuego» y «Jugar de nuevo». La portada de biplot.cl (el bloque BiPlot.Play de «Más de BiPlot», `#play`, y el
 botón «Play» de la barra) la abre en una ventana con un iframe (`assets/estudio/play.js`); dentro del iframe, «Cerrar» y
 Escape avisan con `postMessage` para cerrarla. Un minijuego nuevo: su archivo en `juegos/` registrado en
-`window.BP_JUEGOS`, su línea en `MINIS` de `visita.js` y de `juego/index.html`, y su tarjeta en el bloque de la portada.
+`window.BP_JUEGOS`, su línea en `MINIS` de `visita.js` y de `juego/index.html`, su tarjeta en el bloque de la portada y
+su máquina en la sala de juegos (arriba, «La sala de juegos por dentro»).
 
 **El quiosco y el cintillo de La Línea.** El quiosco de diarios de la plaza, al lado de BiPlot.TV, se toca (y está en
 la lista de la calle principal y en el recorrido guiado): su panel muestra la última edición de La Línea, el diario de
