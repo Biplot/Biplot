@@ -158,11 +158,11 @@
         /* Por dentro, un salón de juegos (su dibujo: dibujos/barrio/salas-propias/play.mjs). Al fondo, La visita en la
            pantalla grande con su consola para dos; al medio del muro, los diez pasos; a la derecha, el canje de premios (el
            mayor es tu diagnóstico). En el muro de la izquierda, una máquina por minijuego, que se juega suelta (play/#juego=<id>),
-           y las que vienen; al medio, el hockey de aire y la garra; en la entrada, las fichas: cómo se juega. Plotty guía el
+           y al final las de las empresas: Día de visitas (Fundos 360) y Del plano a la casa (Nu Home 360); al medio, el hockey de aire y la garra; en la entrada, las fichas: cómo se juega. Plotty guía el
            recorrido. { juego: true } lleva a La visita y { juego: '<id>' } a ese minijuego, en la misma pestaña. Un
            minijuego nuevo es una máquina más en play.mjs (MAQUINAS) y su tarjeta aquí, con el mismo id. */
         salaPropia: {
-          marca: { nombre: 'BiPlot.Play', sub: 'LA SALA DE JUEGOS DE BIPLOT', texto: 'La visita y sus minijuegos: cada juego enseña un paso de cómo trabajamos. Vienen más.' },
+          marca: { nombre: 'BiPlot.Play', sub: 'LA SALA DE JUEGOS DE BIPLOT', texto: 'La visita y sus minijuegos: cada juego enseña un paso de cómo trabajamos. Al final de la fila, los de Fundos 360 y Nu Home 360.' },
           // Oscura, como un salón de juegos, y de BiPlot: en la marca v2, con el lápiz (el amarillo de lo que se juega)
           colores: { fondo: '#0D1C4A', fondo2: '#1B2D6E', tinta: '#F6F8FB', tinta2: '#C6D0E8', oro: '#FFE14D', ceja: '#FFE14D', cejaBurbuja: '#2F5FD0',
             borde: 'rgba(255, 225, 77, .35)', brillo: '255, 225, 77', sub: '#FFE14D', pie: '#8E9AC0', velo: 'rgba(255, 255, 255, .08)', hover: '#FFF3B0',
@@ -223,9 +223,15 @@
               texto: 'El proyecto cerró y sus piezas pasan por la cinta: sube a la estantería sólo lo que ya sirvió en dos proyectos. Después llega el próximo y ves cuánto ahorra lo que guardaste.',
               chips: ['E9 · Guardar lo que sirve', 'Con demostración'],
               botones: [{ juego: 'cosecha', texto: 'Jugar La estantería' }, { juego: true, texto: 'Jugar La visita completa' }] },
-            proximos: { nombre: 'Las que vienen', ceja: 'BiPlot.Play · Próximamente', titulo: 'Vienen más juegos',
-              texto: 'Cada máquina es un minijuego, y cada minijuego sale de un error real que vemos en los proyectos. Estas dos esperan los próximos: una todavía tapada y otra que ya se está armando.',
-              botones: [{ juego: true, texto: 'Jugar La visita mientras tanto' }] },
+            // Los minijuegos de las empresas: no son un paso de La visita, son el problema que resolvió su plataforma
+            fundos: { nombre: 'Día de visitas', ceja: 'Fundos 360 · The Engine', titulo: 'Nada se vende dos veces',
+              texto: 'El minijuego de Fundos 360, la plataforma que hicimos para vender parcelas. Es sábado en la sala de ventas: toca una visita y después el lote que le calza. En la primera vuelta trabajas con la planilla y el grupo de WhatsApp, y un lote se puede vender dos veces. En la segunda, con Fundos 360, todos ven el mismo plano al instante.',
+              chips: ['Fundos 360', 'Dos vueltas de un minuto', 'Con demostración'],
+              botones: [{ juego: 'fundos', texto: 'Jugar Día de visitas' }, { juego: true, texto: 'Jugar La visita' }] },
+            nuhome: { nombre: 'Del plano a la casa', ceja: 'Nu Home 360 · Bucle', titulo: 'Cada módulo, en su lugar',
+              texto: 'El minijuego de Nu Home 360, la plataforma que hicimos para Nu Home, que fabrica casas modulares. Llegan los planos de las familias y la fábrica manda los módulos por la cinta: tú armas las casas. Primero con la foto del plano por WhatsApp, que a veces llega girada y cambia a última hora. Después con el cotizador de Nu Home 360, que numera cada módulo y recibe los cambios antes de fabricar.',
+              chips: ['Nu Home 360', 'Dos vueltas de un minuto', 'Con demostración'],
+              botones: [{ juego: 'nuhome', texto: 'Jugar Del plano a la casa' }, { juego: true, texto: 'Jugar La visita' }] },
             hockey: { nombre: 'El hockey de aire', ceja: 'BiPlot.Play · Al medio', titulo: 'The Architect contra The Engine',
               texto: 'Uno dibuja y el otro construye, y aquí se resuelven las discusiones, al mejor de tres. Van dos a dos. En los proyectos no compiten: The Architect elige el camino y The Engine arma el esqueleto, y los dos tienen su máquina en la fila.',
               botones: [{ zona: 'caminos', texto: '¿Qué camino?' }, { zona: 'linea', texto: 'La Línea' }] },
@@ -247,7 +253,8 @@
             { zona: 'lunes', titulo: 'El Lunes', texto: 'El Lunes de Grillo: primero a mano, después con la primera rebanada. A mano no se da abasto.' },
             { zona: 'bichos', titulo: 'Cázalo antes', texto: 'Tamandúa rompe todo antes de que lo vea un cliente. Le encanta.' },
             { zona: 'cosecha', titulo: 'La estantería', texto: 'Atlas guarda lo que sirvió dos veces, para que el próximo proyecto parta con ventaja.' },
-            { zona: 'proximos', titulo: 'Las que vienen', texto: 'Y estas dos esperan los próximos juegos. Una ya se está armando.' },
+            { zona: 'fundos', titulo: 'Día de visitas', texto: 'Las dos últimas son de clientes. Día de visitas, de Fundos 360: vende parcelas sin vender ninguna dos veces.' },
+            { zona: 'nuhome', titulo: 'Del plano a la casa', texto: 'Y Del plano a la casa, de Nu Home 360: arma las casas con el plano que llega, módulo por módulo.' },
             { zona: 'hockey', titulo: 'El hockey de aire', texto: 'The Architect y The Engine van dos a dos. Llevan así desde el lunes.' },
             { zona: 'garra', titulo: 'La garra', texto: 'La garra. Yo una vez saqué uno. No me preguntes cómo.' },
             { zona: 'premios', titulo: 'El premio mayor', texto: 'Y el premio mayor no se juega: tu diagnóstico, con la primera sesión sin costo. ¿Lo agendamos?' }
@@ -562,6 +569,8 @@
         enlaces: [],
         equipo: ['lupe', 'architect', 'engine', 'grilla', 'bucle', 'tamandua', 'atlas'],
         media: { h: '../assets/casos/fundos-360-h.mp4', v: '../assets/casos/fundos-360-v.mp4', poster: '../assets/casos/fundos-360-h.jpg' },
+        // Su minijuego en BiPlot.Play (play/juegos/fundos.js): la tarjeta de BiPlot de su sala lo juega
+        juego: { id: 'fundos', texto: 'Jugar Día de visitas' },
         nota: 'Pantallas ilustrativas con datos de ejemplo.',
         /* Sala propia: su sala de ventas de parcelas, sin números (ver la de Nu Home). TEXTOS DE EJEMPLO hasta que Fundos
            los apruebe; lotes y precios, los referenciales de la propuesta de su sitio. Su gente va sin nombre. */
@@ -787,6 +796,8 @@
         enlaces: [{ texto: 'Probar el cotizador', url: COTIZADOR_NUHOME }],
         equipo: ['lupe', 'architect', 'engine', 'grilla', 'bucle', 'tamandua', 'atlas'],
         media: { h: 'media/nuhome-360-h.mp4', v: 'media/nuhome-360-v.mp4', poster: 'media/nuhome-360-h.jpg' },
+        // Su minijuego en BiPlot.Play (play/juegos/nuhome.js): la tarjeta de BiPlot de su sala lo juega
+        juego: { id: 'nuhome', texto: 'Jugar Del plano a la casa' },
         nota: 'Pantallas recreadas con datos de ejemplo.',
         /* Sala propia: al entrar se está en la sala de Nu Home, como en su propia sala de ventas. Sin números ni panel: se
            toca lo que se ve (las zonas de su dibujo, en salas.js), la gente habla sola y abajo va la barra de Nu Home. BiPlot

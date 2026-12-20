@@ -9,7 +9,8 @@
 // Va en la línea v2 de BiPlot, como el edificio de la plaza: la tinta, la noche, el cielo, el papel, el rojo (la marca y
 // el premio mayor) y el lápiz (el amarillo del destacador de La visita), para lo que se juega.
 // Un minijuego nuevo es una línea más en MAQUINAS (y su tarjeta en datos.js): la fila se corre y queda una máquina
-// «Próximamente» menos.
+// «Próximamente» menos. Las dos últimas son de las empresas (Fundos 360 y Nu Home 360): no son un paso, llevan su sigla
+// en vez de la fase y el mueble en los colores de su marca. Con ellas la fila se llenó: no quedan «Próximamente».
 import { montar, base, registrar, planoXen, plantaAlta, texto, PELO, Z, PIEL, EA, r1 } from './comun.mjs';
 
 // La paleta v2
@@ -26,7 +27,8 @@ const TELA = { t: '#C6D0E8', l: '#AEB9D6', r: '#98A5C6' };
 const W = 18, D = 13, HM = 2.6;
 const PANTALLA = (id) => `§M§../play/pantalla-${id}.webp`;
 
-// Las máquinas, en el orden de los pasos: [id del minijuego en play/, fase, nombre en la marquesina, color]
+// Las máquinas, en el orden de los pasos: [id del minijuego en play/, fase, nombre en la marquesina, color, mueble]. Las
+// de las empresas, al final, con su sigla en vez de la fase y el mueble de su marca
 export const MAQUINAS = [
   ['cronometro', 'E1', 'CRONÓMETRO', LAPIZ],
   ['caminos', 'E2', '¿QUÉ CAMINO?', CIELO],
@@ -34,13 +36,15 @@ export const MAQUINAS = [
   ['linea', 'E4', 'LA LÍNEA', '#FF9F43'],
   ['lunes', 'E5', 'EL LUNES', '#C59BFF'],
   ['bichos', 'E6', 'CÁZALO ANTES', '#7FD8CF'],
-  ['cosecha', 'E9', 'LA ESTANTERÍA', '#F5A3B4']
+  ['cosecha', 'E9', 'LA ESTANTERÍA', '#F5A3B4'],
+  ['fundos', 'F360', 'DÍA DE VISITAS', '#C8A165', { t: '#24452F', l: '#1B3526', r: '#132A1C' }],
+  ['nuhome', 'NH360', 'PLANO A CASA', '#F2F2F2', { t: '#2B2B2B', l: '#1C1C1C', r: '#121212' }]
 ];
 // Los puestos de la fila (las máquinas y, después, las que vienen): el centro de cada uno en y, sobre el muro x = 0
 const PUESTOS = 9, Y_FILA = 2.5, PASO_FILA = 1.12, ANCHO_MAQ = 0.92;
 const yPuesto = (i) => r1((Y_FILA + i * PASO_FILA) * 100) / 100;
-// Las fases con minijuego (para los diez pasos del muro)
-const CON_JUEGO = MAQUINAS.map((m) => Number(m[1].slice(1)));
+// Las fases con minijuego (para los diez pasos del muro): sólo las de los pasos, E0 a E9
+const CON_JUEGO = MAQUINAS.filter((m) => /^E\d$/.test(m[1])).map((m) => Number(m[1].slice(1)));
 
 // ───────── Quienes están en la sala (ilustraciones sin nombre) ─────────
 registrar({
@@ -130,7 +134,22 @@ const PICTO = {
     `<path d="M${x - 5} ${y - 3}l-3 -2M${x + 5} ${y - 3}l3 -2M${x - 5} ${y + 3}l-3 2M${x + 5} ${y + 3}l3 2" stroke="${ROJO}" stroke-width="1.2"/>`).join('') +
     `<circle cx="52" cy="22" r="8.5" fill="none" stroke="${c}" stroke-width="2"/><path d="M52 11V15M52 29V33M41 22H45M59 22H63" stroke="${c}" stroke-width="2"/>`,
   cosecha: (c) => `<rect x="8" y="40" width="64" height="4" fill="${GRIS}"/>` + Array.from({ length: 9 }, (_, i) => { const h = [24, 30, 20, 28, 26, 22, 30, 24, 27][i]; return `<rect x="${11 + i * 6.6}" y="${40 - h}" width="5.4" height="${h}" fill="${[c, CIELO, LAPIZ, GRIS][i % 4]}"/>`; }).join('') +
-    `<rect x="60" y="4" width="6" height="16" fill="${c}" transform="rotate(14 63 12)"/><path d="M63 22V30" stroke="${PAPEL}" stroke-width="1.4" stroke-dasharray="2 2"/>`
+    `<rect x="60" y="4" width="6" height="16" fill="${c}" transform="rotate(14 63 12)"/><path d="M63 22V30" stroke="${PAPEL}" stroke-width="1.4" stroke-dasharray="2 2"/>`,
+  // Fundos 360: el lago arriba y los lotes; uno reservado (dorado) con su banderita y otro vendido dos veces (rojo)
+  fundos: (c) => `<rect x="5" y="5" width="70" height="8" rx="2" fill="#6F9BAE"/><rect x="5" y="12" width="70" height="2" fill="#CDBB92"/>` +
+    Array.from({ length: 6 }, (_, i) => { const x = 7 + (i % 3) * 22.5, y = 17 + Math.floor(i / 3) * 13.5; return `<rect x="${x}" y="${y}" width="20" height="11.5" rx="1.5" fill="${i === 1 ? c : i === 3 ? '#A8543E' : '#486A3E'}" stroke="#0F1F16" stroke-width=".8"/>`; }).join('') +
+    `<path d="M39 25V15.5" stroke="${PAPEL}" stroke-width="1.2"/><path d="M39 15.5L45 17.5L39 19.5Z" fill="${PAPEL}"/>`,
+  // Nu Home 360: el radier y un módulo puesto; la grúa baja el segundo
+  nuhome: (c) => {
+    const P = (x, y, z = 0) => `${r1(36 + (x - y) * 10)},${r1(24 + (x + y) * 5 - z * 9)}`;
+    const caja = (x0, x1, y0, y1, z0, z1, t, l, r) => `<polygon points="${[P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)].join(' ')}" fill="${t}"/>` +
+      `<polygon points="${[P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)].join(' ')}" fill="${l}"/>` +
+      `<polygon points="${[P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)].join(' ')}" fill="${r}"/>`;
+    return `<polygon points="${[P(-0.2, -0.2), P(2.2, -0.2), P(2.2, 2.2), P(-0.2, 2.2)].join(' ')}" fill="#8FA46E"/>` +
+      `<polygon points="${[P(0.3, 1.05), P(1.7, 1.05), P(1.7, 1.8), P(0.3, 1.8)].join(' ')}" fill="none" stroke="${PAPEL}" stroke-width=".9" stroke-dasharray="2 1.5"/>` +
+      caja(0.3, 1.7, 0.2, 0.95, 0, 0.9, c, '#B9B6AF', '#7E7B75') + `<path d="M${P(0.6, 0.95, 0.25).replace(',', ' ')}L${P(1.4, 0.95, 0.25).replace(',', ' ')}" stroke="#0B0B0B" stroke-width="2"/>` +
+      `<path d="M${P(1, 1.4, 2.3).replace(',', ' ')}V3" stroke="${GRIS}" stroke-width="1"/>` + caja(0.3, 1.7, 1.05, 1.8, 1.5, 2.3, c, '#B9B6AF', '#7E7B75');
+  }
 };
 const PANTALLA_MAQ = (id, fase, c) => `<rect width="80" height="60" rx="3" fill="${NEGRO_P}"/><rect x="2" y="2" width="76" height="56" rx="2" fill="${NOCHE}"/>` +
   `<g transform="translate(0 0)">${PICTO[id](c)}</g>` + mono(6, 55, fase, 6.4, c) + JUGAR(46, 47.4, 30) + `<rect x="2" y="2" width="76" height="56" rx="2" fill="url(#brillo-pantalla)"/>`;
@@ -141,16 +160,16 @@ const MARQUESINA = (nombre, c) => `<rect width="90" height="24" rx="3" fill="${N
 // ───────── Piezas ─────────
 // Una máquina de juegos contra el muro x = 0, centrada en yc: el mueble, el tablero con la palanca y dos botones, la
 // pantalla con su juego, la marquesina y el costado pintado con su color
-function maquina(L, yc, [id, fase, nombre, c]) {
+function maquina(L, yc, [id, fase, nombre, c, cuerpo = CUERPO]) {
   const y0 = yc - ANCHO_MAQ / 2, w = ANCHO_MAQ, k = 0.5 + yc;
-  L.caja(0.06, y0, 0, 0.64, w, 0.92, CUERPO, k);
+  L.caja(0.06, y0, 0, 0.64, w, 0.92, cuerpo, k);
   L.caja(0.66, y0 + 0.05, 0.84, 0.32, w - 0.1, 0.14, OSCURO, k + 0.02);
   L.piso(0.66, y0 + 0.05, `<rect width="32" height="${r1((w - 0.1) * 100)}" fill="#24315A"/><circle cx="16" cy="58" r="4.4" fill="${ROJO}"/><circle cx="16" cy="44" r="4.4" fill="${c}"/>`, k + 0.03, 0.982);
   L.linea([[0.82, y0 + 0.24, 0.98], [0.82, y0 + 0.24, 1.14]], '#C9CED8', 2.4, k + 0.04);
   { const [bx, by] = L.P(0.82, y0 + 0.24, 1.17); L.add(k + 0.05, `<circle cx="${r1(bx)}" cy="${r1(by)}" r="4.6" fill="${ROJO}"/><circle cx="${r1(bx - 1.5)}" cy="${r1(by - 1.5)}" r="1.5" fill="#FFFFFF" opacity=".6"/>`); }
-  L.caja(0.06, y0, 0.92, 0.5, w, 0.86, CUERPO, k + 0.01);
+  L.caja(0.06, y0, 0.92, 0.5, w, 0.86, cuerpo, k + 0.01);
   planoXen(L, 0.561, y0 + w - 0.06, 1.72, 80, 60, PANTALLA_MAQ(id, fase, c), k + 0.035);
-  L.caja(0.06, y0, 1.78, 0.62, w, 0.28, CUERPO, k + 0.012);
+  L.caja(0.06, y0, 1.78, 0.62, w, 0.28, cuerpo, k + 0.012);
   planoXen(L, 0.681, y0 + w - 0.01, 2.04, 90, 24, MARQUESINA(nombre, c), k + 0.036);
   // El costado: la franja con su color y la fase en grande
   L.planoY(0.06, y0 + w + 0.002, 1.76, 50, 176, `<path d="M0 176V120L50 60V100L0 160Z" fill="${c}" opacity=".9"/><path d="M0 104L50 44V54L0 114Z" fill="${c}" opacity=".45"/>` +
@@ -273,7 +292,7 @@ export function salaPlay(o = {}) {
 
     // ── La fila de máquinas, en el muro de la izquierda: una por minijuego y, al final, las que vienen ──
     L.planoX(r1(yPuesto(PUESTOS - 1) + 0.46), 2.52, r1((yPuesto(PUESTOS - 1) - yPuesto(0) + ANCHO_MAQ) * 100), 14, `<rect width="${r1((yPuesto(PUESTOS - 1) - yPuesto(0) + ANCHO_MAQ) * 100)}" height="14" fill="${NOCHE}"/>` +
-      [0, 340, 680].map((x) => mono(x + 8, 10.5, 'LOS MINIJUEGOS · UNO POR PASO · VIENEN MÁS', 8.4, LAPIZ, ' letter-spacing="2"')).join(''), -38.7);
+      [0, 340, 680].map((x) => mono(x + 8, 10.5, 'LOS MINIJUEGOS · LOS PASOS Y LOS CLIENTES', 8.4, LAPIZ, ' letter-spacing="2"')).join(''), -38.7);
     MAQUINAS.forEach((m, i) => {
       const yc = yPuesto(i);
       maquina(L, yc, m);
