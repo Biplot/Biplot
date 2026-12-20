@@ -13,6 +13,7 @@ sus enlaces y el equipo que la hizo. Las mismas piezas sirven para Instagram y p
   oficina solo.
 - Para compartir una sala: **biplot.cl/oficina/haru/** (y `fundos/`, `eleven/`, `nuhome/`, `rumbo/`, `rococoro/` y
   `archivo/`, el museo): en un chat se ve su imagen y al abrirlo se entra a la oficina, directo en esa sala.
+- BiPlot.Play, el juego de la oficina: **biplot.cl/oficina/play/** (La visita) y `/oficina/#play` (su sala en la plaza).
 - Kit para Instagram: `oficina/kit/` (galería) y `oficina/kit/png/` (los PNG).
 
 ## El equipo
@@ -357,6 +358,32 @@ mientras la tele está prendida y cuando una tarjeta sube desde abajo en el celu
 una sala no llegan bajo ella. Sus canales son los mismos de la tele (sin «Tu proyecto»). El código está en `oficina.js`
 («La mini tele») y sus estilos en `oficina.css` (`.mini-tele`). Se eligió entre dos (un botón «Prender la tele» arriba y
 la mini tele); la maqueta de las dos quedó en el historial (`_herramientas/propuestas/README.md`).
+
+**BiPlot.Play, la sala de juegos.** El hermano chico de BiPlot.TV: un edificio propio en la esquina de la plaza que mira a
+la calle, entre el canal y El Archivo (`PLAY` y `play()` en `barrio/barrio.mjs`). Va en la marca v2, como el canal
+(tinta, papel y el rojo), con el lápiz (`#FFE14D`, el amarillo de La visita) para lo que se juega. En el techo, el control
+de la sala (`PLAY_ICONO`: la cruz, un botón rojo y uno lápiz) y «BiPlot.Play» pintados; en la esquina, una palanca
+gigante con su bola roja; por la vitrina se ven las máquinas encendidas, con la marquesina «La visita · 7 minijuegos» y
+el letrero de la sala encima; en el costado que mira al final de la calle, la pantalla con La visita esperando jugador
+(«Jugar» pestañea; quieto con «reducir movimiento»). Un camino nuevo baja de la puerta al de la plaza, con una pizarra y
+quienes esperan su turno. Para que quepa se corrieron una jacaranda, la banca de ese tramo y un farol.
+
+No se entra como a una sala: al tocarlo, su vista previa (`htmlPlay()` en `oficina.js`; sus textos en `datos.js`, en
+`salas.play`) trae la sala por fuera, «Jugar La visita» y los siete minijuegos, cada uno con su fase y quien lo lleva.
+También está en el menú («Jugar en BiPlot.Play», bajo «Ver BiPlot.TV, el canal»), en la lista de la calle principal y en
+el recorrido guiado, después del canal. Se abre con `#play`.
+
+**La visita** (`oficina/play/`, **biplot.cl/oficina/play/**) es el juego: se recorre la oficina dibujada (`fondo.webp`,
+la oficina por dentro sin gente; el equipo de `../elenco.js` camina encima y sus caras salen de
+`../../assets/oficina/caras/`) resolviendo un problema de ejemplo de punta a punta: una inmobiliaria pierde consultas entre
+WhatsApp, el formulario y una planilla, y el dueño pide un sistema nuevo. Son los diez pasos del motor (E0 a E9) y en
+siete de ellos, quien lo lleva te pone a hacerlo en un minijuego con su demostración al partir: el cronómetro del día
+(Lupe, E1), «Al aire: ¿qué camino?» (The Architect, E2), la planilla `final_final_v3.xlsx` (Bucle, E3), La Línea
+(The Engine, E4), El Lunes (Grillo, E5), «Cázalo antes» (Tamandúa, E6) y La estantería (Atlas, E9). Cada paso muestra
+por qué se hace, cómo queda sin él y con él, y al final queda la guía para empezar en tu empresa, con «Agenda tu
+diagnóstico» por WhatsApp. Lo que llevas se guarda sólo en ese navegador (`localStorage`) para seguir donde quedaste. El
+código: `visita.js` (el recorrido), `visita-datos.js` (los textos), `minis.js` y `juegos/` (los minijuegos, con
+`juegos/demo.js`, las demostraciones). La imagen para compartir es `og.jpg`. Las cifras y los plazos son de ejemplo.
 
 **El quiosco y el cintillo de La Línea.** El quiosco de diarios de la plaza, al lado de BiPlot.TV, se toca (y está en
 la lista de la calle principal y en el recorrido guiado): su panel muestra la última edición de La Línea, el diario de

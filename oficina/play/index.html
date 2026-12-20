@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La visita · BiPlot.Play</title>
+<!-- BiPlot.Play, la sala de juegos de la oficina (biplot.cl/oficina/#play): La visita. Ver oficina/README.md. -->
+<meta name="description" content="Recorre la oficina de BiPlot resolviendo un problema de ejemplo de punta a punta, en diez pasos y siete minijuegos: medir antes de cambiar, elegir el camino más simple, limpiar los datos, conectar los canales, construir por rebanadas, romperlo antes de entregarlo y guardar lo que sirve.">
+<meta name="theme-color" content="#0D1C4A">
+<link rel="canonical" href="https://biplot.cl/oficina/play/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BiPlot">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="La visita · BiPlot.Play">
+<meta property="og:description" content="Un problema real de punta a punta, en diez pasos. En cada sala lo haces tú, y ves por qué se hace así y qué mejora.">
+<meta property="og:url" content="https://biplot.cl/oficina/play/">
+<meta property="og:image" content="https://biplot.cl/oficina/play/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La visita, en BiPlot.Play: la oficina de BiPlot dibujada, con el equipo, lista para jugar.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://biplot.cl/oficina/play/og.jpg">
+<link rel="icon" href="../../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/marca/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos/juegos.css">
+<link rel="stylesheet" href="visita.css">
+</head>
+<body>
+<div id="app">
+  <header class="barra">
+    <a class="barra-salir" href="../#play" aria-label="Salir a la oficina de BiPlot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>La oficina</span></a>
+    <div id="marca" class="marca"></div>
+    <span class="barra-t">La visita</span>
+    <ol id="motor" class="motor" aria-label="Fases del motor que ya recorriste"></ol>
+    <button type="button" id="btn-carpeta" class="btn-carpeta" aria-controls="carpeta" aria-expanded="false">La guía <span class="n"></span></button>
+  </header>
+
+  <main id="escena" class="escena en-portada" aria-label="La oficina de BiPlot">
+    <div id="mundo" class="mundo">
+      <img src="fondo.webp" alt="" width="1450" height="870" draggable="false">
+      <svg id="capa" viewBox="-660 -150 1450 870" width="1450" height="870" aria-label="Salas de la oficina"><defs></defs><g class="actores"></g><g class="pins"></g><g class="efectos" aria-hidden="true"></g></svg>
+    </div>
+
+    <section id="dialogo" class="dialogo" aria-live="polite" aria-label="Conversación" hidden></section>
+    <button type="button" id="sig" class="sig" hidden></button>
+    <div id="aviso" class="aviso" role="status" hidden></div>
+
+    <div class="zoom" aria-label="Cámara">
+      <button type="button" id="z-mas" aria-label="Acercar">+</button>
+      <button type="button" id="z-menos" aria-label="Alejar">−</button>
+      <button type="button" id="z-todo" aria-label="Ver toda la oficina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button type="button" id="z-tu" aria-label="Volver a donde estás"><small>Tú</small></button>
+    </div>
+
+    <section id="portada" class="portada" aria-labelledby="portada-t">
+      <p class="k">BiPlot.Play</p>
+      <h1 id="portada-t">La <em>visita</em></h1>
+      <p class="lead">Un problema real de punta a punta, en diez pasos. En cada sala lo haces tú, y ves por qué se hace así y qué mejora.</p>
+      <div class="caso"><small>El caso</small><p>Una inmobiliaria pierde consultas entre WhatsApp, el formulario y una planilla.</p><b>El dueño pide un sistema nuevo.</b></div>
+      <button type="button" class="empezar" data-modo="si">Empezar <span aria-hidden="true">→</span></button>
+      <p class="pt-pie">7 minijuegos · unos 12 minutos · <button type="button" class="pt-link" data-guia>o lee la guía de una vez</button></p>
+      <p class="nota">Las cifras y los plazos son de ejemplo.</p>
+    </section>
+  </main>
+
+  <aside id="carpeta" class="carpeta" aria-label="La guía">
+    <div class="cp-cab"><h2>La guía</h2><button type="button" id="cp-cerrar" class="cp-cerrar" aria-label="Cerrar la guía">×</button></div>
+    <div id="cp-cuerpo" class="cp-cuerpo"></div>
+  </aside>
+</div>
+
+<div id="plano" class="plano" role="dialog" aria-modal="true" aria-label="La guía" hidden>
+  <div class="plano-barra"><button type="button" id="plano-volver" class="plano-volver">← Volver a la oficina</button><span>La guía</span></div>
+  <article id="plano-doc" class="plano-doc"></article>
+</div>
+
+<div class="jv" id="jv" role="dialog" aria-modal="true" aria-label="Minijuego">
+  <div class="jv-box">
+    <div class="jv-bar"><img src="../../assets/oficina/caras/lupe.webp" alt=""><div class="jv-tit"><b></b><small></small></div><button type="button" class="jv-btn" data-x="reiniciar">Reiniciar</button><button type="button" class="jv-btn" data-x="cerrar">Saltar</button></div>
+    <div class="jv-main"></div>
+  </div>
+</div>
+
+<script src="../elenco.js"></script>
+<script src="personas.js"></script>
+<script src="visita-datos.js"></script>
+<script src="juegos/demo.js"></script>
+<script src="juegos/cronometro.js"></script>
+<script src="juegos/linea.js"></script>
+<script src="juegos/lunes.js"></script>
+<script src="juegos/caminos.js"></script>
+<script src="juegos/bichos.js"></script>
+<script src="juegos/cosecha.js"></script>
+<script src="minis.js"></script>
+<script src="visita.js"></script>
+</body>
+</html>

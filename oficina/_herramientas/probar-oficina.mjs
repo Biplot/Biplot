@@ -143,7 +143,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   await js("try{localStorage.clear()}catch(e){}; true"); await abrir(w, h, movil, false);
   ok(await js("!document.querySelector('#intro').hidden"), 'la bienvenida aparece en la primera visita');
   ok(await js('document.documentElement.scrollWidth <= innerWidth'), 'sin desborde horizontal');
-  ok(await js("document.querySelectorAll('#recorrer [data-id]').length === 31 && !!document.querySelector('#recorrer .menu-tv[data-id=\"tv\"]') && !!document.querySelector('#recorrer [data-id=\"quiosco\"]')"), 'el menú lista 7 integrantes, 2 mascotas, 10 lugares de la oficina, 11 del barrio (con el quiosco de La Línea) y el botón de BiPlot.TV (' + await js("document.querySelectorAll('#recorrer [data-id]').length") + ')');
+  ok(await js("document.querySelectorAll('#recorrer [data-id]').length === 33 && !!document.querySelector('#recorrer .menu-tv[data-id=\"tv\"]') && !!document.querySelector('#recorrer .menu-play[data-id=\"play\"]') && !!document.querySelector('#recorrer [data-id=\"quiosco\"]')"), 'el menú lista 7 integrantes, 2 mascotas, 10 lugares de la oficina, 12 del barrio (con BiPlot.Play y el quiosco de La Línea) y los botones de BiPlot.TV y BiPlot.Play (' + await js("document.querySelectorAll('#recorrer [data-id]').length") + ')');
   ok(await js("document.querySelectorAll('.actor').length === 9 && ['celda', 'faro', 'pepa', 'felipe'].every(id => !document.querySelector('.actor[data-actor=\"' + id + '\"]'))"), 'los 7 integrantes y las 2 mascotas están en la escena (sin Celda, Faro, Pepa ni Felipe)');
   ok(await js("document.querySelectorAll('.barrio-atras .local[data-local]').length === 8 && document.querySelectorAll('.caminante').length === 2"), 'la calle principal tiene sus 8 locales cerrados y 2 personas caminando por la vereda');
   // (Haru y Fundos lo repiten en el letrero de su fachada: se cuentan los logos distintos)
@@ -155,9 +155,9 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(await js("[...document.querySelectorAll('button, a[href]')].every(b => { const r = b.getBoundingClientRect(); return r.width === 0 || (r.width >= 24 && r.height >= 24); })"), 'todo botón o enlace visible mide al menos 24 px');
   // Recorrido guiado completo
   const pasos = await js(`(async () => { document.querySelector('#intro-guia').click(); await ${W(300)}; const t = [], dentro = [];
-    for (let i = 0; i < 21; i++) { t.push(document.querySelector('#guia-t').textContent); dentro.push(document.querySelector('#svg-escena').classList.contains('oficina-abierta')); document.querySelector('#guia-sig').click(); await ${W(120)}; }
+    for (let i = 0; i < 22; i++) { t.push(document.querySelector('#guia-t').textContent); dentro.push(document.querySelector('#svg-escena').classList.contains('oficina-abierta')); document.querySelector('#guia-sig').click(); await ${W(120)}; }
     return { t, dentro, oculto: document.querySelector('#guia').hidden, intro: document.querySelector('#intro').hidden, chat: !!document.querySelector('#panel:not([hidden]) .chat') }; })()`);
-  ok(pasos.t.length === 21 && pasos.oculto && pasos.intro && pasos.t[0] === 'BiPlot HQ' && pasos.t.includes('El pasaje') && pasos.t.includes('Rococoro.studio') && pasos.t[18] === 'BiPlot.TV' && pasos.t[19] === 'El quiosco' && pasos.t[20] === 'Tu proyecto aquí', 'el recorrido guiado pasa por 21 paradas, de la oficina cerrada a la calle, a BiPlot.TV y al quiosco, en la plaza (' + pasos.t[0] + ' → ' + pasos.t[20] + ')');
+  ok(pasos.t.length === 22 && pasos.oculto && pasos.intro && pasos.t[0] === 'BiPlot HQ' && pasos.t.includes('El pasaje') && pasos.t.includes('Rococoro.studio') && pasos.t[18] === 'BiPlot.TV' && pasos.t[19] === 'BiPlot.Play' && pasos.t[20] === 'El quiosco' && pasos.t[21] === 'Tu proyecto aquí', 'el recorrido guiado pasa por 22 paradas, de la oficina cerrada a la calle, a BiPlot.TV, BiPlot.Play y al quiosco, en la plaza (' + pasos.t[0] + ' → ' + pasos.t[21] + ')');
   ok(!pasos.dentro[0] && pasos.dentro.slice(1, 10).every(Boolean) && pasos.dentro.slice(10).every((d) => !d), 'el recorrido entra a la oficina en la recepción y sale a la calle en el pasaje');
   ok(pasos.chat, 'al terminar el recorrido se abre la conversación con Plotty');
   // Cada entrada del menú abre su panel con título (las salas de las empresas, con su vista de sala)
@@ -203,6 +203,11 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   await js(`(async () => { document.querySelector('#panel-cerrar').click(); document.querySelector('#controles [data-accion="todo"]').click(); await ${W(900)}; return true; })()`);
   const tCanal = await clicEn(36.3, 6.4);
   ok(tCanal === 'El canal de BiPlot' && await js("!!document.querySelector('#panel [data-entrar=\"tv\"]')"), 'un clic sobre el edificio de BiPlot.TV, en la plaza, abre su vista previa con «Entrar al canal» (' + tCanal + ')');
+  // BiPlot.Play, la sala de juegos de la plaza: un clic sobre su edificio abre su vista previa, que lleva a La visita (play/)
+  await js(`(async () => { document.querySelector('#panel-cerrar').click(); document.querySelector('#controles [data-accion="todo"]').click(); await ${W(900)}; return true; })()`);
+  const tPlay = await clicEn(42.6, 12.5);
+  ok(tPlay === 'La visita: un problema de punta a punta' && await js("document.querySelectorAll('#panel .motor li').length === 7 && document.querySelector('#panel a.bp-btn.primario').getAttribute('href') === 'play/'"),
+    'un clic sobre el edificio de BiPlot.Play, en la plaza, abre su vista previa con «Jugar La visita» (play/) y sus siete minijuegos (' + tPlay + ')');
   await js(`(async () => { document.querySelector('#panel-cerrar').click(); document.querySelector('#controles [data-accion="todo"]').click(); await ${W(900)}; return true; })()`);
   const tHaru = await clicEn(11.8, 22.3);
   await sleep(900);

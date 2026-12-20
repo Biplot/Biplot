@@ -280,7 +280,7 @@ button { font: inherit; color: inherit; }
 .avatar.mini { width: 26px; height: 26px; flex: none; }
 .menu-chat { margin-top: 8px; border-color: var(--bp-borde-fuerte); background: none; }
 .menu-chat:hover { background: var(--bp-superficie-2); }
-.menu-tv { margin-top: 8px; }
+.menu-tv, .menu-play { margin-top: 8px; }
 .menu-lista .punto.libre { background: none !important; border: 2px dashed var(--bp-marca-cian); }
 .panel-cuerpo .completo { margin: 4px 0 0; font: 500 14px/1.4 var(--bp-f-texto); color: var(--bp-texto-3); }
 .panel-cuerpo .esencia { margin: 0 0 12px; font: 500 17px/1.4 var(--bp-f-display); color: var(--bp-texto); }

@@ -137,6 +137,23 @@
       quiosco: { nombre: 'El quiosco', sub: 'La Línea, el diario de BiPlot', etiqueta: 'La plaza · El quiosco',
         titulo: 'La Línea, el diario de BiPlot',
         texto: 'Cada lunes, lo que movió a las pymes de Chile en cinco minutos: cada cifra con su fuente y su «por qué importa», firmado por el equipo de la oficina.' },
+      /* BiPlot.Play, la sala de juegos de la plaza (barrio.mjs, junto al canal). Su vista previa lleva a La visita, en
+         oficina/play/: un problema de ejemplo de punta a punta en diez pasos, con un minijuego en siete de ellos. Cada
+         juego dice su fase, su nombre (el mismo de MINIS en play/visita.js) y quién lo lleva. */
+      play: { nombre: 'BiPlot.Play', sub: 'La visita: diez pasos, siete minijuegos', etiqueta: 'La plaza · BiPlot.Play',
+        titulo: 'La visita: un problema de punta a punta',
+        texto: 'Una inmobiliaria pierde consultas entre WhatsApp, el formulario y una planilla, y el dueño pide un sistema nuevo. Recorre la oficina en diez pasos: en cada sala, quien lleva el paso te pone a hacerlo en un minijuego, y ves por qué se hace así y qué mejora. Al final te llevas la guía para empezar en tu empresa.',
+        url: 'play/',
+        nota: 'Unos 12 minutos, en el computador o en el celular. Las cifras y los plazos son de ejemplo.',
+        juegos: [
+          { fase: 'E1', nombre: 'Cronómetro', quien: 'lupe', texto: 'Un día en la inmobiliaria: marca lo que sobra antes de cambiar nada.' },
+          { fase: 'E2', nombre: 'Al aire: ¿qué camino?', quien: 'architect', texto: 'Un concurso contra el reloj: el camino más simple que resuelve.' },
+          { fase: 'E3', nombre: 'final_final_v3.xlsx', quien: 'bucle', texto: 'Limpia la planilla: vacíos, duplicados y fechas imposibles.' },
+          { fase: 'E4', nombre: 'La Línea', quien: 'engine', texto: 'Conecta cada canal con el CRM, sin caer en las trampas.' },
+          { fase: 'E5', nombre: 'El Lunes', quien: 'grilla', texto: 'Atiende la bandeja a mano y después con la primera rebanada.' },
+          { fase: 'E6', nombre: 'Cázalo antes', quien: 'tamandua', texto: 'Encuentra los errores antes de que los vea un cliente.' },
+          { fase: 'E9', nombre: 'La estantería', quien: 'atlas', texto: 'Guarda lo que sirve dos veces para que el próximo proyecto parta con ventaja.' }
+        ] },
       recepcion: { nombre: 'Recepción', sub: 'Plotty y la vitrina', etiqueta: 'Recepción',
         titulo: 'Pasa, esta es la oficina',
         texto: 'Aquí te recibe Plotty. Llega con tu libreta, la de las planillas a mano y el clip: tres preguntas y te dice por dónde partir. En la vitrina de al lado están los casos más cercanos a tu rubro.' },
