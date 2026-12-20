@@ -279,7 +279,10 @@ const escHtml = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const VISITAS = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};va("beforeSend",function(e){var u=new URL(e.url);u.search="";u.hash="";e.url=u.toString();return e});</script>
 <script defer src="/_vercel/insights/script.js"></script>
 `;
+const conPagina = [];
 for (const id of Object.keys(SALAS)) {
+  // BiPlot.Play no lleva una: oficina/play/ es su juego, La visita, con su propia página para compartir
+  if (id === 'play') continue;
   // El Archivo no es un proyecto: es el museo de BiPlot (datos.js, salas.archivo). BiPlot.TV tampoco: es su canal (salas.tv)
   const museo = id === 'archivo' && DATOS.salas.archivo && DATOS.salas.archivo.salaPropia;
   const canal = id === 'tv' && DATOS.salas.tv && DATOS.salas.tv.salaPropia;
@@ -342,5 +345,6 @@ a { color: #9DC3FF; font-weight: 700; }
 `;
   mkdirSync(path.join(oficina, id), { recursive: true });
   writeFileSync(path.join(oficina, id, 'index.html'), html);
+  conPagina.push(id);
 }
-console.log('páginas para compartir:', Object.keys(SALAS).map((id) => `oficina/${id}/`).join(', '));
+console.log('páginas para compartir:', conPagina.map((id) => `oficina/${id}/`).join(', '));

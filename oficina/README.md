@@ -370,10 +370,28 @@ el letrero de la sala encima; en el costado que mira al final de la calle, la pa
 («Jugar» pestañea; quieto con «reducir movimiento»). Un camino nuevo baja de la puerta al de la plaza, con una pizarra y
 quienes esperan su turno. Para que quepa se corrieron una jacaranda, la banca de ese tramo y un farol.
 
-No se entra como a una sala: al tocarlo, su vista previa (`htmlPlay()` en `oficina.js`; sus textos en `datos.js`, en
-`salas.play`) trae la sala por fuera, «Jugar La visita» y los siete minijuegos, cada uno con su fase y quien lo lleva.
+Al tocarlo, su vista previa (`htmlPlay()` en `oficina.js`; sus textos en `datos.js`, en `salas.play`) trae la sala por
+dentro, «Jugar La visita», «Entrar a la sala de juegos» y los siete minijuegos, cada uno con su fase y quien lo lleva.
 También está en el menú («Jugar en BiPlot.Play», bajo «Ver BiPlot.TV, el canal»), en la lista de la calle principal y en
-el recorrido guiado, después del canal. Se abre con `#play`.
+el recorrido guiado, después del canal. `#play` entra directo a la sala, que va después de BiPlot.TV en las vecinas.
+
+**La sala de juegos por dentro** (`salas-propias/play.mjs`; lo que dice en `salas.play.salaPropia`) es un arcade en
+tinta con el lápiz: al fondo, la pantalla gigante con La visita (`media/play/pantalla-visita.webp`, una captura del
+juego) y su consola de dos jugadores, con el lugar del 1P libre; el muro de la marca con los diez pasos (en lápiz los
+que se juegan); y el canje de premios, cuyo premio mayor es «tu diagnóstico» (lleva al WhatsApp). En la pared de la
+izquierda, la fila de máquinas: una por minijuego (`MAQUINAS`, en el orden de los pasos, con su pantalla, su marquesina
+y su color), y cada una se juega suelta, fuera de La visita, con `play/#juego=<id>` (su intro, su demostración y su
+«por qué este paso»; al terminar, «Volver a la sala de juegos» o «Jugar La visita completa»; no toca lo que llevas en
+La visita). Es otra cosa que `play/juego/?j=<id>` (más abajo), la de la portada y de biplot.cl/play/<id>: ésa muestra el
+minijuego solo, sin su paso, y no vuelve a la sala. Después vienen dos «próximamente» (una tapada y otra que se está armando). En el medio, el hockey de aire
+(The Architect contra The Engine, 2–2), la garra con los peluches de Plotty y los pufs; a la entrada, la máquina de
+fichas («gratis, sin registro») con «Cómo se juega». Plotty la recorre volando.
+
+Un minijuego nuevo: su máquina es una línea en `MAQUINAS` (id, paso, marquesina, color) más el dibujo de su pantalla
+en `PICTO`, y su tarjeta en `salas.play.salaPropia.zonas`, con «Jugar …» (`{ juego: '<id>' }`). La fila tiene nueve
+puestos (`PUESTOS`): con los siete de hoy quedan dos «próximamente», que se van ocupando; con los nueve llenos la zona
+`proximos` ya no se dibuja (se saca su tarjeta) y para más hace falta otra fila. Para que se juegue suelto, su paso en
+`visita.js` va con `est('<paso>', { … juego: '<id>' })`. Después se regenera.
 
 **La visita** (`oficina/play/`, **biplot.cl/oficina/play/**) es el juego: se recorre la oficina dibujada (`fondo.webp`,
 la oficina por dentro sin gente; el equipo de `../elenco.js` camina encima y sus caras salen de
@@ -393,7 +411,8 @@ página lleva `<base href="../">` para que las rutas de los juegos sigan sirvien
 «Otro minijuego» y «Jugar de nuevo». La portada de biplot.cl (el bloque BiPlot.Play de «Más de BiPlot», `#play`, y el
 botón «Play» de la barra) la abre en una ventana con un iframe (`assets/estudio/play.js`); dentro del iframe, «Cerrar» y
 Escape avisan con `postMessage` para cerrarla. Un minijuego nuevo: su archivo en `juegos/` registrado en
-`window.BP_JUEGOS`, su línea en `MINIS` de `visita.js` y de `juego/index.html`, y su tarjeta en el bloque de la portada.
+`window.BP_JUEGOS`, su línea en `MINIS` de `visita.js` y de `juego/index.html`, su tarjeta en el bloque de la portada y
+su máquina en la sala de juegos (arriba, «La sala de juegos por dentro»).
 
 **El quiosco y el cintillo de La Línea.** El quiosco de diarios de la plaza, al lado de BiPlot.TV, se toca (y está en
 la lista de la calle principal y en el recorrido guiado): su panel muestra la última edición de La Línea, el diario de
@@ -596,7 +615,9 @@ del rincón de BiPlot, siempre completas, con la sala oscurecida detrás, y el r
 entra desde la calle; la lista de precios de frente con «Agenda tu diagnóstico», las diez fases con Atlas, la ventana a
 los vecinos, la mesa de Lupe, Atlas que habla y el recorrido con Plotty), BiPlot.TV (un clic sobre su edificio en la
 plaza, su botón en el menú, la cartelera, el estreno con su video, la pantalla del centro de frente, el camarín y el
-recorrido con Aby; con movimiento reducido, quieta), la tele de BiPlot.TV (todo «Ver con sonido»: su control remoto o
+recorrido con Aby; con movimiento reducido, quieta), BiPlot.Play (su vista previa con «Entrar a la sala de juegos»,
+la sala con sus máquinas, cada una con su minijuego suelto, el canje de premios, el recorrido con Plotty y
+`play/#juego=…` de ida y vuelta), la tele de BiPlot.TV (todo «Ver con sonido»: su control remoto o
 su barra, los canales con ↑, con los números (de una y de dos cifras), con la guía y deslizando, «A continuación» con
 Aby, lo visto, el canal 11
 con «Agenda tu diagnóstico», «Prender la tele» en la barra del canal y con «Seguimos donde quedaste», Escape y
