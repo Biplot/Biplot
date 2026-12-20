@@ -383,7 +383,7 @@
           const pa = opciones.paso;
           if (pa) o = Object.assign({}, o, { titulo: pa.titulo, texto: pa.texto, cara: pa.cara || o.cara });
           const demo = o.demo || (window.BP_DEMOS && window.BP_DEMOS[id]);
-          pantalla(`${pa ? `<p class="jv-k">${esc(pa.k)}</p>` : ''}${cara(o.cara)}<h3>${esc(o.titulo)}</h3><p>${esc(o.texto)}</p>${demo ? '<div class="jv-demo" aria-hidden="true"></div>' : ''}<ol class="jv-pasos">${o.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="jv-fila${demo ? ' jv-pega' : ''}"><button type="button" class="jv-go">${esc(o.boton || 'Empezar')}</button><button type="button" class="jv-go b" data-y="saltar">Saltar este minijuego</button></div>`,
+          pantalla(`${pa ? `<p class="jv-k">${esc(pa.k)}</p>` : ''}${cara(o.cara)}<h3>${esc(o.titulo)}</h3><p>${esc(o.texto)}</p>${demo ? '<div class="jv-demo" aria-hidden="true"></div>' : ''}<ol class="jv-pasos">${o.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="jv-fila${demo ? ' jv-pega' : ''}"><button type="button" class="jv-go">${esc(o.boton || 'Empezar')}</button><button type="button" class="jv-go b" data-y="saltar">${opciones.libre ? 'Volver a la sala de juegos' : 'Saltar este minijuego'}</button></div>`,
             d => {
               if (demo && window.BP_DEMO) { d.querySelector('.jv-card').classList.add('con-demo'); window.BP_DEMO(d.querySelector('.jv-demo'), demo); }
               d.querySelector('.jv-go').addEventListener('click', () => { d.remove(); go(); });
@@ -394,10 +394,12 @@
           const pa = opciones.paso;
           pantalla(`${cara(o.cara)}<h3>${esc(o.titulo)}</h3><p>${esc(o.texto)}</p><div class="jv-stats">${o.stats.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>${o.extra || ''}
             ${pa ? porque(pa.id, true) : ''}
-            <div class="jv-fila jv-pega">${pa && pa.sig ? `<button type="button" class="jv-go" data-y="sig">${esc(pa.sig)} →</button>` : ''}<button type="button" class="jv-go${pa && pa.sig ? ' b' : ''}" data-y="volver">Volver a la oficina</button><button type="button" class="jv-go b" data-y="otra">Jugar de nuevo</button></div>`,
+            <div class="jv-fila jv-pega">${opciones.libre ? `<button type="button" class="jv-go" data-y="volver">Volver a la sala de juegos</button><button type="button" class="jv-go b" data-y="visita">Jugar La visita completa</button><button type="button" class="jv-go b" data-y="otra">Jugar de nuevo</button>`
+              : `${pa && pa.sig ? `<button type="button" class="jv-go" data-y="sig">${esc(pa.sig)} →</button>` : ''}<button type="button" class="jv-go${pa && pa.sig ? ' b' : ''}" data-y="volver">Volver a la oficina</button><button type="button" class="jv-go b" data-y="otra">Jugar de nuevo</button>`}</div>`,
             d => {
-              const sg = d.querySelector('[data-y=sig]');
+              const sg = d.querySelector('[data-y=sig]'), vi = d.querySelector('[data-y=visita]');
               if (sg) sg.addEventListener('click', () => cerrar(Object.assign({}, o.datos, { _ir: true })));
+              if (vi) vi.addEventListener('click', () => cerrar({ _visita: true }));
               d.querySelector('[data-y=volver]').addEventListener('click', () => cerrar(o.datos || {}));
               d.querySelector('[data-y=otra]').addEventListener('click', montar);
             });
@@ -407,6 +409,7 @@
       J = { montar, saltar: () => cerrar(null) };
       jv.querySelector('.jv-tit b').textContent = info.n;
       jv.querySelector('.jv-tit small').textContent = info.g;
+      jv.querySelector('[data-x=cerrar]').textContent = opciones.libre ? 'Salir' : 'Saltar';
       jv.querySelector('.jv-bar img').src = `../../assets/oficina/caras/${info.cara}.webp`;
       jv.classList.add('on');
       app.inert = true;
@@ -523,6 +526,9 @@
   const caso = () => `<div class="dl-caso"><small>El caso · ${esc(D.EJEMPLO.n)}</small><p>${esc(D.EJEMPLO.problema)}</p><p class="pide">${esc(D.EJEMPLO.pide)}</p></div>`;
 
   const GESTION = {};
+  // Los pasos con minijuego: lo que se dice y con qué opciones se juega (los mismos, sueltos, desde BiPlot.Play)
+  const EST = {};
+  const est = (id, o) => { EST[id] = o; GESTION[id] = () => estacion(id, o); };
 
   GESTION.recepcion = async () => {
     caminar(ENT.lupe, 'LD', 2.6).then(() => mirar(ENT.lupe, true));
@@ -533,7 +539,7 @@
       [{ k: 'vitrina', t: 'Antes, ver otros casos', sec: true }]);
   };
 
-  GESTION.diagnostico = () => estacion('diagnostico', {
+  est('diagnostico', {
     antes: async () => { if (ENT.lupe.nodo !== 'LD') await caminar(ENT.lupe, 'LD', 3.4); mirarA(ENT.lupe, ENT.tu); mirarA(ENT.tu, ENT.lupe); },
     juego: 'cronometro', opciones: { sinPrioridad: true, semana: true },
     titulo: 'El dueño pide un sistema nuevo. Antes, mido.',
@@ -541,7 +547,7 @@
     resultado: d => `Encontraste ${d.hall.length} de ${d.de}. Yo anoto todo: 2 horas al día, 10 a la semana. Esa es la línea base.`
   });
 
-  GESTION.planos = () => estacion('planos', {
+  est('planos', {
     juego: 'caminos',
     titulo: 'Con 10 horas medidas, elijo el camino.',
     texto: 'Soy The Architect. Descarto en orden, del camino más barato al más caro. Ahora te toca a ti, en vivo y contra el reloj: seis negocios y una regla, el más barato que resuelva.',
@@ -549,7 +555,7 @@
     resultado: d => `${d.bien} de ${d.de} bien encaminados: ${d.semTu} semanas con tus elecciones, ${d.semOrden} con el orden.`
   });
 
-  GESTION.datos = () => estacion('datos', {
+  est('datos', {
     antes: async () => { if (ENT.bucle.nodo !== 'BD') await caminar(ENT.bucle, 'BD', 3.4); mirarA(ENT.bucle, ENT.tu); mirarA(ENT.tu, ENT.bucle); },
     juego: 'planilla',
     titulo: 'Antes de automatizar, la planilla.',
@@ -558,7 +564,7 @@
     resultado: d => d.bien === d.de ? 'Los 8 errores, fuera. La automatización parte limpia.' : `Limpiaste ${d.bien} de ${d.de}. Los otros ${d.de - d.bien} le habrían llegado a un cliente.`
   });
 
-  GESTION.maquinas = () => estacion('maquinas', {
+  est('maquinas', {
     juego: 'linea',
     opciones: {
       niveles: [0, 1],
@@ -570,7 +576,7 @@
     resultado: d => `${d.estrellas} de ${d.de} estrellas: cada consulta llega sola al CRM${d.trampas === undefined ? '' : d.trampas ? `, después de caer ${d.trampas === 1 ? 'una vez' : d.trampas + ' veces'} en una isla` : ', sin pasar por ninguna isla'}.`
   });
 
-  GESTION.construccion = () => estacion('construccion', {
+  est('construccion', {
     juego: 'lunes',
     opciones: {
       rondas: [{ seg: 25, cada: 0.95 }, { seg: 25, cada: 0.7 }],
@@ -583,7 +589,7 @@
     resultado: d => `A mano: ${d.mano.at} bien, ${d.mano.mal || 0} mal clasificadas y ${d.mano.per} perdidas. Con la rebanada, y con más consultas: ${d.con.at}, ${d.con.mal || 0} y ${d.con.per}.`
   });
 
-  GESTION.validacion = () => estacion('validacion', {
+  est('validacion', {
     juego: 'bichos',
     titulo: 'Si se puede romper, lo rompo yo antes.',
     texto: 'Soy Tamandúa. La rebanada está lista, pero antes de que la vea el equipo la reviso en cada pantalla: el WhatsApp del asistente, la ficha, el panel del dueño y la agenda. Caza cada error: el que se escapa, lo ve un cliente.',
@@ -646,7 +652,7 @@
     return r;
   };
 
-  GESTION.estanteria = () => estacion('estanteria', {
+  est('estanteria', {
     juego: 'cosecha',
     titulo: 'Proyecto cerrado. ¿Qué le sirve al próximo?',
     texto: 'Soy Atlas. El proyecto cerró y sus piezas pasan por la cinta: sube al núcleo solo lo que ya sirvió en dos proyectos. Después llega el próximo proyecto y vemos cuánto ahorra lo que guardaste.',
@@ -884,4 +890,20 @@
   new ResizeObserver(() => aplicar()).observe(escena);
   window.VISITA = { S: () => S, irA, ENT, NODOS, ARISTAS, P, cam, jugar, restaurar };
   restaurar(guardado());
+  juegoSuelto();
+
+  /* ── Un minijuego suelto: play/#juego=<id>, desde su máquina en BiPlot.Play ──
+     Se juega con lo mismo que en su paso (lo que dice quien lo lleva y sus opciones), sin el siguiente paso; al terminar
+     se vuelve a la sala de juegos o se pasa a La visita completa. No toca lo que llevas en La visita. */
+  async function juegoSuelto() {
+    const m = /^#juego=([a-z]+)$/.exec(location.hash), juego = m && MINIS[m[1]] ? m[1] : null;
+    const st = juego && Object.keys(EST).find(k => EST[k].juego === juego);
+    if (!st) return;
+    const o = EST[st], quien = SALAS[st].quien;
+    const d = await jugar(juego, Object.assign({}, o.opciones, {
+      libre: true, paso: { id: st, k: `${SALAS[st].f} · ${PA[st].t}`, titulo: o.titulo, texto: o.texto, cara: quien, sig: '' }
+    }));
+    if (d && d._visita) { history.replaceState(null, '', location.pathname + location.search); pintarTodo(); return; }
+    location.href = '../#play';
+  }
 }

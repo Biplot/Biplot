@@ -84,6 +84,18 @@ eligió entre tres: el estudio, una pantalla gigante al aire libre y una torre).
 SALIDA=/tmp/sala-tv node oficina/_herramientas/propuestas/dibujar-sala.mjs tv
 ```
 
+## BiPlot.Play, la sala de juegos
+
+`sala-play/` es la propuesta del interior de BiPlot.Play (su dibujo vive en `../dibujos/barrio/salas-propias/play.mjs` y
+`sala-play/sala.mjs` sólo lo reexporta, con sus acercamientos). Es un arcade pensado para crecer: la pantalla gigante con
+La visita y su consola de dos jugadores, el muro de los diez pasos, el canje de premios (el mayor, tu diagnóstico), una
+fila de máquinas con un minijuego cada una, que se juegan sueltos (`play/#juego=<id>`), y dos puestos «próximamente»
+para los que vienen; en el medio, el hockey de aire, la garra con los peluches de Plotty, los pufs y la máquina de fichas.
+
+```bash
+SALIDA=/tmp/sala-play node oficina/_herramientas/propuestas/dibujar-sala.mjs play
+```
+
 ## El reproductor de BiPlot.TV
 
 Se eligió el control remoto, que ya está en la oficina: es la tele de BiPlot.TV, donde se ve todo «Ver con sonido» (el
