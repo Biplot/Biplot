@@ -181,6 +181,8 @@ los tres modelos en maqueta, la recepción con su felpudo y, chico, el rincón d
 - El rincón de BiPlot abre la tarjeta de BiPlot (en sus colores): «Hecho con BiPlot», Nu Home 360 «En desarrollo», el
   resumen, las pantallas reales en una tira con el nombre de cada módulo, el video, lo que resolvimos, el enlace, el
   equipo, los resultados, «Comparte esta sala», «Pasar a BiPlot HQ» y «Agenda tu diagnóstico»: todo lo que traía el panel.
+  Un proyecto con su minijuego en BiPlot.Play (`juego: { id, texto }` en datos.js: Nu Home 360 y Fundos 360) suma, junto a
+  «Pasar a BiPlot HQ», el botón que lo juega (`play/#juego=<id>`).
 - Siguen «Volver a la calle», las salas vecinas, el botón atrás del navegador y `#nuhome`. `Escape` cierra primero la
   tarjeta (o el recorrido) y después sale a la calle.
 
@@ -383,15 +385,28 @@ izquierda, la fila de máquinas: una por minijuego (`MAQUINAS`, en el orden de l
 y su color), y cada una se juega suelta, fuera de La visita, con `play/#juego=<id>` (su intro, su demostración y su
 «por qué este paso»; al terminar, «Volver a la sala de juegos» o «Jugar La visita completa»; no toca lo que llevas en
 La visita). Es otra cosa que `play/juego/?j=<id>` (más abajo), la de la portada y de biplot.cl/play/<id>: ésa muestra el
-minijuego solo, sin su paso, y no vuelve a la sala. Después vienen dos «próximamente» (una tapada y otra que se está armando). En el medio, el hockey de aire
+minijuego solo, sin su paso, y no vuelve a la sala. Al final de la fila, las dos máquinas de las empresas, con el mueble
+en los colores de su marca y su sigla en vez del paso: «Día de visitas» (Fundos 360) y «Del plano a la casa» (Nu Home
+360); se juegan igual, sueltas, con su propia portada. En el medio, el hockey de aire
 (The Architect contra The Engine, 2–2), la garra con los peluches de Plotty y los pufs; a la entrada, la máquina de
 fichas («gratis, sin registro») con «Cómo se juega». Plotty la recorre volando.
 
-Un minijuego nuevo: su máquina es una línea en `MAQUINAS` (id, paso, marquesina, color) más el dibujo de su pantalla
-en `PICTO`, y su tarjeta en `salas.play.salaPropia.zonas`, con «Jugar …» (`{ juego: '<id>' }`). La fila tiene nueve
-puestos (`PUESTOS`): con los siete de hoy quedan dos «próximamente», que se van ocupando; con los nueve llenos la zona
-`proximos` ya no se dibuja (se saca su tarjeta) y para más hace falta otra fila. Para que se juegue suelto, su paso en
-`visita.js` va con `est('<paso>', { … juego: '<id>' })`. Después se regenera.
+Un minijuego nuevo: su máquina es una línea en `MAQUINAS` (id, paso, marquesina, color y, si es de una empresa, el
+mueble de su marca) más el dibujo de su pantalla en `PICTO`, y su tarjeta en `salas.play.salaPropia.zonas`, con
+«Jugar …» (`{ juego: '<id>' }`). Sólo los pasos (E0 a E9) se encienden en el muro. La fila tiene nueve puestos
+(`PUESTOS`) y hoy está llena: la zona `proximos` ya no se dibuja, y para más hace falta otra fila (con menos de nueve,
+los puestos libres vuelven a ser «próximamente», con su tarjeta `proximos`). Para que se juegue suelto con su paso, ese
+paso en `visita.js` va con `est('<paso>', { … juego: '<id>' })`; uno sin paso (los de las empresas) se juega con su
+propia portada. Después se regenera.
+
+**Los minijuegos de las empresas** (`juegos/fundos.js`, `juegos/nuhome.js` y sus estilos en `juegos/empresas.css`, con
+la tipografía y la paleta de cada marca) cuentan el problema que resolvió su plataforma, en dos vueltas de un minuto: la
+primera como se trabajaba antes y la segunda con la plataforma. «Día de visitas» (Fundos 360, con The Engine): una
+sala de ventas de parcelas en sábado; con la planilla y el grupo de WhatsApp un lote se vende dos veces, con Fundos 360
+todos ven el mismo plano al instante. «Del plano a la casa» (Nu Home 360, con Bucle): se arman casas modulares con el
+plano que llega; por WhatsApp la foto viene girada y la familia cambia de idea con la casa armada, con el cotizador cada
+módulo trae su número y los cambios entran antes de fabricar. Antes de cada vuelta, una demostración con la mano
+(`BP_DEMOS.fundos`, `fundos2`, `nuhome` y `nuhome2`, registradas en el mismo archivo) muestra qué hay que hacer.
 
 **La visita** (`oficina/play/`, **biplot.cl/oficina/play/**) es el juego: se recorre la oficina dibujada (`fondo.webp`,
 la oficina por dentro sin gente; el equipo de `../elenco.js` camina encima y sus caras salen de
@@ -406,7 +421,8 @@ código: `visita.js` (el recorrido), `visita-datos.js` (los textos), `minis.js` 
 `juegos/demo.js`, las demostraciones). La imagen para compartir es `og.jpg`. Las cifras y los plazos son de ejemplo.
 
 **Cada minijuego, suelto** (`oficina/play/juego/?j=planilla`): la misma ventana de La visita con un solo juego, para
-jugarlo sin el recorrido. Los ids son `cronometro`, `caminos`, `planilla`, `linea`, `lunes`, `bichos` y `cosecha`; la
+jugarlo sin el recorrido. Los ids son `cronometro`, `caminos`, `planilla`, `linea`, `lunes`, `bichos` y `cosecha`, y
+los de las empresas, `fundos` y `nuhome` (biplot.cl/play/fundos y /play/nuhome); la
 página lleva `<base href="../">` para que las rutas de los juegos sigan sirviendo. Al terminar ofrece «Jugar La visita»,
 «Otro minijuego» y «Jugar de nuevo». La portada de biplot.cl (el bloque BiPlot.Play de «Más de BiPlot», `#play`, y el
 botón «Play» de la barra) la abre en una ventana con un iframe (`assets/estudio/play.js`); dentro del iframe, «Cerrar» y

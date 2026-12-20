@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="juegos/juegos.css">
+<link rel="stylesheet" href="juegos/empresas.css">
 <link rel="stylesheet" href="visita.css">
 <style>
   .jv{background:radial-gradient(120% 80% at 50% 0%,#14286A 0%,#0B1533 70%)}
@@ -51,9 +52,11 @@
 <script src="juegos/bichos.js"></script>
 <script src="juegos/cosecha.js"></script>
 <script src="minis.js"></script>
+<script src="juegos/fundos.js"></script>
+<script src="juegos/nuhome.js"></script>
 <script>
 (() => {
-  // Los mismos siete de La visita (visita.js), en el orden del motor.
+  // Los mismos siete de La visita (visita.js), en el orden del motor, y los dos de las empresas.
   const MINIS = {
     cronometro: { n: 'Cronómetro', g: 'Medir antes de cambiar', cara: 'lupe' },
     caminos: { n: 'Al aire: ¿qué camino?', g: 'Elegir el camino más simple', cara: 'architect' },
@@ -61,7 +64,10 @@
     linea: { n: 'La Línea', g: 'Armar el esqueleto', cara: 'engine' },
     lunes: { n: 'El Lunes', g: 'Construir por rebanadas', cara: 'grilla' },
     bichos: { n: 'Cázalo antes', g: 'Romperlo antes de entregarlo', cara: 'tamandua' },
-    cosecha: { n: 'La estantería', g: 'Guardar lo que sirve', cara: 'atlas' }
+    cosecha: { n: 'La estantería', g: 'Guardar lo que sirve', cara: 'atlas' },
+    // Los de las empresas: no son un paso de La visita, sino un proyecto de BiPlot jugado
+    fundos: { n: 'Día de visitas', g: 'Fundos 360', cara: 'engine', empresa: 'Fundos 360' },
+    nuhome: { n: 'Del plano a la casa', g: 'Nu Home 360', cara: 'bucle', empresa: 'Nu Home 360' }
   };
   const ORDEN = Object.keys(MINIS);
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -104,7 +110,7 @@
     fin(o) {
       const sig = ORDEN[(ORDEN.indexOf(id) + 1) % ORDEN.length];
       pantalla(`${cara(o.cara)}<h3>${esc(o.titulo)}</h3><p>${esc(o.texto)}</p><div class="jv-stats">${o.stats.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>${o.extra || ''}
-        <p class="jv-fin-play">Este es uno de los siete pasos de La visita, donde resuelves un problema de punta a punta.</p>
+        <p class="jv-fin-play">${MINIS[id].empresa ? `Es el juego de ${esc(MINIS[id].empresa)}, una plataforma que hizo BiPlot. En La visita resuelves un problema de punta a punta, paso a paso.` : 'Este es uno de los siete pasos de La visita, donde resuelves un problema de punta a punta.'}</p>
         <div class="jv-fila jv-pega"><a class="jv-go" href="./" target="_top" data-y="visita">Jugar La visita</a><button type="button" class="jv-go b" data-y="sig">Otro minijuego</button><button type="button" class="jv-go b" data-y="otra">Jugar de nuevo</button></div>`,
         d => {
           d.querySelector('[data-y=visita]').addEventListener('click', () => avisar('visita'));

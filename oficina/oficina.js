@@ -1658,13 +1658,17 @@
       (d.enlace || (d.botones && d.botones.length) ? '<div class="tarjeta-botones">' + (d.enlace ? '<a class="sp-btn negro" href="' + esc(d.enlace.url) + '" target="_blank" rel="noopener">' +
         esc(d.enlace.texto) + '<span class="sr"> (se abre en otra pestaña)</span></a>' : '') + botonesPropia(d.botones || []) + '</div>' : '') + '</div>';
   }
+  // Si el proyecto tiene su minijuego en BiPlot.Play (`juego: { id, texto }` en datos.js), la tarjeta de BiPlot lo juega
+  function botonJuego(pr) {
+    return pr.juego && PLAY ? '<a class="bp-btn" href="' + esc(PLAY.url + '#juego=' + pr.juego.id) + '">' + esc(pr.juego.texto) + '</a>' : '';
+  }
   // La tarjeta de BiPlot, en su rincón: todo lo que hicimos (lo mismo que el panel de las demás salas)
   function htmlTarjetaBiplot(pr) {
     var pines = pr.pines || [];
     return CERRAR_T + '<div class="tarjeta-cuerpo"><p class="ceja">' + esc((pr.salaPropia && pr.salaPropia.cejaBiplot) || 'Hecho con BiPlot') + '</p>' +
       '<h3 id="sala-tarjeta-t" tabindex="-1">' + esc(pr.nombre) + ' <span class="chip">' + esc(pr.corto || pr.estado) + '</span></h3>' +
       '<p class="tarjeta-sub">' + esc(pr.cliente) + ' · ' + esc(pr.rubro) + '</p><p>' + esc(pr.resumen) + '</p>' +
-      '<div class="tarjeta-botones"><button type="button" class="bp-btn primario" data-hq="1"><span class="ico" aria-hidden="true">' + icono('entrar') + '</span>Pasar a BiPlot HQ</button></div>' +
+      '<div class="tarjeta-botones"><button type="button" class="bp-btn primario" data-hq="1"><span class="ico" aria-hidden="true">' + icono('entrar') + '</span>Pasar a BiPlot HQ</button>' + botonJuego(pr) + '</div>' +
       (pines.length ? '<section class="tarjeta-bloque" style="--acento:#9DC3FF"><h4>Lo que construimos</h4><div class="visor" aria-live="polite"></div>' +
         '<div class="tira-bp" role="group" aria-label="' + esc('Pantallas de ' + pr.nombre) + '">' + pines.map(function (p, i) {
           return '<button type="button" data-pantalla="' + i + '" aria-pressed="false">' + (p[3] ? '<img src="' + MEDIOS + esc(p[3]) + '.webp" alt="" loading="lazy" width="160" height="90">' : '') + '<span>' + esc(nombreModulo(p[0])) + '</span></button>';
@@ -1696,7 +1700,7 @@
     return CERRAR_T + '<div class="tarjeta-cuerpo"><p class="ceja">' + esc((pr.salaPropia && pr.salaPropia.cejaBiplot) || 'Hecho con BiPlot') + '</p>' +
       '<h3 id="sala-tarjeta-t" tabindex="-1">' + esc(pr.nombre) + ' <span class="chip" data-crm="etapa"></span></h3>' +
       '<p class="tarjeta-sub">' + esc(pr.cliente) + ' · ' + esc(pr.rubro) + '</p>' +
-      '<div class="tarjeta-botones"><button type="button" class="bp-btn primario" data-hq="1"><span class="ico" aria-hidden="true">' + icono('entrar') + '</span>Pasar a BiPlot HQ</button></div>' +
+      '<div class="tarjeta-botones"><button type="button" class="bp-btn primario" data-hq="1"><span class="ico" aria-hidden="true">' + icono('entrar') + '</span>Pasar a BiPlot HQ</button>' + botonJuego(pr) + '</div>' +
       htmlAvances(pr, 'h4', 'tarjeta-bloque') + htmlComparte(pr, 'h4', 'tarjeta-bloque') + '</div>';
   }
   function htmlAvances(pr, h, clase) {
