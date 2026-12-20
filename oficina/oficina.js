@@ -145,9 +145,14 @@
   var CANAL = SALAS.tv && SALAS.tv.salaPropia && zonaPorId('tv') ? { id: 'tv', nombre: SALAS.tv.nombre, cliente: SALAS.tv.nombre,
     rubro: SALAS.tv.sub, esencia: SALAS.tv.esencia, salaPropia: SALAS.tv.salaPropia, pines: [], puntos: [], enlaces: [], equipo: ['aby'] } : null;
   function esCanal(id) { return id === 'tv' && !!CANAL; }
-  // BiPlot.Play, la sala de juegos de la plaza: no se entra como a una sala; su vista previa lleva a La visita (play/)
+  // BiPlot.Play, la sala de juegos de la plaza (salas.play en datos.js): desde la calle, su vista previa lleva a La visita
+  // (play/); con salas.play.salaPropia, además se entra como al canal: un salón de juegos con una máquina por minijuego.
+  // Entre las salas vecinas va al final, después del canal.
   var PLAY = SALAS.play && zonaPorId('play') ? SALAS.play : null;
-  function salaDe(id) { return esMuseo(id) ? MUSEO : esCanal(id) ? CANAL : PROYECTOS[id]; }
+  var JUEGOS = PLAY && PLAY.salaPropia ? { id: 'play', nombre: PLAY.nombre, cliente: PLAY.nombre,
+    rubro: PLAY.sub, esencia: PLAY.esencia, salaPropia: PLAY.salaPropia, pines: [], puntos: [], enlaces: [], equipo: ['plotty'] } : null;
+  function esJuegos(id) { return id === 'play' && !!JUEGOS; }
+  function salaDe(id) { return esMuseo(id) ? MUSEO : esCanal(id) ? CANAL : esJuegos(id) ? JUEGOS : PROYECTOS[id]; }
   // El local libre de la calle principal también tiene la suya: la sala de ventas de BiPlot (proyectos.libre.salaPropia
   // en datos.js). Tampoco es un caso; entre las salas vecinas va en su lugar de la calle, antes del museo.
   var VENTAS = !!(PROYECTOS.libre && PROYECTOS.libre.salaPropia && ORDEN_PRINCIPAL.indexOf('libre') > -1);
@@ -155,9 +160,9 @@
   // Cómo se llama cada sala para quien no la ve
   function nombreSala(id) {
     var pr = salaDe(id);
-    return esMuseo(id) ? pr.nombre + ', el museo de BiPlot' : esVentas(id) ? pr.nombre + ', la sala de ventas de BiPlot' : esCanal(id) ? pr.nombre + ', el canal de BiPlot' : 'La sala de ' + pr.nombre;
+    return esMuseo(id) ? pr.nombre + ', el museo de BiPlot' : esVentas(id) ? pr.nombre + ', la sala de ventas de BiPlot' : esCanal(id) ? pr.nombre + ', el canal de BiPlot' : esJuegos(id) ? pr.nombre + ', la sala de juegos de BiPlot' : 'La sala de ' + pr.nombre;
   }
-  var VECINAS = CON_SALA.concat(VENTAS ? ['libre'] : [], MUSEO ? ['archivo'] : [], CANAL ? ['tv'] : []);
+  var VECINAS = CON_SALA.concat(VENTAS ? ['libre'] : [], MUSEO ? ['archivo'] : [], CANAL ? ['tv'] : [], JUEGOS ? ['play'] : []);
   var FASE_LOCAL = ['arriendo', 'diagnostico', 'obra', 'obra', 'obra', 'obra', 'obra', 'inauguracion', 'abierto', 'abierto'];
   function estadoDe(pr) {
     if (!pr || pr.libre) return 'libre';
@@ -307,7 +312,7 @@
     else if (pr) accion = ESTADO_TXT[estadoDe(pr)] + ' · Ver el local';
     else if (obj.id === 'archivo') accion = MUSEO ? 'El museo y todos los casos' : 'Ver todos los casos';
     else if (obj.id === 'tv') accion = 'El canal y sus videos';
-    else if (obj.id === 'play') accion = 'Jugar La visita';
+    else if (obj.id === 'play') accion = JUEGOS ? 'La sala de juegos' : 'Jugar La visita';
     else if (obj.id === 'quiosco') accion = DIARIO.edicion ? 'La Línea N.º ' + DIARIO.edicion.numero : 'La Línea, el diario de BiPlot';
     else if (obj.id === 'pasaje') accion = 'Ver el directorio';
     else if (obj.id === 'puerta-404') accion = 'No se abre';
@@ -775,13 +780,15 @@
       '<button type="button" class="bp-btn" data-tele-prender="1"><span class="ico" aria-hidden="true">' + icono('tv') + '</span>Prender la tele</button></div>' +
       '<h3>La programación</h3>' + htmlProgramas(programasTv(), false) + '<p class="nota">Cada video se abre en la tele del canal, con toda la programación: se cambia de canal sin salir. Sale en horizontal o en vertical, según tu pantalla.</p>' + chipsEquipo(['aby']);
   }
-  // BiPlot.Play desde la calle: la sala por fuera, «Jugar La visita» (lleva a play/) y sus siete minijuegos, cada uno con
-  // su fase y quien lo lleva (la misma lista de las fases de la sala de diagnóstico)
+  // BiPlot.Play desde la calle: la sala por dentro (o por fuera, sin salaPropia), «Jugar La visita» (lleva a play/), el
+  // botón para entrar a la sala de juegos y sus siete minijuegos, cada uno con su fase y quien lo lleva (la misma lista de
+  // las fases de la sala de diagnóstico)
   function htmlPlay() {
     var S = PLAY;
-    return vistaSala('play') +
+    return (JUEGOS ? '<div class="media media-sala vista-sala" data-vista-sala="play" role="img" aria-label="BiPlot.Play por dentro: la sala de juegos de BiPlot"></div>' : vistaSala('play')) +
       '<p class="bp-etiqueta">' + esc(S.etiqueta) + '</p><h2 id="panel-titulo" tabindex="-1">' + esc(S.titulo) + '</h2><p>' + esc(S.texto) + '</p>' +
-      '<div class="acciones"><a class="bp-btn primario" href="' + esc(S.url) + '"><span class="ico" aria-hidden="true">' + icono('play') + '</span>Jugar La visita</a></div>' +
+      '<div class="acciones' + (JUEGOS ? ' entrar-sala' : '') + '"><a class="bp-btn primario" href="' + esc(S.url) + '"><span class="ico" aria-hidden="true">' + icono('play') + '</span>Jugar La visita</a>' +
+      (JUEGOS ? '<button type="button" class="bp-btn" data-entrar="play"><span class="ico" aria-hidden="true">' + icono('entrar') + '</span>Entrar a la sala de juegos</button>' : '') + '</div>' +
       '<h3>Los siete minijuegos</h3><ol class="motor">' + S.juegos.map(function (j) {
         var p = PERSONAL[j.quien];
         return '<li><span class="cod">' + esc(j.fase) + '</span><div><b>' + esc(j.nombre) + '</b><span>' + esc(j.texto) + '</span></div><span class="quien">' +
@@ -1591,10 +1598,11 @@
   // Los botones de la empresa (negro y dorado): diseñar (el cotizador), recorrer con una asesora y, si hay WhatsApp de la
   // empresa, hablar con una asesora. Nunca el WhatsApp de BiPlot en la sala de una empresa: sólo en la de BiPlot (el museo),
   // con { cta: true }. Los que son objetos llevan a otra parte: { sala } a la sala de ese caso, { zona } a otra tarjeta de la
-  // sala, { hq } a BiPlot HQ, { url } a otra página (en otra pestaña), { chat } a la conversación con Plotty y { tele }
-  // prende la tele de BiPlot.TV.
+  // sala, { hq } a BiPlot HQ, { url } a otra página (en otra pestaña), { chat } a la conversación con Plotty, { tele }
+  // prende la tele de BiPlot.TV y { juego } lleva a BiPlot.Play, en la misma pestaña: true a La visita y '<id>' a ese
+  // minijuego, suelto (el primero va en negro).
   function botonesPropia(lista) {
-    var PP = propia.P, h = '', conTele = lista.some(function (b) { return b && b.tele; });
+    var PP = propia.P, h = '', conTele = lista.some(function (b) { return b && (b.tele || b.juego); }), juegos = 0;
     lista.forEach(function (b) {
       if (b === 'disenar' && PP.disenar) h += '<a class="sp-btn negro" href="' + esc(PP.disenar.url) + '" target="_blank" rel="noopener">' + esc(PP.disenar.texto) + '<span class="sr"> (se abre en otra pestaña)</span></a>';
       // (sin cotizador ni tele, como en el museo, el recorrido es el botón principal)
@@ -1608,6 +1616,7 @@
       if (b.cta) h += '<a class="bp-cta" href="' + esc(whatsapp(esVentas(propia.id) ? 'Hola BiPlot, vengo de la sala de ventas de la oficina y quiero agendar un diagnóstico.' : 'Hola BiPlot, vi ' + propia.pr.nombre + ' en la oficina y quiero agendar un diagnóstico.')) + '" target="_blank" rel="noopener">Agenda tu diagnóstico<span class="sr"> (se abre WhatsApp en otra pestaña)</span></a>';
       if (b.chat) h += '<button type="button" class="sp-btn borde" data-abrir="chat:plotty">' + esc(b.texto || 'Conversar con Plotty') + '</button>';
       if (b.tele) h += '<button type="button" class="sp-btn negro" data-tele-prender="1">' + esc(b.texto || 'Prender la tele') + '</button>';
+      if (b.juego && PLAY) h += '<a class="sp-btn ' + (juegos++ ? 'borde' : 'negro') + '" href="' + esc(PLAY.url + (b.juego === true ? '' : '#juego=' + b.juego)) + '">' + esc(b.texto || 'Jugar La visita') + '</a>';
     });
     return h;
   }
@@ -2779,7 +2788,7 @@
   function irAlHash(h, primera) {
     if (!h) { if (enSala) salirSala({ sinHistoria: true }); if (esc3.abierta()) salirOficina({ sinHistoria: true }); return; }
     if (h === enSala) return;
-    if (tieneSala(h) || esMuseo(h) || esVentas(h) || esCanal(h)) { entrarSala(h, { sinHistoria: true, directo: primera }); return; }
+    if (tieneSala(h) || esMuseo(h) || esVentas(h) || esCanal(h) || esJuegos(h)) { entrarSala(h, { sinHistoria: true, directo: primera }); return; }
     if (enSala) salirSala({ sinHistoria: true, sinCamara: true });
     if (h === 'oficina' || h === 'planta-baja') { entrarOficina({ sinHistoria: true, directo: primera }); return; }
     if (h === 'conversar') { abrir({ tipo: 'chat', id: 'plotty' }); return; }

@@ -206,8 +206,8 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   // BiPlot.Play, la sala de juegos de la plaza: un clic sobre su edificio abre su vista previa, que lleva a La visita (play/)
   await js(`(async () => { document.querySelector('#panel-cerrar').click(); document.querySelector('#controles [data-accion="todo"]').click(); await ${W(900)}; return true; })()`);
   const tPlay = await clicEn(42.6, 12.5);
-  ok(tPlay === 'La visita: un problema de punta a punta' && await js("document.querySelectorAll('#panel .motor li').length === 7 && document.querySelector('#panel a.bp-btn.primario').getAttribute('href') === 'play/'"),
-    'un clic sobre el edificio de BiPlot.Play, en la plaza, abre su vista previa con «Jugar La visita» (play/) y sus siete minijuegos (' + tPlay + ')');
+  ok(tPlay === 'La visita: un problema de punta a punta' && await js("document.querySelectorAll('#panel .motor li').length === 7 && document.querySelector('#panel a.bp-btn.primario').getAttribute('href') === 'play/' && !!document.querySelector('#panel [data-entrar=\"play\"]')"),
+    'un clic sobre el edificio de BiPlot.Play, en la plaza, abre su vista previa con «Jugar La visita» (play/), «Entrar a la sala de juegos» y sus siete minijuegos (' + tPlay + ')');
   await js(`(async () => { document.querySelector('#panel-cerrar').click(); document.querySelector('#controles [data-accion="todo"]').click(); await ${W(900)}; return true; })()`);
   const tHaru = await clicEn(11.8, 22.3);
   await sleep(900);
@@ -665,7 +665,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     const b = document.querySelector('#sala-barra'), dib = document.querySelector('#sala-dibujo');
     const zonas = [...document.querySelectorAll('.zona-sala')].map(z => z.dataset.zona), quienes = [...document.querySelectorAll('.quien-sala')].map(q => q.dataset.quien);
     Object.assign(r, { hash: location.hash, sala: document.body.classList.contains('en-sala-propia') && document.querySelector('#panel').hidden, nombre: document.querySelector('#sala-nombre').textContent,
-      barra: b.hidden ? '' : b.textContent, primero: b.querySelector('.sp-acciones button')?.textContent || '', ant: document.querySelector('#sala-ant span')?.textContent, sig: document.querySelector('#sala-sig').hidden,
+      barra: b.hidden ? '' : b.textContent, primero: b.querySelector('.sp-acciones button')?.textContent || '', ant: document.querySelector('#sala-ant span')?.textContent, sig: document.querySelector('#sala-sig span')?.textContent,
       faltan: Object.keys(PP.zonas).filter(z => !zonas.includes(z)).concat(PP.burbujas.map(x => x.quien).filter(q => !quienes.includes(q))), desborde: document.documentElement.scrollWidth > innerWidth,
       repes: dib.querySelectorAll('.loc-repe').length, cinta: dib.querySelectorAll('.loc-led').length, marcas: dib.innerHTML.includes('§') });
     const t = document.querySelector('#sala-tarjeta'), f = document.querySelector('#sala-frente');
@@ -713,8 +713,8 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(tvr.menu === 'Ver BiPlot.TV, el canal' && tvr.vista === 'El canal de BiPlot' && tvr.entrar === 'Entrar al canal' && tvr.programas === 10,
     'el botón «Ver BiPlot.TV, el canal» abre su vista previa, con «Entrar al canal» y los 10 videos de su programación (' + tvr.programas + ')');
   ok(tvr.hash === '#tv' && tvr.sala && tvr.nombre === 'BiPlot.TV' && /EL CANAL DE BIPLOT/.test(tvr.barra) && tvr.primero === 'Prender la tele' && /Recorrer con Aby/.test(tvr.barra) &&
-    !/Toda la programación/.test(tvr.barra) && tvr.ant === 'El Archivo' && tvr.sig,
-    'oficina/#tv es BiPlot.TV: su barra parte con «Prender la tele», después «Recorrer con Aby», y la sala vecina es El Archivo');
+    !/Toda la programación/.test(tvr.barra) && tvr.ant === 'El Archivo' && tvr.sig === 'BiPlot.Play',
+    'oficina/#tv es BiPlot.TV: su barra parte con «Prender la tele», después «Recorrer con Aby», y sus salas vecinas son El Archivo y BiPlot.Play');
   ok(tvr.barraTele.on && tvr.barraTele.n === '01' && tvr.barraTele.nombre === 'BiPlot en 30 segundos' && tvr.barraTele.off && tvr.barraTele.foco,
     '«Prender la tele», en la barra del canal, la prende en el 01 (BiPlot en 30 segundos) y, al apagarla, el foco vuelve al botón');
   ok(!tvr.faltan.length && !tvr.desborde && !tvr.marcas, 'en el canal están todas sus zonas y toda su gente, sin marcas §…§' + (tvr.faltan.length ? ' (faltan: ' + tvr.faltan.join(', ') + ')' : ''));
@@ -729,6 +729,66 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(/^https:\/\/wa\.me\/\d+\?text=/.test(tvr.camarin.cta) && tvr.camarin.chat, 'el camarín lleva «Agenda tu diagnóstico» (el WhatsApp de BiPlot) y «Conversar con Plotty»');
   ok(tvr.rec.p1.n === '1 de 15' && tvr.rec.p1.t === 'La cartelera' && tvr.rec.p4.n === '4 de 15' && tvr.rec.p4.t === 'La pantalla del centro' &&
     tvr.rec.p1.guia === tvr.rec.esperado[0] && tvr.rec.p4.guia === tvr.rec.esperado[1] && tvr.rec.fin, '«Recorrer con Aby» va de la cartelera a la pantalla del centro (4 de 15), Aby habla en cada parada y Escape lo termina');
+  // BiPlot.Play, la sala de juegos, en su edificio de la plaza: se entra desde su vista previa (el botón del menú); adentro,
+  // la pantalla de La visita, el muro de los pasos, una máquina por minijuego (cada una lo juega suelto: play/#juego=<id>),
+  // las que vienen y el canje de premios
+  await abrir(w, h, movil, false, '');
+  await sleep(700);
+  const pl = await js(`(async () => { const PP = window.OFICINA_DATOS.salas.play.salaPropia;
+    document.querySelector('#recorrer .menu-play').click(); await ${W(900)};
+    for (let i = 0; i < 40 && !document.querySelector('#panel [data-vista-sala="play"] svg'); i++) await ${W(100)};
+    const r = { vista: document.querySelector('#panel-titulo')?.textContent, jugar: document.querySelector('#panel a.bp-btn.primario')?.getAttribute('href'),
+      entrar: document.querySelector('#panel [data-entrar="play"]')?.textContent || '', previa: !!document.querySelector('#panel [data-vista-sala="play"] svg') };
+    document.querySelector('#panel [data-entrar="play"]').click(); await ${W(1500)};
+    const b = document.querySelector('#sala-barra'), dib = document.querySelector('#sala-dibujo');
+    const zonas = [...document.querySelectorAll('.zona-sala')].map(z => z.dataset.zona), quienes = [...document.querySelectorAll('.quien-sala')].map(q => q.dataset.quien);
+    Object.assign(r, { hash: location.hash, sala: document.body.classList.contains('en-sala-propia') && document.querySelector('#panel').hidden, nombre: document.querySelector('#sala-nombre').textContent,
+      barra: b.hidden ? '' : b.textContent, primero: b.querySelector('.sp-acciones a')?.getAttribute('href') || '', ant: document.querySelector('#sala-ant span')?.textContent, sig: document.querySelector('#sala-sig').hidden,
+      faltan: Object.keys(PP.zonas).filter(z => !zonas.includes(z)).concat(PP.burbujas.map(x => x.quien).filter(q => !quienes.includes(q))), desborde: document.documentElement.scrollWidth > innerWidth,
+      marcas: dib.innerHTML.includes('§'), pantalla: [...dib.querySelectorAll('image')].some(i => /media\\/play\\/pantalla-visita\\.webp$/.test(i.getAttribute('href'))) });
+    const t = document.querySelector('#sala-tarjeta');
+    const abre = async (id) => { const z = document.querySelector('.zona-sala[data-zona="' + id + '"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(350)}; };
+    const cierra = async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(150)}; };
+    // Cada máquina juega su minijuego suelto, y también lleva a La visita completa
+    r.maquinas = {};
+    for (const id of ['cronometro', 'caminos', 'planilla', 'linea', 'lunes', 'bichos', 'cosecha']) {
+      await abre(id);
+      r.maquinas[id] = [...t.querySelectorAll('.tarjeta-botones a')].map(a => a.getAttribute('href')).join(' ');
+      await cierra();
+    }
+    await abre('premios');
+    r.premios = { t: document.querySelector('#sala-tarjeta-t')?.textContent, cta: t.querySelector('a.bp-cta')?.getAttribute('href') || '' };
+    await cierra();
+    // Recorrer con Plotty: la primera parada, con lo que dice Plotty
+    const rec = () => ({ n: document.querySelector('[data-rec="n"]').textContent, guia: document.querySelector('#sala-capa .burbuja.de-guia')?.textContent || '' });
+    b.querySelector('[data-recorrer]').click(); await ${W(1500)}; r.rec = rec();
+    await cierra();
+    r.rec.esperado = PP.textos.guia + PP.recorrido[0].texto; r.rec.total = PP.recorrido.length; r.rec.fin = !b.classList.contains('recorriendo');
+    return r; })()`);
+  ok(pl.vista === 'La visita: un problema de punta a punta' && pl.jugar === 'play/' && pl.entrar === 'Entrar a la sala de juegos' && pl.previa,
+    'el botón «Jugar en BiPlot.Play» abre su vista previa: la sala por dentro, «Jugar La visita» (play/) y «Entrar a la sala de juegos»');
+  ok(pl.hash === '#play' && pl.sala && pl.nombre === 'BiPlot.Play' && /LA SALA DE JUEGOS DE BIPLOT/.test(pl.barra) && pl.primero === 'play/' && /Recorrer con Plotty/.test(pl.barra) &&
+    pl.ant === 'BiPlot.TV' && pl.sig, 'oficina/#play es BiPlot.Play: su barra parte con «Jugar La visita», después «Recorrer con Plotty», y la sala vecina es BiPlot.TV');
+  ok(!pl.faltan.length && !pl.desborde && !pl.marcas && pl.pantalla, 'en la sala de juegos están todas sus zonas y toda su gente, la pantalla de La visita y ninguna marca §…§' + (pl.faltan.length ? ' (faltan: ' + pl.faltan.join(', ') + ')' : ''));
+  ok(Object.entries(pl.maquinas).every(([id, h]) => h === 'play/#juego=' + id + ' play/'), 'cada una de las siete máquinas juega su minijuego suelto (play/#juego=…) y lleva a La visita completa' +
+    (Object.entries(pl.maquinas).some(([id, h]) => h !== 'play/#juego=' + id + ' play/') ? ' (' + JSON.stringify(pl.maquinas) + ')' : ''));
+  ok(pl.premios.t === 'El premio mayor: tu diagnóstico' && /^https:\/\/wa\.me\/\d+\?text=/.test(pl.premios.cta), 'el canje de premios lleva al premio mayor: «Agenda tu diagnóstico» (el WhatsApp de BiPlot)');
+  ok(pl.rec.n === '1 de ' + pl.rec.total && pl.rec.guia === pl.rec.esperado && pl.rec.fin, '«Recorrer con Plotty» parte en la primera de sus ' + pl.rec.total + ' paradas, Plotty habla y Escape lo termina');
+  // Un minijuego suelto (play/#juego=lunes): se juega fuera de La visita y «Volver a la sala de juegos» lleva de vuelta a oficina/#play
+  {
+    const listo = new Promise((r) => { cargada = r; setTimeout(r, 15000); });
+    await cdp('Page.navigate', { url: url + 'play/#juego=lunes' });
+    await listo; cargada = null;
+    const s = await js(`(async () => { for (let i = 0; i < 60 && !document.querySelector('.jv-pant [data-y=saltar]'); i++) await ${W(200)};
+      return { k: document.querySelector('.jv-pant .jv-k')?.textContent, volver: document.querySelector('.jv-pant [data-y=saltar]')?.textContent, barra: document.querySelector('[data-x=cerrar]')?.textContent }; })()`);
+    const vuelta = new Promise((r) => { cargada = r; setTimeout(r, 15000); });
+    await js("document.querySelector('.jv-pant [data-y=saltar]').click(), true");
+    await vuelta; cargada = null;
+    for (let i = 0; i < 60; i++) { try { if (await js("document.querySelectorAll('.zona-sala').length > 5")) break; } catch { /* navegando */ } await sleep(250); }
+    const de = await js("({ hash: location.hash, ruta: location.pathname, sala: document.querySelector('#sala-nombre')?.textContent })");
+    ok(s.k === 'E5 · Construir por rebanadas' && s.volver === 'Volver a la sala de juegos' && s.barra === 'Salir' && de.hash === '#play' && /\/oficina\/$/.test(de.ruta) && de.sala === 'BiPlot.Play',
+      'play/#juego=lunes juega El Lunes suelto, con su paso (E5), y «Volver a la sala de juegos» lleva de vuelta a BiPlot.Play (' + de.ruta + de.hash + ')');
+  }
   // La tele de BiPlot.TV: todo «Ver con sonido» se ve en ella, con su control remoto (en el celular, la barra de abajo), toda
   // la programación y el último canal, «Tu proyecto». Se prueba la tele, no el video: donde el navegador no trae H.264 (la
   // nube) los videos no cargan, así que el final de un video se simula
