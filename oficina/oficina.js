@@ -145,6 +145,8 @@
   var CANAL = SALAS.tv && SALAS.tv.salaPropia && zonaPorId('tv') ? { id: 'tv', nombre: SALAS.tv.nombre, cliente: SALAS.tv.nombre,
     rubro: SALAS.tv.sub, esencia: SALAS.tv.esencia, salaPropia: SALAS.tv.salaPropia, pines: [], puntos: [], enlaces: [], equipo: ['aby'] } : null;
   function esCanal(id) { return id === 'tv' && !!CANAL; }
+  // BiPlot.Play, la sala de juegos de la plaza: no se entra como a una sala; su vista previa lleva a La visita (play/)
+  var PLAY = SALAS.play && zonaPorId('play') ? SALAS.play : null;
   function salaDe(id) { return esMuseo(id) ? MUSEO : esCanal(id) ? CANAL : PROYECTOS[id]; }
   // El local libre de la calle principal también tiene la suya: la sala de ventas de BiPlot (proyectos.libre.salaPropia
   // en datos.js). Tampoco es un caso; entre las salas vecinas va en su lugar de la calle, antes del museo.
@@ -256,7 +258,7 @@
       var zn = zonaPorId(obj.id); if (!zn) return;
       var q = P(zn.foco[0], zn.foco[1], zn.foco[2]);
       // Un local del barrio se abre al mirarlo: la cámara se acerca un poco más, para ver lo de adentro
-      var ventana = zn.hq ? 1250 : zn.id === 'tv' ? 760 : zn.id === 'quiosco' ? 340 : zn.id === 'muro' || zn.id === 'recepcion' || zn.id === 'planos' ? 580 : zn.id === 'pasaje' ? 470 : zn.barrio ? 410 : 520;
+      var ventana = zn.hq ? 1250 : zn.id === 'tv' ? 760 : zn.id === 'play' ? 600 : zn.id === 'quiosco' ? 340 : zn.id === 'muro' || zn.id === 'recepcion' || zn.id === 'planos' ? 580 : zn.id === 'pasaje' ? 470 : zn.barrio ? 410 : 520;
       volar(q[0], q[1], zPara(obj.ventana || ventana), dur, fin);
     }
   }
@@ -305,6 +307,7 @@
     else if (pr) accion = ESTADO_TXT[estadoDe(pr)] + ' · Ver el local';
     else if (obj.id === 'archivo') accion = MUSEO ? 'El museo y todos los casos' : 'Ver todos los casos';
     else if (obj.id === 'tv') accion = 'El canal y sus videos';
+    else if (obj.id === 'play') accion = 'Jugar La visita';
     else if (obj.id === 'quiosco') accion = DIARIO.edicion ? 'La Línea N.º ' + DIARIO.edicion.numero : 'La Línea, el diario de BiPlot';
     else if (obj.id === 'pasaje') accion = 'Ver el directorio';
     else if (obj.id === 'puerta-404') accion = 'No se abre';
@@ -455,12 +458,13 @@
     if (id === 'archivo') return { id: id, nombre: SALAS.archivo.nombre, sub: (MUSEO ? 'Museo de BiPlot · ' : '') + (BARRIO ? BARRIO.total : 0) + ' casos, por rubro', estado: 'lugar', color: '#9DC3FF' };
     if (id === 'libre' || /^libre-/.test(id)) return { id: id, nombre: PROYECTOS.libre.nombre, sub: 'Local disponible', estado: 'libre', color: '#9DC3FF', libre: true };
     if (id === 'tv' && CANAL) return { id: id, nombre: SALAS.tv.nombre, sub: SALAS.tv.sub + ' · ' + programasTv().length + ' videos', estado: 'lugar', color: '#9DC3FF' };
+    if (id === 'play' && PLAY) return { id: id, nombre: PLAY.nombre, sub: PLAY.sub, estado: 'lugar', color: '#9DC3FF' };
     if (id === 'quiosco') return { id: id, nombre: SALAS.quiosco.nombre, sub: SALAS.quiosco.sub, estado: 'lugar', color: '#9DC3FF' };
     if (!pr) return null;
     return { id: id, nombre: nombreCaso(pr), sub: pr.permiso === 'rubro' ? 'Caso sin nombre' : pr.rubro, estado: estadoDe(pr), chip: chipCaso(pr), color: pr.acento };
   }
   function callesDelBarrio() {
-    var g = [{ id: 'principal', nombre: 'Calle principal', ids: ORDEN_PRINCIPAL.concat(CANAL ? ['tv'] : [], zonaPorId('quiosco') && SALAS.quiosco ? ['quiosco'] : []) }];
+    var g = [{ id: 'principal', nombre: 'Calle principal', ids: ORDEN_PRINCIPAL.concat(CANAL ? ['tv'] : [], PLAY ? ['play'] : [], zonaPorId('quiosco') && SALAS.quiosco ? ['quiosco'] : []) }];
     if (BARRIO) BARRIO.calles.forEach(function (c) { g.push({ id: c.id, nombre: c.nombre, ids: c.casos.concat(['libre-' + c.id]) }); });
     return g;
   }
@@ -477,6 +481,7 @@
       '<button type="button" class="menu-guia" data-guia="1"><span class="ico" aria-hidden="true">' + icono('ruta') + '</span>Hacer el recorrido guiado</button>' +
       '<button type="button" class="menu-guia menu-chat" data-chat="1">' + avatar('plotty', 'mini') + 'Conversar con Plotty</button>' +
       (CANAL ? '<button type="button" class="menu-guia menu-tv" data-tipo="zona" data-id="tv"><span class="ico" aria-hidden="true">' + icono('tv') + '</span>Ver BiPlot.TV, el canal</button>' : '') +
+      (PLAY ? '<button type="button" class="menu-guia menu-play" data-tipo="zona" data-id="play"><span class="ico" aria-hidden="true">' + icono('control') + '</span>Jugar en BiPlot.Play</button>' : '') +
       '<h3 class="menu-sub">El equipo</h3><ul class="menu-lista menu-personal">';
     E.ids.concat(E.mascotas).forEach(function (id) {
       var p = PERSONAL[id];
@@ -640,6 +645,7 @@
       afuera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
       play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
       tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M8 3l4 4 4-4"/></svg>',
+      control: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 5 5v1.5a3.5 3.5 0 0 1-6.3 2.1L15 15H9l-.7.6A3.5 3.5 0 0 1 2 13.5V12a5 5 0 0 1 5-5z"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r=".6" fill="currentColor"/><circle cx="18" cy="13" r=".6" fill="currentColor"/></svg>',
       calle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L9 4M20 20L15 4M12 6v2M12 11v2M12 16v2"/></svg>',
       compartir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
       entrar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M4 12h11M11 8l4 4-4 4"/></svg>'
@@ -769,6 +775,19 @@
       '<button type="button" class="bp-btn" data-tele-prender="1"><span class="ico" aria-hidden="true">' + icono('tv') + '</span>Prender la tele</button></div>' +
       '<h3>La programación</h3>' + htmlProgramas(programasTv(), false) + '<p class="nota">Cada video se abre en la tele del canal, con toda la programación: se cambia de canal sin salir. Sale en horizontal o en vertical, según tu pantalla.</p>' + chipsEquipo(['aby']);
   }
+  // BiPlot.Play desde la calle: la sala por fuera, «Jugar La visita» (lleva a play/) y sus siete minijuegos, cada uno con
+  // su fase y quien lo lleva (la misma lista de las fases de la sala de diagnóstico)
+  function htmlPlay() {
+    var S = PLAY;
+    return vistaSala('play') +
+      '<p class="bp-etiqueta">' + esc(S.etiqueta) + '</p><h2 id="panel-titulo" tabindex="-1">' + esc(S.titulo) + '</h2><p>' + esc(S.texto) + '</p>' +
+      '<div class="acciones"><a class="bp-btn primario" href="' + esc(S.url) + '"><span class="ico" aria-hidden="true">' + icono('play') + '</span>Jugar La visita</a></div>' +
+      '<h3>Los siete minijuegos</h3><ol class="motor">' + S.juegos.map(function (j) {
+        var p = PERSONAL[j.quien];
+        return '<li><span class="cod">' + esc(j.fase) + '</span><div><b>' + esc(j.nombre) + '</b><span>' + esc(j.texto) + '</span></div><span class="quien">' +
+          (p ? '<a href="#" data-abrir="actor:' + j.quien + '" title="' + esc(p.nombre) + '">' + avatar(j.quien) + '<span class="sr">' + esc(p.nombre) + '</span></a>' : '') + '</span></li>';
+      }).join('') + '</ol><p class="nota">' + esc(S.nota) + '</p>';
+  }
   // El quiosco de la plaza: la tapa de la última edición de La Línea, su titular y los de la portada, y el enlace para
   // leerla; sin edición, cuándo sale la próxima
   function htmlQuiosco() {
@@ -863,7 +882,7 @@
 
   /* ── Los locales del barrio se abren al tocarlos (locales.js): se va el techo y se ve lo de adentro ── */
   var localAbierto = null;
-  function esLocal(zn) { return !!(zn && zn.barrio && !zn.hq && zn.id !== 'pasaje' && zn.id !== 'tv' && zn.id !== 'quiosco'); }
+  function esLocal(zn) { return !!(zn && zn.barrio && !zn.hq && zn.id !== 'pasaje' && zn.id !== 'tv' && zn.id !== 'play' && zn.id !== 'quiosco'); }
   // Lo de adentro de un local: el de la calle principal, o el de un caso según su plantilla o su estado (con su frente
   // y sus extras), con las marcas de su color y su nombre; los locales que se arriendan, vacíos
   function adentroDe(id) {
@@ -943,6 +962,7 @@
     if (id === 'pasaje') return vistaSala('pasaje') + cab() + htmlDirectorio();
     if (id === 'archivo') return htmlArchivo();
     if (id === 'tv') return htmlTv();
+    if (id === 'play') return htmlPlay();
     if (id === 'quiosco') return htmlQuiosco();
     if (id === 'puerta-404') {
       return vistaSala('puerta-404') + cab() + '<div class="acciones"><button type="button" class="bp-btn" data-golpe="1">Golpear la puerta</button></div><p class="golpe" aria-live="polite"></p>';
@@ -2688,6 +2708,7 @@
     ['zona', 'rococoro', 'Rococoro.studio', 'Ropa de autor con portada de diario: te la pruebas con tus medidas antes de pedirla. La recorre su directora.'],
     ['zona', 'archivo', 'El Archivo', 'El museo de BiPlot: del papel a hoy, con una pieza de cada desarrollo. Y el fichero, con todos los casos por rubro.'],
     ['zona', 'tv', 'BiPlot.TV', 'El canal de BiPlot: los capítulos animados, la oficina y los casos, en video. Hoy se estrena «Un bocado a la vez».'],
+    ['zona', 'play', 'BiPlot.Play', 'La sala de juegos de BiPlot: La visita, un problema de punta a punta en diez pasos. En cada sala lo haces tú, en un minijuego.'],
     ['zona', 'quiosco', 'El quiosco', 'Aquí se vende La Línea, el diario de BiPlot: cada lunes, la semana de las pymes en cinco minutos.'],
     ['zona', 'libre', 'Tu proyecto aquí', 'Este local está esperando el próximo proyecto. ¿Conversamos?']
   ].filter(function (g) { return g[0] === 'actor' || zonaPorId(g[1]); });

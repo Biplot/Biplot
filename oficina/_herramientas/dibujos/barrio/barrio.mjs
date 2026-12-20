@@ -255,7 +255,7 @@ function mural(w, h) {
   return s;
 }
 function plaza(E, pj) {
-  const X0 = G.plaza, X1 = G.x1, sin = new Set(CANAL.sin);
+  const X0 = G.plaza, X1 = G.x1, sin = new Set(CANAL.sin.concat(PLAY.sin));
   EN.losa(E, X0, 0, X1, 20, EN.COL.paseo, { frente: false });
   EN.muroFondoY(E, X0, X1, 0, 3, { color: '#57524C' });
   const wM = Math.round((X1 - X0 - 0.6) * 100);
@@ -274,13 +274,14 @@ function plaza(E, pj) {
   for (const [x, y, s] of [[25.9, 2.8, 1.15], [33.9, 3.2, 1.2], [26.2, 12.8, 1], [34.2, 13.2, 1.05], [31.2, 1.9, 0.95], [37.9, 2.6, 1.1], [38.8, 12.2, 1.0], [36.3, 9.3, 0.85]]) if (!sin.has(`arbol ${x},${y}`)) EN.arbol(E, x, y, { s });
   EN.arbol(E, 27.2, 17.6, { s: 0.9, tipo: 'jacaranda' });
   EN.arbol(E, 39.3, 16.9, { s: 0.8, tipo: 'jacaranda' });
-  // El tramo que llegó con Rococoro (la calle creció un local): jacarandas, una banca y un farol
-  EN.arbol(E, 42.4, 3.4, { s: 1.05 }); EN.arbol(E, 43.6, 11.8, { s: 0.95, tipo: 'jacaranda' }); EN.arbol(E, 41.6, 17.2, { s: 0.85 });
-  EN.banca(E, 41.4, 8.4, 'y', { largo: 1.4 });
+  // El tramo que llegó con Rococoro (la calle creció un local): jacarandas, una banca y un farol. Desde BiPlot.Play, la
+  // jacaranda y la banca que quedaban donde está la sala se corrieron a la orilla de la plaza
+  EN.arbol(E, 42.4, 3.4, { s: 1.05 }); EN.arbol(E, 36.8, 13.4, { s: 0.95, tipo: 'jacaranda' }); EN.arbol(E, 41.6, 17.6, { s: 0.85 });
+  EN.banca(E, 44.1, 7.4, 'y', { largo: 1.4 });
   EN.farol(E, 42.2, 6.6);
   EN.banca(E, 27.1, 9.6, 'y', { largo: 1.4 });
   EN.banca(E, 31.6, 13.6, 'x', { largo: 1.4 });
-  for (const [x, y] of [[26.4, 6.2], [33.2, 9.4], [32.4, 17.2], [37.4, 7.4], ...CANAL.faroles]) if (!sin.has(`farol ${x},${y}`)) EN.farol(E, x, y);
+  for (const [x, y] of [[26.4, 6.2], [33.2, 9.4], [32.4, 17.2], [37.4, 7.4], ...CANAL.faroles, ...PLAY.faroles]) if (!sin.has(`farol ${x},${y}`)) EN.farol(E, x, y);
   EN.arbusto(E, 24.8, 19.2, { s: 0.9 }); EN.arbusto(E, 35, 18.6, { s: 0.8 }); EN.arbusto(E, 40.0, 19.0, { s: 0.8 }); EN.arbusto(E, 44.6, 19.1, { s: 0.85 });
   // El quiosco de diarios
   {
@@ -291,6 +292,7 @@ function plaza(E, pj) {
     E.planoX(x + 1.401, y + 1.05, 1.22, EN.txt(8, 20, 'DIARIOS', 15, '#F4ECD8'), k + 0.03, 100, 24);
   }
   canal(E, pj);
+  play(E, pj);
   // La gente de la plaza: poca, para que el barrio se vea tranquilo (y pese menos)
   pj('abuelo', 30.9, 13.5, 0, 'd');
   pj('paseadora', 30.8, 14.9, 0, 'd'); pj('perro', 32.0, 15.05, 0, 'd');
@@ -398,6 +400,91 @@ function canal(E, pj) {
   pj('clienta', ax + 1.4, Y1 + 1.9, 0, 'i');
 }
 
+/* ───────── BiPlot.Play en la plaza ───────── */
+// La sala de juegos de BiPlot: el hermano chico de BiPlot.TV, en la esquina de la plaza que mira a la calle (entre el
+// canal y El Archivo). Adentro no se entra como a una sala: su vista previa lleva a La visita (oficina/play/), el
+// recorrido de diez pasos con sus siete minijuegos. Va en la marca v2, como el canal: tinta, papel y el rojo, y el lápiz
+// (el amarillo del destacador de La visita) para lo que se juega. PLAY dice qué cambia en la plaza para que quepa (sin:
+// el farol que se saca; faroles: el que se suma) y dónde se toca (zona, con el foco de la cámara).
+const LAPIZ = '#FFE14D', CIELO = '#9DC3FF';
+// El control de la sala: cuerpo tinta con borde papel, el cable, la cruz y dos botones (el rojo y el lápiz)
+const PLAY_ICONO = (s) => `<g transform="scale(${(s / 100).toFixed(3)})">` +
+  `<path d="M50 30C50 18 60 16 64 6" stroke="${MV.PAPEL}" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="64" cy="6" r="5" fill="${MV.ROJO}"/>` +
+  `<path d="M28 30H72C88 30 97 42 97 58C97 74 88 86 78 86C70 86 66 78 60 74H40C34 78 30 86 22 86C12 86 3 74 3 58C3 42 12 30 28 30Z" fill="${MV.TINTA}" stroke="${MV.PAPEL}" stroke-width="4.5" stroke-linejoin="round"/>` +
+  `<path d="M19 50H27V42H35V50H43V58H35V66H27V58H19Z" fill="${MV.PAPEL}"/>` +
+  `<circle cx="70" cy="50" r="6.5" fill="${MV.ROJO}"/><circle cx="82" cy="62" r="6.5" fill="${LAPIZ}"/></g>`;
+const MONO_V2 = `font-family="'DM Mono','DejaVu Sans Mono',monospace"`;
+// El nombre de la sala: el control y «BiPlot.Play»
+const letreroPlay = (w, h) => `<rect width="${w}" height="${h}" rx="8" fill="${TVC.azul}" stroke="${MV.ROJO}" stroke-width="3"/><g transform="translate(${r1(h * 0.12)} ${r1(h * 0.04)})">${PLAY_ICONO(h * 0.9)}</g>` +
+  `<text x="${r1(h * 1.05 + (w - h * 1.05) / 2)}" y="${r1(h * 0.66)}" text-anchor="middle" ${FUENTE_V2} font-weight="700" font-size="${r1(Math.min(h * 0.46, (w - h * 1.05 - 16) / 5.6))}" fill="${MV.PAPEL}">BiPlot<tspan fill="${MV.ROJO}">.Play</tspan></text>`;
+// La pantalla del costado: La visita en una máquina de juegos (el título, las diez fases, encendidas las que traen
+// minijuego, y «Jugar», que pestañea)
+const CON_JUEGO = [1, 2, 3, 4, 5, 6, 9];
+function pantallaPlay(w, h) {
+  const fases = Array.from({ length: 10 }, (_, i) => { const x = r1(w * 0.14 + i * w * 0.08); return `<rect x="${x - 9}" y="${r1(h * 0.6)}" width="18" height="18" rx="4" fill="${CON_JUEGO.includes(i) ? LAPIZ : 'rgba(157,195,255,.25)'}"/><text x="${x}" y="${r1(h * 0.6 + 13)}" text-anchor="middle" ${MONO_V2} font-weight="500" font-size="10" fill="${TVC.azul}">${i}</text>`; }).join('');
+  let rejilla = '';
+  for (let x = 20; x < w; x += 20) rejilla += `M${x} 6V${h - 6}`;
+  for (let y = 20; y < h; y += 20) rejilla += `M6 ${y}H${w - 6}`;
+  return `<rect width="${w}" height="${h}" rx="8" fill="#05090E"/><rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="4" fill="${TVC.azul}"/>` +
+    `<path d="${rejilla}" stroke="rgba(157,195,255,.08)" stroke-width="1"/>` +
+    `<text x="${w / 2}" y="${r1(h * 0.2)}" text-anchor="middle" ${MONO_V2} font-weight="500" font-size="15" fill="${CIELO}" letter-spacing="3">BIPLOT.PLAY · AHORA</text>` +
+    `<text x="${w / 2}" y="${r1(h * 0.44)}" text-anchor="middle" ${FUENTE_V2} font-weight="700" font-size="${r1(h * 0.2)}" fill="${MV.PAPEL}">La <tspan fill="${LAPIZ}">visita</tspan></text>` +
+    `<text x="${w / 2}" y="${r1(h * 0.55)}" text-anchor="middle" ${MONO_V2} font-weight="500" font-size="11" fill="${CIELO}" letter-spacing="1.5">DIEZ PASOS · SIETE MINIJUEGOS</text>` + fases +
+    `<g class="loc-lampara"><rect x="${r1(w / 2 - 62)}" y="${r1(h * 0.76)}" width="124" height="32" rx="16" fill="${MV.PAPEL}"/><path d="M${r1(w / 2 - 38)} ${r1(h * 0.76 + 9)}l12 7l-12 7z" fill="${MV.ROJO}"/>` +
+    `<text x="${r1(w / 2 + 8)}" y="${r1(h * 0.76 + 21)}" text-anchor="middle" ${FUENTE_V2} font-weight="700" font-size="15" fill="${TVC.azul}">JUGAR</text></g>` +
+    `<rect x="6" y="6" width="${w - 12}" height="${h - 12}" rx="4" fill="url(#tv-brillo-${w})"/>`;
+}
+// Las máquinas de juegos que se ven por la vitrina, cada una con su pantalla encendida
+function maquinas(w, h) {
+  const col = [CIELO, LAPIZ, MV.ROJO, CIELO, LAPIZ];
+  let g = `<rect width="${w}" height="${h}" fill="#0B1726"/><rect y="${h - 22}" width="${w}" height="22" fill="#16213B"/>`;
+  const n = Math.max(3, Math.round(w / 64)), paso = w / n;
+  for (let i = 0; i < n; i++) {
+    const x = r1(i * paso + paso / 2 - 20), c = col[i % col.length];
+    g += `<path d="M${x} ${h}V${r1(h * 0.34)}l6 -14h28l6 14V${h}Z" fill="#22315A" stroke="rgba(246,248,251,.35)" stroke-width="1.5"/>` +
+      `<rect x="${r1(+x + 6)}" y="${r1(h * 0.36)}" width="28" height="22" rx="3" fill="${c}" opacity=".85"/>` +
+      `<rect x="${r1(+x + 3)}" y="${r1(h * 0.36 + 30)}" width="34" height="6" fill="#16213B"/><circle cx="${r1(+x + 14)}" cy="${r1(h * 0.36 + 33)}" r="2.4" fill="${MV.ROJO}"/><circle cx="${r1(+x + 26)}" cy="${r1(h * 0.36 + 33)}" r="2.4" fill="${LAPIZ}"/>`;
+  }
+  return g;
+}
+const PLAY = {
+  sin: ['farol 39.4,9.6'],
+  faroles: [[38.9, 14.4]],
+  zona: { caja: [40.5, 10.6, 44.7, 14.4, 2.8], foco: [42.6, 12.5, 1.4] }
+};
+function play(E, pj) {
+  const [X0, Y0, X1, Y1, H] = PLAY.zona.caja, AN = X1 - X0, FO = Y1 - Y0, k = X1 + Y1 - 0.6;
+  E.caja(X0, Y0, 0, AN, FO, H, MUROS_TV, k);
+  // El borde del techo, en neón cielo
+  E.add(k + 0.001, E.poly([[X0 + 0.12, Y0 + 0.12, H + 0.001], [X1 - 0.12, Y0 + 0.12, H + 0.001], [X1 - 0.12, Y1 - 0.12, H + 0.001], [X0 + 0.12, Y1 - 0.12, H + 0.001]], `fill="none" stroke="${CIELO}" stroke-opacity=".55" stroke-width="3"`));
+  // El control y «BiPlot.Play» pintados en el techo, como el televisor en el techo del canal
+  const wT = Math.round((AN - 0.5) * 100);
+  E.planoZ(X0 + AN / 2 - 0.9, Y0 + 0.2, H + 0.002, PLAY_ICONO(180), k + 0.002, 180, 180);
+  E.planoZ(X0 + 0.25, Y0 + 2.2, H + 0.002, `<text x="${wT / 2}" y="80" text-anchor="middle" ${FUENTE_V2} font-weight="700" font-size="${r1(Math.min(64, wT / 6.6))}" fill="${MV.PAPEL}">BiPlot<tspan fill="${MV.ROJO}">.Play</tspan></text>`, k + 0.003, wT, 110);
+  // La palanca gigante en la esquina del techo: la base, el palo y la bola roja
+  {
+    const px = X1 - 0.55, py = Y0 + 0.6;
+    E.caja(px - 0.32, py - 0.32, H, 0.64, 0.64, 0.14, { t: '#2E3B66', l: '#1B2846', r: '#16213B' }, k + 0.004);
+    E.linea([[px, py, H + 0.14], [px + 0.05, py + 0.05, H + 1.0]], '#C9CED8', 4, k + 0.005);
+    const [bx, by] = P(px + 0.05, py + 0.05, H + 1.08);
+    E.add(k + 0.006, `<circle cx="${r1(bx)}" cy="${r1(by)}" r="13" fill="${MV.ROJO}"/><circle cx="${r1(bx - 4)}" cy="${r1(by - 4)}" r="4.5" fill="#FFFFFF" opacity=".55"/>`);
+  }
+  // La fachada: la vitrina con las máquinas y la puerta, la marquesina y el nombre de la sala
+  const ax = X0 + AN / 2;
+  E.planoY(X0 + 0.4, Y1 + 0.001, 1.6, maquinas((AN - 0.8) * 100, 145), k + 0.009, (AN - 0.8) * 100, 145);
+  vitrinaTv(E, X0 + 0.4, X1 - 0.4, Y1, 1.6, ax, k + 0.01);
+  E.caja(X0 + 0.8, Y1, 1.75, AN - 1.6, 0.5, 0.45, { t: TVC.noche, l: TVC.azul, r: '#121A2E' }, k + 0.02);
+  E.planoY(X0 + 0.8, Y1 + 0.501, 2.2, marquesina((AN - 1.6) * 100, 45, 'LA VISITA · 7 MINIJUEGOS', 15), k + 0.021, (AN - 1.6) * 100, 45);
+  E.planoY(X0 + 0.35, Y1 + 0.004, 2.9, letreroPlay((AN - 0.7) * 100, 60), k + 0.022, (AN - 0.7) * 100, 60);
+  // El costado que mira al final de la calle: la pantalla grande, con La visita esperando jugador
+  E.planoX(X1 + 0.004, Y1 - 0.25, H - 0.1, pantallaPlay(330, 205), k + 0.03, 330, 205);
+  // El camino de la puerta hasta el de la plaza, la pizarra y quienes esperan su turno
+  EN.camino(E, [[ax, Y1 + 0.2], [41.0, 15.4], [38.6, 15.9], [35.9, 17.9]], 1.0);
+  EN.pizarra(E, ax + 0.75, Y1 + 0.75, ['HOY', 'La visita', '7 juegos'], { color: LAPIZ });
+  pj('nino', 41.3, 15.6, 0, 'd');
+  pj('estudiante', 39.9, 16.0, 0, 'd');
+}
+
 /* ───────── La oficina cerrada ───────── */
 // El edificio de BiPlot HQ visto desde la calle: el logotipo de la marca (v2) y «HQ» pintados en el techo, ventanas encendidas en
 // las dos fachadas y la puerta al fondo del pasaje. escena.js lo dibuja encima del interior y lo desvanece al entrar.
@@ -462,6 +549,8 @@ function calle(datos) {
   }
   // BiPlot.TV, en la plaza: se toca como un lugar (no se abre como un local)
   zonas.push({ id: 'tv', caja: CANAL.zona.caja, foco: CANAL.zona.foco });
+  // BiPlot.Play, en la plaza: se toca como un lugar y su vista previa lleva a La visita
+  zonas.push({ id: 'play', caja: PLAY.zona.caja, foco: PLAY.zona.foco });
   // El quiosco de diarios de la plaza: se toca y abre La Línea, el diario de BiPlot (su última edición)
   { const [x, y] = CANAL.quiosco; zonas.push({ id: 'quiosco', caja: [x, y, x + 1.4, y + 1.1, 1.45], foco: [x + 0.7, y + 0.55, 0.8] }); }
   // Pizarras en la vereda, frente a su local (después del frente del local)
