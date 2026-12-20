@@ -257,17 +257,20 @@ document.querySelectorAll('[data-crm]').forEach(r=>{
   const luego=(ms,fn)=>timers.push(setTimeout(fn,reducir.matches?Math.min(ms,250):ms));
   const contar=()=>cols.forEach(c=>{c.querySelector('[data-n]').textContent=c.querySelectorAll('.e-crm-card').length});
   const abajo=()=>{msgs.scrollTop=msgs.scrollHeight};
-  function vacio(){const v=document.createElement('div');v.className='e-crm-vacio';v.textContent='Elige un mensaje de abajo y escríbele al asistente, como lo haría tu cliente.';msgs.append(v)}
-  function burbuja(clase,texto,titulo){
+  function vacio(){const v=document.createElement('div');v.className='e-crm-vacio';v.textContent='Elige un mensaje de abajo y escríbele al asistente de Nu Home, como lo haría un cliente.';msgs.append(v)}
+  /* x: {img, alt, titulo} para una foto o una ubicación dentro de la burbuja */
+  function burbuja(clase,texto,x){
     msgs.querySelector('.e-crm-vacio')?.remove();
-    const p=document.createElement('p');p.className=clase+(titulo?' lug':'');
-    if(titulo){const b=document.createElement('b');b.textContent=titulo;p.append(b)}
-    p.append(texto);const t=document.createElement('time');t.textContent=ahora();p.append(t);msgs.append(p);abajo();
+    const p=document.createElement('p');p.className=clase+(x&&x.img?' foto':'');
+    if(x&&x.img){const i=new Image(180,120);i.src=x.img;i.alt=x.alt||'';i.width=x.w;i.height=x.h;i.addEventListener('load',abajo);p.append(i)}
+    if(x&&x.titulo){const b=document.createElement('b');b.textContent=x.titulo;p.append(b)}
+    if(texto){const t=document.createElement('span');t.textContent=texto;p.append(t)}
+    const t=document.createElement('time');t.textContent=ahora();p.append(t);msgs.append(p);abajo();
   }
-  function responde(texto,sig,titulo){
+  function responde(texto,sig,x,ms){
     luego(450,()=>{
       const e=document.createElement('p');e.className='a esc';e.setAttribute('aria-label','El asistente está escribiendo');e.innerHTML='<i></i><i></i><i></i>';msgs.append(e);abajo();
-      luego(1300,()=>{e.remove();burbuja('a',texto,titulo);sig&&sig()});
+      luego(ms||1300,()=>{e.remove();burbuja('a',texto,x);sig&&sig()});
     });
   }
   function opciones(lista,titulo){
@@ -305,31 +308,39 @@ document.querySelectorAll('[data-crm]').forEach(r=>{
   }
   function nueva(){
     tarjeta=document.createElement('article');tarjeta.className='e-crm-card marca';
-    tarjeta.innerHTML='<b>Tú</b><span data-linea>Escribió por WhatsApp, recién</span><span class="e-crm-res" data-resumen hidden></span>';
+    tarjeta.innerHTML='<img src="assets/estudio/nh-rapel-m.webp" alt="" width="180" height="120" draggable="false"><b>Tú</b><span data-linea>Casa Rapel, escribió por WhatsApp</span><span class="e-crm-res" data-resumen hidden></span>';
     preparar(tarjeta);col('nuevo').querySelector('.e-crm-ct').after(tarjeta);contar();
     if(!reducir.matches)tarjeta.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
   }
   function resumen(txt,sumar){const s=tarjeta&&tarjeta.querySelector('[data-resumen]');if(!s)return;s.hidden=false;s.textContent=sumar&&s.textContent?s.textContent+' '+txt:txt}
   function marcar(){if(!tarjeta)return;tarjeta.classList.add('marca');const t=tarjeta;luego(2600,()=>t.classList.remove('marca'))}
+  /* Guion de ejemplo con datos reales de Nu Home: la Casa Rapel (81,6 m², 3 dormitorios) y el showroom de Paine */
   function inicio(){
-    opciones([['Hola, ¿se puede ver la casa este sábado?',t=>{
+    opciones([['Hola, vi la Casa Rapel en Instagram',t=>{
       burbuja('c',t);nueva();
-      responde('¡Hola! Sí, el sábado hay horas libres. ¿Te acomoda a las 11:00 o a las 16:00?',()=>opciones([['A las 11:00',()=>agenda('11:00','mañana')],['A las 16:00',()=>agenda('16:00','tarde')]]));
+      responde('¡Hola! Qué bueno que te gustó. Te la muestro:',()=>responde('Casa Rapel: 81,6 m² y 3 dormitorios. En nuestro showroom de Paine puedes recorrer casas piloto y ver las terminaciones. ¿Te gustaría venir?',()=>{
+        if(tarjeta){mover(tarjeta,col('conversa'));tarjeta.querySelector('[data-linea]').textContent='Casa Rapel, conversando por WhatsApp';resumen('Le interesa la Casa Rapel.');marcar()}
+        opciones([['Sí, ¿puedo ir el sábado?',sabado]]);
+      },{img:'assets/estudio/nh-rapel.webp',alt:'Casa Rapel',w:480,h:322},900));
     }]]);
+  }
+  function sabado(t){
+    burbuja('c',t);
+    responde('¡Claro! El sábado tengo horas a las 11:00 y a las 16:00. ¿Cuál te acomoda?',()=>opciones([['A las 11:00',()=>agenda('11:00','mañana')],['A las 16:00',()=>agenda('16:00','tarde')]]));
   }
   function agenda(h,parte){
     burbuja('c','A las '+h+', porfa');
-    responde('Listo, quedaste agendado el sábado a las '+h+'. El viernes te mando un recordatorio.',()=>{
-      if(tarjeta){mover(tarjeta,col('visita'));tarjeta.querySelector('[data-linea]').textContent='Sábado, '+h+'. Agendó el asistente';resumen('Quiere ver la casa el sábado en la '+parte+'.');marcar()}
+    responde('Listo, quedaste agendado para el sábado a las '+h+' en el showroom. El viernes te mando un recordatorio.',()=>{
+      if(tarjeta){mover(tarjeta,col('visita'));tarjeta.querySelector('[data-linea]').textContent='Sábado, '+h+'. Agendó el asistente';resumen('Visita al showroom el sábado en la '+parte+'.',true);marcar()}
       opciones([['¿Me mandas la ubicación?',ubicacion]]);
     });
   }
   function ubicacion(t){
     burbuja('c',t);
-    responde('Ubicación de ejemplo. Te esperamos el sábado.',()=>{
+    responde('Paine, Región Metropolitana',()=>responde('Te esperamos el sábado. Cualquier duda, me escribes por aquí.',()=>{
       resumen('Pidió la ubicación.',true);marcar();
-      opciones([['Volver a empezar',reiniciar]],'Listo: la tarjeta quedó en «Visita agendada», con su resumen para tu equipo.');
-    },'Casa piloto');
+      opciones([['Volver a empezar',reiniciar]],'Listo: la tarjeta quedó en «Visita al showroom», con su resumen para el equipo.');
+    },null,900),{img:'assets/estudio/nh-showroom.webp',alt:'Entrada del showroom de Nu Home',w:560,h:280,titulo:'Showroom Nu Home'});
   }
   function reiniciar(){
     timers.forEach(clearTimeout);timers=[];tarjeta?.remove();tarjeta=null;
@@ -340,39 +351,62 @@ document.querySelectorAll('[data-crm]').forEach(r=>{
   vacio();contar();inicio();
 });
 
-/* Estudio: sitio conectado. Un sitio de parcelas de ejemplo y su CRM: el formulario del sitio crea el lead,
-   el de Meta llega con su campaña y el lote que se reserva en el CRM aparece reservado en el sitio */
+/* Estudio: sitio conectado. El sitio de Fundos Inmobiliaria con el plano real de Malalcahuello (el mismo del tour 360)
+   y Fundos 360, su CRM: el formulario del sitio crea el lead, el de Meta llega con su campaña y el lote que se
+   reserva en el CRM aparece reservado en el plano. La disponibilidad es de ejemplo */
 document.querySelectorAll('[data-sitio]').forEach(r=>{
   const q=s=>r.querySelector(s);
+  const fuente=document.querySelector('#e-tour script[type="application/json"]');if(!fuente)return;
+  const D=JSON.parse(fuente.textContent),IDS=Object.keys(D.lotes).map(Number).sort((a,b)=>a-b);
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const LOTES=[11,12,13,14,15,16,17,18],META=['Ignacio Pardo','Valentina Soto','Rodrigo Lagos'];
-  const lotes=q('[data-lotes]'),form=q('[data-form]'),nota=q('[data-nota]'),aviso=q('[data-aviso]'),meta=q('[data-meta]');
+  const VENDIDOS=new Set([19,26,29,49]),META=['Ignacio Pardo','Valentina Soto','Rodrigo Lagos'],ESTADO={d:'disponible',r:'reservado',v:'vendido'};
+  const form=q('[data-form]'),nota=q('[data-nota]'),aviso=q('[data-aviso]'),meta=q('[data-meta]');
   const nombre=form.elements.namedItem('nombre');
+  /* El plano: contorno, camino y lotes, recortado a los lotes */
+  const NS='http://www.w3.org/2000/svg';
+  const nodo=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+  const svg=nodo('svg',{viewBox:'96 466 604 722','aria-label':'Plano de lotes de Malalcahuello'},q('[data-plano]'));
+  const pat=nodo('pattern',{id:'e-sit-raya',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},nodo('defs',{},svg));
+  nodo('rect',{width:6,height:6,fill:'#3A4A3F'},pat);nodo('rect',{width:2.2,height:6,fill:'#C9C2B4'},pat);
+  nodo('path',{d:D.contorno,class:'co'},svg);
+  D.calles.forEach(d=>nodo('path',{d,class:'ca'},svg));
+  const lt={},tx={};
+  IDS.forEach(n=>{lt[n]=nodo('path',{d:D.lotes[n].d,'data-l':n},svg)});
+  IDS.forEach(n=>{const[x,y]=D.lotes[n].l;tx[n]=nodo('text',{x,y,'aria-hidden':'true'},svg);tx[n].textContent=n});
   let st;
-  const inicio=()=>({res:new Set([12,17]),sel:null,recien:null,meta:0,id:3,leads:[
-    {id:1,nom:'Tomás Fuentes',det:'Lote 15, desde el sitio, ayer',lote:15,col:'nuevo'},
-    {id:2,nom:'Camila Rojas',det:'Lote 12, reservado el lunes',lote:12,col:'res'},
-    {id:3,nom:'Martín Araya',det:'Lote 17, reservado el martes',lote:17,col:'res'}]});
+  const inicio=()=>({res:new Set([21,31]),sel:null,recien:null,meta:0,id:3,leads:[
+    {id:1,nom:'Tomás Fuentes',det:'Lote 24, desde el sitio, ayer',lote:24,col:'nuevo'},
+    {id:2,nom:'Camila Rojas',det:'Lote 21, reservado el lunes',lote:21,col:'res'},
+    {id:3,nom:'Martín Araya',det:'Lote 31, reservado el martes',lote:31,col:'res'}]});
+  const estado=n=>VENDIDOS.has(n)?'v':st.res.has(n)?'r':'d';
   const decir=(t,ok)=>{nota.textContent=t;nota.classList.toggle('ok',!!ok)};
   function pintarSitio(){
-    const libres=LOTES.filter(n=>!st.res.has(n)).length;
-    q('[data-quedan]').textContent=libres?'Quedan '+libres+' de 8 lotes disponibles':'No quedan lotes disponibles';
-    lotes.innerHTML=LOTES.map(n=>{const x=st.res.has(n);return '<button type="button" class="e-sit-lote'+(st.recien===n?' recien':'')+'" data-l="'+n+'"'+(x?' disabled':'')+' aria-pressed="'+(st.sel===n)+'"><b>Lote '+n+'</b><span>'+(x?'Reservado':'5.000 m²')+'</span></button>'}).join('');
+    const libres=IDS.filter(n=>estado(n)==='d').length;
+    q('[data-quedan]').textContent=libres?'Quedan '+libres+' de '+IDS.length+' lotes disponibles':'No quedan lotes disponibles';
+    IDS.forEach(n=>{
+      const e=estado(n),p=lt[n];
+      p.setAttribute('class','lt '+e+(st.sel===n?' sel':'')+(st.recien===n?' recien':''));tx[n].setAttribute('class',e);
+      p.setAttribute('aria-label','Lote '+n+', '+ESTADO[e]);
+      if(e==='d'){p.setAttribute('role','button');p.setAttribute('tabindex','0');p.setAttribute('aria-pressed',String(st.sel===n))}
+      else{p.setAttribute('role','img');p.removeAttribute('tabindex');p.removeAttribute('aria-pressed')}
+    });
     form.hidden=st.sel===null;
-    if(st.sel!==null)q('[data-form-t]').textContent='Lote '+st.sel+', 5.000 m². Te llamamos para visitarlo.';
+    if(st.sel!==null)q('[data-form-t]').textContent='Lote '+st.sel;
   }
   function pintarCrm(){
-    const card=l=>'<article class="e-sit-card'+(l.marca?' marca':'')+'"><b>'+esc(l.nom)+'</b><span'+(l.meta?' class="meta"':'')+'>'+esc(l.det)+'</span>'+(l.col==='nuevo'&&l.lote&&!st.res.has(l.lote)?'<button type="button" data-r="'+l.id+'">Reservar lote '+l.lote+'</button>':'')+'</article>';
+    const card=l=>'<article class="e-sit-card'+(l.marca?' marca':'')+'"><b>'+esc(l.nom)+'</b><span'+(l.meta?' class="meta"':'')+'>'+esc(l.det)+'</span>'+(l.col==='nuevo'&&l.lote&&estado(l.lote)==='d'?'<button type="button" data-r="'+l.id+'">Reservar lote '+l.lote+'</button>':'')+'</article>';
     ['nuevo','res'].forEach(c=>{const ls=st.leads.filter(l=>l.col===c).reverse();q('[data-c='+c+']').innerHTML=ls.map(card).join('');q('[data-n='+c+']').textContent=ls.length});
     meta.disabled=st.meta>=META.length;meta.textContent=meta.disabled?'Ya llegaron los de hoy':'Llega un lead de Meta';
   }
   const marcar=l=>{st.leads.forEach(x=>{x.marca=x===l})};
-  function reiniciar(){st=inicio();nombre.value='Josefa Muñoz';decir('Toca un lote disponible.');aviso.textContent='';pintarSitio();pintarCrm()}
-  lotes.addEventListener('click',e=>{
-    const b=e.target.closest('[data-l]');if(!b||b.disabled)return;
-    st.sel=+b.dataset.l;st.recien=null;decir('');pintarSitio();
-    lotes.querySelector('[data-l="'+st.sel+'"]').focus({preventScroll:true});
-  });
+  function reiniciar(){st=inicio();nombre.value='Josefa Muñoz';decir('Toca un lote dorado del plano.');aviso.textContent='';pintarSitio();pintarCrm()}
+  function elegir(n){
+    if(estado(n)!=='d')return;
+    st.sel=n;st.recien=null;decir('');pintarSitio();lt[n].focus({preventScroll:true});
+    const b=form.getBoundingClientRect();if(b.bottom>innerHeight)form.scrollIntoView({block:'nearest',behavior:reducir.matches?'auto':'smooth'});
+  }
+  svg.addEventListener('click',e=>{const p=e.target.closest('[data-l]');if(p)elegir(+p.dataset.l)});
+  svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const p=e.target.closest('[data-l]');if(!p)return;e.preventDefault();elegir(+p.dataset.l)});
   form.addEventListener('submit',e=>{
     e.preventDefault();
     const nom=(nombre.value.trim()||'Josefa Muñoz').slice(0,40),lote=st.sel,l={id:++st.id,nom,det:'Lote '+lote+', desde el sitio, recién',lote,col:'nuevo'};
@@ -387,13 +421,13 @@ document.querySelectorAll('[data-sitio]').forEach(r=>{
     const l=st.leads.find(x=>x.id===+b.dataset.r);if(!l)return;
     l.col='res';l.det='Lote '+l.lote+', reservado recién';marcar(l);st.res.add(l.lote);st.recien=l.lote;
     if(st.sel===l.lote)st.sel=null;
-    aviso.textContent='Reservaste el lote '+l.lote+' en el CRM. En el sitio ya aparece reservado.';
+    aviso.textContent='Reservaste el lote '+l.lote+' en Fundos 360. En el plano del sitio ya aparece reservado.';
     decir('El lote '+l.lote+' se acaba de reservar.',true);
     pintarSitio();pintarCrm();
   });
   meta.addEventListener('click',()=>{
     if(st.meta>=META.length)return;
-    const l={id:++st.id,nom:META[st.meta++],det:'Campaña Verano, desde Meta',lote:null,col:'nuevo',meta:true};
+    const l={id:++st.id,nom:META[st.meta++],det:'Campaña Malalcahuello, desde Meta',lote:null,col:'nuevo',meta:true};
     st.leads.push(l);marcar(l);
     aviso.textContent='Entró el lead de '+l.nom+' desde tu anuncio en Meta, con su campaña.';
     pintarCrm();
