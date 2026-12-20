@@ -11,5 +11,27 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/play",
+      "destination": "/oficina/play/",
+      "permanent": false
+    },
+    {
+      "source": "/play/",
+      "destination": "/oficina/play/",
+      "permanent": false
+    },
+    {
+      "source": "/play/:juego",
+      "destination": "/oficina/play/juego/?j=:juego",
+      "permanent": false
+    },
+    {
+      "source": "/play/:juego/",
+      "destination": "/oficina/play/juego/?j=:juego",
+      "permanent": false
+    }
   ]
 }

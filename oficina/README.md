@@ -14,6 +14,8 @@ sus enlaces y el equipo que la hizo. Las mismas piezas sirven para Instagram y p
 - Para compartir una sala: **biplot.cl/oficina/haru/** (y `fundos/`, `eleven/`, `nuhome/`, `rumbo/`, `rococoro/` y
   `archivo/`, el museo): en un chat se ve su imagen y al abrirlo se entra a la oficina, directo en esa sala.
 - BiPlot.Play, el juego de la oficina: **biplot.cl/oficina/play/** (La visita) y `/oficina/#play` (su sala en la plaza).
+  La dirección corta **biplot.cl/play** lleva a La visita, y **biplot.cl/play/planilla** (o cualquier otro minijuego)
+  a ese minijuego suelto.
 - Kit para Instagram: `oficina/kit/` (galería) y `oficina/kit/png/` (los PNG).
 
 ## El equipo
@@ -384,6 +386,14 @@ por qué se hace, cómo queda sin él y con él, y al final queda la guía para 
 diagnóstico» por WhatsApp. Lo que llevas se guarda sólo en ese navegador (`localStorage`) para seguir donde quedaste. El
 código: `visita.js` (el recorrido), `visita-datos.js` (los textos), `minis.js` y `juegos/` (los minijuegos, con
 `juegos/demo.js`, las demostraciones). La imagen para compartir es `og.jpg`. Las cifras y los plazos son de ejemplo.
+
+**Cada minijuego, suelto** (`oficina/play/juego/?j=planilla`): la misma ventana de La visita con un solo juego, para
+jugarlo sin el recorrido. Los ids son `cronometro`, `caminos`, `planilla`, `linea`, `lunes`, `bichos` y `cosecha`; la
+página lleva `<base href="../">` para que las rutas de los juegos sigan sirviendo. Al terminar ofrece «Jugar La visita»,
+«Otro minijuego» y «Jugar de nuevo». La portada de biplot.cl (el bloque BiPlot.Play de «Más de BiPlot», `#play`, y el
+botón «Play» de la barra) la abre en una ventana con un iframe (`assets/estudio/play.js`); dentro del iframe, «Cerrar» y
+Escape avisan con `postMessage` para cerrarla. Un minijuego nuevo: su archivo en `juegos/` registrado en
+`window.BP_JUEGOS`, su línea en `MINIS` de `visita.js` y de `juego/index.html`, y su tarjeta en el bloque de la portada.
 
 **El quiosco y el cintillo de La Línea.** El quiosco de diarios de la plaza, al lado de BiPlot.TV, se toca (y está en
 la lista de la calle principal y en el recorrido guiado): su panel muestra la última edición de La Línea, el diario de
