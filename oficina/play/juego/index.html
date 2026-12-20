@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Un minijuego de BiPlot.Play, suelto: biplot.cl/oficina/play/juego/?j=planilla. Lo abre la portada de biplot.cl
+     dentro de una ventana (iframe) y también se puede compartir por enlace. Los juegos son los mismos de La visita
+     (juegos/*.js y minis.js); la base apunta a oficina/play/ para que sus rutas relativas sigan sirviendo. -->
+<base href="../">
+<title>Minijuego · BiPlot.Play</title>
+<meta name="description" content="Un minijuego de BiPlot.Play, la sala de juegos de BiPlot: un paso de cómo trabajamos, para jugarlo en un minuto.">
+<meta name="theme-color" content="#0D1C4A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BiPlot">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="BiPlot.Play">
+<meta property="og:description" content="Un paso de cómo trabajamos, para jugarlo en un minuto. Y si te gusta, La visita completa: siete minijuegos.">
+<meta property="og:image" content="https://biplot.cl/oficina/play/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="juegos/juegos.css">
+<link rel="stylesheet" href="visita.css">
+<style>
+  .jv{background:radial-gradient(120% 80% at 50% 0%,#14286A 0%,#0B1533 70%)}
+  .jv-salir{display:inline-flex;align-items:center;text-decoration:none}
+  .jv-fin-play{margin:14px 0 0;font-size:15px;color:#56618A}
+  html.en-marco .jv{padding:0;background:#0D1C4A}
+  html.en-marco .jv-box{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+  .jv-go{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="jv on" id="jv" role="main" aria-label="Minijuego de BiPlot.Play">
+  <div class="jv-box">
+    <div class="jv-bar"><img src="../../assets/oficina/caras/bucle.webp" alt="" width="34" height="34"><div class="jv-tit"><b></b><small></small></div><button type="button" class="jv-btn" data-x="reiniciar">Reiniciar</button><a class="jv-btn jv-salir" data-x="salir" href="./" target="_top">BiPlot.Play</a></div>
+    <div class="jv-main"></div>
+  </div>
+</div>
+
+<script src="juegos/demo.js"></script>
+<script src="juegos/cronometro.js"></script>
+<script src="juegos/linea.js"></script>
+<script src="juegos/lunes.js"></script>
+<script src="juegos/caminos.js"></script>
+<script src="juegos/bichos.js"></script>
+<script src="juegos/cosecha.js"></script>
+<script src="minis.js"></script>
+<script>
+(() => {
+  // Los mismos siete de La visita (visita.js), en el orden del motor.
+  const MINIS = {
+    cronometro: { n: 'Cronómetro', g: 'Medir antes de cambiar', cara: 'lupe' },
+    caminos: { n: 'Al aire: ¿qué camino?', g: 'Elegir el camino más simple', cara: 'architect' },
+    planilla: { n: 'final_final_v3.xlsx', g: 'Limpiar los datos', cara: 'bucle' },
+    linea: { n: 'La Línea', g: 'Armar el esqueleto', cara: 'engine' },
+    lunes: { n: 'El Lunes', g: 'Construir por rebanadas', cara: 'grilla' },
+    bichos: { n: 'Cázalo antes', g: 'Romperlo antes de entregarlo', cara: 'tamandua' },
+    cosecha: { n: 'La estantería', g: 'Guardar lo que sirve', cara: 'atlas' }
+  };
+  const ORDEN = Object.keys(MINIS);
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const enMarco = window.parent !== window;
+  if (enMarco) document.documentElement.classList.add('en-marco');
+  const avisar = tipo => { try { window.parent.postMessage({ bpPlay: tipo }, location.origin); } catch (e) {} };
+
+  const jv = document.getElementById('jv'), jmain = jv.querySelector('.jv-main');
+  const salir = jv.querySelector('[data-x=salir]');
+  if (enMarco) {
+    salir.textContent = 'Cerrar';
+    salir.removeAttribute('target');
+    salir.addEventListener('click', e => { e.preventDefault(); avisar('cerrar'); });
+  }
+
+  let id = new URLSearchParams(location.search).get('j');
+  if (!MINIS[id] || !window.BP_JUEGOS[id]) id = 'planilla';
+  let inst = null;
+  const cara = c => c ? `<img class="jv-cara" src="../../assets/oficina/caras/${c}.webp" alt="" width="64" height="64">` : '';
+  const pantalla = (html, alMontar) => {
+    const d = document.createElement('div');
+    d.className = 'jv-pant';
+    d.innerHTML = `<div class="jv-card">${html}</div>`;
+    jmain.appendChild(d);
+    if (alMontar) alMontar(d);
+    const f = d.querySelector('button, a');
+    if (f) f.focus({ preventScroll: true });
+    return d;
+  };
+  const ctx = {
+    esc, pantalla, opciones: {},
+    intro(o, go) {
+      const demo = o.demo || (window.BP_DEMOS && window.BP_DEMOS[id]);
+      pantalla(`<p class="jv-k">BiPlot.Play</p>${cara(o.cara)}<h3>${esc(o.titulo)}</h3><p>${esc(o.texto)}</p>${demo ? '<div class="jv-demo" aria-hidden="true"></div>' : ''}<ol class="jv-pasos">${o.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="jv-fila${demo ? ' jv-pega' : ''}"><button type="button" class="jv-go">${esc(o.boton || 'Empezar')}</button></div>`,
+        d => {
+          if (demo && window.BP_DEMO) { d.querySelector('.jv-card').classList.add('con-demo'); window.BP_DEMO(d.querySelector('.jv-demo'), demo); }
+          d.querySelector('.jv-go').addEventListener('click', () => { d.remove(); go(); });
+        });
+    },
+    fin(o) {
+      const sig = ORDEN[(ORDEN.indexOf(id) + 1) % ORDEN.length];
+      pantalla(`${cara(o.cara)}<h3>${esc(o.titulo)}</h3><p>${esc(o.texto)}</p><div class="jv-stats">${o.stats.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>${o.extra || ''}
+        <p class="jv-fin-play">Este es uno de los siete pasos de La visita, donde resuelves un problema de punta a punta.</p>
+        <div class="jv-fila jv-pega"><a class="jv-go" href="./" target="_top" data-y="visita">Jugar La visita</a><button type="button" class="jv-go b" data-y="sig">Otro minijuego</button><button type="button" class="jv-go b" data-y="otra">Jugar de nuevo</button></div>`,
+        d => {
+          d.querySelector('[data-y=visita]').addEventListener('click', () => avisar('visita'));
+          d.querySelector('[data-y=sig]').addEventListener('click', () => cargar(sig));
+          d.querySelector('[data-y=otra]').addEventListener('click', montar);
+        });
+    }
+  };
+  function montar() {
+    if (inst && inst.stop) inst.stop();
+    jmain.innerHTML = '';
+    inst = window.BP_JUEGOS[id](jmain, ctx) || null;
+  }
+  function cargar(nuevo) {
+    id = nuevo;
+    const info = MINIS[id];
+    document.title = `${info.n} · BiPlot.Play`;
+    jv.querySelector('.jv-tit b').textContent = info.n;
+    jv.querySelector('.jv-tit small').textContent = info.g;
+    jv.querySelector('.jv-bar img').src = `../../assets/oficina/caras/${info.cara}.webp`;
+    const u = new URL(location.href);
+    u.searchParams.set('j', id);
+    try { history.replaceState(null, '', u); } catch (e) {}
+    montar();
+  }
+  jv.querySelector('[data-x=reiniciar]').addEventListener('click', montar);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && enMarco) avisar('cerrar'); });
+  cargar(id);
+})();
+</script>
+</body>
+</html>
