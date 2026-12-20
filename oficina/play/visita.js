@@ -83,7 +83,10 @@
     linea: { n: 'La Línea', g: 'E4 · Armar el esqueleto', cara: 'engine' },
     lunes: { n: 'El Lunes', g: 'E5 · Construir por rebanadas', cara: 'grilla' },
     bichos: { n: 'Cázalo antes', g: 'E6 · Romperlo antes de entregarlo', cara: 'tamandua' },
-    cosecha: { n: 'La estantería', g: 'E9 · Guardar lo que sirve', cara: 'atlas' }
+    cosecha: { n: 'La estantería', g: 'E9 · Guardar lo que sirve', cara: 'atlas' },
+    // Los juegos de las empresas (juegos/fundos.js y juegos/nuhome.js): no son un paso, se juegan sueltos desde su máquina
+    fundos: { n: 'Día de visitas', g: 'Fundos 360', cara: 'engine' },
+    nuhome: { n: 'Del plano a la casa', g: 'Nu Home 360', cara: 'bucle' }
   };
 
   /* ── Estado (lo que se guarda para volver donde quedaste) ── */
@@ -894,15 +897,16 @@
 
   /* ── Un minijuego suelto: play/#juego=<id>, desde su máquina en BiPlot.Play ──
      Se juega con lo mismo que en su paso (lo que dice quien lo lleva y sus opciones), sin el siguiente paso; al terminar
-     se vuelve a la sala de juegos o se pasa a La visita completa. No toca lo que llevas en La visita. */
+     se vuelve a la sala de juegos o se pasa a La visita completa. No toca lo que llevas en La visita. Los juegos de las
+     empresas (Fundos y Nu Home) no tienen paso: se juegan con su propia portada. */
   async function juegoSuelto() {
-    const m = /^#juego=([a-z]+)$/.exec(location.hash), juego = m && MINIS[m[1]] ? m[1] : null;
-    const st = juego && Object.keys(EST).find(k => EST[k].juego === juego);
-    if (!st) return;
-    const o = EST[st], quien = SALAS[st].quien;
-    const d = await jugar(juego, Object.assign({}, o.opciones, {
-      libre: true, paso: { id: st, k: `${SALAS[st].f} · ${PA[st].t}`, titulo: o.titulo, texto: o.texto, cara: quien, sig: '' }
-    }));
+    const m = /^#juego=([a-z]+)$/.exec(location.hash), juego = m && MINIS[m[1]] && window.BP_JUEGOS[m[1]] ? m[1] : null;
+    if (!juego) return;
+    const st = Object.keys(EST).find(k => EST[k].juego === juego);
+    const o = st && EST[st];
+    const d = await jugar(juego, o ? Object.assign({}, o.opciones, {
+      libre: true, paso: { id: st, k: `${SALAS[st].f} · ${PA[st].t}`, titulo: o.titulo, texto: o.texto, cara: SALAS[st].quien, sig: '' }
+    }) : { libre: true });
     if (d && d._visita) { history.replaceState(null, '', location.pathname + location.search); pintarTodo(); return; }
     location.href = '../#play';
   }

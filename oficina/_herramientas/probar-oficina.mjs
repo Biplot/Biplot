@@ -731,7 +731,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     tvr.rec.p1.guia === tvr.rec.esperado[0] && tvr.rec.p4.guia === tvr.rec.esperado[1] && tvr.rec.fin, '«Recorrer con Aby» va de la cartelera a la pantalla del centro (4 de 15), Aby habla en cada parada y Escape lo termina');
   // BiPlot.Play, la sala de juegos, en su edificio de la plaza: se entra desde su vista previa (el botón del menú); adentro,
   // la pantalla de La visita, el muro de los pasos, una máquina por minijuego (cada una lo juega suelto: play/#juego=<id>),
-  // las que vienen y el canje de premios
+  // al final las de Fundos 360 y Nu Home 360, y el canje de premios
   await abrir(w, h, movil, false, '');
   await sleep(700);
   const pl = await js(`(async () => { const PP = window.OFICINA_DATOS.salas.play.salaPropia;
@@ -751,7 +751,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     const cierra = async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(150)}; };
     // Cada máquina juega su minijuego suelto, y también lleva a La visita completa
     r.maquinas = {};
-    for (const id of ['cronometro', 'caminos', 'planilla', 'linea', 'lunes', 'bichos', 'cosecha']) {
+    for (const id of ['cronometro', 'caminos', 'planilla', 'linea', 'lunes', 'bichos', 'cosecha', 'fundos', 'nuhome']) {
       await abre(id);
       r.maquinas[id] = [...t.querySelectorAll('.tarjeta-botones a')].map(a => a.getAttribute('href')).join(' ');
       await cierra();
@@ -770,7 +770,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(pl.hash === '#play' && pl.sala && pl.nombre === 'BiPlot.Play' && /LA SALA DE JUEGOS DE BIPLOT/.test(pl.barra) && pl.primero === 'play/' && /Recorrer con Plotty/.test(pl.barra) &&
     pl.ant === 'BiPlot.TV' && pl.sig, 'oficina/#play es BiPlot.Play: su barra parte con «Jugar La visita», después «Recorrer con Plotty», y la sala vecina es BiPlot.TV');
   ok(!pl.faltan.length && !pl.desborde && !pl.marcas && pl.pantalla, 'en la sala de juegos están todas sus zonas y toda su gente, la pantalla de La visita y ninguna marca §…§' + (pl.faltan.length ? ' (faltan: ' + pl.faltan.join(', ') + ')' : ''));
-  ok(Object.entries(pl.maquinas).every(([id, h]) => h === 'play/#juego=' + id + ' play/'), 'cada una de las siete máquinas juega su minijuego suelto (play/#juego=…) y lleva a La visita completa' +
+  ok(Object.entries(pl.maquinas).every(([id, h]) => h === 'play/#juego=' + id + ' play/'), 'cada una de las nueve máquinas (las siete de los pasos y las de Fundos 360 y Nu Home 360) juega su minijuego suelto (play/#juego=…) y lleva a La visita' +
     (Object.entries(pl.maquinas).some(([id, h]) => h !== 'play/#juego=' + id + ' play/') ? ' (' + JSON.stringify(pl.maquinas) + ')' : ''));
   ok(pl.premios.t === 'El premio mayor: tu diagnóstico' && /^https:\/\/wa\.me\/\d+\?text=/.test(pl.premios.cta), 'el canje de premios lleva al premio mayor: «Agenda tu diagnóstico» (el WhatsApp de BiPlot)');
   ok(pl.rec.n === '1 de ' + pl.rec.total && pl.rec.guia === pl.rec.esperado && pl.rec.fin, '«Recorrer con Plotty» parte en la primera de sus ' + pl.rec.total + ' paradas, Plotty habla y Escape lo termina');
