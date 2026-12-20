@@ -745,7 +745,7 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     Object.assign(r, { hash: location.hash, sala: document.body.classList.contains('en-sala-propia') && document.querySelector('#panel').hidden, nombre: document.querySelector('#sala-nombre').textContent,
       barra: b.hidden ? '' : b.textContent, primero: b.querySelector('.sp-acciones a')?.getAttribute('href') || '', ant: document.querySelector('#sala-ant span')?.textContent, sig: document.querySelector('#sala-sig').hidden,
       faltan: Object.keys(PP.zonas).filter(z => !zonas.includes(z)).concat(PP.burbujas.map(x => x.quien).filter(q => !quienes.includes(q))), desborde: document.documentElement.scrollWidth > innerWidth,
-      marcas: dib.innerHTML.includes('§'), pantalla: [...dib.querySelectorAll('image')].some(i => /media\\/play\\/pantalla-visita\\.webp$/.test(i.getAttribute('href'))) });
+      marcas: dib.innerHTML.includes('§'), pantalla: [...dib.querySelectorAll('image')].some(i => /\\/play\\/pantalla-visita\\.webp$/.test(i.getAttribute('href'))) });
     const t = document.querySelector('#sala-tarjeta');
     const abre = async (id) => { const z = document.querySelector('.zona-sala[data-zona="' + id + '"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(350)}; };
     const cierra = async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(150)}; };
