@@ -29,7 +29,7 @@ Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
   3↔4, y `assets/handoff.mp4`, 4↔5) son los de Higgsfield con la línea pasada de turquesa a cielo con
   `python3 _herramientas/plotline/recolorear-clips.py` (se corre sobre el clip original; ver el script).
 - **Consultas**: el formulario de contacto de `index.html` abre WhatsApp como siempre y, en el mismo clic, manda la consulta a la bandeja de consultas de BiPlot (`assets/consulta.js`: nombre,
-  correo si lo dejó, mensaje y las etiquetas `utm_*` de la dirección por la que entró la persona, guardadas en
+  correo (obligatorio desde el 22-12-2026, en el contacto, en «Tu cotización» y en Plotty), mensaje y las etiquetas `utm_*` de la dirección por la que entró la persona, guardadas en
   `sessionStorage` al llegar). Plotty, en la oficina, usa el mismo script. Si la bandeja no responde, WhatsApp abre
   igual. El formulario lleva un campo trampa (`sitio`, clase `.hp`) que una persona no ve.
 - `oficina/` — BiPlot HQ, la oficina virtual (el equipo, la calle con la sala de cada empresa y kit para Instagram). Ver `oficina/README.md`.
