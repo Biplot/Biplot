@@ -1058,7 +1058,7 @@ html.e-jugando{overflow:hidden}
       </ul>
       <form class="e-form" id="contactForm" novalidate>
         <label><span>Nombre</span><input name="name" type="text" required minlength="2" autocomplete="name" placeholder="Tu nombre"></label>
-        <label><span>Correo <small>(opcional)</small></span><input name="email" type="email" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
+        <label><span>Correo</span><input name="email" type="email" required maxlength="200" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
         <label><span>¿Qué se repite en tu equipo?</span><textarea name="message" required minlength="5" rows="4" placeholder="Ej.: cada lunes armamos el reporte cruzando cuatro planillas a mano"></textarea></label>
         <label class="hp" aria-hidden="true">Sitio web<input name="sitio" type="text" tabindex="-1" autocomplete="off"></label>
         <button class="e-pill" type="submit">Enviar por WhatsApp</button>
@@ -1093,7 +1093,7 @@ html.e-jugando{overflow:hidden}
     </div>
     <label><span>Nombre</span><input name="name" type="text" required minlength="2" autocomplete="name" placeholder="Tu nombre"></label>
     <label><span>Empresa <small>(opcional)</small></span><input name="empresa" type="text" autocomplete="organization" placeholder="Nombre de tu empresa"></label>
-    <label><span>Correo <small>(opcional)</small></span><input name="email" type="email" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
+    <label><span>Correo</span><input name="email" type="email" required maxlength="200" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" autocomplete="email" placeholder="tucorreo@empresa.cl"></label>
     <label><span>¿Algo que debamos saber? <small>(opcional)</small></span><textarea name="message" rows="3" placeholder="Ej.: hoy los pedidos llegan por WhatsApp y los anotamos en una planilla"></textarea></label>
     <label class="hp" aria-hidden="true">Sitio web<input name="sitio" type="text" tabindex="-1" autocomplete="off"></label>
     <button class="e-pill" type="submit">Agendar por WhatsApp</button>
