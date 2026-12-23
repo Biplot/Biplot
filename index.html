@@ -199,7 +199,7 @@ html:has(.e-carro[open]){overflow:hidden}
 .e-sol-tit{font-size:clamp(36px,6vw,72px);max-width:14ch}
 .e-sol-baj{font-size:clamp(18px,2vw,22px);line-height:1.45;color:#B9C3DE;max-width:46ch;margin-top:18px}
 .e-visor{display:flex;flex-direction:column;gap:18px;margin-top:clamp(40px,5vw,64px)}
-.e-v-lista{order:2;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:6px}
+.e-v-lista{order:2;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;margin-top:6px}
 .e-v-lista [role=tab]{display:grid;gap:3px;align-content:start;text-align:left;background:none;border:0;padding:0;color:#8D9AC0;cursor:pointer;font:inherit;min-width:0}
 .e-v-lista img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#142049;opacity:.5;outline:2px solid transparent;outline-offset:3px;transition:opacity .25s,outline-color .25s;margin-bottom:9px}
 .e-v-lista b{font-size:15px;font-weight:600;color:#AEB9D8;line-height:1.25}
@@ -222,6 +222,10 @@ html:has(.e-carro[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){.e-v-btn[data-pausa]{display:none}}
 .e-v-esc{position:relative;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#142049}
 .e-v-esc>video{display:block;width:100%;height:100%;object-fit:cover}
+.e-v-entra{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:clamp(14px,3vw,32px);text-decoration:none}
+.e-v-entra .e-pill{box-shadow:0 0 0 1px rgba(255,255,255,.22),0 14px 34px -12px rgba(11,21,51,.6)}
+.e-v-entra:hover .e-pill{background:#21357C}
+.e-v-entra:focus-visible{outline:none}.e-v-entra:focus-visible .e-pill{outline:3px solid var(--foco);outline-offset:3px}
 .e-v-pie{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px 40px;align-items:baseline}
 .e-v-pie p{font-size:18px;line-height:1.5;color:#D6DDF0;max-width:60ch}
 .e-v-pie p.ej{font-size:15px;color:#8D9AC0}
@@ -453,8 +457,8 @@ html:has(.e-carro[open]){overflow:hidden}
 .e-visor:-webkit-full-screen .e-sit{font-size:min(1.3cqi,calc((100vh - 230px)/42))}
 .e-visor:fullscreen .e-tour{touch-action:none}
 .e-visor:-webkit-full-screen .e-tour{touch-action:none}
-.e-visor:fullscreen .e-v-lista{grid-template-columns:repeat(7,minmax(0,150px));margin-top:0}
-.e-visor:-webkit-full-screen .e-v-lista{grid-template-columns:repeat(7,minmax(0,150px));margin-top:0}
+.e-visor:fullscreen .e-v-lista{grid-template-columns:repeat(8,minmax(0,150px));margin-top:0}
+.e-visor:-webkit-full-screen .e-v-lista{grid-template-columns:repeat(8,minmax(0,150px));margin-top:0}
 .e-visor:fullscreen .e-v-lista img{margin-bottom:6px;border-radius:10px}
 .e-visor:-webkit-full-screen .e-v-lista img{margin-bottom:6px;border-radius:10px}
 .e-visor:fullscreen .e-v-lista span{display:none}
@@ -619,6 +623,7 @@ html.e-jugando{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.e-pill,.e-tile,.e-faq summary::after,.e-juego{transition:none}.e-tile:hover,.e-juego:hover{transform:none}}
 
 @media (max-width:1000px){
+  .e-v-lista{gap:10px}.e-v-lista b{font-size:14px}.e-v-lista span{font-size:12px}
   .e-v-esc.sit{aspect-ratio:auto}
   .e-sit{position:relative;inset:auto;font-size:15px;grid-template-columns:minmax(0,1fr)}
   .e-sit-web{border-right:0;border-bottom:1px solid var(--cuad)}
@@ -819,6 +824,7 @@ html.e-jugando{overflow:hidden}
       <div class="e-visor" id="e-visor" data-visor data-tabs>
         <div class="e-v-lista" role="tablist" aria-label="Proyectos">
           <button type="button" role="tab" id="e-v-t1" aria-controls="e-v-p1" aria-selected="true"><img src="assets/estudio/m-fundos.webp" alt="" width="384" height="216" loading="lazy"><b>Tour 360</b><span>Fundos de Malalcahuello</span></button>
+          <button type="button" role="tab" id="e-v-t8" aria-controls="e-v-p8" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-tour.webp" alt="" width="384" height="216" loading="lazy"><b>Tour 3D</b><span>Una casa desde su plano</span></button>
           <button type="button" role="tab" id="e-v-t2" aria-controls="e-v-p2" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-rapel.webp" alt="" width="384" height="216" loading="lazy"><b>Casa en 3D</b><span>Nu Home, casa Rapel</span></button>
           <button type="button" role="tab" id="e-v-t6" aria-controls="e-v-p6" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-auto.webp" alt="" width="384" height="216" loading="lazy"><b>Auto por dentro</b><span>Para automotoras</span></button>
           <button type="button" role="tab" id="e-v-t4" aria-controls="e-v-p4" aria-selected="false" tabindex="-1"><img src="assets/estudio/m-perchero.webp" alt="" width="384" height="216" loading="lazy"><b>Tienda 3D</b><span>Happy Thoughts</span></button>
@@ -839,6 +845,14 @@ html.e-jugando{overflow:hidden}
             </div>
           </div>
           <div class="e-v-pie"><p>Cada lote en foto 360 desde dron, con sus vecinos marcados y un minimapa para saber dónde estás. Toca un 360 para caminar al lote siguiente.</p><p class="ej">Así funciona el recorrido que hicimos para Fundos. Lotes y distancias reales.</p></div>
+        </div>
+        <div class="e-v-pan" role="tabpanel" id="e-v-p8" aria-labelledby="e-v-t8" hidden>
+          <div class="e-v-cab"><h3>Del plano 2D al tour 3D<span>Casa de ejemplo</span></h3><div class="e-v-ctrl"><button type="button" class="e-v-btn" data-pausa="e-vid-tour" aria-pressed="false">Pausar</button><button type="button" class="e-v-btn" data-pantalla hidden>Pantalla completa</button></div></div>
+          <div class="e-v-esc">
+            <video id="e-vid-tour" data-auto muted loop playsinline preload="none" width="1280" height="720" poster="assets/estudio/s-tour-poster.webp" src="assets/estudio/s-tour.mp4" aria-label="Un plano 2D se levanta y se convierte en una casa de dos pisos; después la cámara entra caminando por la puerta y muestra el living y la cocina"></video>
+            <a class="e-v-entra" href="tour-modular/"><span class="e-pill">Entrar al tour</span></a>
+          </div>
+          <div class="e-v-pie"><p>Convertimos un plano 2D simple en una casa que tu cliente gira, recorre por dentro y comenta lugar por lugar. Así sabe si es lo que quiere antes de construir.</p><p class="ej">El tour funciona completo: entra y pruébalo.</p></div>
         </div>
         <div class="e-v-pan" role="tabpanel" id="e-v-p2" aria-labelledby="e-v-t2" hidden>
           <div class="e-v-cab"><h3>Casa Rapel<span>Nu Home, del plano al 3D</span></h3><div class="e-v-ctrl"><button type="button" class="e-v-btn" data-pausa="e-vid-rapel" aria-pressed="false">Pausar</button><button type="button" class="e-v-btn" data-pantalla hidden>Pantalla completa</button></div></div>
@@ -1110,7 +1124,7 @@ html.e-jugando{overflow:hidden}
   <div class="in">
     <div class="top">
       <div class="marca"><svg viewBox="0 0 478.20 149.49" role="img" aria-label="BiPlot"><use href="#lg"/></svg><span>Automatización a la medida</span></div>
-      <nav aria-label="Más enlaces"><a href="oficina/">BiPlot HQ</a><a href="oficina/play/">BiPlot.Play</a><a href="oficina/#conversar">Conversa con Plotty</a><a href="diario/">La Línea</a><a href="plotline.html">Cómo pensamos la automatización</a><a href="https://rumbo.biplot.cl/conoce/">Rumbo</a><a href="https://wa.me/56966275675" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:admin@biplot.cl">admin@biplot.cl</a></nav>
+      <nav aria-label="Más enlaces"><a href="tour-modular/">Tour 3D</a><a href="oficina/">BiPlot HQ</a><a href="oficina/play/">BiPlot.Play</a><a href="oficina/#conversar">Conversa con Plotty</a><a href="diario/">La Línea</a><a href="plotline.html">Cómo pensamos la automatización</a><a href="https://rumbo.biplot.cl/conoce/">Rumbo</a><a href="https://wa.me/56966275675" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:admin@biplot.cl">admin@biplot.cl</a></nav>
     </div>
     <div class="legal"><span>Biplot SpA · RUT 78.522.367-5 · Monjitas 527, oficina 1207, Santiago, Chile</span><span><a href="privacidad/">Política de privacidad</a> · © <span id="ano">2026</span> BiPlot</span></div>
     <p class="nota">Las imágenes de este sitio representan conceptos; no son fotografías de clientes ni de instalaciones reales.</p>

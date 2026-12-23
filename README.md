@@ -10,9 +10,12 @@ Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
   trabajamos con precios sin montos, casos (Fundos 360, Nu Home 360 y «Tu proyecto»; los dos primeros enlazan a su
   sala), quiénes somos, más de BiPlot (la oficina, La Línea y Rumbo), preguntas y contacto.
   - «Más allá de la operación» es un visor de proyectos (`assets/estudio/visor.js`, sin librerías): el tour 360 de
-    Fundos en WebGL (fotos en `assets/estudio/360/`, lotes y distancias reales en el JSON del HTML), la casa Rapel de
-    Nu Home y el perchero de Happy Thoughts en video, un CRM de ejemplo donde quien visita le escribe al asistente, y
-    Rumbo de verdad dentro de un celular. Los videos corren solo si se ven y nunca con «reducir movimiento».
+    Fundos en WebGL (fotos en `assets/estudio/360/`, lotes y distancias reales en el JSON del HTML), el tour 3D de una
+    casa hecha desde su plano (un video corto y el botón que entra a `tour-modular/`), la casa Rapel de Nu Home y el
+    perchero de Happy Thoughts en video, un CRM de ejemplo donde quien visita le escribe al asistente, y Rumbo de verdad
+    dentro de un celular. Los videos corren solo si se ven y nunca con «reducir movimiento».
+  - El video de la pestaña «Tour 3D» (`assets/estudio/s-tour.mp4`) es el mismo tour, avanzado cuadro a cuadro. Si el tour
+    cambia, se vuelve a grabar con `_herramientas/tour-portada/grabar.ps1` (Windows, usa el Edge del equipo).
   - Rumbo corre desde `assets/estudio/rumbo-demo/`, una copia congelada de la app (sin servidor ni claves, `noindex`)
     con la cuenta de ejemplo de Camila, que se rehace cada vez que se abre y queda solo en el navegador. Se carga
     recién al llegar a su pestaña. Para actualizarla: `python3 _herramientas/rumbo-demo/armar.py ../rumbo`.
@@ -49,8 +52,8 @@ Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
 - `propuestas/fundos-inmobiliaria/` — propuesta de sitio para Fundos Inmobiliaria (no indexada; ver su README).
 - `tour-modular/` — biplot.cl/tour-modular: un plano 2D que se levanta en 3D, se recorre por dentro y se comenta por
   recinto. Es una copia de lo que publica el repositorio `Biplot/tour-modular` (`index.html`, `css`, `js`, `d` y `ar`):
-  los cambios se hacen y se prueban allá, y después se copian acá. Los tipos de los modelos de realidad aumentada están
-  en `vercel.json`.
+  los cambios se hacen y se prueban allá, y después se copian acá. Se entra desde la pestaña «Tour 3D» del visor de la
+  portada y desde el pie. Los tipos de los modelos de realidad aumentada están en `vercel.json`.
 
 ## Desarrollo local
 
