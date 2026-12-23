@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>De plano 2D a recorrido 3D · BiPlot</title>
+<meta name="description" content="Convertimos un plano 2D simple en una experiencia 3D: lo giras, lo recorres por dentro, pruebas cambios y decides si es lo que quieres antes de construir.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F8FB">
+<meta property="og:title" content="Un plano 2D que se puede recorrer"><meta property="og:description" content="BiPlot convierte tu plano en un modelo 3D para recorrerlo y decidir si es lo que quieres antes de construir."><meta property="og:type" content="website"><meta property="og:image" content="https://biplot.cl/tour-modular/d/portada.jpg">
+<link rel="icon" href="d/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="css/tour.css">
+<link rel="modulepreload" href="js/app.js"><link rel="modulepreload" href="js/motor.js"><link rel="modulepreload" href="js/plano.js"><link rel="modulepreload" href="js/opciones.js"><link rel="modulepreload" href="js/ar.js"><link rel="modulepreload" href="js/comprime.js"><link rel="modulepreload" href="js/lista.js"><link rel="modulepreload" href="js/gl.js"><link rel="modulepreload" href="js/mate.js"><link rel="modulepreload" href="js/piezas.js"><link rel="modulepreload" href="js/imagen.js"><link rel="modulepreload" href="js/sombras.js">
+</head><body data-modo="carga" class="intro">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0.00 -148.00 478.20 149.49"><path d="M15.86 0L36.6 0L36.6 -148L15.86 -148L15.86 0ZM0 0L62.86 0L62.86 -21.36L0 -21.36L0 0ZM15.86 -65.64L62.86 -65.64L62.86 -87L15.86 -87L15.86 -65.64ZM0 -126.64L58.86 -126.64L58.86 -148L0 -148L0 -126.64ZM62.86 0C86.88 0 106.36 -19.48 106.36 -43.5C106.36 -67.52 86.88 -87 62.86 -87L62.86 -65.64C75.09 -65.64 85 -55.73 85 -43.5C85 -31.27 75.09 -21.36 62.86 -21.36ZM58.86 -65.64C81.6 -65.64 100.04 -84.08 100.04 -106.82C100.04 -129.56 81.6 -148 58.86 -148L58.86 -126.64C69.81 -126.64 78.68 -117.76 78.68 -106.82C78.68 -95.87 69.81 -87 58.86 -87ZM135.72 0L156.46 0L156.46 -100L135.72 -100L135.72 0ZM119.86 -80.77L156.46 -80.77L156.46 -100L119.86 -100L119.86 -80.77ZM119.86 0L172.32 0L172.32 -19.23L119.86 -19.23L119.86 0ZM146.09 -114C152.73 -114 158.12 -119.39 158.12 -126.03C158.12 -132.67 152.73 -138.06 146.09 -138.06C139.45 -138.06 134.06 -132.67 134.06 -126.03C134.06 -119.39 139.45 -114 146.09 -114ZM183.32 0L200.32 0L200.32 -148L183.32 -148L183.32 0ZM183.32 -64L229.32 -64L229.32 -81.51L183.32 -81.51L183.32 -64ZM183.32 -130.49L229.32 -130.49L229.32 -148L183.32 -148L183.32 -130.49ZM229.32 -64C252.52 -64 271.32 -82.8 271.32 -106C271.32 -129.2 252.52 -148 229.32 -148L229.32 -130.49C242.85 -130.49 253.81 -119.53 253.81 -106C253.81 -92.47 242.85 -81.51 229.32 -81.51ZM284.82 0L301.82 0L301.82 -148L284.82 -148L284.82 0ZM366.41 -101.39C338.91 -99.57 317.71 -76.42 318.32 -48.87C318.93 -21.31 341.12 0.88 368.67 1.49C396.23 2.09 419.38 -19.1 421.2 -46.6L403.63 -46.6C401.84 -28.8 386.55 -15.43 368.67 -16.03C350.79 -16.63 336.43 -30.98 335.84 -48.86C335.24 -66.75 348.61 -82.03 366.41 -83.82ZM444.2 0L461.2 0L461.2 -126L444.2 -126L444.2 0ZM431.2 -84.7L478.2 -84.7L478.2 -100L431.2 -100L431.2 -84.7Z" fill="currentColor"/><path d="M421.2 -53.4C419.49 -79.16 398.97 -99.68 373.21 -101.39L373.21 -83.82C389.29 -82.2 402.01 -69.48 403.63 -53.4Z" fill="var(--rojo)"/></symbol></svg>
+<canvas id="v" tabindex="0" aria-label="Modelo 3D del proyecto"></canvas>
+<div id="plano" role="img" aria-label="Plano 2D del proyecto"><div id="lamina"><div id="h1" class="hoja ve"></div><div id="h2" class="hoja"></div></div></div>
+<script>
+// aviso cuando algo impide seguir
+self.falla=e=>{const m=typeof e==='string'?e:/fetch|network|load failed|import/i.test(e?.message||'')?'Se cortó la conexión mientras cargaba el modelo.':'No se pudo mostrar el modelo: '+(e?.message||e);let d=document.getElementById('falla');if(!d){document.body.insertAdjacentHTML('beforeend','<div id="falla" role="alert"><p></p><button class="pill" onclick="location.reload()">Volver a cargar</button></div>');d=document.getElementById('falla')}d.firstElementChild.textContent=m};
+// pide un archivo; si la red se corta, insiste unas veces antes de rendirse
+self.trae=async(u,como='text')=>{for(let k=0;;k++)try{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return await r[como]()}catch(e){if(k>2)throw e;await new Promise(f=>setTimeout(f,[1000,3000,8000][k]))}};
+// pantalla: grande (panel al lado), chica (panel abajo) o celular acostado (panel angosto al lado). lado y bajo: lo que ocupa el panel. Los mismos límites están en css/tour.css
+self.marco=()=>{const w=innerWidth,h=innerHeight,c=document.body.classList,intro=c.contains('intro'),ab=c.contains('panelabierto'),acostada=h<=500&&w>=h,chica=acostada||w<=1000||h<=500;
+ return{w,h,intro,chica,acostada,lado:acostada?intro||ab?332:0:chica?0:392,bajo:!chica?0:acostada?intro||ab?0:58:intro?224:ab?h*.5:70}};
+// El plano 2D se ve apenas abre la página. La cámara del modelo usa este mismo encuadre: por eso los muros se levantan justo desde sus líneas.
+self.encuadra=()=>{const{w,h,intro,chica,acostada,lado}=marco(),t=acostada?60:chica?64:72,quita=i=>acostada?i?14:66:chica?i?224:138:i?28:86,W=w-lado-(chica?18:44),
+ C=i=>{const H=Math.max(90,h-t-quita(i));return[[0,-1.75,-1.75,25.5,12.6],[0,2.5,-1.2,18.6,10.2],[1,2.5,-1.2,18.6,10.2]].map(([v,a,b,c,d])=>({v,x:(a+c)/2,y:(b+d)/2,s:v?Math.min(W/(d-b),H/(c-a)):Math.min(W/(c-a),H/(d-b)),cx:(w-lado)/2,cy:t+H/2}))},
+ // el lado para el que queda el plano se elige una vez: no cambia al terminar la portada
+ N=C(false);return C(intro)[N[0].s>28?0:N[1].s>N[2].s?1:2]};
+self.ubicaPlano=e=>{const l=document.getElementById('lamina');l.style.transform=`translate(${e.cx}px,${e.cy}px) rotate(${e.v?-90:0}deg) scale(${e.s/100}) translate(${-(e.x+1.75)*100}px,${-(e.y+1.75)*100}px)`;
+ if(l.dataset.v!==String(e.v)||e.nuevo){l.dataset.v=e.v;for(const g of l.querySelectorAll('.t'))g.setAttribute('transform',`translate(${g.dataset.p})${e.v?' rotate(90)':''}`);
+  for(const t of l.querySelectorAll('.c')){t.setAttribute('transform',t.getAttribute('transform').split(' rot')[0]+` rotate(${e.v?90:-90})`);t.setAttribute('y',e.v?20:0)}}};
+self.plano1=trae('d/plano1.svg');plano1.then(s=>{document.getElementById('h1').innerHTML=s;ubicaPlano({...encuadra(),nuevo:1});document.getElementById('lamina').classList.add('dibuja');self.vePlano=performance.now()});
+addEventListener('resize',self.reubica=()=>document.body.dataset.modo==='carga'&&ubicaPlano(encuadra()));
+</script>
+<div id="rotulos"></div>
+<div id="velo"></div>
+<header>
+  <a class="logo" href="https://biplot.cl/" aria-label="BiPlot, inicio"><svg viewBox="0 0 478.2 149.49" aria-hidden="true"><use href="#lg"/></svg></a>
+  <nav id="modos" aria-label="Cómo ver el proyecto"><button data-ir="plano">Plano<i> 2D</i></button><button data-ir="maqueta"><i>Modelo </i>3D</button><button data-ir="camina">Recorrer</button><button data-ir="ar" aria-label="En tu terreno"><i>En tu terreno</i><u>Terreno</u></button></nav>
+</header>
+<div id="abajo"><div id="pisos" role="group" aria-label="Pisos"><button data-corte="todo" aria-pressed="true">Completo</button><button data-corte="2">2º piso</button><button data-corte="1">1er piso</button></div><button id="alza" class="pill">Levantar en 3D</button></div>
+
+<aside id="panel" aria-label="Tu proyecto">
+  <button id="asa" aria-expanded="false" aria-controls="cuerpo"><span>Probar cambios</span></button>
+  <div id="intro"><h1>Un plano 2D que se puede recorrer</h1><p class="sub">Lo convertimos en 3D para que veas si es lo que quieres antes de construir.</p><div id="barra"><i></i></div><p id="txt" role="status">Levantando el modelo…</p></div>
+  <div id="cuerpo">
+    <h1>¿Es lo que quieres?</h1>
+    <p class="sub">Camínalo por dentro, prueba otras terminaciones y anota lo que cambiarías.</p>
+    <section id="revision" hidden><h2>Tu revisión</h2><p id="otra" hidden>Llegó por link. En este equipo hay otra guardada. <button>Ver la guardada</button></p><ul id="notas"></ul><a id="envia" class="pill claro" target="_blank" rel="noopener">Enviar revisión</a></section>
+    <div id="opciones"></div>
+  </div>
+  <div id="pie"><a id="wa" class="pill" target="_blank" rel="noopener" href="https://wa.me/56966275675">Envíanos tu plano</a><button id="compartir" class="pill claro">Copiar link</button></div>
+</aside>
+
+<div id="camina">
+  <div id="aqui"><b id="lugar" aria-live="polite"></b><div><button id="si" aria-pressed="false">Así lo quiero</button><button id="cambio" aria-pressed="false">Cambiaría algo</button></div></div>
+  <div id="herr"><button id="bsilla" aria-pressed="false">Silla de ruedas</button><button id="bmouse">Mirar con el mouse</button><button id="bpant">Pantalla completa</button></div>
+  <div id="palanca" aria-hidden="true"><i></i></div>
+  <div id="mapa"><div id="mapc"><b id="cual">1er piso</b><button id="bpiso">Ver el 2º piso</button></div><canvas id="pl" role="img" aria-label="Plano: toca un lugar para ir ahí"></canvas></div>
+</div>
+<div id="ayuda" class="fuera" role="status"></div>
+
+<dialog id="nota" aria-labelledby="notat"><form method="dialog"><h2 id="notat">¿Qué cambiarías aquí?</h2><textarea id="notax" rows="3" maxlength="240" aria-labelledby="notat" placeholder="Por ejemplo: la ventana más grande"></textarea><div class="dos"><button class="pill" value="si">Guardar</button><button class="pill claro" value="no" formnovalidate>Cancelar</button></div></form></dialog>
+<dialog id="ar" aria-labelledby="art"><h2 id="art">Míralo en tu terreno</h2>
+  <div id="arcel"><p>Párate donde iría, con espacio alrededor, y apunta la cámara al suelo.</p>
+    <a class="pill" id="arreal" rel="ar">Tamaño real</a><a class="pill claro" id="armesa" rel="ar">Maqueta sobre la mesa</a></div>
+  <div id="arpc"><p>Se ve con el celular. Escanea el código con la cámara:</p><canvas id="qr" width="330" height="330" role="img" aria-label="Código QR con el link de este tour"></canvas></div>
+  <p class="nota">Se muestra con las terminaciones originales.</p>
+  <form method="dialog"><button class="pill claro">Cerrar</button></form></dialog>
+
+<noscript><p style="padding:20vh 8vw">Este tour necesita JavaScript.</p></noscript>
+<script type="module">
+const abre=()=>import('./js/app.js').catch(e=>{console.error(e);falla(e)});
+// quien llega por el código QR quiere verlo en su terreno: primero eso, y el modelo se carga al cerrar la ventana
+if(location.hash==='#ar')import('./js/ar.js').then(m=>{if(!m.cel)return abre();history.replaceState(null,'',location.pathname+location.search);m.abreAR();document.getElementById('ar').addEventListener('close',abre,{once:true})}).catch(abre);else abre();
+</script>
+</body></html>

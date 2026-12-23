@@ -47,6 +47,10 @@ Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
   biplot.cl/diario/; el correo se arma desde el mismo contenido con `node diario/_herramientas/armar.mjs`. La N.º 0 es la
   edición de prueba (no indexada). Ver `diario/README.md`.
 - `propuestas/fundos-inmobiliaria/` — propuesta de sitio para Fundos Inmobiliaria (no indexada; ver su README).
+- `tour-modular/` — biplot.cl/tour-modular: un plano 2D que se levanta en 3D, se recorre por dentro y se comenta por
+  recinto. Es una copia de lo que publica el repositorio `Biplot/tour-modular` (`index.html`, `css`, `js`, `d` y `ar`):
+  los cambios se hacen y se prueban allá, y después se copian acá. Los tipos de los modelos de realidad aumentada están
+  en `vercel.json`.
 
 ## Desarrollo local
 
