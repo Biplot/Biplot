@@ -136,7 +136,7 @@
          todavía no hay ninguna, cuándo sale la próxima. La tele de BiPlot.TV lleva sus titulares en el cintillo. */
       quiosco: { nombre: 'El quiosco', sub: 'La Línea, el diario de BiPlot', etiqueta: 'La plaza · El quiosco',
         titulo: 'La Línea, el diario de BiPlot',
-        texto: 'Cada lunes, lo que movió a las pymes de Chile en cinco minutos: cada cifra con su fuente y su «por qué importa», firmado por el equipo de la oficina.' },
+        texto: 'Cada lunes, lo que movió a los negocios de Chile en cinco minutos: cada cifra con su fuente y su «por qué importa», firmado por el equipo de la oficina.' },
       /* BiPlot.Play, la sala de juegos de la plaza (barrio.mjs, junto al canal). Su vista previa lleva a La visita, en
          oficina/play/: un problema de ejemplo de punta a punta en diez pasos, con un minijuego en siete de ellos. Cada
          juego dice su fase, su nombre (el mismo de MINIS en play/visita.js) y quién lo lleva. */
@@ -316,7 +316,7 @@
               texto: 'La línea del piso parte color papel, como en 1985, y va tomando el color de cada época hasta volverse azul cielo en BiPlot HQ. Después vuelve por una pieza de cada desarrollo, en el orden en que llegaron, y termina en tu turno.',
               botones: ['recorrer', { zona: 'fichero', texto: 'Todos los casos' }] },
             papel: { nombre: 'La libreta', ceja: '1985 · El papel', titulo: 'Antes de todo esto, había una libreta',
-              texto: 'Planillas a mano, un clip para no perder la hoja y una corrección en rojo sobre el número que no cuadraba. Así seguía operando, hasta hace muy poco, casi cualquier pyme de servicios: un cuaderno, WhatsApp, un Excel y la memoria de una sola persona sosteniendo el proceso completo.',
+              texto: 'Planillas a mano, un clip para no perder la hoja y una corrección en rojo sobre el número que no cuadraba. Así seguía operando, hasta hace muy poco, casi cualquier negocio de servicios: un cuaderno, WhatsApp, un Excel y la memoria de una sola persona sosteniendo el proceso completo.',
               botones: [{ url: '../plotline.html#ch0', texto: 'Ver el capítulo' }] },
             terminal: { nombre: 'La terminal', ceja: '1990 · El diagnóstico', titulo: 'Todo cambio serio empieza por leer el proceso real',
               texto: 'Antes de tocar nada, se entiende paso a paso cómo trabaja el equipo, sin apurarse a la solución. Así parte hoy cada proyecto en BiPlot: con el diagnóstico y la línea base contra la que se mide todo.',
@@ -456,7 +456,7 @@
               video: { h: '../assets/oficina/visita-plotty-h.mp4', v: '../assets/oficina/visita-plotty-v.mp4', poster: '../assets/oficina/visita-plotty-h.jpg' },
               botones: [{ hq: true, texto: 'Pasar a BiPlot HQ' }] },
             teaser: { nombre: 'BiPlot en 30 segundos', ceja: 'BiPlot · El teaser', titulo: 'Planillas. Chats. Copiar y pegar.', duracion: '0:30', pantalla: 'teaser',
-              texto: 'Así opera la mayoría de las pymes. En 30 segundos: primero entendemos tu negocio, después elegimos lo justo (a veces la respuesta no es más software) y todo tu proceso queda conectado, de punta a punta.',
+              texto: 'Así opera la mayoría de los negocios. En 30 segundos: primero entendemos tu negocio, después elegimos lo justo (a veces la respuesta no es más software) y todo tu proceso queda conectado, de punta a punta.',
               chips: ['BiPlot', '0:30', '16:9 y 9:16'],
               video: { h: '../assets/casos/teaser-biplot-h.mp4', v: '../assets/casos/teaser-biplot-v.mp4', poster: '../assets/casos/teaser-biplot-h.jpg' },
               botones: [{ chat: true }] },
@@ -1062,8 +1062,8 @@
             plotty: { nombre: 'Tres preguntas', ceja: 'Plotty · Recepción', titulo: 'Tres preguntas y te digo por dónde partir',
               texto: '¿A qué se dedica tu negocio? ¿Dónde vive hoy tu operación? ¿Cuántas horas a la semana se van en tareas que se repiten? Con eso, Plotty te dice por dónde partir. Prometido: no es un formulario.',
               botones: [{ chat: true }] },
-            espera: { nombre: 'La sala de espera', ceja: 'Pymes como la tuya', titulo: 'Tu operación creció más rápido que tus procesos',
-              texto: 'Trabajamos con pymes de servicios profesionales que sienten que su operación creció más rápido que sus procesos. Si hoy todo vive en planillas, en un cuaderno o en WhatsApp, llegaste al lugar correcto.',
+            espera: { nombre: 'La sala de espera', ceja: 'Negocios como el tuyo', titulo: 'Tu operación creció más rápido que tus procesos',
+              texto: 'Trabajamos con negocios de servicios profesionales que sienten que su operación creció más rápido que sus procesos. Si hoy todo vive en planillas, en un cuaderno o en WhatsApp, llegaste al lugar correcto.',
               chips: ['En planillas', 'En WhatsApp y papel', 'En un sistema que no conversa con nada'], botones: [{ chat: true }] },
             maqueta: { nombre: 'La maqueta del barrio', ceja: 'La maqueta', titulo: 'Un local para cada proyecto',
               texto: 'Así es la calle principal: un local por proyecto, cada uno con su marca en el techo y su sala adentro. El sitio libre, entre Rococoro.studio y El Archivo, espera el próximo. Encima flota Atlas, que proyecta el mapa y ve todo el panorama. Los proyectos que no se muestran con su propio dibujo van en la calle de su rubro.' },
@@ -1088,7 +1088,7 @@
           },
           recorrido: [
             { zona: 'plotty', titulo: 'La entrada', texto: '¡Hola! Soy Plotty. Este local espera un proyecto: el tuyo. Te muestro cómo se trabaja con BiPlot.' },
-            { zona: 'espera', titulo: 'La sala de espera', texto: 'Aquí esperan otras pymes: tres Excel, un cuaderno, WhatsApp. ¿Te suena?' },
+            { zona: 'espera', titulo: 'La sala de espera', texto: 'Aquí esperan otros negocios: tres Excel, un cuaderno, WhatsApp. ¿Te suena?' },
             { zona: 'maqueta', titulo: 'La maqueta', texto: 'Esta es la calle. Atlas la mira desde arriba, con todo el panorama, y este sitio libre puede ser el tuyo.' },
             { zona: 'piloto', titulo: 'El local piloto', texto: 'Así se vería el tuyo: tu marca en el techo y tu sala con un enlace para tus clientes.' },
             { zona: 'avance', titulo: 'Cómo avanza', texto: 'Cuatro etapas y diez fases, con alguien a cargo de cada una. Atlas las ve todas a la vez.' },

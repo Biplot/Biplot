@@ -55,7 +55,7 @@ const FIRMAS = {
 const SECCIONES = [
   { id: 'portada', kicker: 'Portada', firma: 'aby', importa: 'Por qué importa' },
   { id: 'dato', kicker: 'Economía', nombre: ['El', 'dato'], firma: 'bucle', importa: 'Para tu empresa' },
-  { id: 'maquinas', kicker: 'IA y automatización', nombre: ['Las', 'máquinas'], firma: 'engine', importa: 'Qué cambia para una pyme' },
+  { id: 'maquinas', kicker: 'IA y automatización', nombre: ['Las', 'máquinas'], firma: 'engine', importa: 'Qué cambia para tu negocio' },
   { id: 'planos', kicker: 'Gestión de empresas', nombre: ['Sala de', 'planos'], firma: 'architect', importa: 'Para llevar' },
   { id: 'caso', kicker: 'Casos de éxito', nombre: ['El caso de', 'la semana'], firma: 'lupe' },
   { id: 'marcador', kicker: 'Deporte', nombre: ['El', 'marcador'], firma: 'aby', importa: 'La jugada' },

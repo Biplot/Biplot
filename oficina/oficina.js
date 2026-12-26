@@ -2722,7 +2722,7 @@
     ['zona', 'archivo', 'El Archivo', 'El museo de BiPlot: del papel a hoy, con una pieza de cada desarrollo. Y el fichero, con todos los casos por rubro.'],
     ['zona', 'tv', 'BiPlot.TV', 'El canal de BiPlot: los capítulos animados, la oficina y los casos, en video. Hoy se estrena «Un bocado a la vez».'],
     ['zona', 'play', 'BiPlot.Play', 'La sala de juegos de BiPlot: La visita, un problema de punta a punta en diez pasos. En cada sala lo haces tú, en un minijuego.'],
-    ['zona', 'quiosco', 'El quiosco', 'Aquí se vende La Línea, el diario de BiPlot: cada lunes, la semana de las pymes en cinco minutos.'],
+    ['zona', 'quiosco', 'El quiosco', 'Aquí se vende La Línea, el diario de BiPlot: cada lunes, la semana de los negocios en cinco minutos.'],
     ['zona', 'libre', 'Tu proyecto aquí', 'Este local está esperando el próximo proyecto. ¿Conversamos?']
   ].filter(function (g) { return g[0] === 'actor' || zonaPorId(g[1]); });
   var guia = $('#guia'), pasoGuia = 0;
