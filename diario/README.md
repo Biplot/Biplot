@@ -39,7 +39,7 @@ personajes ni logos de ninguna serie o editorial.
 |---|---|---|
 | Portada | Aby (PRENSA) | Las tres noticias de la semana, la primera a todo lo ancho con su «¡Último minuto!», y la nota de la redacción |
 | El dato · Economía | Bucle (E3) | Un número explicado; la UF, el dólar, el IPSA y el cobre van en «Mercados», al comienzo del capítulo 1 |
-| Las máquinas · IA y automatización | The Engine (E4) | IA y automatización aterrizadas: «Qué cambia para una pyme» |
+| Las máquinas · IA y automatización | The Engine (E4) | IA y automatización aterrizadas: «Qué cambia para tu negocio» |
 | Sala de planos · Gestión | The Architect (E2) | Una idea de gestión con evidencia: «Para llevar» |
 | El caso de la semana | Lupe (E1) | Una tira de tres paneles: lo que pasaba, lo que cambiaron y lo que pasó, con cifras |
 | El marcador · Deporte | Aby (PRENSA) | Contado como un partido, en paneles con líneas de acción y su «¡DON!», y «Lo que viene» |
