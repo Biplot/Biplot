@@ -3,7 +3,7 @@
 import { salaHaru, componer, P } from './sala.mjs';
 import { maqueta, MEDIA, caras } from '../mock-comun.mjs';
 
-const EQUIPO = ['lupe', 'architect', 'celda', 'engine', 'grilla', 'bucle', 'tamandua', 'faro'];
+const EQUIPO = ['lupe', 'architect', 'engine', 'grilla', 'bucle', 'tamandua'];   // sin Celda ni Faro, que salieron del elenco
 const css = `
 .burbuja.hr small{color:#B93620}
 .hr-barra{background:#15120F;color:#F3EDE1;border:1px solid rgba(201,162,78,.45)}

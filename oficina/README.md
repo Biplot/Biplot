@@ -32,7 +32,7 @@ sola paleta para todos y en dos versiones:
   el grupo `.pj-num`: si el personaje mira al otro lado, `oficina.css` lo vuelve a dar vuelta para que se lea.
 
 Los dibujos de antes quedan en `_herramientas/dibujos/` (`banda/`, `ilustracion/` y `ANTERIORES` en
-`cabezones/todos.mjs`), fuera de la oficina. Aby conserva su vestuario de gala (`aby-elegante`) en su dibujo anterior.
+`cabezones/todos.mjs`), fuera de la oficina. Su vestuario de gala (`aby-elegante`) queda guardado ahí, en su dibujo anterior, también fuera de la oficina.
 Los números: Lupe 1, The Architect 2, Bucle 3, The Engine 4, Grillo 5, Tamandúa 6 y Plotty 0. Coral no aparece en ningún
 dibujo.
 
@@ -725,8 +725,8 @@ previa de Haru, su sala, la calle al volver, la oficina por dentro y una ficha).
 de todo el elenco (Plotty, Atlas, el equipo y Aby), en WebP de 160 × 160 con el círculo y el
 fondo transparente (la pieza `cara-<id>` del kit). Las usan `plotline.html`, en «Hoy · BiPlot HQ», y BiPlot.Play (la de
 Aby, cuando conduce «Al aire»; así se ve también en el juego suelto, que no carga el elenco). Su círculo (`.k-cara`
-en `kit/kit.css`) es el de la v2: fondo `#1B2D6E` y anillo cielo. Las de Celda, Faro y Pepa no se regeneran (ya no están
-en el equipo) y quedan con el círculo anterior, porque sólo las usan los bocetos de `_herramientas/propuestas/`.
+en `kit/kit.css`) es el de la v2: fondo `#1B2D6E` y anillo cielo. Las de Celda, Faro y Pepa ya no están (salieron del equipo
+en el reboot); sus dibujos siguen en `cabezones/`.
 
 **Carruseles de marca.** Las piezas de varias láminas viven en `_herramientas/instagram/`: una página por pieza, donde
 cada `.lamina` es una imagen de 1080 × 1350. Se exportan a PNG con

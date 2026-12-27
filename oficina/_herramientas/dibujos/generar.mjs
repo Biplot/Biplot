@@ -157,8 +157,6 @@ for (const id of IDS) {
     svg: `<image href="${CARPETA_ELENCO}${id}.webp" x="${x}" y="${y}" width="${r(w * k)}" height="${r(h * k)}"/>`,
     cabeza: [x + cara[0] * k, y + cara[1] * k, cara[2] * k, cara[2] * k].map(r).join(' ') };
 }
-const ab = await import('./ilustracion/aby.mjs');
-ILUS['aby-elegante'] = { vb: '0 0 300 520', svg: prefijar(redondear(ab.abyElegante()), 'il-abye'), cabeza: '84 46 132 132' };
 const ilus = CABECERA('ilustraciones') + `/*
  * La ilustración de cada integrante (el elenco de 2027: imágenes de assets/oficina/elenco/), para las fichas
  * de la oficina, el kit y los videos. Se carga recién cuando se abre la primera ficha.
