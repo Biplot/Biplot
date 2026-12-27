@@ -6,7 +6,7 @@
 las herramientas y las caras), pero nada se ve en el sitio:
 
 - `vercel.json` redirige `biplot.cl/diario` y todo lo que hay adentro (ediciones, `ultima.json` e imágenes) a la portada,
-  con una redirección temporal. Lo que leía `ultima.json` (la demo de Rumbo, por ejemplo) se queda sin consejo y no se
+  con una redirección temporal (cuatro reglas: con `trailingSlash`, las direcciones que terminan en barra necesitan la suya). Lo que leía `ultima.json` (la demo de Rumbo, por ejemplo) se queda sin consejo y no se
   rompe.
 - La portada (`index.html`) ya no tiene el cuadro ni el enlace de La Línea; Rumbo ocupa la fila entera en «Más de BiPlot».
 - La oficina no pide `ultima.json` (`salas.quiosco.enPausa` en `oficina/datos.js`), así que no hay cintillo, canal,
@@ -14,7 +14,7 @@ las herramientas y las caras), pero nada se ve en el sitio:
   (`QUIOSCO_CERRADO` en `oficina/_herramientas/dibujos/barrio/barrio.mjs`), y su panel y el estante de El Archivo dicen
   que vuelve.
 
-**Para reabrirla:** se sacan las dos redirecciones de `/diario` en `vercel.json`; se vuelven a poner el cuadro
+**Para reabrirla:** se sacan las cuatro redirecciones de `/diario` en `vercel.json`; se vuelven a poner el cuadro
 (`#diario`, con `assets/estudio/mb-linea.webp`) y el enlace del pie en `index.html`, con Rumbo de nuevo en media fila; en
 `oficina/datos.js`, `salas.quiosco.enPausa: false` y el estante `hemeroteca` de El Archivo con su título, su texto y el
 botón «Ir a la hemeroteca» de antes; y `QUIOSCO_CERRADO = false`, regenerando los dibujos
