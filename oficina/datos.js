@@ -133,10 +133,17 @@
     salas: {
       /* El quiosco de diarios de la plaza vende La Línea, el diario de BiPlot. Su panel muestra la última edición (oficina.js
          lee ../diario/ultima.json, que arma diario/_herramientas/armar.mjs sólo con las que no son de prueba) o, si
-         todavía no hay ninguna, cuándo sale la próxima. La tele de BiPlot.TV lleva sus titulares en el cintillo. */
+         todavía no hay ninguna, cuándo sale la próxima. La tele de BiPlot.TV lleva sus titulares en el cintillo.
+         La Línea está EN PAUSA desde diciembre de 2026 (enPausa): biplot.cl/diario redirige a la portada (vercel.json),
+         la oficina no pide ultima.json (sin edición no hay cintillo, ni canal, ni marcador, ni la nota en las fichas), el
+         quiosco tiene la cortina abajo con un «PRÓXIMAMENTE» (su dibujo en barrio.mjs) y su panel dice `pausa`. Para reabrirla, ver
+         «En pausa» en diario/README.md. */
       quiosco: { nombre: 'El quiosco', sub: 'La Línea, el diario de BiPlot', etiqueta: 'La plaza · El quiosco',
         titulo: 'La Línea, el diario de BiPlot',
-        texto: 'Cada lunes, lo que movió a los negocios de Chile en cinco minutos: cada cifra con su fuente y su «por qué importa», firmado por el equipo de la oficina.' },
+        texto: 'Cada lunes, lo que movió a los negocios de Chile en cinco minutos: cada cifra con su fuente y su «por qué importa», firmado por el equipo de la oficina.',
+        enPausa: true,
+        subPausa: 'Próximamente',
+        pausa: 'La Línea, el diario de BiPlot, se tomó una pausa: el quiosco vuelve a abrir próximamente.' },
       /* BiPlot.Play, la sala de juegos de la plaza (barrio.mjs, junto al canal). Su vista previa lleva a La visita, en
          oficina/play/: un problema de ejemplo de punta a punta en diez pasos, con un minijuego en siete de ellos. Cada
          juego dice su fase, su nombre (el mismo de MINIS en play/visita.js) y quién lo lleva. */
@@ -364,10 +371,12 @@
             primera: { nombre: 'La primera oficina', ceja: 'BiPlot HQ · 25 sep 2026', titulo: 'BiPlot HQ, en dos pisos',
               texto: 'La primera oficina tenía dos pisos. Abajo, el equipo: la recepción con Plotty, el muro del equipo, la mesa de dos, el set y el tubo a producción. Arriba, una sala para cada proyecto (Nu Home 360, Fundos 360, Haru 360, Eleven 360 y Rumbo) y una libre. Al día siguiente, los proyectos bajaron a la calle, cada uno a su local.',
               botones: [{ hq: true, texto: 'Pasar a BiPlot HQ' }] },
-            hemeroteca: { nombre: 'Los tomos de La Línea', ceja: 'La Línea · El diario de BiPlot', titulo: 'Cada lunes, un tomo más',
-              texto: 'Aquí se guarda cada número de La Línea, el diario de BiPlot: las noticias de la semana para tu empresa, contadas por el equipo de la oficina. Sale los lunes.',
+            // Con La Línea en pausa (salas.quiosco.enPausa) no lleva la lista de los tomos ni el enlace a la hemeroteca;
+            // al reabrirla vuelven su título «Cada lunes, un tomo más», su texto de siempre y el botón «Ir a la hemeroteca»
+            hemeroteca: { nombre: 'Los tomos de La Línea', ceja: 'La Línea · El diario de BiPlot', titulo: 'Vuelve próximamente',
+              texto: 'Aquí se guardan los tomos de La Línea, el diario de BiPlot: las noticias de la semana para tu empresa, contadas por el equipo de la oficina. Se tomó una pausa: sus primeros números quedan guardados aquí y los próximos llegan más adelante.',
               tomosLinea: true,
-              botones: [{ url: '../diario/', texto: 'Ir a la hemeroteca' }] },
+              botones: [{ hq: true, texto: 'Pasar a BiPlot HQ' }] },
             disenos: { nombre: 'Los diseños anteriores', ceja: 'El equipo · 25 sep – 7 oct 2026', titulo: 'The Architect y The Engine, antes',
               texto: 'Así se vieron hasta el 7 de octubre. Primero, el dibujo con que llegaron a la oficina: el polerón con la «A» y la polera con el motor. Después, el elenco redibujado: el polerón abierto con el 2 y el constructor con la llave al hombro. Hoy, The Architect es el científico de planos, con su dron, y The Engine, el carpintero que arma los muebles.',
               botones: [{ hq: true, texto: 'Pasar a BiPlot HQ' }] },
@@ -387,7 +396,7 @@
             { zona: 'hoy', titulo: 'Hoy · Diez fases', texto: 'Hoy la misma línea pasa por BiPlot HQ: diez fases, con alguien a cargo de cada una.' },
             { zona: 'disenos', titulo: 'Los diseños anteriores', texto: 'Aquí guardamos cómo eran The Architect y The Engine antes de ser el científico de planos y el carpintero.' },
             { zona: 'primera', titulo: 'La primera oficina', texto: 'Y la primera oficina, en dos pisos: abajo el equipo; arriba, una sala por proyecto.' },
-            { zona: 'hemeroteca', titulo: 'Los tomos de La Línea', texto: 'Debajo, los tomos de La Línea, nuestro diario: cada lunes guardamos uno más.' },
+            { zona: 'hemeroteca', titulo: 'Los tomos de La Línea', texto: 'Debajo, los tomos de La Línea, nuestro diario. Se tomó una pausa y vuelve próximamente.' },
             { zona: 'fundos', titulo: 'Fundos 360', texto: 'El primer caso que llegó al sitio: la escritura, inscrita a nombre de quien compró.' },
             { zona: 'haru', titulo: 'Haru 360', texto: 'En Haru se pide con el QR de la mesa, y la comanda llega a la cocina sin papel.' },
             { zona: 'nuhome', titulo: 'Nu Home 360', texto: 'Un módulo de Nu Home, a escala: así se diseña su casa.' },

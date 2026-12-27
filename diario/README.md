@@ -1,5 +1,26 @@
 # La Línea, el diario de BiPlot
 
+## En pausa
+
+**Desde diciembre de 2026, La Línea está en pausa**: es un proyecto para más adelante. Todo sigue aquí (las ediciones,
+las herramientas y las caras), pero nada se ve en el sitio:
+
+- `vercel.json` redirige `biplot.cl/diario` y todo lo que hay adentro (ediciones, `ultima.json` e imágenes) a la portada,
+  con una redirección temporal. Lo que leía `ultima.json` (la demo de Rumbo, por ejemplo) se queda sin consejo y no se
+  rompe.
+- La portada (`index.html`) ya no tiene el cuadro ni el enlace de La Línea; Rumbo ocupa la fila entera en «Más de BiPlot».
+- La oficina no pide `ultima.json` (`salas.quiosco.enPausa` en `oficina/datos.js`), así que no hay cintillo, canal,
+  marcador ni nota en las fichas. El quiosco de la plaza tiene la cortina abajo con un letrero de «PRÓXIMAMENTE»
+  (`QUIOSCO_CERRADO` en `oficina/_herramientas/dibujos/barrio/barrio.mjs`), y su panel y el estante de El Archivo dicen
+  que vuelve.
+
+**Para reabrirla:** se sacan las dos redirecciones de `/diario` en `vercel.json`; se vuelven a poner el cuadro
+(`#diario`, con `assets/estudio/mb-linea.webp`) y el enlace del pie en `index.html`, con Rumbo de nuevo en media fila; en
+`oficina/datos.js`, `salas.quiosco.enPausa: false` y el estante `hemeroteca` de El Archivo con su título, su texto y el
+botón «Ir a la hemeroteca» de antes; y `QUIOSCO_CERRADO = false`, regenerando los dibujos
+(`node oficina/_herramientas/dibujos/generar.mjs`). Antes de la primera edición nueva hay que rehacer las caras
+(`imagenes/caras/`) con el elenco de 2027: hoy son las del diseño anterior.
+
 Un newsletter que es un diario de verdad, armado como **un tomo de manga**. Cada edición abre con una **tapa a color**,
 como las portadas a color de los tomos: una escena donde el equipo de la oficina actúa la noticia más importante de la
 semana (se disfrazan si hace falta: en la N.º 0, Plotty va de FMI, con sombrero de copa, y le corta con unas tijeras

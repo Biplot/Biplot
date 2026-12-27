@@ -542,7 +542,9 @@ html:has(.e-carro[open]){overflow:hidden}
 .e-t1 p{color:#C6D0E8}
 .e-t1 img{flex:1;min-width:0;width:100%;height:auto;aspect-ratio:1600/923;object-fit:cover}
 .e-t1 .e-lnk{color:#9DC3FF}
-.e-t2 img,.e-t3 img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.e-t3{grid-column:1/-1;flex-direction:row;align-items:stretch}
+.e-t3 img{flex:0 0 58%;min-width:0;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.e-t3 .tx{align-self:center;padding:36px 40px}
 .e-t4{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px;background:#0D1C4A;color:#fff;padding:28px}
 .e-t4:hover{transform:none}
 .e-t4 .tx{flex:0 0 30%;padding:8px 20px 8px 12px}
@@ -711,7 +713,9 @@ html.e-jugando{overflow:hidden}
   .e-rb-aviso{text-align:center}
   .e-precio{grid-template-columns:minmax(0,1fr)}
   .e-mas{grid-template-columns:minmax(0,1fr)}
-  .e-t1{flex-direction:column}
+  .e-t1,.e-t3{flex-direction:column}
+  .e-t3 img{flex:none}
+  .e-t3 .tx{padding:26px 28px}
   .e-t1 .tx{flex:none;padding:26px 28px 18px}
   .e-caso{min-height:540px;padding:28px 26px 0}
   .e-pie-casos{flex-direction:column-reverse;align-items:flex-start}
@@ -1029,7 +1033,6 @@ html.e-jugando{overflow:hidden}
       <h2 class="e-tit" id="mas-h">Más de BiPlot.</h2>
       <div class="e-mas">
         <a class="e-tile e-t1" id="oficina" href="oficina/"><div class="tx"><h3>BiPlot HQ, la oficina</h3><p>Nuestro barrio dibujado: entra a la oficina, conoce al equipo y pasa al local de cada proyecto.</p><span class="e-lnk">Recorrer</span></div><img src="assets/estudio/mb-oficina.webp" alt="El barrio de BiPlot HQ en isométrico: la oficina, los locales de cada proyecto y la plaza" width="1600" height="923" loading="lazy"></a>
-        <a class="e-tile e-t2" id="diario" href="diario/"><img src="assets/estudio/mb-linea.webp" alt="Las tapas de los tres tomos más nuevos de La Línea" width="1200" height="800" loading="lazy"><div class="tx"><h3>La Línea, el diario</h3><p>La semana de los negocios de Chile, en un tomo de manga.</p><span class="e-lnk">Leer</span></div></a>
         <a class="e-tile e-t3" id="rumbo" href="https://rumbo.biplot.cl/conoce/"><img src="assets/estudio/mb-rumbo.webp" alt="Dos pantallas de Rumbo: el inicio del día y los hábitos" width="1200" height="800" loading="lazy"><div class="tx"><h3>Rumbo</h3><p>La app con la que abres y cierras tu día en dos minutos.</p><span class="e-lnk">Conocer</span></div></a>
         <div class="e-tile e-t4" id="play"><div class="tx"><h3>BiPlot.Play</h3><p>Nuestra sala de juegos. Cada minijuego es un paso de cómo trabajamos: elige uno y juégalo aquí mismo, en un par de minutos.</p><p class="e-play-nota">Cifras y casos de ejemplo.</p></div><ul class="e-juegos" aria-label="Minijuegos de BiPlot.Play"><li><a class="e-juego" href="oficina/play/juego/?j=cronometro" data-juego="cronometro"><img src="assets/oficina/caras/lupe.webp" alt="" width="160" height="160" loading="lazy"><b>Cronómetro</b><span>Medir antes de cambiar</span></a></li><li><a class="e-juego" href="oficina/play/juego/?j=caminos" data-juego="caminos"><img src="assets/oficina/caras/architect.webp" alt="" width="160" height="160" loading="lazy"><b>Al aire: ¿qué camino?</b><span>Elegir el camino más simple</span></a></li><li><a class="e-juego" href="oficina/play/juego/?j=planilla" data-juego="planilla"><img src="assets/oficina/caras/bucle.webp" alt="" width="160" height="160" loading="lazy"><b>final_final_<wbr>v3.xlsx</b><span>Limpiar los datos</span></a></li><li><a class="e-juego" href="oficina/play/juego/?j=linea" data-juego="linea"><img src="assets/oficina/caras/engine.webp" alt="" width="160" height="160" loading="lazy"><b>La Línea</b><span>Armar el esqueleto</span></a></li><li><a class="e-juego" href="oficina/play/juego/?j=lunes" data-juego="lunes"><img src="assets/oficina/caras/grilla.webp" alt="" width="160" height="160" loading="lazy"><b>El Lunes</b><span>Construir por rebanadas</span></a></li><li><a class="e-juego" href="oficina/play/juego/?j=bichos" data-juego="bichos"><img src="assets/oficina/caras/tamandua.webp" alt="" width="160" height="160" loading="lazy"><b>Cázalo antes</b><span>Romperlo antes de entregarlo</span></a></li><li><a class="e-juego" href="oficina/play/juego/?j=cosecha" data-juego="cosecha"><img src="assets/oficina/caras/atlas.webp" alt="" width="160" height="160" loading="lazy"><b>La estantería</b><span>Guardar lo que sirve</span></a></li><li><a class="e-juego visita" href="oficina/play/"><b>La visita</b><span>Los siete seguidos: un problema real de punta a punta, en unos 12 minutos.</span><i>Jugar <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></i></a></li></ul></div>
       </div>
@@ -1112,7 +1115,7 @@ html.e-jugando{overflow:hidden}
   <div class="in">
     <div class="top">
       <div class="marca"><svg viewBox="0 0 478.20 149.49" role="img" aria-label="BiPlot"><use href="#lg"/></svg><span>Automatización a la medida</span></div>
-      <nav aria-label="Más enlaces"><a href="oficina/">BiPlot HQ</a><a href="oficina/play/">BiPlot.Play</a><a href="oficina/#conversar">Conversa con Plotty</a><a href="diario/">La Línea</a><a href="plotline.html">Cómo pensamos la automatización</a><a href="https://rumbo.biplot.cl/conoce/">Rumbo</a><a href="https://wa.me/56966275675" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:admin@biplot.cl">admin@biplot.cl</a></nav>
+      <nav aria-label="Más enlaces"><a href="oficina/">BiPlot HQ</a><a href="oficina/play/">BiPlot.Play</a><a href="oficina/#conversar">Conversa con Plotty</a><a href="plotline.html">Cómo pensamos la automatización</a><a href="https://rumbo.biplot.cl/conoce/">Rumbo</a><a href="https://wa.me/56966275675" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:admin@biplot.cl">admin@biplot.cl</a></nav>
     </div>
     <div class="legal"><span>Biplot SpA · RUT 78.522.367-5 · Monjitas 527, oficina 1207, Santiago, Chile</span><span><a href="privacidad/">Política de privacidad</a> · © <span id="ano">2026</span> BiPlot</span></div>
     <p class="nota">Las imágenes de este sitio representan conceptos; no son fotografías de clientes ni de instalaciones reales.</p>
