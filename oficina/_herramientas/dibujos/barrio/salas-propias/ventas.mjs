@@ -12,6 +12,7 @@ import { marca, LOGO, SIMB } from '../marca.mjs';
 import { NORTE } from './marca-rumbo.mjs';
 import * as S from '../locales.mjs';
 import * as T from '../plantillas.mjs';
+import { ELENCO_2027 } from '../../cabezones/elenco2027.mjs';
 
 // La paleta v2 de BiPlot: la tinta, la noche, el cielo (lo que en la v1 era cian y menta), el lápiz y el papel
 const AZUL = '#182A66', NOCHE = '#0B1533', CIAN = '#9DC3FF', MENTA = '#9DC3FF', PAPEL = '#F6F8FB', NIEBLA = '#F2F4F7';
@@ -20,8 +21,6 @@ const CIELO_CANTOS = { l: '#7FA3DD', r: '#6788C4' };   // los costados de lo que
 // Las letras de BiPlot (DM Mono no tiene 700: va en 500)
 const txt = texto(`'DM Sans','DejaVu Sans',sans-serif`);
 const mono = texto(`'DM Mono','DejaVu Sans Mono',monospace`, 500);
-// El orbe de Atlas es suyo: conserva su vidrio menta y su plasma cian
-const ORBE_VIDRIO = '#7FD8CF', ORBE_PLASMA = '#17C3B2';
 const BLANCO = { t: '#FFFFFF', l: '#EEF1F3', r: '#DCE2E7' };
 const MARINO = { t: '#24387A', l: '#1B2D6E', r: '#13245A' };
 const ROBLE = { t: '#D2B48C', l: '#B8986E', r: '#9C7F57' };
@@ -35,10 +34,11 @@ const ISOTIPO = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})
   marca(SIMB, 6.2, 3.4, 9.6, PAPEL) + '</g>';
 // El logotipo v2 (BiPlot, con el arco rojo de la o), de ese ancho, con el color de la letra
 const LOGOTIPO = (x, y, ancho, color = PAPEL) => marca(LOGO, x, y, ancho, color);
-// El orbe de Atlas (vidrio, anillos, un globo de líneas y su corazón de plasma), de radio r
-const ORBE = (x, y, r) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="rgba(127,216,207,.16)" stroke="${ORBE_VIDRIO}" stroke-width="${r1(r * 0.09)}"/>` +
-  `<ellipse rx="${r}" ry="${r1(r * 0.36)}" fill="none" stroke="${ORBE_VIDRIO}" stroke-width="${r1(r * 0.06)}" opacity=".8"/><ellipse rx="${r1(r * 0.42)}" ry="${r}" fill="none" stroke="${ORBE_VIDRIO}" stroke-width="${r1(r * 0.06)}" opacity=".6"/>` +
-  `<ellipse rx="${r1(r * 1.35)}" ry="${r1(r * 0.3)}" fill="none" stroke="${ORBE_PLASMA}" stroke-width="${r1(r * 0.07)}" transform="rotate(-18)"/><circle r="${r1(r * 0.3)}" fill="${ORBE_PLASMA}"/><circle r="${r1(r * 0.14)}" fill="#DDF4F1"/></g>`;
+// Atlas, el del elenco 2027 (cabezones/elenco2027.mjs: el orbe petróleo con su casco, la cara de sueño, sus dos anillos
+// y la etiqueta 360°), centrado en (x, y) y de ese ancho
+const MED_ATLAS = { cx: 19.15, cy: 13.8, ancho: 39.1 };
+const ATLAS = (x, y, ancho) => { const k = ancho / MED_ATLAS.ancho;
+  return `<g transform="translate(${r1(x - MED_ATLAS.cx * k)} ${r1(y - MED_ATLAS.cy * k)}) scale(${r1(k * 100) / 100})">${ELENCO_2027.atlas().svg()}</g>`; };
 // Texto en varias líneas
 const lineas = (x, y, ls, fs, color, alto, f = txt, extra = '') => ls.map((l, i) => f(x, r1(y + i * alto), l, fs, color, extra)).join('');
 const visto = (x, y, s = 1) => `<path d="M${x} ${y}l${r1(4 * s)} ${r1(4 * s)}l${r1(8 * s)} ${r1(-9 * s)}" fill="none" stroke="${CIAN}" stroke-width="${r1(2.6 * s)}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -92,7 +92,7 @@ const AVANCE = `<rect width="${AVANCE_A}" height="${AVANCE_H}" rx="14" fill="${A
   }).join('') +
   // Atlas no tiene una fase: las ve todas a la vez, por encima de las cuatro etapas
   `<rect x="44" y="392" width="${AVANCE_A - 88}" height="42" rx="21" fill="rgba(157,195,255,.1)" stroke="${MENTA}" stroke-width="1.6" stroke-dasharray="6 5"/>` +
-  ORBE(72, 413, 13) + mono(96, 419, 'ATLAS · 360°', 14, MENTA, ' letter-spacing="2"') +
+  ATLAS(72, 413, 42) + mono(97, 419, 'ATLAS · 360°', 14, MENTA, ' letter-spacing="2"') +
   txt(236, 419, 'No tiene una fase: ve las diez a la vez. Recorre tu proceso y marca dónde se pierden las horas.', 16.5, '#FFFFFF', ' font-weight="500"');
 
 // La lista de precios, la del sitio (1000 × 440)

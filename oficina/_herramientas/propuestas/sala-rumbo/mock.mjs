@@ -4,7 +4,7 @@ import { salaRumbo, componer, P } from './sala.mjs';
 import { ETAPAS } from '../../dibujos/barrio/salas-propias/elefantes.mjs';
 import { maqueta, caras } from '../mock-comun.mjs';
 
-const EQUIPO = ['architect', 'engine', 'grilla', 'bucle', 'tamandua', 'faro', 'pepa'];
+const EQUIPO = ['architect', 'engine', 'grilla', 'bucle', 'tamandua'];   // sin Faro ni Pepa, que salieron del elenco
 const ISOTIPO = '<svg viewBox="0 0 32 32" width="38" height="38"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0E2A47" stroke="#17C3B2" stroke-width="1.2"/><polyline points="7,23 13,17 18,20 25,10" fill="none" stroke="#17C3B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="23" r="2" fill="#17C3B2"/><circle cx="13" cy="17" r="2" fill="#17C3B2"/><circle cx="18" cy="20" r="2" fill="#17C3B2"/><circle cx="25" cy="10" r="2.6" fill="#FF6B4A"/></svg>';
 const etapas = ['Cría', 'Joven', 'Adulto', 'Sabio'].map((n, i) => `<figure><svg viewBox="0 0 260 240" width="66" height="61">${ETAPAS[i]}</svg><figcaption>${n}</figcaption></figure>`).join('');
 const css = `
