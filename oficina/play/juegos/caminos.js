@@ -64,11 +64,11 @@
     </div>`;
     const $ = s => root.querySelector(s);
     const ops = [...root.querySelectorAll('.qs-op')], esc = [...root.querySelectorAll('.qs-esc li:not(.qs-tot)')];
-    const ABY = '<svg viewBox="0 0 100 100"><use href="#av-aby" width="100" height="100"/></svg>';
     let quienHabla = '';
-    // Habla Aby, la conductora; cuando un comodín responde, cambia la cara
+    // Habla Aby, la conductora; cuando un comodín responde, cambia la cara. Todas salen de assets/oficina/caras/, así
+    // también se ven en el juego suelto (play/juego/), que no carga el elenco
     const host = (t, quien = 'aby') => {
-      if (quien !== quienHabla) { $('.qs-av').innerHTML = quien === 'aby' ? ABY : `<img src="../../assets/oficina/caras/${quien}.webp" alt="">`; quienHabla = quien; }
+      if (quien !== quienHabla) { $('.qs-av').innerHTML = `<img src="../../assets/oficina/caras/${quien}.webp" alt="">`; quienHabla = quien; }
       $('.qs-host p').innerHTML = t;
       const h = $('.qs-host'); h.classList.remove('habla'); void h.offsetWidth; h.classList.add('habla');
     };
