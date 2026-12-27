@@ -41,7 +41,8 @@ Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
   `node oficina/_herramientas/fotografiar-adentro.mjs <salida.png>` y se pasa a WebP con calidad 78) y `local-libre.webp`
   (el local «Tu proyecto aquí» abierto; se vuelve a sacar con `node oficina/_herramientas/fotografiar-libre.mjs <salida.png>`,
   a 1600 × 900 y también a WebP con calidad 78; la curva de «Tu turno» termina en su entrada, en el punto 618, 772).
-- `diario/` — **La Línea**, el diario de BiPlot: un newsletter que es un diario de verdad, armado como tomo de manga (una
+- `diario/` — **La Línea**, el diario de BiPlot (**en pausa** desde diciembre de 2026: `biplot.cl/diario` redirige a la
+  portada y la oficina no la muestra; ver «En pausa» en `diario/README.md`): un newsletter que es un diario de verdad, armado como tomo de manga (una
   tapa a color donde el equipo actúa la noticia de la semana y, adentro, capítulos en blanco y negro con paneles, tramas y
   globos, y las caras del equipo dibujadas en anime), con secciones firmadas por el equipo de la oficina (IA, gestión, casos
   de éxito, economía, deporte…) y su fuente en cada nota. Cada edición en biplot.cl/diario/AAAA-MM-DD/ y la hemeroteca en

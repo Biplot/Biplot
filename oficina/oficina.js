@@ -22,7 +22,9 @@
   // El quiosco de la plaza y el cintillo de la tele muestran la última edición, de ../diario/ultima.json (lo arma
   // diario/_herramientas/armar.mjs, sólo con ediciones que no son de prueba). Lo que trae se revisa y se pone como texto;
   // si no llega o no hay edición, el quiosco dice cuándo sale la próxima y la tele va sin cintillo.
+  // Con La Línea en pausa (salas.quiosco.enPausa) no se pide: el quiosco dice «Próximamente» y no sale en ninguna otra parte.
   var DIARIO = { edicion: null, proxima: null, tomos: [] };
+  var LINEA_PAUSA = !!(SALAS.quiosco && SALAS.quiosco.enPausa);
   function revisarDiario(d) {
     var FECHA = /^\d{4}-\d{2}-\d{2}$/, texto = function (t, n) { return typeof t === 'string' ? t.slice(0, n) : ''; };
     var e = d && d.edicion, tapa = e && e.tapa && typeof e.tapa.src === 'string' && /^(\/diario\/imagenes\/[\w.\/-]+|https:\/\/[^\s"'<>]+)$/.test(e.tapa.src) ? e.tapa : null;
@@ -78,6 +80,7 @@
   // El estante de La Línea en El Archivo: un tomo por número publicado, el más nuevo primero; sin ninguno, cuándo sale
   function tomosLinea() {
     var T = DIARIO.tomos;
+    if (LINEA_PAUSA) return '';
     if (!T.length) return '<p class="tomos-vacio">' + esc(DIARIO.proxima ? 'El primer tomo llega el ' + diaDiario(DIARIO.proxima) + '.' : 'Sale los lunes.') + '</p>';
     return '<ol class="tomos-linea">' + T.map(function (t) {
       return '<li><a href="' + esc(t.url) + '">' + (t.tapa ? '<img src="' + esc(t.tapa) + '" alt="" width="48" height="72" loading="lazy">' : '<span class="tomos-sin-tapa" aria-hidden="true">N.º ' + esc(String(t.numero)) + '</span>') +
@@ -96,7 +99,7 @@
     return ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' +
       ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][d.getUTCMonth()];
   }
-  if (window.fetch) fetch('../diario/ultima.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  if (window.fetch && !LINEA_PAUSA) fetch('../diario/ultima.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     DIARIO = revisarDiario(d);
     pintarCintillo();
     avisarBienvenida();
@@ -313,7 +316,7 @@
     else if (obj.id === 'archivo') accion = MUSEO ? 'El museo y todos los casos' : 'Ver todos los casos';
     else if (obj.id === 'tv') accion = 'El canal y sus videos';
     else if (obj.id === 'play') accion = JUEGOS ? 'La sala de juegos' : 'Jugar La visita';
-    else if (obj.id === 'quiosco') accion = DIARIO.edicion ? 'La Línea N.º ' + DIARIO.edicion.numero : 'La Línea, el diario de BiPlot';
+    else if (obj.id === 'quiosco') accion = LINEA_PAUSA ? SALAS.quiosco.subPausa : DIARIO.edicion ? 'La Línea N.º ' + DIARIO.edicion.numero : 'La Línea, el diario de BiPlot';
     else if (obj.id === 'pasaje') accion = 'Ver el directorio';
     else if (obj.id === 'puerta-404') accion = 'No se abre';
     return '<b>' + esc(zn.nombre) + '</b><span>' + esc(accion) + '</span>';
@@ -464,7 +467,7 @@
     if (id === 'libre' || /^libre-/.test(id)) return { id: id, nombre: PROYECTOS.libre.nombre, sub: 'Local disponible', estado: 'libre', color: '#9DC3FF', libre: true };
     if (id === 'tv' && CANAL) return { id: id, nombre: SALAS.tv.nombre, sub: SALAS.tv.sub + ' · ' + programasTv().length + ' videos', estado: 'lugar', color: '#9DC3FF' };
     if (id === 'play' && PLAY) return { id: id, nombre: PLAY.nombre, sub: PLAY.sub, estado: 'lugar', color: '#9DC3FF' };
-    if (id === 'quiosco') return { id: id, nombre: SALAS.quiosco.nombre, sub: SALAS.quiosco.sub, estado: 'lugar', color: '#9DC3FF' };
+    if (id === 'quiosco') return { id: id, nombre: SALAS.quiosco.nombre, sub: LINEA_PAUSA ? SALAS.quiosco.subPausa : SALAS.quiosco.sub, estado: 'lugar', color: '#9DC3FF' };
     if (!pr) return null;
     return { id: id, nombre: nombreCaso(pr), sub: pr.permiso === 'rubro' ? 'Caso sin nombre' : pr.rubro, estado: estadoDe(pr), chip: chipCaso(pr), color: pr.acento };
   }
@@ -796,10 +799,11 @@
       }).join('') + '</ol><p class="nota">' + esc(S.nota) + '</p>';
   }
   // El quiosco de la plaza: la tapa de la última edición de La Línea, su titular y los de la portada, y el enlace para
-  // leerla; sin edición, cuándo sale la próxima
+  // leerla; sin edición, cuándo sale la próxima; en pausa, que vuelve próximamente
   function htmlQuiosco() {
     var S = SALAS.quiosco, ed = DIARIO.edicion;
     var cab = '<p class="bp-etiqueta">' + esc(S.etiqueta) + '</p><h2 id="panel-titulo" tabindex="-1">' + esc(S.titulo) + '</h2>';
+    if (LINEA_PAUSA) return cab + '<p class="quiosco-sale">' + esc(S.pausa) + '</p>' + chipsEquipo(['aby']);
     if (!ed) {
       return cab + '<p>' + esc(S.texto) + '</p><p class="quiosco-sale">' + esc(DIARIO.proxima ? 'El primer número sale el ' + diaDiario(DIARIO.proxima) + '.' : 'Sale los lunes.') + '</p>' +
         '<div class="acciones"><a class="bp-btn" href="../diario/">Ver la hemeroteca</a></div>' + chipsEquipo(['aby']);
@@ -2722,7 +2726,7 @@
     ['zona', 'archivo', 'El Archivo', 'El museo de BiPlot: del papel a hoy, con una pieza de cada desarrollo. Y el fichero, con todos los casos por rubro.'],
     ['zona', 'tv', 'BiPlot.TV', 'El canal de BiPlot: los capítulos animados, la oficina y los casos, en video. Hoy se estrena «Un bocado a la vez».'],
     ['zona', 'play', 'BiPlot.Play', 'La sala de juegos de BiPlot: La visita, un problema de punta a punta en diez pasos. En cada sala lo haces tú, en un minijuego.'],
-    ['zona', 'quiosco', 'El quiosco', 'Aquí se vende La Línea, el diario de BiPlot: cada lunes, la semana de los negocios en cinco minutos.'],
+    ['zona', 'quiosco', 'El quiosco', LINEA_PAUSA ? SALAS.quiosco.pausa : 'Aquí se vende La Línea, el diario de BiPlot: cada lunes, la semana de los negocios en cinco minutos.'],
     ['zona', 'libre', 'Tu proyecto aquí', 'Este local está esperando el próximo proyecto. ¿Conversamos?']
   ].filter(function (g) { return g[0] === 'actor' || zonaPorId(g[1]); });
   var guia = $('#guia'), pasoGuia = 0;

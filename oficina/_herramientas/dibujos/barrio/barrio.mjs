@@ -283,12 +283,20 @@ function plaza(E, pj) {
   EN.banca(E, 31.6, 13.6, 'x', { largo: 1.4 });
   for (const [x, y] of [[26.4, 6.2], [33.2, 9.4], [32.4, 17.2], [37.4, 7.4], ...CANAL.faroles, ...PLAY.faroles]) if (!sin.has(`farol ${x},${y}`)) EN.farol(E, x, y);
   EN.arbusto(E, 24.8, 19.2, { s: 0.9 }); EN.arbusto(E, 35, 18.6, { s: 0.8 }); EN.arbusto(E, 40.0, 19.0, { s: 0.8 }); EN.arbusto(E, 44.6, 19.1, { s: 0.85 });
-  // El quiosco de diarios
+  // El quiosco de diarios. Con La Línea en pausa (QUIOSCO_CERRADO, como salas.quiosco.enPausa en datos.js) tiene la
+  // cortina abajo y un letrero de «PRÓXIMAMENTE»; abierto, los diarios a la vista
   {
     const [x, y] = CANAL.quiosco, k = x + y + 0.5;
     E.caja(x, y, 0, 1.4, 1.1, 1.3, { t: '#1F5A4A', l: '#1B5244', r: '#143E33' }, k);
     E.caja(x - 0.12, y - 0.12, 1.3, 1.64, 1.34, 0.1, { t: '#2E8263', l: '#236953', r: '#1B5244' }, k + 0.01);
-    E.planoY(x + 0.12, y + 1.101, 1.15, `<rect width="116" height="70" rx="3" fill="#F4ECD8"/>` + [0, 1, 2, 3].map(i => `<rect x="${8 + i * 27}" y="10" width="22" height="30" fill="${['#E0524A', '#5A8FB8', '#E0B341', '#2F4A6B'][i]}"/><rect x="${8 + i * 27}" y="44" width="22" height="18" fill="#C9C3BA"/>`).join(''), k + 0.02, 116, 70);
+    const vitrina = QUIOSCO_CERRADO
+      ? `<rect width="116" height="70" rx="3" fill="#8A93A0"/>` + Array.from({ length: 10 }, (_, i) => `<rect y="${5 + i * 6.4}" width="116" height="1.8" fill="#6B7380"/>`).join('') +
+        `<rect x="50" y="64.5" width="16" height="3" rx="1.5" fill="#4F5663"/>` +
+        `<g transform="rotate(-5 58 31)"><rect x="18" y="19" width="80" height="24" rx="1.5" fill="#F4ECD8" stroke="#C9B994" stroke-width="1"/>` +
+        `<rect x="15" y="16.5" width="10" height="4" fill="#E0B341" opacity=".85" transform="rotate(-30 20 18.5)"/><rect x="91" y="16.5" width="10" height="4" fill="#E0B341" opacity=".85" transform="rotate(30 96 18.5)"/>` +
+        EN.txt(58, 35, 'PRÓXIMAMENTE', 10.5, '#E0524A', ' text-anchor="middle" textLength="70" lengthAdjust="spacingAndGlyphs"') + `</g>`
+      : `<rect width="116" height="70" rx="3" fill="#F4ECD8"/>` + [0, 1, 2, 3].map(i => `<rect x="${8 + i * 27}" y="10" width="22" height="30" fill="${['#E0524A', '#5A8FB8', '#E0B341', '#2F4A6B'][i]}"/><rect x="${8 + i * 27}" y="44" width="22" height="18" fill="#C9C3BA"/>`).join('');
+    E.planoY(x + 0.12, y + 1.101, 1.15, vitrina, k + 0.02, 116, 70);
     E.planoX(x + 1.401, y + 1.05, 1.22, EN.txt(8, 20, 'DIARIOS', 15, '#F4ECD8'), k + 0.03, 100, 24);
   }
   canal(E, pj);
@@ -366,6 +374,9 @@ function vitrinaTv(E, x0, x1, yf, alto, puerta, k) {
 // BiPlot HQ), la antena, la parabólica, dos focos de estreno y la alfombra roja hasta el camino. CANAL dice qué cambia
 // en la plaza para que quepa (sin: los árboles y el farol que se sacan; faroles: el que se suma; quiosco: adónde se
 // corre) y dónde se toca (zona, con el foco de la cámara).
+// La Línea, el diario de BiPlot, está en pausa desde diciembre de 2026: el quiosco de la plaza va con la cortina abajo y
+// un «PRÓXIMAMENTE» (diario/README.md, «En pausa»). Al reabrirla, false (y salas.quiosco.enPausa en datos.js)
+const QUIOSCO_CERRADO = true;
 const CANAL = {
   sin: ['arbol 33.9,3.2', 'arbol 37.9,2.6', 'arbol 36.3,9.3', 'farol 37.4,7.4'],
   faroles: [[39.4, 9.6]],

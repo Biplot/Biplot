@@ -441,7 +441,10 @@ Escape avisan con `postMessage` para cerrarla. Un minijuego nuevo: su archivo en
 `window.BP_JUEGOS`, su línea en `MINIS` de `visita.js` y de `juego/index.html`, su tarjeta en el bloque de la portada y
 su máquina en la sala de juegos (arriba, «La sala de juegos por dentro»).
 
-**El quiosco y el cintillo de La Línea.** El quiosco de diarios de la plaza, al lado de BiPlot.TV, se toca (y está en
+**El quiosco y el cintillo de La Línea.** *La Línea está en pausa desde diciembre de 2026* (`salas.quiosco.enPausa` en
+`datos.js` y `QUIOSCO_CERRADO` en `barrio/barrio.mjs`): la oficina no pide `ultima.json`, así que nada de lo que sigue
+aparece, y el quiosco tiene la cortina abajo con un «PRÓXIMAMENTE». Cómo reabrirla, en «En pausa» de `diario/README.md`.
+El quiosco de diarios de la plaza, al lado de BiPlot.TV, se toca (y está en
 la lista de la calle principal y en el recorrido guiado): su panel muestra la última edición de La Línea, el diario de
 BiPlot, con su tapa, su titular y los de la portada, «Leer la edición» y «Ediciones anteriores». La tele lleva abajo un
 cintillo con esos titulares, que pasan como en un noticiero (quietos con «reducir movimiento» o la oficina en pausa).
