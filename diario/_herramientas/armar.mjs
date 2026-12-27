@@ -50,6 +50,15 @@ const FIRMAS = {
   faro: { nombre: 'Faro', rol: 'Puesta en marcha', placa: 'E7', frase: 'No termina cuando se publica. Termina cuando se usa.' },
 };
 
+// El equipo estrenó frases con el elenco de 2027 (ELENCO_2027). Las ediciones de antes se quedan con las de entonces.
+const ELENCO_2027 = '2026-12-27';
+const FRASES_ANTES = {
+  engine: 'Lo que se repite, se automatiza.', architect: 'Si no se puede dibujar, no se puede construir.',
+  lupe: 'Lo que pides no siempre es lo que necesitas.', atlas: 'Desde aquí arriba se ve todo.',
+  plotty: 'Tres preguntas. Prometo que no es un formulario.', bucle: 'Rebanada chica, entrega segura.',
+  grilla: 'Si hay que explicarlo, está mal diseñado.',
+};
+
 // Las secciones, en el orden del diario. nombre: [antes, remate en cursiva]; importa: la etiqueta de «por qué importa».
 // Las que no traiga la edición no salen (Mito o dato, Para guardar, A producción y Desde arriba van rotando).
 const SECCIONES = [
@@ -879,6 +888,7 @@ const ediciones = archivos.map((f) => { const ed = JSON.parse(fs.readFileSync(pa
 const pedida = process.argv[2] || archivos.at(-1).slice(0, 10);
 const ed = ediciones.find((e) => e.fecha === pedida);
 if (!ed) { console.error('No encontré la edición', pedida); process.exit(1); }
+if (ed.fecha < ELENCO_2027) for (const [id, frase] of Object.entries(FRASES_ANTES)) FIRMAS[id].frase = frase;
 
 const escribir = (rel, html) => { const f = path.join(raiz, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); console.log('✓', rel, Math.round(html.length / 1024) + ' KB'); };
 escribir(`diario/${ed.fecha}/index.html`, edicionWeb(ed));
