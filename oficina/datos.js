@@ -70,7 +70,7 @@
         ahora: ['Limpiando una planilla con tres hojas repetidas.', 'Construyendo la rebanada 3.', 'Conectando el módulo de cobranza.', 'Rellenando el café.']
       },
       {
-        id: 'tamandua', nombre: 'Tamandúa', completo: 'Tamara Hormazábal', genero: 'f', rol: 'Validación', placa: 'E6', fases: ['E6'],
+        id: 'tamandua', nombre: 'Tamandúa', completo: 'Amanda Urrutia', genero: 'f', rol: 'Validación', placa: 'E6', fases: ['E6'],
         vive: 'estaciones', lema: 'La que encuentra el error antes que tú.',
         resumen: 'Antes de que algo llegue al cliente, lo prueba en celular, tablet y escritorio, con cada perfil de usuario y en tema claro y oscuro. Se come los bichos antes de que alguien más los vea, y los guarda en un frasco.',
         rasgos: ['Revisa en cuatro pantallas a la vez.', 'Trabaja con linterna porque los bichos se esconden.', 'Desconfía de todo lo que funciona a la primera.'],

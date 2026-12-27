@@ -56,7 +56,7 @@ volver a grabarlos hay que incrustar las imágenes nuevas.
 | **The Engine** | | Ejecución y puesta en marcha | E4 (y E7) | Sala de máquinas y el tubo a producción | «Deja que eso lo haga el sistema.» |
 | **Grillo** (Pixel) | Gregorio Llanos | Diseño | E5 | Su estación | «Si no se entiende, lo dibujo de nuevo.» |
 | **Bucle** (Kilo) | Benjamín Ochoa | Datos y desarrollo | E3 (y E5) | Sus estaciones: datos y código | «Vamos de a poco, pero que funcione.» |
-| **Tamandúa** | Tamara Hormazábal | Validación | E6 | Su estación | «Si se puede romper, lo rompo yo antes.» |
+| **Tamandúa** | Amanda Urrutia | Validación | E6 | Su estación | «Si se puede romper, lo rompo yo antes.» |
 | **Aby** | | La corresponsal | PRENSA | El set | «Tres, dos, uno… estamos al aire.» |
 | **Atlas** | | El bibliotecario (mascota de The Architect) | 360° (lleva E9) | La estantería del núcleo; pasa a proyectar el mapa en la mesa de dos | «Sube al balcón: desde aquí se ve todo.» |
 | **Plotty** | | Recepción | E0 | Recepción | «¿Qué te está quitando tiempo?» |
