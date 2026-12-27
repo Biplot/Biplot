@@ -27,7 +27,7 @@
   ]
  },
  "grilla": {
-  "ancho": 387,
+  "ancho": 386,
   "alto": 1240,
   "cara": [
    68,
@@ -45,7 +45,7 @@
   ]
  },
  "tamandua": {
-  "ancho": 526,
+  "ancho": 525,
   "alto": 1240,
   "cara": [
    146,
@@ -73,7 +73,7 @@
  },
  "plotty": {
   "ancho": 900,
-  "alto": 1151,
+  "alto": 1150,
   "cara": [
    100,
    60,
