@@ -34,7 +34,8 @@ Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
   igual. El formulario lleva un campo trampa (`sitio`, clase `.hp`) que una persona no ve.
 - `oficina/` — BiPlot HQ, la oficina virtual (el equipo, la calle con la sala de cada empresa y kit para Instagram). Ver `oficina/README.md`.
 - `assets/` — video, imágenes y scripts. En `assets/oficina/`, lo de la oficina que usa el sitio: las caras del equipo
-  (`caras/`, se generan con `node oficina/_herramientas/exportar-kit.mjs --caras`), la visita guiada en versión web
+  (`caras/`, se generan con `node oficina/_herramientas/exportar-kit.mjs --caras`; BiPlot.Play saca las suyas, el fondo
+  de La visita, su imagen para compartir y la pantalla de la sala, con `node oficina/_herramientas/fotografiar-play.mjs`), la visita guiada en versión web
   (`visita-plotty-h.mp4` y `visita-plotty-v.mp4`, con sus pósters; ver la sección de la visita en `oficina/README.md`) y
   dos recortes de los dibujos de la oficina: `oficina-adentro.webp` (el equipo en sus estaciones; se vuelve a sacar con
   `node oficina/_herramientas/fotografiar-adentro.mjs <salida.png>` y se pasa a WebP con calidad 78) y `local-libre.webp`

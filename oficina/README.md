@@ -424,6 +424,13 @@ diagnóstico» por WhatsApp. Lo que llevas se guarda sólo en ese navegador (`lo
 código: `visita.js` (el recorrido), `visita-datos.js` (los textos), `minis.js` y `juegos/` (los minijuegos, con
 `juegos/demo.js`, las demostraciones). La imagen para compartir es `og.jpg`. Las cifras y los plazos son de ejemplo.
 
+**Las imágenes de BiPlot.Play** salen de la oficina tal como está, con `node oficina/_herramientas/fotografiar-play.mjs`
+(o `fondo`, `og` o `pantalla`, para una sola): `play/fondo.webp` (la oficina abierta sin interfaz y sin el equipo, con
+el muro del equipo, en el viewBox `VB` de `visita.js` a 2,4×: 3480 × 2088), `play/og.jpg` (el título y ese fondo, a
+1200 × 630) y `media/play/pantalla-visita.webp` (La visita recién empezada, con toda la oficina a la vista y el rincón
+del motor, la estantería, el plano y las máquinas recortado a 920 × 324). Se vuelven a sacar cuando cambia el elenco o
+la oficina; la sala de juegos carga la pantalla por su dirección, así que no hace falta regenerar los dibujos.
+
 **Cada minijuego, suelto** (`oficina/play/juego/?j=planilla`): la misma ventana de La visita con un solo juego, para
 jugarlo sin el recorrido. Los ids son `cronometro`, `caminos`, `planilla`, `linea`, `lunes`, `bichos` y `cosecha`, y
 los de las empresas, `fundos` y `nuhome` (biplot.cl/play/fundos y /play/nuhome); la
@@ -712,8 +719,9 @@ Se regeneran con `node oficina/_herramientas/exportar-kit.mjs` (todas) o `--solo
 previa de Haru, su sala, la calle al volver, la oficina por dentro y una ficha).
 
 **Las caras del sitio.** `node oficina/_herramientas/exportar-kit.mjs --caras` deja en `assets/oficina/caras/` la cara
-de cada integrante que lleva una fase del motor (Plotty, Atlas y el equipo, sin Aby), en WebP de 160 × 160 con el círculo y el
-fondo transparente (la pieza `cara-<id>` del kit). Las usa `plotline.html`, en «Hoy · BiPlot HQ». Su círculo (`.k-cara`
+de todo el elenco (Plotty, Atlas, el equipo y Aby), en WebP de 160 × 160 con el círculo y el
+fondo transparente (la pieza `cara-<id>` del kit). Las usan `plotline.html`, en «Hoy · BiPlot HQ», y BiPlot.Play (la de
+Aby, cuando conduce «Al aire»; así se ve también en el juego suelto, que no carga el elenco). Su círculo (`.k-cara`
 en `kit/kit.css`) es el de la v2: fondo `#1B2D6E` y anillo cielo. Las de Celda, Faro y Pepa no se regeneran (ya no están
 en el equipo) y quedan con el círculo anterior, porque sólo las usan los bocetos de `_herramientas/propuestas/`.
 

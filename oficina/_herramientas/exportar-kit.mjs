@@ -8,8 +8,8 @@
 //   node oficina/_herramientas/exportar-kit.mjs --solo ficha-lupe,oficina,sala-haru
 //   node oficina/_herramientas/exportar-kit.mjs --capturas <carpeta>   → además, la oficina a 1920/1440/1366/375 px
 //     (el barrio, un local abierto con su vista previa, su sala, la calle, la oficina por dentro y una ficha)
-//   node oficina/_herramientas/exportar-kit.mjs --caras                 → sólo las caras del motor (E0 a E9) para el sitio,
-//     en WebP de 160 × 160 con fondo transparente, a assets/oficina/caras/
+//   node oficina/_herramientas/exportar-kit.mjs --caras                 → sólo las caras del elenco para el sitio (las de
+//     las fases del motor, E0 a E9, y la de Aby), en WebP de 160 × 160 con fondo transparente, a assets/oficina/caras/
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -34,9 +34,10 @@ for (const p of PIEZAS) for (const f of ['4x5', '9x16']) trabajos.push([p, f]);
 trabajos.push(['oficina', 'og']);
 for (const id of SALAS) for (const f of FORMATOS_SALA[id] || ['og']) trabajos.push(['sala-' + id, f]);
 if (arg('solo')) { const s = arg('solo').split(','); trabajos = trabajos.filter(([p]) => s.includes(p)); }
-// Las caras del sitio: quienes llevan alguna fase del motor (Plotty, Atlas y el equipo; Aby, de PRENSA, no lleva ninguna)
+// Las caras del sitio: todo el elenco. Plotty, Atlas y el equipo llevan las fases del motor; Aby, de PRENSA, no lleva
+// ninguna, pero conduce «Al aire» en BiPlot.Play y ahí su cara sale de este mismo archivo.
 const CARAS = process.argv.includes('--caras');
-if (CARAS) trabajos = ['plotty', 'atlas'].concat(IDS.filter((id) => id !== 'aby')).map((id) => ['cara-' + id, 'cara']);
+if (CARAS) trabajos = ['plotty', 'atlas'].concat(IDS).map((id) => ['cara-' + id, 'cara']);
 
 // Servidor estático mínimo
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml',
