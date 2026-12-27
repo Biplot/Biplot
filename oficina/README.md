@@ -20,12 +20,21 @@ sus enlaces y el equipo que la hizo. Las mismas piezas sirven para Instagram y p
 
 ## El equipo
 
-Siete integrantes, cada uno con placa, y dos mascotas. En la oficina son cabezones en vector, con el mismo trazo de la
-escena; en las fichas, en redes y en los videos, ilustraciones en la línea de la banda (tinta a mano, color plano y su
-número chico en la camiseta), dibujadas en `_herramientas/dibujos/banda/`. Coral no aparece en ningún dibujo. Aby, de PRENSA, sigue con su ilustración aprobada
-(`_herramientas/dibujos/ilustracion/`) hasta que se apruebe su versión en la línea de la banda. Tiene además un
-vestuario de gala para contenido y redes: su cabezón en `_herramientas/dibujos/cabezones/` y su ilustración en
-`ilustraciones.js` (`aby-elegante`).
+Siete integrantes, cada uno con placa, y dos mascotas. **Su diseño es el elenco de 2027** (diciembre de 2026), con una
+sola paleta para todos y en dos versiones:
+
+- **La ficha**, para la oficina, el kit y las caras: dibujo de cuerpo entero, a tinta, en `assets/oficina/elenco/<id>.webp`.
+  Su tamaño y el recorte de la cara están en `_herramientas/dibujos/fichas-2027.json`; su alto frente al resto, en
+  `ALTO_FICHA` de `generar.mjs` (The Architect, apenas más alto que The Engine).
+- **El cabezón**, el que camina por la oficina y las salas: en vector, con el mismo trazo, color plano y contorno que el
+  resto de la gente, y la cara, el pelo y la ropa del dibujo nuevo (`cabezones/elenco2027.mjs`, con sus medidas en
+  `cabezones/medidas.json`). El equipo se distingue por la mirada y los accesorios, no por otra técnica. Su número va en
+  el grupo `.pj-num`: si el personaje mira al otro lado, `oficina.css` lo vuelve a dar vuelta para que se lea.
+
+Los dibujos de antes quedan en `_herramientas/dibujos/` (`banda/`, `ilustracion/` y `ANTERIORES` en
+`cabezones/todos.mjs`), fuera de la oficina. Aby conserva su vestuario de gala (`aby-elegante`) en su dibujo anterior.
+Los números: Lupe 1, The Architect 2, Bucle 3, The Engine 4, Grillo 5, Tamandúa 6 y Plotty 0. Coral no aparece en ningún
+dibujo.
 
 **El reboot de diciembre de 2026** dejó el elenco en nueve, para no saturar la oficina: salieron Celda, Faro, Pepa y
 Felipe. Su trabajo lo tomaron otros: los datos (E3) los carga Bucle; la puesta en marcha (E7), The Engine, que baja al
@@ -36,14 +45,9 @@ dice quién tomó el trabajo de cada uno: el equipo de un proyecto que llega de 
 Sus dibujos quedan en `_herramientas/dibujos/` (cabezones, banda e ilustración), fuera del elenco (`IDS` en
 `generar.mjs`).
 
-The Architect y The Engine tienen su diseño cerrado desde el 7 de octubre de 2026: el **científico de planos** (bata
-blanca con el 2 en el bolsillo, visor con su lupa y su antena, y un dron chico, para no competir con Atlas) y el
-**carpintero** (chaleco de lona, canana, lentes de seguridad, barba corta y el 4 en la hebilla de rodeo). Sus dibujos
-están en `banda/architect.mjs` y `banda/engine.mjs`, y sus cabezones en `cabezones/architect.mjs` y en `engine()` de
-`cabezones/equipo.mjs`. En la oficina, el 2 del bolsillo y el 4 de la hebilla van en su grupo `.pj-num`: si el personaje
-mira al otro lado, `oficina.css` los vuelve a dar vuelta para que se lean. Sus diseños anteriores están en El Archivo.
-El teaser del equipo, la visita con Plotty y los capítulos 08, 09 y 10 de BiPlot.TV ya los muestran así (sus versiones
-web, en `media/tv/` y `../assets/oficina/`).
+El teaser del equipo, la visita con Plotty en video y los capítulos de BiPlot.TV ya grabados muestran los diseños
+anteriores. Las herramientas que arman esos videos (`_herramientas/teaser/` y `visita/`) usaban los dibujos en vector: para
+volver a grabarlos hay que incrustar las imágenes nuevas.
 
 | Integrante | Nombre | Rol | Placa | Dónde está | Frase |
 |---|---|---|---|---|---|
@@ -51,13 +55,13 @@ web, en `media/tv/` y `../assets/oficina/`).
 | **The Architect** | | Estrategia y proyectos | E2 | Sala de planos | «Si no se puede dibujar, no se puede construir.» |
 | **The Engine** | | Ejecución y puesta en marcha | E4 (y E7) | Sala de máquinas y el tubo a producción | «Lo que se repite, se automatiza.» |
 | **Grillo** (Pixel) | Gregorio Llanos | Diseño | E5 | Su estación | «Si hay que explicarlo, está mal diseñado.» |
-| **Bucle** (Kilo) | Benjamín Ochoa | Datos y desarrollo | E5 (y E3) | Sus estaciones: datos y código | «Rebanada chica, entrega segura.» |
-| **Tamandúa** | Tomás Hormazábal | Validación | E6 | Su estación | «Si se puede romper, lo rompo yo antes.» |
+| **Bucle** (Kilo) | Benjamín Ochoa | Datos y desarrollo | E3 (y E5) | Sus estaciones: datos y código | «Rebanada chica, entrega segura.» |
+| **Tamandúa** | Tamara Hormazábal | Validación | E6 | Su estación | «Si se puede romper, lo rompo yo antes.» |
 | **Aby** | | La corresponsal | PRENSA | El set | «Tres, dos, uno… estamos al aire.» |
 | **Atlas** | | El bibliotecario (mascota de The Architect) | 360° (lleva E9) | La estantería del núcleo; pasa a proyectar el mapa en la mesa de dos | «Desde aquí arriba se ve todo.» |
 | **Plotty** | | Recepción | E0 | Recepción | «Tres preguntas. Prometo que no es un formulario.» |
 
-Pronombres para los textos: Lupe y Aby en femenino; el resto en masculino. En los textos públicos
+Pronombres para los textos: Lupe, Tamandúa y Aby en femenino; el resto en masculino. En los textos públicos
 se habla de integrantes, todos con placa y con el mismo trato.
 
 ## Qué hay en la oficina

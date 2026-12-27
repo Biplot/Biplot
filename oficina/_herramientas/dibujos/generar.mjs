@@ -15,8 +15,8 @@
 //
 // Uso, desde la raíz del repo:  node oficina/_herramientas/dibujos/generar.mjs
 //
-// Fuentes: cabezones/ (personajes de oficina), banda/ (personajes de ficha, redes y videos, en la línea de la banda;
-// ilustracion/ guarda a Aby hasta su visto bueno) y barrio/ (la calle, sus
+// Fuentes: cabezones/ (personajes de oficina), cabezones/elenco2027.mjs y fichas-2027.json (el elenco de 2027), banda/ (los de antes;
+// ilustracion/ guarda el vestuario de gala de Aby) y barrio/ (la calle, sus
 // locales, las plantillas por rubro, la gente del barrio y las salas grandes).
 // Las medidas de cada cabezón (caja, centro y pies) están en cabezones/medidas.json.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -141,27 +141,26 @@ writeFileSync(path.join(oficina, 'elenco.js'), elenco);
 console.log('elenco.js', kb(elenco));
 
 /* ───────── Ilustraciones de ficha ───────── */
-// En la línea de la banda (banda/): el dibujo de tres cuartos de cada uno, de 600 × 1260 (Plotty y Atlas, 600 × 600),
-// con sus letras en trazos. Aby sigue con su dibujo aprobado (ilustracion/) hasta que dé su visto bueno a su versión
-// nueva; PRENSA_BANDA=<carpeta> la muestra antes sin subirla (banda/ilustrar.mjs).
+// El elenco de 2027 (assets/oficina/elenco/<id>.webp): tinta a mano y una sola paleta para todos. Cada uno ocupa un
+// lienzo de 600 × 1260 con el suelo en y = 1240 (Plotty y Atlas, 600 × 600) y su alto real frente al resto: The Architect,
+// apenas más alto que The Engine. Los dibujos de antes quedan en banda/ e ilustracion/. El vestuario de gala de Aby sigue
+// con su dibujo aprobado.
 const ILUS = {};
-const banda = await import('./banda/ilustrar.mjs');
-const prensaBanda = await banda.prensa();
-for (const id of banda.idsBanda()) {
-  const { vb, svg } = banda.ilustrar(id);
-  ILUS[id] = { vb, svg: prefijar(svg, 'il-' + id) };
+const ALTO_FICHA = { lupe: 976, architect: 1220, engine: 1183, grilla: 1110, bucle: 1098, tamandua: 878, aby: 1000 };
+const FICHA = JSON.parse(readFileSync(path.join(aqui, 'fichas-2027.json'), 'utf8')); // tamaño y recorte de la cara de cada imagen
+const CARPETA_ELENCO = '/assets/oficina/elenco/';
+for (const id of IDS) {
+  const { ancho: w, alto: h, cara } = FICHA[id], masc = MASCOTAS.includes(id);
+  const k = masc ? 580 / Math.max(w, h) : ALTO_FICHA[id] / h, r = (n) => Math.round(n * 10) / 10;
+  const x = r((600 - w * k) / 2), y = r(masc ? (600 - h * k) / 2 : 1240 - h * k);
+  ILUS[id] = { vb: masc ? '0 0 600 600' : '0 0 600 1260',
+    svg: `<image href="${CARPETA_ELENCO}${id}.webp" x="${x}" y="${y}" width="${r(w * k)}" height="${r(h * k)}"/>`,
+    cabeza: [x + cara[0] * k, y + cara[1] * k, cara[2] * k, cara[2] * k].map(r).join(' ') };
 }
 const ab = await import('./ilustracion/aby.mjs');
-if (!prensaBanda) ILUS.aby = { vb: '0 0 300 520', svg: prefijar(redondear(ab.abyUrbana()), 'il-aby') };
-ILUS['aby-elegante'] = { vb: '0 0 300 520', svg: prefijar(redondear(ab.abyElegante()), 'il-abye') };
-// Recorte de la cabeza de cada ilustración (viewBox), para las caras del kit, del sitio y de los videos
-const CABEZA = { lupe: '160 218 305 305', architect: '140 14 320 320', engine: '140 66 320 320',
-  grilla: '155 20 290 290', bucle: '130 100 360 360', tamandua: '95 110 300 300',
-  aby: prensaBanda ? '155 202 290 290' : '84 46 132 132', 'aby-elegante': '84 46 132 132',
-  plotty: '120 60 360 360', atlas: '115 110 370 370' };
-for (const id of Object.keys(ILUS)) ILUS[id].cabeza = CABEZA[id];
+ILUS['aby-elegante'] = { vb: '0 0 300 520', svg: prefijar(redondear(ab.abyElegante()), 'il-abye'), cabeza: '84 46 132 132' };
 const ilus = CABECERA('ilustraciones') + `/*
- * La ilustración de cada integrante en la línea de la banda (tres cuartos, tinta a mano y color plano), para las fichas
+ * La ilustración de cada integrante (el elenco de 2027: imágenes de assets/oficina/elenco/), para las fichas
  * de la oficina, el kit y los videos. Se carga recién cuando se abre la primera ficha.
  * window.Ilustraciones[id] = { vb, svg, cabeza }: 600 × 1260 con el suelo en y = 1240 (Plotty y Atlas, 600 × 600).
  */
