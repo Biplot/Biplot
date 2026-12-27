@@ -109,7 +109,7 @@ const elenco = CABECERA('elenco') + `/*
       '<rect x="16" y="58" width="92" height="116" rx="10" fill="#182A66"/>' +
       (retrato ? '<g transform="translate(62 ' + (masc ? 160 : 170) + ') scale(' + k + ')">' + svg(p.id) + '</g>' : '') +
       '<text x="124" y="92" font-family="DM Sans, sans-serif" font-weight="700" font-size="' + (largo ? 20 : 30) + '" fill="#182A66" letter-spacing="-.6">' + nombre + '</text>' +
-      '<text x="124" y="118" font-family="DM Sans, sans-serif" font-weight="500" font-size="' + (p.rol.length > 18 ? 12.5 : 15) + '" fill="#56618A">' + p.rol + '</text>' +
+      '<text x="124" y="118" font-family="DM Sans, sans-serif" font-weight="500" font-size="' + (p.rol.length > 26 ? 11 : p.rol.length > 18 ? 12.5 : 15) + '" fill="#56618A">' + p.rol + '</text>' +
       '<rect x="124" y="136" width="' + (p.placa.length > 3 ? 84 : 58) + '" height="30" rx="15" fill="#182A66"/>' +
       '<text x="' + (p.placa.length > 3 ? 166 : 153) + '" y="156.5" text-anchor="middle" font-family="DM Mono, monospace" font-weight="500" font-size="' + (p.placa.length > 3 ? 14 : 16) + '" fill="#FFFFFF">' + p.placa + '</text>' +
       (p.placa.length > 3 ? '' : '<path d="M196 160 L214 146 L232 150 L252 134 L270 138" stroke="#2F5FD0" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="270" cy="138" r="3.6" fill="#E23A2E"/>') +

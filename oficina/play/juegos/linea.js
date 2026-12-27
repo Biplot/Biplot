@@ -231,7 +231,7 @@
           <p class="li-estr" aria-label="${est} de 3 estrellas">${'★'.repeat(est)}${'☆'.repeat(3 - est)}</p>
           <h3>${L.t}: conectado.</h3>
           <p>Lo hiciste en ${G.giros} giros. Lo ideal eran ${G.par}: ${est === 3 ? 'lo más simple que funciona.' : 'cada giro de más es una pieza que sobra.'}${G.caidas.size ? ` Y pasaste por ${[...G.caidas].map(x => '«' + x + '»').join(' y ')}: ahí se habría perdido la consulta.` : ' Y no caíste en ninguna trampa.'}</p>
-          <div class="jv-guia"><img src="../../assets/oficina/caras/${VOZ ? VOZ.id : 'bucle'}.webp" alt=""><p><b>${VOZ ? VOZ.n : 'Bucle'}:</b> ${VOZ ? (ultimo ? VOZ.ultimo : VOZ.siguiente) : `Rebanada chica, entrega segura. ${ultimo ? 'Con esto, la reserva completa corre sola: de la consulta al pago.' : 'Siguiente rebanada.'}`}</p></div>
+          <div class="jv-guia"><img src="../../assets/oficina/caras/${VOZ ? VOZ.id : 'bucle'}.webp" alt=""><p><b>${VOZ ? VOZ.n : 'Bucle'}:</b> ${VOZ ? (ultimo ? VOZ.ultimo : VOZ.siguiente) : `Vamos de a poco, pero que funcione. ${ultimo ? 'Con esto, la reserva completa corre sola: de la consulta al pago.' : 'Siguiente rebanada.'}`}</p></div>
           <div class="jv-fila"><button type="button" class="jv-go">${ultimo ? 'Ver el resultado' : 'Siguiente nivel'}</button></div>`,
           p => p.querySelector('.jv-go').addEventListener('click', () => {
             p.remove();

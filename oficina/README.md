@@ -52,14 +52,14 @@ volver a grabarlos hay que incrustar las imágenes nuevas.
 | Integrante | Nombre | Rol | Placa | Dónde está | Frase |
 |---|---|---|---|---|---|
 | **Lupe** | Guadalupe Cifuentes | Diagnóstico | E1 | Sala de diagnóstico | «Lo que no se mide, no se mejora.» |
-| **The Architect** | | Estrategia y proyectos | E2 | Sala de planos | «Si no se puede dibujar, no se puede construir.» |
-| **The Engine** | | Ejecución y puesta en marcha | E4 (y E7) | Sala de máquinas y el tubo a producción | «Lo que se repite, se automatiza.» |
-| **Grillo** (Pixel) | Gregorio Llanos | Diseño | E5 | Su estación | «Si hay que explicarlo, está mal diseñado.» |
-| **Bucle** (Kilo) | Benjamín Ochoa | Datos y desarrollo | E3 (y E5) | Sus estaciones: datos y código | «Rebanada chica, entrega segura.» |
+| **The Architect** | | Estrategia y proyectos | E2 | Sala de planos | «Primero el plano, después la máquina.» |
+| **The Engine** | | Ejecución y puesta en marcha | E4 (y E7) | Sala de máquinas y el tubo a producción | «Deja que eso lo haga el sistema.» |
+| **Grillo** (Pixel) | Gregorio Llanos | Diseño | E5 | Su estación | «Si no se entiende, lo dibujo de nuevo.» |
+| **Bucle** (Kilo) | Benjamín Ochoa | Datos y desarrollo | E3 (y E5) | Sus estaciones: datos y código | «Vamos de a poco, pero que funcione.» |
 | **Tamandúa** | Tamara Hormazábal | Validación | E6 | Su estación | «Si se puede romper, lo rompo yo antes.» |
 | **Aby** | | La corresponsal | PRENSA | El set | «Tres, dos, uno… estamos al aire.» |
-| **Atlas** | | El bibliotecario (mascota de The Architect) | 360° (lleva E9) | La estantería del núcleo; pasa a proyectar el mapa en la mesa de dos | «Desde aquí arriba se ve todo.» |
-| **Plotty** | | Recepción | E0 | Recepción | «Tres preguntas. Prometo que no es un formulario.» |
+| **Atlas** | | El bibliotecario (mascota de The Architect) | 360° (lleva E9) | La estantería del núcleo; pasa a proyectar el mapa en la mesa de dos | «Sube al balcón: desde aquí se ve todo.» |
+| **Plotty** | | Recepción | E0 | Recepción | «¿Qué te está quitando tiempo?» |
 
 Pronombres para los textos: Lupe, Tamandúa y Aby en femenino; el resto en masculino. En los textos públicos
 se habla de integrantes, todos con placa y con el mismo trato.
