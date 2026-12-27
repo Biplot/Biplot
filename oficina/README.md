@@ -705,7 +705,7 @@ de su ficha pública (`vitrina/`), así que cambia cuando la vitrina trae uno nu
 | Vista previa de cada sala | `sala-<id>-og.png` | (La usan las páginas `oficina/<id>/` al compartir el enlace) |
 | El equipo | `elenco-4x5.png`, `elenco-9x16.png` | Siete integrantes, uno por parte del trabajo. Los reconoces por su placa. |
 | ¿Quién hace qué? | `motor-4x5.png`, `motor-9x16.png` | Diez fases, un solo motor. |
-| Fichas | `ficha-<id>-4x5.png`, `ficha-<id>-9x16.png` | Una por integrante: su frase, sus tres rasgos (en `datos.js`) y biplot.cl/oficina |
+| Fichas | `ficha-<id>-4x5.png`, `ficha-<id>-9x16.png` | Una por integrante, con Plotty y Atlas: su frase, sus tres rasgos (en `datos.js`) y biplot.cl/oficina |
 
 Se regeneran con `node oficina/_herramientas/exportar-kit.mjs` (todas) o `--solo ficha-lupe,oficina,sala-haru`. Con
 `--capturas <carpeta>` saca además la oficina a 1920, 1440, 1366 y 375 px (el barrio con la oficina cerrada, la vista

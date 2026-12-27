@@ -16,7 +16,7 @@
   var D = window.OFICINA_DATOS, E = window.Elenco, I = window.Ilustraciones;
   var PERSONAL = {}; D.personal.concat(D.mascotas).forEach(function (p) { PERSONAL[p.id] = p; });
   var FORMATOS = { '4x5': [1080, 1350], '9x16': [1080, 1920], og: [1200, 630], cara: [160, 160] };
-  var PIEZAS = E.ids.map(function (id) { return 'ficha-' + id; }).concat(['oficina', 'elenco', 'motor']);
+  var PIEZAS = E.ids.concat(E.mascotas).map(function (id) { return 'ficha-' + id; }).concat(['oficina', 'elenco', 'motor']);
   var PROY = {}; D.proyectos.forEach(function (p) { PROY[p.id] = p; });
   // El Archivo también tiene su sala: el museo de BiPlot (no es un proyecto, pero su vista previa va igual)
   var A = D.salas.archivo;

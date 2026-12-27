@@ -141,3 +141,7 @@
 .miniatura .escala { transform-origin: 0 0; position: absolute; left: 0; top: 0; }
 .miniatura figcaption { font-size: 13px; color: var(--bp-texto-2); margin-top: 8px; max-width: 300px; }
 .miniatura figcaption b { color: var(--bp-texto); }
+
+/* Plotty y Atlas: Atlas es ancho por sus anillos, así que va más chico y no pasa bajo el globo */
+.f-4x5.pj-fondo-atlas .k-pj { right: 24px; top: 480px; width: 510px; height: 440px; }
+.f-9x16.pj-fondo-plotty .k-rasgos { top: 1382px; }
