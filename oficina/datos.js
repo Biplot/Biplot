@@ -26,11 +26,11 @@
     personal: [
       {
         id: 'lupe', nombre: 'Lupe', completo: 'Guadalupe Cifuentes', genero: 'f', rol: 'Diagnóstico', placa: 'E1', fases: ['E1', 'E8'],
-        vive: 'diagnostico', lema: 'La que pregunta primero.',
+        vive: 'diagnostico', lema: 'La que encuentra dónde se va el tiempo.',
         resumen: 'Recibe a cada negocio después de Plotty. Se sienta con quien hace el trabajo, mira las planillas y los chats, y cronometra cuánto se va en cada paso. Con eso arma la radiografía y la línea base. A los 30, 60 y 90 días vuelve con el cronómetro.',
-        rasgos: ['Pregunta «¿por qué?» hasta llegar al fondo.', 'Escucha más de lo que habla.', 'No sale de una reunión sin una cifra.'],
-        frase: 'Lo que pides no siempre es lo que necesitas.',
-        look: 'Lupa de joyero que le agranda un ojo, moño plateado atravesado por un lápiz, gabardina arena abierta, polera azul marino con el 1, humita azul, cronómetro al cuello y el portapapeles.',
+        rasgos: ['Pregunta «¿por qué?» hasta llegar al fondo.', 'Sabe que lo que pides no siempre es lo que necesitas.', 'No sale de una reunión sin una cifra.'],
+        frase: 'Lo que no se mide, no se mejora.',
+        look: 'Moño plateado atravesado por un lápiz, lentes con una lupa de joyero que le agranda un ojo, aros dorados, gabardina arena abierta, polera azul marino con el 1, el cronómetro y el portapapeles.',
         ahora: ['Recibiendo a quien acaba de pasar por la recepción.', 'Cronometrando cuánto se va en una planilla.', 'Armando la radiografía de un negocio.']
       },
       {
@@ -38,8 +38,8 @@
         vive: 'planos', lema: 'El que traza el mapa.',
         resumen: 'Toma la radiografía de Lupe y traza el mapa: qué ordenar, qué automatizar y qué construir, en ese orden. Lleva la Sala de planos, donde ves tu proceso dibujado en vivo y te llevas «tu plano».',
         rasgos: ['Ve la oficina entera antes de mover una pieza.', 'Dibuja en cualquier superficie; si no hay, su dron la proyecta.', 'No acepta reuniones sin pizarra.'],
-        frase: 'Si no se puede dibujar, no se puede construir.',
-        look: 'El científico de planos, altísimo y desgarbado: pelo disparado, visor cian con su lupa y su antena, barba corta con canas, bata blanca con manchas de tinta y el 2 en el bolsillo, pantalón gris con cadena, zapatillas de caña y un dron chico que proyecta los planos.',
+        frase: 'Primero el plano, después la máquina.',
+        look: 'El científico de planos, el más alto por un pelo: melena disparada, visor azul, chivera con canas, bata blanca con manchas de tinta y el 2 en el bolsillo, zapatillas de caña y una mochila llena de planos enrollados.',
         ahora: ['Dibujando el plano de un proceso de venta.', 'Proyectando un mapa con Atlas.', 'Pasándole un plano a The Engine.']
       },
       {
@@ -47,44 +47,44 @@
         vive: 'planos', lema: 'El que deja todo andando.',
         resumen: 'Arma el esqueleto: el modelo de datos, quién ve qué y cómo se conectan los sistemas. Después deja corriendo las automatizaciones que trabajan solas, de noche y en feriado. Cuando el sistema está listo, lo baja por el tubo a producción, lo instala en el día a día del cliente y enseña a cada perfil a usarlo. Da el trabajo por terminado cuando nadie tiene que llamarlo.',
         rasgos: ['Nunca apaga nada un viernes.', 'Tiene una llave para cada integración.', 'Enseña igual la décima vez que la primera.'],
-        frase: 'Lo que se repite, se automatiza.',
-        look: 'El carpintero, alto y de espalda ancha: jopo, lentes de seguridad naranjos, barba corta, chaleco de lona, la canana de brocas, el cinturón con dos taladros y la hebilla de rodeo con el 4, mezclilla con rodilleras, botas, la tablet de madera y el taladro en alto.',
+        frase: 'Deja que eso lo haga el sistema.',
+        look: 'El carpintero, de espalda ancha y brazos cruzados: jopo, lentes de seguridad naranjos, barba, chaleco de mezclilla sin mangas, el cinturón de herramientas con el 4 en la hebilla y botas de trabajo.',
         ahora: ['Conectando dos sistemas que no se hablaban.', 'Dejando corriendo una automatización de noche.', 'Subiendo una entrega a producción.', 'Enseñando a usar el sistema en terreno.']
       },
       {
         id: 'grilla', nombre: 'Grillo', completo: 'Gregorio Llanos', alias: 'Pixel', genero: 'm', rol: 'Diseño', placa: 'E5', fases: ['E5'],
-        vive: 'estaciones', lema: 'El que dibuja antes de construir.',
+        vive: 'estaciones', lema: 'El que lo hace fácil de usar.',
         resumen: 'Convierte el mapa de The Architect en una maqueta que se puede tocar antes de programar. Diseña cada pantalla para quien la va a usar, en el celular en terreno o en el escritorio de la gerencia.',
         rasgos: ['Todo cae en su grilla.', 'Prueba cada botón con el pulgar.', 'Le dicen Pixel porque ve un píxel chueco a dos metros.'],
-        frase: 'Si hay que explicarlo, está mal diseñado.',
-        look: 'El más alto y flaco del equipo: pelo cian con dos lápices como antenas, lentes redondos, audífono cian, jardinera con el 5 y una huincha de medir de bufanda.',
+        frase: 'Si no se entiende, lo dibujo de nuevo.',
+        look: 'Flaco y largo: pelo verde petróleo con lápices clavados como antenas, lentes redondos, jardinera con el 5, una huincha de medir de bufanda y su croquera.',
         ahora: ['Dibujando la maqueta de un cotizador.', 'Probando un botón con el pulgar.', 'Alineando todo a la grilla.']
       },
       {
-        id: 'bucle', nombre: 'Bucle', completo: 'Benjamín Ochoa', alias: 'Kilo', genero: 'm', rol: 'Datos y desarrollo', placa: 'E5', fases: ['E3', 'E5'],
-        vive: 'estaciones', lema: 'El que construye por rebanadas.',
+        id: 'bucle', nombre: 'Bucle', completo: 'Benjamín Ochoa', alias: 'Kilo', genero: 'm', rol: 'Datos y desarrollo', placa: 'E3', fases: ['E3', 'E5'],
+        vive: 'estaciones', lema: 'El que construye paso a paso.',
         resumen: 'Primero carga los datos reales: abre los Excel que nadie quiere abrir, encuentra duplicados, vacíos y fórmulas rotas, y los deja listos para usarse. Después construye el sistema por rebanadas finas: cada una funciona sola y se puede mostrar. Parte de lo que el equipo ya tiene guardado, así cada proyecto arranca más adelante que el anterior.',
         rasgos: ['Tiene ocho pestañas abiertas y cierra una rebanada a la vez.', 'Le tiene alergia a «final_final_v3.xlsx».', 'Le dicen Kilo por el café: un kilo a la semana.'],
-        frase: 'Rebanada chica, entrega segura.',
-        look: 'Rapero del Bronx: rastas azules en moño con cinta cian, pañuelo de cintillo, chaqueta inflada, camiseta KILO 5, cadena dorada con el «</>», jeans anchos, botas color trigo y la taza «</>».',
+        frase: 'Vamos de a poco, pero que funcione.',
+        look: 'Rastas azules tomadas en un moño, aros, cadena dorada, camiseta de básquetbol azul con el 3, chaqueta inflada, jeans anchos, botas color trigo y su taza de café.',
         ahora: ['Limpiando una planilla con tres hojas repetidas.', 'Construyendo la rebanada 3.', 'Conectando el módulo de cobranza.', 'Rellenando el café.']
       },
       {
-        id: 'tamandua', nombre: 'Tamandúa', completo: 'Tomás Hormazábal', genero: 'm', rol: 'Validación', placa: 'E6', fases: ['E6'],
-        vive: 'estaciones', lema: 'El que se come los bichos.',
+        id: 'tamandua', nombre: 'Tamandúa', completo: 'Amanda Urrutia', genero: 'f', rol: 'Validación', placa: 'E6', fases: ['E6'],
+        vive: 'estaciones', lema: 'La que encuentra el error antes que tú.',
         resumen: 'Antes de que algo llegue al cliente, lo prueba en celular, tablet y escritorio, con cada perfil de usuario y en tema claro y oscuro. Se come los bichos antes de que alguien más los vea, y los guarda en un frasco.',
         rasgos: ['Revisa en cuatro pantallas a la vez.', 'Trabaja con linterna porque los bichos se esconden.', 'Desconfía de todo lo que funciona a la primera.'],
         frase: 'Si se puede romper, lo rompo yo antes.',
-        look: 'Alto y encorvado como oso hormiguero, nariz larga, linterna en la frente, chaleco negro sobre la polera crema con el 6, el celular y el frasco de bichos.',
+        look: 'Melena negra con un mechón azul que le tapa un ojo, linterna en la frente, camiseta crema con el 6, chaleco negro lleno de bolsillos, el frasco con un bicho y la red para cazarlos.',
         ahora: ['Probando una pantalla a 375 píxeles.', 'Revisando qué ve cada perfil.', 'Guardando un bicho en el frasco.']
       },
       {
         id: 'aby', nombre: 'Aby', genero: 'f', rol: 'La corresponsal', placa: 'PRENSA', fases: [],
-        vive: 'set', lema: 'La que pregunta lo que todos se preguntan.',
+        vive: 'set', lema: 'La que te cuenta lo que pasa adentro.',
         resumen: 'Entra a todas las salas con su pase de prensa. Pregunta lo que la gente se pregunta y casi nunca recibe una respuesta clara. Graba en el set de la oficina, guía el recorrido de BiPlot.TV y anuncia lo que viene en la tele.',
         rasgos: ['Siempre anda grabando.', 'Pregunta lo que nadie se atreve a preguntar.', 'Graba primero y pregunta después.'],
         frase: 'Tres, dos, uno… estamos al aire.',
-        look: 'Ondas largas color miel, aros dorados, bomber azul con el parche de Plotty, polera «REC» y el celular con aro de luz.',
+        look: 'Ondas largas color miel, aros dorados, bomber azul con parches, la credencial de prensa al cuello, pantalón cargo y el celular en su soporte.',
         ahora: ['Grabando en el set.', 'Preguntándole a Kilo qué rompió hoy.', 'Buscando a The Engine con la cámara encendida.']
       }
     ],
@@ -93,20 +93,20 @@
     mascotas: [
       {
         id: 'atlas', nombre: 'Atlas', de: 'architect', genero: 'm', rol: 'El bibliotecario', placa: '360°', fases: ['E9'],
-        vive: 'estanteria', lema: 'El que ordena los libros.',
-        resumen: 'Un orbe de vidrio con un globo de líneas y un corazón de plasma: la mascota de The Architect. Ve la oficina entera desde arriba y, cuando un proyecto cierra, la recorre y sube a la estantería lo que le sirve al próximo: componentes, reglas, textos y plantillas. Sólo guarda lo que ya se usó en dos proyectos; por eso cada sistema nuevo parte con ventaja. Su placa dice 360° porque ve las diez fases a la vez.',
+        vive: 'estanteria', lema: 'El que mira el negocio completo.',
+        resumen: 'Un orbe de vidrio con rayos por dentro y dos anillos que lo cruzan: la mascota de The Architect. Ve la oficina entera desde arriba y, cuando un proyecto cierra, la recorre y sube a la estantería lo que le sirve al próximo: componentes, reglas, textos y plantillas. Sólo guarda lo que ya se usó en dos proyectos; por eso cada sistema nuevo parte con ventaja. Su placa dice 360° porque ve las diez fases a la vez.',
         rasgos: ['Ordena los libros de la estantería sin escalera.', 'Guía el recorrido de la oficina y el del Archivo, desde arriba.', 'Proyecta sobre la mesa de dos el mapa que traza The Architect.'],
-        frase: 'Desde aquí arriba se ve todo.',
-        look: 'Un orbe de vidrio con anillos, un globo de líneas, un corazón de plasma cian y un visor como el de The Architect.',
+        frase: 'Sube al balcón: desde aquí se ve todo.',
+        look: 'Un orbe de vidrio con rayos por dentro, casco azul con cara de sueño, dos anillos grandes que lo cruzan y la etiqueta 360°.',
         ahora: ['Ordenando la estantería del núcleo.', 'Revisando qué se usó dos veces.', 'Proyectando un mapa sobre la mesa de dos.']
       },
       {
         id: 'plotty', nombre: 'Plotty', de: 'engine', genero: 'm', rol: 'Recepción', placa: 'E0', fases: ['E0'],
-        vive: 'recepcion', lema: 'El que atiende la puerta.',
-        resumen: 'El isotipo de BiPlot convertido en bot, con dos rotores y cara de LED. Es la primera automatización que armó The Engine y atiende la recepción: conversa, apura y no soporta los formularios largos.',
+        vive: 'recepcion', lema: 'El primero que te escucha.',
+        resumen: 'El isotipo de BiPlot convertido en robot, con hélices y cabeza de televisor. Es la primera automatización que armó The Engine y atiende la recepción: conversa, apura y no soporta los formularios largos.',
         rasgos: ['Hace tres preguntas y te dice por dónde partir.', 'Si calificas, su antena se pone coral y te invita a agendar.', 'Si una automatización falla, pone cara de bicho y llama a Tamandúa.'],
-        frase: 'Tres preguntas. Prometo que no es un formulario.',
-        look: 'El isotipo de BiPlot hecho bot: dos rotores, cara de LED, la antena cian y el 0 en la barriga.',
+        frase: '¿Qué te está quitando tiempo?',
+        look: 'Un robot con cabeza de televisor, siempre un poco ladeada: antena con una bola azul, hélices azules, manos sueltas y el 0.',
         ahora: ['Atendiendo la recepción.', 'Esperando a alguien para hacerle tres preguntas.', 'Vigilando las máquinas.']
       }
     ],

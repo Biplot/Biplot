@@ -15,11 +15,11 @@ window.VISITA_DATOS = (() => {
   };
 
   const FRASES = {
-    lupe: 'Lo que pides no siempre es lo que necesitas.', architect: 'Si no se puede dibujar, no se puede construir.',
-    engine: 'Lo que se repite, se automatiza.', grilla: 'Si hay que explicarlo, está mal diseñado.',
-    bucle: 'Rebanada chica, entrega segura.', tamandua: 'Si se puede romper, lo rompo yo antes.',
-    aby: 'Tres, dos, uno… estamos al aire.', atlas: 'Desde aquí arriba se ve todo.',
-    plotty: 'Tres preguntas. Prometo que no es un formulario.'
+    lupe: 'Lo que no se mide, no se mejora.', architect: 'Primero el plano, después la máquina.',
+    engine: 'Deja que eso lo haga el sistema.', grilla: 'Si no se entiende, lo dibujo de nuevo.',
+    bucle: 'Vamos de a poco, pero que funcione.', tamandua: 'Si se puede romper, lo rompo yo antes.',
+    aby: 'Tres, dos, uno… estamos al aire.', atlas: 'Sube al balcón: desde aquí se ve todo.',
+    plotty: '¿Qué te está quitando tiempo?'
   };
 
   // Las fases del motor, con quién las lleva (oficina/datos.js → fases)

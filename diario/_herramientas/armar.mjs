@@ -35,14 +35,14 @@ const CARAS_FUERA = fs.existsSync(listaCaras) ? JSON.parse(fs.readFileSync(lista
 const REBOOT = '2026-12-18';
 const FIRMAS = {
   aby: { nombre: 'Aby', rol: 'La corresponsal', placa: 'PRENSA', frase: 'Tres, dos, uno… estamos al aire.' },
-  engine: { nombre: 'The Engine', rol: 'Ejecución y puesta en marcha', placa: 'E4', frase: 'Lo que se repite, se automatiza.' },
-  architect: { nombre: 'The Architect', rol: 'Estrategia y proyectos', placa: 'E2', frase: 'Si no se puede dibujar, no se puede construir.' },
-  lupe: { nombre: 'Lupe', rol: 'Diagnóstico', placa: 'E1', frase: 'Lo que pides no siempre es lo que necesitas.' },
+  engine: { nombre: 'The Engine', rol: 'Ejecución y puesta en marcha', placa: 'E4', frase: 'Deja que eso lo haga el sistema.' },
+  architect: { nombre: 'The Architect', rol: 'Estrategia y proyectos', placa: 'E2', frase: 'Primero el plano, después la máquina.' },
+  lupe: { nombre: 'Lupe', rol: 'Diagnóstico', placa: 'E1', frase: 'Lo que no se mide, no se mejora.' },
   tamandua: { nombre: 'Tamandúa', rol: 'Validación', placa: 'E6', frase: 'Si se puede romper, lo rompo yo antes.' },
-  atlas: { nombre: 'Atlas', rol: 'El bibliotecario', placa: '360°', frase: 'Desde aquí arriba se ve todo.' },
-  plotty: { nombre: 'Plotty', rol: 'Recepción', placa: 'E0', frase: 'Tres preguntas. Prometo que no es un formulario.' },
-  bucle: { nombre: 'Bucle', rol: 'Datos y desarrollo', placa: 'E3', frase: 'Rebanada chica, entrega segura.' },
-  grilla: { nombre: 'Grillo', rol: 'Diseño', placa: 'E5', frase: 'Si hay que explicarlo, está mal diseñado.' },
+  atlas: { nombre: 'Atlas', rol: 'El bibliotecario', placa: '360°', frase: 'Sube al balcón: desde aquí se ve todo.' },
+  plotty: { nombre: 'Plotty', rol: 'Recepción', placa: 'E0', frase: '¿Qué te está quitando tiempo?' },
+  bucle: { nombre: 'Bucle', rol: 'Datos y desarrollo', placa: 'E3', frase: 'Vamos de a poco, pero que funcione.' },
+  grilla: { nombre: 'Grillo', rol: 'Diseño', placa: 'E5', frase: 'Si no se entiende, lo dibujo de nuevo.' },
   // Firmaron hasta el reboot: sólo salen en las ediciones de antes
   felipe: { nombre: 'Felipe', rol: 'El rostro', placa: 'PRENSA', frase: 'Pásala, que yo la cuento.' },
   celda: { nombre: 'Celda', rol: 'Datos y métricas', placa: 'E3', frase: 'Si no cuadra, no avanza.' },

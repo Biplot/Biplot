@@ -1031,8 +1031,7 @@ button { font: inherit; color: inherit; }
 .pj-lupe .pj-ojo { animation-delay: -1.2s; } .pj-grilla .pj-ojo { animation-delay: -2.4s; } .pj-engine .pj-ojo { animation-delay: -3.6s; }
 .pj-bucle .pj-ojo { animation-delay: -3.1s; animation-duration: 6.4s; } .pj-tamandua .pj-ojo { animation-delay: -.6s; }
 .pj-architect .pj-ojo { animation-delay: -4s; } .pj-aby .pj-ojo { animation-delay: -2.9s; }
-/* El número de The Architect (el 2 del bolsillo) y el de The Engine (el 4 de la hebilla): cuando el personaje mira al
-   otro lado, se vuelve a dar vuelta para que se lea */
+/* El número de cada integrante: cuando mira al otro lado, se vuelve a dar vuelta para que se lea */
 [transform$="scale(-1 1)"] .pj-num { transform: scaleX(-1); transform-box: fill-box; transform-origin: 50% 50%; }
 .pj-plotty .pj-flota { animation-delay: -1.4s; animation-duration: 2.6s; }
 @keyframes pj-respira { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, .986); } }
