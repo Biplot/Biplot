@@ -28,8 +28,8 @@
         id: 'lupe', nombre: 'Lupe', completo: 'Guadalupe Cifuentes', genero: 'f', rol: 'Diagnóstico', placa: 'E1', fases: ['E1', 'E8'],
         vive: 'diagnostico', lema: 'La que pregunta primero.',
         resumen: 'Recibe a cada negocio después de Plotty. Se sienta con quien hace el trabajo, mira las planillas y los chats, y cronometra cuánto se va en cada paso. Con eso arma la radiografía y la línea base. A los 30, 60 y 90 días vuelve con el cronómetro.',
-        rasgos: ['Pregunta «¿por qué?» hasta llegar al fondo.', 'Escucha más de lo que habla.', 'No sale de una reunión sin una cifra.'],
-        frase: 'Lo que pides no siempre es lo que necesitas.',
+        rasgos: ['Pregunta «¿por qué?» hasta llegar al fondo.', 'Sabe que lo que pides no siempre es lo que necesitas.', 'No sale de una reunión sin una cifra.'],
+        frase: 'Lo que no se mide, no se mejora.',
         look: 'Moño plateado atravesado por un lápiz, lentes con una lupa de joyero que le agranda un ojo, aros dorados, gabardina arena abierta, polera azul marino con el 1, el cronómetro y el portapapeles.',
         ahora: ['Recibiendo a quien acaba de pasar por la recepción.', 'Cronometrando cuánto se va en una planilla.', 'Armando la radiografía de un negocio.']
       },

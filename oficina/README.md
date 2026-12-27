@@ -51,7 +51,7 @@ volver a grabarlos hay que incrustar las imágenes nuevas.
 
 | Integrante | Nombre | Rol | Placa | Dónde está | Frase |
 |---|---|---|---|---|---|
-| **Lupe** | Guadalupe Cifuentes | Diagnóstico | E1 | Sala de diagnóstico | «Lo que pides no siempre es lo que necesitas.» |
+| **Lupe** | Guadalupe Cifuentes | Diagnóstico | E1 | Sala de diagnóstico | «Lo que no se mide, no se mejora.» |
 | **The Architect** | | Estrategia y proyectos | E2 | Sala de planos | «Si no se puede dibujar, no se puede construir.» |
 | **The Engine** | | Ejecución y puesta en marcha | E4 (y E7) | Sala de máquinas y el tubo a producción | «Lo que se repite, se automatiza.» |
 | **Grillo** (Pixel) | Gregorio Llanos | Diseño | E5 | Su estación | «Si hay que explicarlo, está mal diseñado.» |

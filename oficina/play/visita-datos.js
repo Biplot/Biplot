@@ -15,7 +15,7 @@ window.VISITA_DATOS = (() => {
   };
 
   const FRASES = {
-    lupe: 'Lo que pides no siempre es lo que necesitas.', architect: 'Si no se puede dibujar, no se puede construir.',
+    lupe: 'Lo que no se mide, no se mejora.', architect: 'Si no se puede dibujar, no se puede construir.',
     engine: 'Lo que se repite, se automatiza.', grilla: 'Si hay que explicarlo, está mal diseñado.',
     bucle: 'Rebanada chica, entrega segura.', tamandua: 'Si se puede romper, lo rompo yo antes.',
     aby: 'Tres, dos, uno… estamos al aire.', atlas: 'Desde aquí arriba se ve todo.',

@@ -37,7 +37,7 @@ const FIRMAS = {
   aby: { nombre: 'Aby', rol: 'La corresponsal', placa: 'PRENSA', frase: 'Tres, dos, uno… estamos al aire.' },
   engine: { nombre: 'The Engine', rol: 'Ejecución y puesta en marcha', placa: 'E4', frase: 'Lo que se repite, se automatiza.' },
   architect: { nombre: 'The Architect', rol: 'Estrategia y proyectos', placa: 'E2', frase: 'Si no se puede dibujar, no se puede construir.' },
-  lupe: { nombre: 'Lupe', rol: 'Diagnóstico', placa: 'E1', frase: 'Lo que pides no siempre es lo que necesitas.' },
+  lupe: { nombre: 'Lupe', rol: 'Diagnóstico', placa: 'E1', frase: 'Lo que no se mide, no se mejora.' },
   tamandua: { nombre: 'Tamandúa', rol: 'Validación', placa: 'E6', frase: 'Si se puede romper, lo rompo yo antes.' },
   atlas: { nombre: 'Atlas', rol: 'El bibliotecario', placa: '360°', frase: 'Desde aquí arriba se ve todo.' },
   plotty: { nombre: 'Plotty', rol: 'Recepción', placa: 'E0', frase: 'Tres preguntas. Prometo que no es un formulario.' },
