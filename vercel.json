@@ -41,6 +41,16 @@
       "permanent": false
     },
     {
+      "source": "/diario/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/diario/:ruta*/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/diario/:ruta*",
       "destination": "/",
       "permanent": false
