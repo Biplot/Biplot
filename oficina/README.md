@@ -310,6 +310,9 @@ y se rehacen todos, con el elenco 2027 y la marca v2. Mientras tanto el canal si
 - Se borraron los videos de la tele (`media/tv/` entero, `assets/casos/teaser-biplot-*` y `assets/oficina/visita-plotty-*`);
   quedan en el historial del repo.
 
+Los videos nuevos se hacen en `_herramientas/video-2027/` (Remotion, ver su README): ya está «Pasa, la oficina está
+abierta», el del equipo, en horizontal y vertical.
+
 Para volver al aire: los videos nuevos en `media/tv/` con sus miniaturas, sus zonas y los `programas` de la cartelera en
 `datos.js` (ver «Un video nuevo en BiPlot.TV», en «Cómo se edita»), `enPausa: false` (o sacarlo) y sus textos de
 temporada (el texto del canal, el de la cartelera, la pantalla grande, el marcador, las burbujas y el recorrido),
