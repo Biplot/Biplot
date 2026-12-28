@@ -2,13 +2,15 @@
  * «Pasa, la oficina está abierta» · el guion del video del equipo, con el elenco 2027
  * Lo comparten la imagen (Equipo.tsx) y el sonido (preparar.mjs lo pasa a ../../teaser/musica.mjs): todo en segundos, a
  * 100 pulsos por minuto (un pulso = 0,6 s y un compás = 2,4 s), para que los cortes, los golpes y la voz de cada
- * personaje caigan juntos. Los textos salen de datos.js (rol, placa y frase de cada uno). Node lo lee tal cual (sólo
- * tipos que se borran), así que no lleva enums ni imports.
+ * personaje caigan juntos. Los textos de cada integrante (nombre, rol, placa, lema y la frase que dice) y las fases del
+ * motor vienen de oficina/datos.js, por elenco.ts (lo genera preparar.mjs): aquí sólo van el orden, los tiempos y las
+ * voces. Node lo lee tal cual (sólo tipos que se borran), así que no lleva enums.
  */
+import { ELENCO, FASES } from './elenco.ts';
 
 export type Voz = { tono: number; timbre: 'robot' | 'voz' | 'filtro' | 'motor' | 'nasal' | 'cristal'; ritmo: number };
 export type Personaje = {
-  id: string; nombre: string; placa: string; rol: string; linea: string;
+  id: string; nombre: string; placa: string; rol: string; lema: string; linea: string;
   // Su voz: el tono (Hz), el timbre y las sílabas por segundo de su balbuceo (../../teaser/musica.mjs)
   voz: Voz;
   t: number; habla: number; letras: number;
@@ -19,24 +21,25 @@ export const DURA = 2 * COMPAS;                       // cada personaje: dos com
 const INICIO = 14.4;
 
 // El orden es el del motor: de la recepción (E0) a la cosecha (E9); Aby, la corresponsal, cierra la presentación
-const BASE: Omit<Personaje, 't' | 'habla' | 'letras'>[] = [
-  { id: 'plotty', nombre: 'Plotty', placa: 'E0', rol: 'Recepción', linea: 'Tres preguntas y te digo por dónde partir.', voz: { tono: 540, timbre: 'robot', ritmo: 15 } },
-  { id: 'lupe', nombre: 'Lupe', placa: 'E1', rol: 'Diagnóstico', linea: 'Lo que no se mide, no se mejora.', voz: { tono: 320, timbre: 'voz', ritmo: 13 } },
-  { id: 'architect', nombre: 'The Architect', placa: 'E2', rol: 'Estrategia y proyectos', linea: 'Primero el plano, después la máquina.', voz: { tono: 150, timbre: 'filtro', ritmo: 11 } },
-  { id: 'bucle', nombre: 'Bucle', placa: 'E3', rol: 'Datos y desarrollo', linea: 'Vamos de a poco, pero que funcione.', voz: { tono: 165, timbre: 'voz', ritmo: 12 } },
-  { id: 'engine', nombre: 'The Engine', placa: 'E4', rol: 'Ejecución y puesta en marcha', linea: 'Deja que eso lo haga el sistema.', voz: { tono: 110, timbre: 'motor', ritmo: 11 } },
-  { id: 'grilla', nombre: 'Grillo', placa: 'E5', rol: 'Diseño', linea: 'Si no se entiende, lo dibujo de nuevo.', voz: { tono: 190, timbre: 'voz', ritmo: 13 } },
-  { id: 'tamandua', nombre: 'Tamandúa', placa: 'E6', rol: 'Validación', linea: 'Si se puede romper, lo rompo yo antes.', voz: { tono: 300, timbre: 'nasal', ritmo: 14 } },
-  { id: 'atlas', nombre: 'Atlas', placa: '360°', rol: 'El bibliotecario', linea: 'Desde aquí arriba se ve todo.', voz: { tono: 440, timbre: 'cristal', ritmo: 9 } },
-  { id: 'aby', nombre: 'Aby', placa: 'PRENSA', rol: 'La corresponsal', linea: 'Tres, dos, uno… estamos al aire.', voz: { tono: 360, timbre: 'voz', ritmo: 14 } },
+const VOCES: [string, Voz][] = [
+  ['plotty', { tono: 540, timbre: 'robot', ritmo: 15 }],
+  ['lupe', { tono: 320, timbre: 'voz', ritmo: 13 }],
+  ['architect', { tono: 150, timbre: 'filtro', ritmo: 11 }],
+  ['bucle', { tono: 165, timbre: 'voz', ritmo: 12 }],
+  ['engine', { tono: 110, timbre: 'motor', ritmo: 11 }],
+  ['grilla', { tono: 190, timbre: 'voz', ritmo: 13 }],
+  ['tamandua', { tono: 300, timbre: 'nasal', ritmo: 14 }],
+  ['atlas', { tono: 440, timbre: 'cristal', ritmo: 9 }],
+  ['aby', { tono: 360, timbre: 'voz', ritmo: 14 }],
 ];
-export const EQUIPO: Personaje[] = BASE.map((p, i) => ({ ...p, t: INICIO + i * DURA, habla: INICIO + i * DURA + 1.15, letras: 30 }));
+export const EQUIPO: Personaje[] = VOCES.map(([id, voz], i) => {
+  const e = ELENCO[id];
+  return { id, nombre: e.nombre, placa: e.placa, rol: e.rol, lema: e.lema, linea: e.frase, voz, t: INICIO + i * DURA, habla: INICIO + i * DURA + 1.15, letras: 30 };
+});
 const FIN_EQUIPO = INICIO + EQUIPO.length * DURA;     // 57,6
 
 // El motor, fase por fase (datos.js, fases): placa, nombre y quién la lleva
-export const MOTOR: [string, string, string][] = [['E0', 'Calificación', 'plotty'], ['E1', 'Diagnóstico', 'lupe'], ['E2', 'Camino', 'architect'],
-  ['E3', 'Datos', 'bucle'], ['E4', 'Modelo y permisos', 'engine'], ['E5', 'Construcción', 'grilla'], ['E6', 'Validación', 'tamandua'],
-  ['E7', 'Puesta en marcha', 'engine'], ['E8', 'Medición', 'lupe'], ['E9', 'Cosecha', 'atlas']];
+export const MOTOR = FASES;
 
 // La intro: cuatro frases, una por compás (planillas: la planilla que no cuadra; chats: los avisos y las tareas)
 export const INTRO = [
@@ -57,9 +60,9 @@ export const G = {
   motorPlacas: FIN_EQUIPO + 0.6,
   elenco: FIN_EQUIPO + 2 * COMPAS,          // todos juntos: «Del diagnóstico a la cosecha.»
   cierre: FIN_EQUIPO + 3 * COMPAS,          // el golpe final con la marca
-  remate: FIN_EQUIPO + 6 * COMPAS,          // Plotty: «¿Qué te está quitando tiempo?»
+  remate: FIN_EQUIPO + 6 * COMPAS,          // Plotty vuelve con su frase, ahora como invitación
   remateHabla: FIN_EQUIPO + 6 * COMPAS + 0.7,
-  remateLinea: '¿Qué te está quitando tiempo?',
+  remateLinea: ELENCO.plotty.frase,
   remateLetras: 20,
   total: FIN_EQUIPO + 6 * COMPAS + 3.4,
 };

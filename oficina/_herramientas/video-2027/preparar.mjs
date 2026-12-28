@@ -1,5 +1,8 @@
 #!/usr/bin/env node
-// Prepara public/ para los videos de Remotion (se corre antes de abrir el Studio o de renderizar; public/ no se sube):
+// Prepara los videos de Remotion (se corre antes de abrir el Studio o de renderizar):
+//   0. src/equipo/elenco.ts: los textos del elenco y las fases, sacados de oficina/datos.js (nombre, rol, placa, lema y
+//      frase de cada integrante): así el video dice siempre lo mismo que la oficina. Se sube, para que el Studio abra
+//      sin correr esto; se vuelve a generar cuando cambian los textos en datos.js.
 //   1. public/elenco/: las ilustraciones del elenco 2027 (assets/oficina/elenco/) y sus caras (assets/oficina/caras/).
 //   2. public/placas/: la oficina de noche dibujada por escena.js, fotografiada en grande con Edge o Chrome sin interfaz
 //      (../teaser/placas.html): el barrio con la oficina cerrada y abierta, la oficina por dentro y el rincón de cada
@@ -9,8 +12,9 @@
 //
 // Uso (desde esta carpeta; NAVEGADOR=<ruta> para otro Chromium):
 //   node preparar.mjs              → todo
-//   node preparar.mjs --solo audio → sólo una parte (elenco, placas o audio)
+//   node preparar.mjs --solo audio → sólo una parte (textos, elenco, placas o audio; el audio lee los textos)
 import fs from 'node:fs';
+import vm from 'node:vm';
 import path from 'node:path';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +25,26 @@ const raiz = path.resolve(aqui, '..', '..', '..');
 const publico = path.join(aqui, 'public');
 const solo = (() => { const i = process.argv.indexOf('--solo'); return i > -1 ? process.argv[i + 1].split(',') : null; })();
 const toca = (parte) => !solo || solo.includes(parte);
+
+// 0. Los textos, desde datos.js
+if (toca('textos') || toca('audio')) {
+  const ctx = { window: {} }; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(raiz, 'oficina', 'datos.js'), 'utf8'), ctx);
+  const D = ctx.window.OFICINA_DATOS, elenco = {};
+  for (const p of [...D.personal, ...D.mascotas]) elenco[p.id] = { nombre: p.nombre, rol: p.rol, placa: p.placa, lema: p.lema, frase: p.frase };
+  const fases = D.fases.map((f) => [f.id, f.nombre, f.quien[0]]);
+  // Una línea por integrante y por fase, para que los cambios se lean bien en git
+  const linea = (x) => JSON.stringify(x).replace(/":"/g, '": "').replace(/","/g, '", "').replace(/^\{"/, '{ "').replace(/"\}$/, '" }');
+  const texto = `// Generado por preparar.mjs desde oficina/datos.js: no se edita a mano (los textos se cambian en datos.js)\n` +
+    `export const ELENCO: Record<string, { nombre: string; rol: string; placa: string; lema: string; frase: string }> = {\n` +
+    Object.entries(elenco).map(([id, e]) => `  ${id}: ${linea(e)},`).join('\n') + `\n};\n\n` +
+    `// Las fases del motor: placa, nombre y quién la lleva\nexport const FASES: [string, string, string][] = [\n` +
+    fases.map((f) => `  ${linea(f)},`).join('\n') + `\n];\n`;
+  const ruta = path.join(aqui, 'src', 'equipo', 'elenco.ts');
+  const antes = fs.existsSync(ruta) ? fs.readFileSync(ruta, 'utf8') : '';
+  if (antes !== texto) fs.writeFileSync(ruta, texto);
+  console.log('✓ textos' + (antes && antes !== texto ? ' (cambiaron: revisa el video)' : ''));
+}
 
 // 1. El elenco
 if (toca('elenco')) {

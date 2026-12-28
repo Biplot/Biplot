@@ -149,8 +149,8 @@ export const Oficina: React.FC = () => {
 /* ───────── El equipo: cada integrante, dos compases ───────── */
 
 // Cómo va cada ilustración en el cuadro: las figuras de pie ocupan el alto; Plotty y Atlas, más anchos, se miden por el ancho
-const FIGURA: Record<string, { alto: number; vertical: number; flota?: boolean }> = {
-  plotty: { alto: 0.8, vertical: 0.42, flota: true }, atlas: { alto: 0.56, vertical: 0.32, flota: true },
+const FIGURA: Record<string, { alto: number; vertical: number; flota?: boolean; corre?: number }> = {
+  plotty: { alto: 0.8, vertical: 0.42, flota: true }, atlas: { alto: 0.5, vertical: 0.32, flota: true, corre: 0.24 },
 };
 
 const Figura: React.FC<{ p: Personaje; s: number }> = ({ p, s }) => {
@@ -159,7 +159,7 @@ const Figura: React.FC<{ p: Personaje; s: number }> = ({ p, s }) => {
   const flota = f?.flota ? Math.sin(s * 2.4) * 10 * u : 0;
   return (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'flex-end', paddingBottom: (f ? (vertical ? 0.12 : 0.07) : 0.0) * height,
-      translate: `${vertical ? 0 : width * 0.2}px 0` }}>
+      translate: `${vertical ? 0 : width * (f?.corre ?? 0.2)}px 0` }}>
       <Img src={ELENCO(p.id)} style={{ height: alto, maxWidth: (vertical ? 0.92 : 0.5) * width, objectFit: 'contain', filter: `drop-shadow(0 ${24 * u}px ${36 * u}px rgba(0,0,0,.5))`,
         opacity: interpolate(s, [0.3, 0.5], [0, 1], CL),
         translate: `${interpolate(s, [0.3, 0.95], [(vertical ? 0 : 160) * u, 0], { ...CL, easing: SUAVE })}px ${interpolate(s, [0.3, 0.95], [(vertical ? 120 : 0) * u, 0], { ...CL, easing: SUAVE }) + flota}px`,
@@ -174,7 +174,7 @@ export const ENTRA = 0.3;
 export const Presentacion: React.FC<{ p: Personaje }> = ({ p }) => {
   const s = useSegundos(), { u, vertical, width, height } = useCuadro();
   const corte = ENTRA, habla = p.habla - p.t + ENTRA;
-  const largo = p.nombre.length, anchoTexto = vertical ? width - 160 * u : width * 0.46;
+  const largo = p.nombre.length, anchoTexto = vertical ? width - 160 * u : width * 0.42;
   const tamNombre = Math.min((vertical ? 132 : 150) * u, anchoTexto / (largo * 0.56));
   const linea = escrito(p.linea, s, habla, p.letras), escribiendo = s < habla + p.linea.length / p.letras + 0.6;
   const tamPlaca = Math.min(560 * u, (vertical ? width * 0.95 : width * 0.62) / (p.placa.length * 0.62));
@@ -202,7 +202,10 @@ export const Presentacion: React.FC<{ p: Personaje }> = ({ p }) => {
         </div>
         <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: tamNombre, lineHeight: 1.04, letterSpacing: '-0.03em', color: C.papel, marginTop: 26 * u, whiteSpace: 'nowrap',
           opacity: interpolate(s, [corte + 0.28, corte + 0.36], [0, 1], CL), translate: `0 ${interpolate(s, [corte + 0.28, corte + 0.7], [-70 * u, 0], { ...CL, easing: REBOTE })}px` }}>{p.nombre}</div>
-        <div style={{ display: 'flex', gap: 18 * u, marginTop: 34 * u, maxWidth: anchoTexto, minHeight: 150 * u, opacity: interpolate(s, [habla - 0.15, habla], [0, 1], CL) }}>
+        {/* Su lema, debajo del nombre */}
+        <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: (vertical ? 40 : 42) * u, lineHeight: 1.2, color: C.cielo, marginTop: 8 * u, maxWidth: anchoTexto,
+          opacity: interpolate(s, [corte + 0.5, corte + 0.75], [0, 1], CL), translate: `${interpolate(s, [corte + 0.5, corte + 0.9], [-24 * u, 0], { ...CL, easing: SUAVE })}px 0` }}>{p.lema}</div>
+        <div style={{ display: 'flex', gap: 18 * u, marginTop: 30 * u, maxWidth: anchoTexto, minHeight: 150 * u, opacity: interpolate(s, [habla - 0.15, habla], [0, 1], CL) }}>
           <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 120 * u, lineHeight: 0.8, color: C.rojo }}>“</div>
           <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: (vertical ? 54 : 56) * u, lineHeight: 1.22, color: C.papel }}>
             {linea}<span style={{ display: 'inline-block', width: 5 * u, height: 52 * u, marginLeft: 6 * u, translate: `0 ${8 * u}px`, backgroundColor: C.cielo,
@@ -226,7 +229,7 @@ export const Medidor: React.FC = () => {
   EQUIPO.forEach((p, i) => { const destino = FASE[p.id]; if (destino === undefined) return; const antes = i ? FASE[EQUIPO[i - 1].id] ?? destino : destino; if (s >= p.t - 0.1) marca = interpolate(s, [p.t - 0.1, p.t + 0.4], [antes, destino], { ...CL, easing: SUAVE }); });
   const aby = EQUIPO.find((p) => p.id === 'aby')!;
   const opacidad = interpolate(s, [G.equipo - 0.1, G.equipo + 0.3, aby.t - 0.1, aby.t + 0.2], [0, 1, 1, 0], CL);
-  const ancho = vertical ? width - 160 * u : width * 0.4, x0 = vertical ? 80 * u : 150 * u, y = vertical ? 0.345 * height : height - 120 * u;
+  const ancho = vertical ? width - 160 * u : width * 0.4, x0 = vertical ? 80 * u : 150 * u, y = vertical ? 0.38 * height : height - 120 * u;
   return (
     <div style={{ position: 'absolute', left: x0, top: y, width: ancho, height: 60 * u, opacity: opacidad }}>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 3 * u, backgroundColor: 'rgba(157,195,255,.35)' }} />
