@@ -10,8 +10,7 @@ No gasta créditos de nada ni necesita red para renderizar. Esta carpeta no se p
 
 | Composición | Video | Cuadro |
 |---|---|---|
-| `Equipo` | «Pasa, la oficina está abierta», el reel del equipo (30 s, para TikTok y Reels): el gancho (un problema por segundo), la oficina de noche, los nueve integrantes con su placa y su lema (uno por compás), todos juntos y el cierre con la pregunta de Plotty | 1080×1920 |
-| `EquipoEfectos` | El mismo, sólo con los efectos (sin música, a -18 LUFS), para ponerle encima un audio de la app | 1080×1920 |
+| `Equipo` | «Pasa, la oficina está abierta», el reel del equipo (30 s, para TikTok y Reels), calmo: la planilla que no cuadra y alguien que la ordena, la oficina de noche, el equipo todo junto y el cierre con la pregunta de Plotty | 1080×1920 |
 | `EquipoHorizontal` | El mismo en horizontal, para la tele de la oficina y la web | 1920×1080 |
 
 ## Cómo se usa
@@ -22,9 +21,8 @@ Desde esta carpeta, con Node 20 o más nuevo:
 npm install
 node preparar.mjs          # public/: el elenco, las fotos de la oficina (con Edge o Chrome) y la música
 npx remotion studio        # el Studio, para verlo y ajustarlo en el navegador
-node cuadros.mjs Equipo 12.8 17.4   # cuadros sueltos (en segundos) a out/cuadros/, para revisar sin renderizar
+node cuadros.mjs Equipo 4.3 18   # cuadros sueltos (en segundos) a out/cuadros/, para revisar sin renderizar
 npx remotion render Equipo out/equipo-reel.mp4
-npx remotion render EquipoEfectos out/equipo-reel-efectos.mp4
 npx remotion render EquipoHorizontal out/equipo-horizontal.mp4
 ```
 
@@ -35,17 +33,18 @@ licencia OFL).
 ## Cómo está hecho
 
 - `src/equipo/elenco.ts`: el nombre, rol, placa, lema y frase de cada integrante, y las fases del motor, copiados de
-  `oficina/datos.js` por `preparar.mjs` (no se edita a mano: los textos se cambian en `datos.js`). Cada uno dice en el
-  video su lema, y Plotty cierra con su frase escrita en un globo.
-- `src/equipo/guion.ts`: el guion, en segundos a 120 pulsos por minuto (un compás = 2 s): el gancho, la oficina, un
-  integrante por compás, todos juntos y el cierre. Lo leen la imagen y el sonido, así cada corte cae en un golpe.
-- `sonido.mjs`: la música (pop electrónico en la menor, la–fa–do–sol, un acorde por integrante) y los efectos de cada
-  corte y de lo que aparece en pantalla, sin voces; los mezcla a -14 LUFS. Para que hablen, la idea es darle a cada
-  personaje una voz propia más adelante.
-- `src/equipo/escenas.tsx`: las escenas (el gancho, la oficina, la presentación de cada uno, el medidor E0–E9, todos
-  juntos y el cierre). Están pensadas para el vertical, con los textos lejos de los bordes que tapa la app, y se
-  acomodan solas al horizontal.
-- `src/equipo/Equipo.tsx`: el orden de las escenas y el sonido (completo o sólo efectos).
+  `oficina/datos.js` por `preparar.mjs` (no se edita a mano: los textos se cambian en `datos.js`). Del reel sale la
+  frase de Plotty, que cierra en su globo.
+- `src/equipo/guion.ts`: el guion, en segundos a 80 pulsos por minuto (un compás = 3 s): cuatro escenas largas (el
+  problema, la oficina, el equipo y el cierre), los textos y quiénes salen. Es calmo a propósito, con poco texto y sin
+  presentar a cada integrante. Aby no sale en los videos: la corresponsal va a ser una persona real. Lo leen la imagen
+  y el sonido, así lo que aparece cae con la música.
+- `sonido.mjs`: la música, tranquila (piano eléctrico, colchón, bajo y una batería lo-fi baja; la menor, fa, do, sol) y
+  unos pocos efectos suaves, sin voces; los mezcla a -14 LUFS sin saturar, con el bajo cuidado para que se oiga bien
+  en el parlante de un teléfono. Para que hablen, la idea es darle a cada personaje una voz propia más adelante.
+- `src/equipo/escenas.tsx`: las escenas. Todo entra despacio; están pensadas para el vertical, con los textos lejos de
+  los bordes que tapa la app, y se acomodan solas al horizontal.
+- `src/equipo/Equipo.tsx`: el orden de las escenas, que se funden una en la otra, y el sonido.
 - `src/marca.tsx`: los colores, las fuentes, el logotipo y los fondos (la noche con su cuadrícula de puntos y el papel
   milimetrado del cierre).
 

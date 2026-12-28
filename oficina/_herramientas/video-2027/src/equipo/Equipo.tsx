@@ -1,32 +1,36 @@
 // «Pasa, la oficina está abierta»: el reel del equipo en 30 s, con el elenco 2027, la oficina de noche y la marca v2.
-// La misma pieza sirve en vertical (9:16, TikTok y Reels) y en horizontal (16:9): las escenas se acomodan solas.
-// audio: 'completo' (música y efectos) o 'efectos' (sólo los efectos, para ponerle encima un audio de la app).
+// Cuatro escenas que se funden una en la otra. La misma pieza sirve en vertical (9:16, TikTok y Reels) y en horizontal.
 import React from 'react';
-import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from 'remotion';
+import { AbsoluteFill, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Audio } from '@remotion/media';
-import { DURA, EQUIPO, G } from './guion';
-import { Cierre, Elenco, ENTRA, Intro, Medidor, Oficina, Presentacion } from './escenas';
+import { G } from './guion';
+import { Cierre, Equipo as Juntos, Inicio, Oficina, Problema } from './escenas';
 
 export const FPS = 30;
 export const DURACION = Math.round(G.total * FPS);
-export type PropsEquipo = { audio: 'completo' | 'efectos' };
 
-// Un tramo del guion, de desde a hasta (en segundos)
+// Un tramo del guion: empieza medio fundido antes de su momento y termina medio fundido después, y entra fundiéndose
+// sobre el anterior (salvo el primero)
 const Tramo: React.FC<{ desde: number; hasta: number; nombre: string; children: React.ReactNode }> = ({ desde, hasta, nombre, children }) => {
   const { fps } = useVideoConfig();
-  return <Sequence from={Math.round(desde * fps)} durationInFrames={Math.round((hasta - desde) * fps)} name={nombre}>{children}</Sequence>;
+  const inicio = Math.max(0, desde - G.FUNDE / 2), fin = Math.min(G.total, hasta + G.FUNDE / 2);
+  return (
+    <Sequence from={Math.round(inicio * fps)} durationInFrames={Math.round((fin - inicio) * fps)} name={nombre}>
+      <Inicio.Provider value={inicio}><Fundido primero={desde === 0}>{children}</Fundido></Inicio.Provider>
+    </Sequence>
+  );
+};
+const Fundido: React.FC<{ primero: boolean; children: React.ReactNode }> = ({ primero, children }) => {
+  const f = useCurrentFrame(), { fps } = useVideoConfig();
+  return <AbsoluteFill style={{ opacity: primero ? 1 : interpolate(f / fps, [0, G.FUNDE], [0, 1], { extrapolateRight: 'clamp' }) }}>{children}</AbsoluteFill>;
 };
 
-export const Equipo: React.FC<PropsEquipo> = ({ audio }) => (
+export const Equipo: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: '#0B1533' }}>
-    <Tramo desde={0} hasta={G.oficina} nombre="El gancho"><Intro /></Tramo>
+    <Tramo desde={0} hasta={G.oficina} nombre="El problema"><Problema /></Tramo>
     <Tramo desde={G.oficina} hasta={G.equipo} nombre="La oficina"><Oficina /></Tramo>
-    {EQUIPO.map((p) => (
-      <Tramo key={p.id} desde={p.t - ENTRA} hasta={p.t + DURA} nombre={p.nombre}><Presentacion p={p} /></Tramo>
-    ))}
-    <Tramo desde={G.equipo - ENTRA} hasta={G.elenco} nombre="Medidor"><Medidor /></Tramo>
-    <Tramo desde={G.elenco} hasta={G.cierre} nombre="Todos juntos"><Elenco /></Tramo>
+    <Tramo desde={G.equipo} hasta={G.cierre} nombre="El equipo"><Juntos /></Tramo>
     <Tramo desde={G.cierre} hasta={G.total} nombre="Cierre"><Cierre /></Tramo>
-    <Audio src={staticFile(audio === 'efectos' ? 'audio/equipo-efectos.wav' : 'audio/equipo.wav')} />
+    <Audio src={staticFile('audio/equipo.wav')} />
   </AbsoluteFill>
 );
