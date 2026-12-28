@@ -18,6 +18,7 @@ import { EA, caminante } from './salas-grandes.mjs';
 import { VISITANTES, medida } from './visitantes.mjs';
 import * as MV from './marca.mjs';
 import { FACHADAS, LOGO_RUMBO } from './fachadas.mjs';
+import { TEMPORADA_EN_PAUSA, proximamente } from './tv-temporada.mjs';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const { W, D } = S;
@@ -325,9 +326,10 @@ const TV_ICONO = (s) => `<g transform="scale(${(s / 100).toFixed(3)})">` +
   `<rect x="5" y="25" width="90" height="68" rx="17" fill="${MV.TINTA}" stroke="${MV.PAPEL}" stroke-width="4.5"/><rect x="16" y="35" width="68" height="48" rx="9" fill="#0B1726"/>` +
   `<path d="M43 47L62 59L43 71Z" fill="${MV.ROJO}"/></g>`;
 const ESTRENO_TV = '§M§../tv/pantalla-estreno.webp';
-// La pantalla del estreno (w × h, en centésimas), con su marco y un brillo
+// La pantalla del estreno (w × h, en centésimas), con su marco y un brillo; entre temporadas (tv-temporada.mjs), con el
+// letrero de «Nueva temporada · Próximamente»
 const afiche = (w, h) => `<defs><linearGradient id="tv-brillo-${w}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>` +
-  `<rect width="${w}" height="${h}" rx="5" fill="#05090E"/><image href="${ESTRENO_TV}" x="6" y="6" width="${w - 12}" height="${h - 12}" preserveAspectRatio="xMidYMid slice"/>` +
+  `<rect width="${w}" height="${h}" rx="5" fill="#05090E"/>` + (TEMPORADA_EN_PAUSA ? `<g transform="translate(6 6)">${proximamente(w - 12, h - 12, TV_ICONO)}</g>` : `<image href="${ESTRENO_TV}" x="6" y="6" width="${w - 12}" height="${h - 12}" preserveAspectRatio="xMidYMid slice"/>`) +
   `<rect x="6" y="6" width="${w - 12}" height="${h - 12}" fill="url(#tv-brillo-${w})"/>`;
 // La marquesina del estreno, con sus ampolletas
 const marquesina = (w, h, texto, fs) => `<rect width="${w}" height="${h}" fill="${TVC.azul}"/>` +
@@ -395,7 +397,7 @@ function canal(E, pj) {
   // La fachada: la vitrina con la puerta, la marquesina del estreno y el nombre del canal
   vitrinaTv(E, X0 + 0.4, X1 - 0.4, Y1, 1.6, X0 + AN / 2, k + 0.01);
   E.caja(X0 + 1.0, Y1, 1.75, AN - 2.0, 0.6, 0.5, { t: TVC.noche, l: TVC.azul, r: '#121A2E' }, k + 0.02);
-  E.planoY(X0 + 1.0, Y1 + 0.601, 2.25, marquesina((AN - 2.0) * 100, 50, 'ESTRENO · UN BOCADO A LA VEZ', 17), k + 0.021, (AN - 2.0) * 100, 50);
+  E.planoY(X0 + 1.0, Y1 + 0.601, 2.25, marquesina((AN - 2.0) * 100, 50, TEMPORADA_EN_PAUSA ? 'NUEVA TEMPORADA · PRÓXIMAMENTE' : 'ESTRENO · UN BOCADO A LA VEZ', 17), k + 0.021, (AN - 2.0) * 100, 50);
   E.planoY(X0 + 0.5, Y1 + 0.004, 3.22, letreroTv((AN - 1.0) * 100, 66), k + 0.022, (AN - 1.0) * 100, 66);
   // El costado: la pantalla gigante del estreno
   E.planoX(X1 + 0.004, Y1 - 0.35, 3.15, afiche(510, 287), k + 0.03, 510, 287);

@@ -148,6 +148,10 @@
   var CANAL = SALAS.tv && SALAS.tv.salaPropia && zonaPorId('tv') ? { id: 'tv', nombre: SALAS.tv.nombre, cliente: SALAS.tv.nombre,
     rubro: SALAS.tv.sub, esencia: SALAS.tv.esencia, salaPropia: SALAS.tv.salaPropia, pines: [], puntos: [], enlaces: [], equipo: ['aby'] } : null;
   function esCanal(id) { return id === 'tv' && !!CANAL; }
+  // BiPlot.TV entre temporadas (salas.tv.salaPropia.enPausa): la cartelera no tiene programas, no hay «Prender la tele» ni
+  // tele chica en la plaza, y la recepción va sin el video de BiPlot. La tele sólo se prende con el «Ver con sonido» de un
+  // caso (en su sala o su ficha), con los videos de los casos como canales
+  var TV_PAUSA = !!(CANAL && CANAL.salaPropia.enPausa);
   // BiPlot.Play, la sala de juegos de la plaza (salas.play en datos.js): desde la calle, su vista previa lleva a La visita
   // (play/); con salas.play.salaPropia, además se entra como al canal: un salón de juegos con una máquina por minijuego.
   // Entre las salas vecinas va al final, después del canal.
@@ -314,7 +318,7 @@
     else if (tieneSala(obj.id)) accion = 'Ver el local y su sala';
     else if (pr) accion = ESTADO_TXT[estadoDe(pr)] + ' · Ver el local';
     else if (obj.id === 'archivo') accion = MUSEO ? 'El museo y todos los casos' : 'Ver todos los casos';
-    else if (obj.id === 'tv') accion = 'El canal y sus videos';
+    else if (obj.id === 'tv') accion = TV_PAUSA ? 'Nueva temporada · próximamente' : 'El canal y sus videos';
     else if (obj.id === 'play') accion = JUEGOS ? 'La sala de juegos' : 'Jugar La visita';
     else if (obj.id === 'quiosco') accion = LINEA_PAUSA ? SALAS.quiosco.subPausa : DIARIO.edicion ? 'La Línea N.º ' + DIARIO.edicion.numero : 'La Línea, el diario de BiPlot';
     else if (obj.id === 'pasaje') accion = 'Ver el directorio';
@@ -465,7 +469,7 @@
     if (id === 'pasaje') return { id: id, nombre: SALAS.pasaje.nombre, sub: SALAS.pasaje.sub, estado: 'lugar' };
     if (id === 'archivo') return { id: id, nombre: SALAS.archivo.nombre, sub: (MUSEO ? 'Museo de BiPlot · ' : '') + (BARRIO ? BARRIO.total : 0) + ' casos, por rubro', estado: 'lugar', color: '#9DC3FF' };
     if (id === 'libre' || /^libre-/.test(id)) return { id: id, nombre: PROYECTOS.libre.nombre, sub: 'Local disponible', estado: 'libre', color: '#9DC3FF', libre: true };
-    if (id === 'tv' && CANAL) return { id: id, nombre: SALAS.tv.nombre, sub: SALAS.tv.sub + ' · ' + programasTv().length + ' videos', estado: 'lugar', color: '#9DC3FF' };
+    if (id === 'tv' && CANAL) return { id: id, nombre: SALAS.tv.nombre, sub: SALAS.tv.sub + ' · ' + (TV_PAUSA ? 'Próximamente' : programasTv().length + ' videos'), estado: 'lugar', color: '#9DC3FF' };
     if (id === 'play' && PLAY) return { id: id, nombre: PLAY.nombre, sub: PLAY.sub, estado: 'lugar', color: '#9DC3FF' };
     if (id === 'quiosco') return { id: id, nombre: SALAS.quiosco.nombre, sub: LINEA_PAUSA ? SALAS.quiosco.subPausa : SALAS.quiosco.sub, estado: 'lugar', color: '#9DC3FF' };
     if (!pr) return null;
@@ -774,14 +778,14 @@
       '<p class="nota">Los casos de referencia del núcleo (negocios ilustrativos, no clientes) están en la estantería.</p>' + chipsEquipo(['atlas']);
   }
   // BiPlot.TV desde la calle: el canal por dentro, el botón para entrar, la tele (se prende ahí mismo) y la programación,
-  // que se ve directo con sonido
+  // que se ve directo con sonido (entre temporadas, sólo el botón para entrar)
   function htmlTv() {
     var S = SALAS.tv;
     return '<div class="media media-sala vista-sala" data-vista-sala="tv" role="img" aria-label="BiPlot.TV por dentro: el canal de BiPlot"></div>' +
       '<p class="bp-etiqueta">' + esc(S.etiqueta) + '</p><h2 id="panel-titulo" tabindex="-1">' + esc(S.titulo) + '</h2><p>' + esc(S.texto) + '</p>' +
       '<div class="acciones entrar-sala"><button type="button" class="bp-btn primario" data-entrar="tv"><span class="ico" aria-hidden="true">' + icono('entrar') + '</span>Entrar al canal</button>' +
-      '<button type="button" class="bp-btn" data-tele-prender="1"><span class="ico" aria-hidden="true">' + icono('tv') + '</span>Prender la tele</button></div>' +
-      '<h3>La programación</h3>' + htmlProgramas(programasTv(), false) + '<p class="nota">Cada video se abre en la tele del canal, con toda la programación: se cambia de canal sin salir. Sale en horizontal o en vertical, según tu pantalla.</p>' + chipsEquipo(['aby']);
+      (TV_PAUSA ? '</div>' : '<button type="button" class="bp-btn" data-tele-prender="1"><span class="ico" aria-hidden="true">' + icono('tv') + '</span>Prender la tele</button></div>' +
+      '<h3>La programación</h3>' + htmlProgramas(programasTv(), false) + '<p class="nota">Cada video se abre en la tele del canal, con toda la programación: se cambia de canal sin salir. Sale en horizontal o en vertical, según tu pantalla.</p>') + chipsEquipo(['aby']);
   }
   // BiPlot.Play desde la calle: la sala por dentro (o por fuera, sin salaPropia), «Jugar La visita» (lleva a play/), el
   // botón para entrar a la sala de juegos y sus siete minijuegos, cada uno con su fase y quien lo lleva (la misma lista de
@@ -948,8 +952,8 @@
     var S = SALAS[id] || {}, cab = function () { return '<p class="bp-etiqueta">' + esc(S.etiqueta) + '</p><h2 id="panel-titulo" tabindex="-1">' + esc(S.titulo) + '</h2><p>' + esc(S.texto) + '</p>'; };
     var puntos = function () { return S.puntos ? '<ul class="puntos">' + S.puntos.map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + esc(x[1]) + '</li>'; }).join('') + '</ul>' : ''; };
     if (id === 'recepcion') {
-      return '<div class="media"><video class="panel-video" muted loop playsinline preload="none" poster="../assets/casos/teaser-biplot-h.jpg" data-src="../assets/casos/teaser-biplot-h.mp4" aria-label="Teaser de BiPlot"></video>' +
-        '<button type="button" class="media-grande" data-grande="../assets/casos/teaser-biplot-h.mp4" data-grande-v="../assets/casos/teaser-biplot-v.mp4">' + icono('play') + 'Ver con sonido</button></div>' +
+      return (TV_PAUSA ? '' : '<div class="media"><video class="panel-video" muted loop playsinline preload="none" poster="../assets/casos/teaser-biplot-h.jpg" data-src="../assets/casos/teaser-biplot-h.mp4" aria-label="Teaser de BiPlot"></video>' +
+        '<button type="button" class="media-grande" data-grande="../assets/casos/teaser-biplot-h.mp4" data-grande-v="../assets/casos/teaser-biplot-v.mp4">' + icono('play') + 'Ver con sonido</button></div>') +
         cab() + globoLinea('plotty') + '<div class="acciones">' + botonChat() + '</div>' + chipsEquipo(['plotty', 'lupe']) +
         '<h3>Cómo moverte</h3><ul class="rasgos"><li>Arrastra para moverte y usa la rueda o los botones para acercarte.</li><li>Toca a alguien del equipo o una sala para ver más.</li><li>Afuera está la calle: toca un local para entrar a la sala de esa empresa.</li><li>Con teclado: el menú «Recorre la oficina», las flechas y las teclas + y −.</li></ul>';
     }
@@ -1658,7 +1662,7 @@
       (d.marcadorLinea ? marcadorLinea() : '') + (d.tomosLinea ? tomosLinea() : '') +
       (d.chips && d.chips.length ? '<ul class="tarjeta-chips">' + d.chips.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
       (d.fases ? htmlFases(d.atlas) : '') + (d.hitos ? htmlHitos(d.hitos) : '') + (d.fichero ? '<div class="tarjeta-fichero">' + htmlFichero('h4', true) + '</div>' : '') +
-      (d.programas ? '<div class="tarjeta-programas">' + htmlProgramas(programasTv(), true) + '</div>' : '') +
+      (d.programas && programasTv().length ? '<div class="tarjeta-programas">' + htmlProgramas(programasTv(), true) + '</div>' : '') +
       (d.enlace || (d.botones && d.botones.length) ? '<div class="tarjeta-botones">' + (d.enlace ? '<a class="sp-btn negro" href="' + esc(d.enlace.url) + '" target="_blank" rel="noopener">' +
         esc(d.enlace.texto) + '<span class="sr"> (se abre en otra pestaña)</span></a>' : '') + botonesPropia(d.botones || []) + '</div>' : '') + '</div>';
   }
@@ -2321,7 +2325,11 @@
   function canalesTele() {
     var P = SALAS.tv.salaPropia, Z = P.zonas, R = {};
     (P.recorrido || []).forEach(function (p) { R[p.zona] = p.texto; });
-    var C = programasTv().map(function (id, k) {
+    // (entre temporadas, sólo los videos de los casos, para el «Ver con sonido» de sus salas y fichas)
+    var C = TV_PAUSA ? D.proyectos.filter(function (p) { return p.media && p.media.h; }).map(function (p, k) {
+      return { id: p.id, n: k + 1, nombre: p.nombre, ceja: 'Caso · ' + p.nombre, dur: '', mini: p.media.poster, h: p.media.h, v: p.media.v || p.media.h, poster: p.media.poster,
+        botones: [{ sala: p.id, texto: 'Entrar a su sala' }], relato: '' };
+    }) : programasTv().map(function (id, k) {
       var d = Z[id], v = videoDe(d);
       return { id: id, n: k + 1, nombre: d.nombre, ceja: d.ceja, dur: d.duracion || '', mini: MEDIOS + '../tv/pantalla-' + (d.pantalla || id) + '.webp',
         h: v.h, v: v.v || v.h, poster: v.poster, botones: d.botones || [], relato: R[id] || '' };
@@ -2332,9 +2340,10 @@
       h: L.h, v: L.v, poster: L.poster, botones: [{ url: ed.url, texto: 'Leer La Línea' }],
       relato: 'Las noticias de la semana para tu empresa, en menos de un minuto. Las cuenta Aby; el resto, en el diario.' });
     var F = Z.cartelera && Z.cartelera.cierre;
-    if (F) C.push({ id: 'tuproyecto', n: C.length + 1, tu: true, nombre: F.nombre, ceja: F.ceja, titulo: F.titulo, texto: F.texto, dur: '', relato: F.relato || '' });
+    if (F) C.push(cierreTele(F, C.length + 1));
     return C;
   }
+  function cierreTele(F, n) { return { id: 'tuproyecto', n: n, tu: true, nombre: F.nombre, ceja: F.ceja, titulo: F.titulo, texto: F.texto, dur: '', relato: F.relato || '' }; }
   function teleCelular() { return TELE_CEL.matches; }
   function teleVertical() { return teleCelular() && window.innerHeight > window.innerWidth; }
   function fuenteTele(c) { return teleVertical() ? c.v : c.h; }
@@ -2671,7 +2680,7 @@
   // el celular, en la fila de los controles.
   var mini = $('#mini-tele'), miniK = 0, MINI_ZAP = 4500;
   function construirMini() {
-    if (!mini || !CANAL) return;
+    if (!mini || !CANAL || TV_PAUSA) return;
     var C = canalesTele().filter(function (c) { return !c.tu; }), punto = leerJson('tv-punto');
     if (!C.length) return;
     C.forEach(function (c, k) { if (punto && punto.id === c.id) miniK = k; });

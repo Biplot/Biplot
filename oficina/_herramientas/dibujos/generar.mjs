@@ -292,7 +292,7 @@ for (const id of Object.keys(SALAS)) {
   const titulo = museo ? `${pr.nombre}, el museo de BiPlot` : ventas ? `${pr.nombre}: la sala de ventas de BiPlot` : canal ? `${pr.nombre}, el canal de BiPlot` : `${pr.nombre} · La oficina de BiPlot`;
   const desc = museo ? `${pr.esencia} Una pieza de cada época y de cada desarrollo, en la oficina de BiPlot.` :
     ventas ? 'Mira cómo se vería tu local en el barrio de BiPlot, cómo avanza tu proyecto y cuánto cuesta. La primera sesión es sin costo.' :
-    canal ? `${pr.esencia} Todos los videos de BiPlot en un solo lugar: pasa al canal en la oficina de BiPlot.` :
+    canal ? (canal.enPausa ? `${pr.esencia} Pasa a ver el canal en la oficina de BiPlot.` : `${pr.esencia} Todos los videos de BiPlot en un solo lugar: pasa al canal en la oficina de BiPlot.`) :
     `${pr.esencia} Pasa a la sala de ${pr.nombre} en la oficina de BiPlot y mira lo que construimos.`;
   const html = `<!doctype html>
 <html lang="es">

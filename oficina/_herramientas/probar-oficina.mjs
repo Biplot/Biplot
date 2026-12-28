@@ -24,6 +24,8 @@
 // con ↑ y los números (de dos cifras), la guía, «A continuación» con Aby, lo visto, el canal 11 «Tu proyecto», «Prender la tele» (en la
 // barra del canal y en la cartelera) y Escape. La mini tele, siempre a la vista: cambia de canal sola (con movimiento
 // reducido, quieta), no tapa nada y se prende en el canal que muestra.
+// Entre temporadas (salas.tv.salaPropia.enPausa en datos.js), en vez de todo eso: el canal sin videos ni tele, cada pantalla
+// con «Nueva temporada · Próximamente», la tele sólo con los casos (desde «Ver con sonido» de Nu Home) y la recepción sin video.
 // Al final carga casos de prueba (sólo en el navegador de la prueba, no en datos.js) para revisar las calles por rubro,
 // sus techos, las plantillas y las fases. NAVEGADOR=<ruta> usa otro Chromium.
 //
@@ -141,6 +143,9 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   consola = [];
   await abrir(w, h, movil, false);
   await js("try{localStorage.clear()}catch(e){}; true"); await abrir(w, h, movil, false);
+  // BiPlot.TV entre temporadas (salas.tv.salaPropia.enPausa): sin videos ni tele en el canal; las pruebas de la tele con su
+  // programación vuelven a correr cuando el canal vuelve al aire
+  const tvPausa = await js("!!(window.OFICINA_DATOS.salas.tv.salaPropia || {}).enPausa");
   ok(await js("!document.querySelector('#intro').hidden"), 'la bienvenida aparece en la primera visita');
   ok(await js('document.documentElement.scrollWidth <= innerWidth'), 'sin desborde horizontal');
   ok(await js("document.querySelectorAll('#recorrer [data-id]').length === 33 && !!document.querySelector('#recorrer .menu-tv[data-id=\"tv\"]') && !!document.querySelector('#recorrer .menu-play[data-id=\"play\"]') && !!document.querySelector('#recorrer [data-id=\"quiosco\"]')"), 'el menú lista 7 integrantes, 2 mascotas, 10 lugares de la oficina, 12 del barrio (con BiPlot.Play y el quiosco de La Línea) y los botones de BiPlot.TV y BiPlot.Play (' + await js("document.querySelectorAll('#recorrer [data-id]').length") + ')');
@@ -148,7 +153,9 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(await js("document.querySelectorAll('.barrio-atras .local[data-local]').length === 8 && document.querySelectorAll('.caminante').length === 2"), 'la calle principal tiene sus 8 locales cerrados y 2 personas caminando por la vereda');
   // (Haru y Fundos lo repiten en el letrero de su fachada: se cuentan los logos distintos)
   ok(await js("[...new Set([...document.querySelectorAll('.barrio-atras image')].map(i => i.getAttribute('href')).filter(h => /logo-/.test(h)))].sort().join() === 'media/salas/logo-fundos.webp,media/salas/logo-haru.webp,media/salas/logo-nuhome.webp'"), 'los techos de Fundos, Haru y Nu Home llevan su logo real');
-  ok(await js("[...document.querySelectorAll('.barrio image')].some(i => /tv\\/pantalla-estreno\\.webp$/.test(i.getAttribute('href')))"), 'en la plaza, el edificio de BiPlot.TV muestra el estreno en su pantalla gigante');
+  if (tvPausa) ok(await js("document.querySelector('.barrio').innerHTML.includes('NUEVA TEMPORADA · PRÓXIMAMENTE') && ![...document.querySelectorAll('.barrio image')].some(i => /tv\\/pantalla-/.test(i.getAttribute('href')))"),
+    'en la plaza, el edificio de BiPlot.TV dice «Nueva temporada · Próximamente» en su marquesina y en su pantalla gigante');
+  else ok(await js("[...document.querySelectorAll('.barrio image')].some(i => /tv\\/pantalla-estreno\\.webp$/.test(i.getAttribute('href')))"), 'en la plaza, el edificio de BiPlot.TV muestra el estreno en su pantalla gigante');
   ok(await js("!document.querySelector('.barrio').innerHTML.includes('§') && !document.querySelector('.hq-cerrada').innerHTML.includes('§')"), 'no queda ninguna marca §…§ sin reemplazar en el barrio');
   ok(await js("!document.querySelector('#svg-escena').classList.contains('oficina-abierta') && getComputedStyle(document.querySelector('.piso-0')).display === 'none' && getComputedStyle(document.querySelector('.hq-cerrada')).opacity === '1'"), 'la oficina parte cerrada: se ve su techo y el interior no se dibuja');
   ok(await js("document.getAnimations().filter(a => a.playState === 'running' && a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.piso-0')).length === 0"), 'con la oficina cerrada, el equipo no se anima');
@@ -652,83 +659,131 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
   ok(/Atlas · 360°/.test(vt.atlas) && /Desde aquí arriba se ve todo/.test(vt.atlas), 'Atlas, sobre la maqueta, dice que desde arriba se ve todo');
   ok(vt.rec.p1.n === '1 de ' + vt.rec.total && vt.rec.p1.t === 'La entrada' && vt.rec.p2.t === 'La sala de espera' && vt.rec.p1.guia === vt.rec.esperado[0] && vt.rec.p2.guia === vt.rec.esperado[1] &&
     vt.rec.pn.t === 'La mesa de Lupe' && vt.rec.fin, '«Recorrer con Plotty» va de la entrada a la sala de espera, Plotty habla en cada parada y termina en la mesa de Lupe');
-  // BiPlot.TV, el canal de BiPlot, en su edificio de la plaza: se entra desde el botón del menú (su vista previa trae la
-  // programación); adentro, la cartelera, el estreno con su video, la pantalla del centro de frente, el camarín y Aby
-  await abrir(w, h, movil, false, '');
-  await sleep(700);
-  const tvr = await js(`(async () => { const PP = window.OFICINA_DATOS.salas.tv.salaPropia, boton = document.querySelector('#recorrer .menu-tv');
-    const r = { menu: boton ? boton.textContent : '' };
-    boton.click(); await ${W(900)};
-    Object.assign(r, { vista: document.querySelector('#panel-titulo')?.textContent, entrar: document.querySelector('#panel [data-entrar="tv"]')?.textContent || '',
-      programas: document.querySelectorAll('#panel .programa[data-grande]').length });
-    document.querySelector('#panel [data-entrar="tv"]').click(); await ${W(1500)};
-    const b = document.querySelector('#sala-barra'), dib = document.querySelector('#sala-dibujo');
-    const zonas = [...document.querySelectorAll('.zona-sala')].map(z => z.dataset.zona), quienes = [...document.querySelectorAll('.quien-sala')].map(q => q.dataset.quien);
-    Object.assign(r, { hash: location.hash, sala: document.body.classList.contains('en-sala-propia') && document.querySelector('#panel').hidden, nombre: document.querySelector('#sala-nombre').textContent,
-      barra: b.hidden ? '' : b.textContent, primero: b.querySelector('.sp-acciones button')?.textContent || '', ant: document.querySelector('#sala-ant span')?.textContent, sig: document.querySelector('#sala-sig span')?.textContent,
-      faltan: Object.keys(PP.zonas).filter(z => !zonas.includes(z)).concat(PP.burbujas.map(x => x.quien).filter(q => !quienes.includes(q))), desborde: document.documentElement.scrollWidth > innerWidth,
-      repes: dib.querySelectorAll('.loc-repe').length, cinta: dib.querySelectorAll('.loc-led').length, marcas: dib.innerHTML.includes('§') });
-    const t = document.querySelector('#sala-tarjeta'), f = document.querySelector('#sala-frente');
-    const abre = async (id) => { const z = document.querySelector('.zona-sala[data-zona="' + id + '"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(350)}; };
-    const cierra = async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(150)}; };
-    // La cartelera: toda la programación, y cada video lleva a su tarjeta (el estreno, con su video en los dos formatos)
-    await abre('cartelera');
-    r.cartelera = { t: document.querySelector('#sala-tarjeta-t')?.textContent, n: t.querySelectorAll('.programa[data-zona-ir]').length };
-    t.querySelector('.programa[data-zona-ir="estreno"]').click(); await ${W(400)};
-    const g = t.querySelector('[data-grande]');
-    r.estreno = { t: document.querySelector('#sala-tarjeta-t')?.textContent, video: t.querySelector('video')?.getAttribute('data-src') || '', h: g?.getAttribute('data-grande') || '', v: g?.getAttribute('data-grande-v') || '' };
-    await cierra();
-    // Un capítulo de cliente, en la columna de los capítulos: su tarjeta, su video en los dos formatos y su sala
-    await abre('vendido');
-    const gv = t.querySelector('[data-grande]');
-    r.capitulo = { t: document.querySelector('#sala-tarjeta-t')?.textContent, ceja: t.querySelector('.ceja')?.textContent, h: gv?.getAttribute('data-grande') || '', v: gv?.getAttribute('data-grande-v') || '',
-      sala: t.querySelector('[data-sala-ir]')?.getAttribute('data-sala-ir') || '' };
-    await cierra();
-    // La pantalla del centro, como en la NBA: se abre de frente, con el marcador, sus seis repeticiones y su tarjeta
-    await abre('marcador');
-    r.marcador = { frente: !f.hidden && t.hidden, t: document.querySelector('#sala-frente-t')?.textContent, vb: f.querySelector('.frente-marco svg')?.getAttribute('viewBox'),
-      repes: f.querySelectorAll('.frente-marco image').length, botones: [...f.querySelectorAll('.tarjeta-botones button')].map(x => x.textContent).join(' | '), marcas: f.innerHTML.includes('§'),
-      desborde: document.documentElement.scrollWidth > innerWidth };
-    await cierra();
-    r.marcador.cierra = f.hidden && document.body.classList.contains('en-sala-propia') && location.hash === '#tv';
-    // El camarín: el único coral de la sala, «Agenda tu diagnóstico», y «Conversar con Plotty»
-    await abre('camarin');
-    r.camarin = { cta: t.querySelector('a.bp-cta')?.getAttribute('href') || '', chat: !!t.querySelector('[data-abrir="chat:plotty"]') };
-    await cierra();
-    // Recorrer con Aby: quince paradas, y la cuarta es la pantalla del centro
-    const rec = () => ({ n: document.querySelector('[data-rec="n"]').textContent, t: document.querySelector('[data-rec="t"]').textContent, guia: document.querySelector('#sala-capa .burbuja.de-guia')?.textContent || '' });
-    b.querySelector('[data-recorrer]').click(); await ${W(1500)}; const p1 = rec();
-    for (let k = 1; k < 4; k++) { document.querySelector('#sala-barra [data-rec="sig"]').click(); await ${W(700)}; }
-    await ${W(900)};
-    const p4 = rec();
-    await cierra();
-    r.rec = { p1, p4, esperado: [PP.recorrido[0], PP.recorrido[3]].map(p => PP.textos.guia + p.texto), fin: !b.classList.contains('recorriendo') };
-    // «Prender la tele», el primer botón de la barra: la prende en el 01 y, al apagarla, el foco vuelve al botón
-    const tele = document.querySelector('#tele'), pb = b.querySelector('[data-tele-prender]');
-    pb.click(); await ${W(500)};
-    r.barraTele = { on: !tele.hidden, n: tele.querySelector('.tele-osd [data-t="n"]').textContent, nombre: tele.querySelector('.tele-osd [data-t="nombre"]').textContent };
-    document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); await ${W(300)};
-    Object.assign(r.barraTele, { off: tele.hidden, foco: document.activeElement === pb });
-    return r; })()`);
-  ok(tvr.menu === 'Ver BiPlot.TV, el canal' && tvr.vista === 'El canal de BiPlot' && tvr.entrar === 'Entrar al canal' && tvr.programas === 10,
-    'el botón «Ver BiPlot.TV, el canal» abre su vista previa, con «Entrar al canal» y los 10 videos de su programación (' + tvr.programas + ')');
-  ok(tvr.hash === '#tv' && tvr.sala && tvr.nombre === 'BiPlot.TV' && /EL CANAL DE BIPLOT/.test(tvr.barra) && tvr.primero === 'Prender la tele' && /Recorrer con Aby/.test(tvr.barra) &&
-    !/Toda la programación/.test(tvr.barra) && tvr.ant === 'El Archivo' && tvr.sig === 'BiPlot.Play',
-    'oficina/#tv es BiPlot.TV: su barra parte con «Prender la tele», después «Recorrer con Aby», y sus salas vecinas son El Archivo y BiPlot.Play');
-  ok(tvr.barraTele.on && tvr.barraTele.n === '01' && tvr.barraTele.nombre === 'BiPlot en 30 segundos' && tvr.barraTele.off && tvr.barraTele.foco,
-    '«Prender la tele», en la barra del canal, la prende en el 01 (BiPlot en 30 segundos) y, al apagarla, el foco vuelve al botón');
-  ok(!tvr.faltan.length && !tvr.desborde && !tvr.marcas, 'en el canal están todas sus zonas y toda su gente, sin marcas §…§' + (tvr.faltan.length ? ' (faltan: ' + tvr.faltan.join(', ') + ')' : ''));
-  ok(tvr.repes === 6 && tvr.cinta === 2, 'la pantalla del centro pasa sus 6 repeticiones y sus dos anillos llevan la cinta que corre');
-  ok(tvr.cartelera.t === 'Toda la programación' && tvr.cartelera.n === 10 && tvr.estreno.t === '¿Cómo te comes un elefante?' && /media\/tv\/un-bocado-a-la-vez-h\.mp4$/.test(tvr.estreno.video) &&
-    /media\/tv\/un-bocado-a-la-vez-h\.mp4$/.test(tvr.estreno.h) && /media\/tv\/un-bocado-a-la-vez-v\.mp4$/.test(tvr.estreno.v), 'la cartelera lista los 10 videos y el estreno abre su tarjeta con su video, en horizontal y en vertical');
-  ok(tvr.capitulo.t === 'La misma parcela, dos compradores' && tvr.capitulo.ceja === 'Capítulo · Fundos 360' && /media\/tv\/vendido-dos-veces-h\.mp4$/.test(tvr.capitulo.h) &&
-    /media\/tv\/vendido-dos-veces-v\.mp4$/.test(tvr.capitulo.v) && tvr.capitulo.sala === 'fundos', 'el capítulo «Vendido dos veces», en la columna de los capítulos, abre su tarjeta con su video en los dos formatos y la sala de Fundos');
-  ok(tvr.marcador.frente && tvr.marcador.t === 'Las mejores jugadas, al centro de la cancha' && tvr.marcador.vb === '0 0 1280 720' && tvr.marcador.repes === 6 &&
-    tvr.marcador.botones === 'Prender la tele | Toda la programación' && !tvr.marcador.marcas && !tvr.marcador.desborde && tvr.marcador.cierra,
-    'la pantalla del centro se abre de frente: el marcador, sus 6 repeticiones, «Prender la tele» y «Toda la programación»; Escape la cierra');
-  ok(/^https:\/\/wa\.me\/\d+\?text=/.test(tvr.camarin.cta) && tvr.camarin.chat, 'el camarín lleva «Agenda tu diagnóstico» (el WhatsApp de BiPlot) y «Conversar con Plotty»');
-  ok(tvr.rec.p1.n === '1 de 15' && tvr.rec.p1.t === 'La cartelera' && tvr.rec.p4.n === '4 de 15' && tvr.rec.p4.t === 'La pantalla del centro' &&
-    tvr.rec.p1.guia === tvr.rec.esperado[0] && tvr.rec.p4.guia === tvr.rec.esperado[1] && tvr.rec.fin, '«Recorrer con Aby» va de la cartelera a la pantalla del centro (4 de 15), Aby habla en cada parada y Escape lo termina');
+  if (!tvPausa) {
+    // BiPlot.TV, el canal de BiPlot, en su edificio de la plaza: se entra desde el botón del menú (su vista previa trae la
+    // programación); adentro, la cartelera, el estreno con su video, la pantalla del centro de frente, el camarín y Aby
+    await abrir(w, h, movil, false, '');
+    await sleep(700);
+    const tvr = await js(`(async () => { const PP = window.OFICINA_DATOS.salas.tv.salaPropia, boton = document.querySelector('#recorrer .menu-tv');
+      const r = { menu: boton ? boton.textContent : '' };
+      boton.click(); await ${W(900)};
+      Object.assign(r, { vista: document.querySelector('#panel-titulo')?.textContent, entrar: document.querySelector('#panel [data-entrar="tv"]')?.textContent || '',
+        programas: document.querySelectorAll('#panel .programa[data-grande]').length });
+      document.querySelector('#panel [data-entrar="tv"]').click(); await ${W(1500)};
+      const b = document.querySelector('#sala-barra'), dib = document.querySelector('#sala-dibujo');
+      const zonas = [...document.querySelectorAll('.zona-sala')].map(z => z.dataset.zona), quienes = [...document.querySelectorAll('.quien-sala')].map(q => q.dataset.quien);
+      Object.assign(r, { hash: location.hash, sala: document.body.classList.contains('en-sala-propia') && document.querySelector('#panel').hidden, nombre: document.querySelector('#sala-nombre').textContent,
+        barra: b.hidden ? '' : b.textContent, primero: b.querySelector('.sp-acciones button')?.textContent || '', ant: document.querySelector('#sala-ant span')?.textContent, sig: document.querySelector('#sala-sig span')?.textContent,
+        faltan: Object.keys(PP.zonas).filter(z => !zonas.includes(z)).concat(PP.burbujas.map(x => x.quien).filter(q => !quienes.includes(q))), desborde: document.documentElement.scrollWidth > innerWidth,
+        repes: dib.querySelectorAll('.loc-repe').length, cinta: dib.querySelectorAll('.loc-led').length, marcas: dib.innerHTML.includes('§') });
+      const t = document.querySelector('#sala-tarjeta'), f = document.querySelector('#sala-frente');
+      const abre = async (id) => { const z = document.querySelector('.zona-sala[data-zona="' + id + '"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(350)}; };
+      const cierra = async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(150)}; };
+      // La cartelera: toda la programación, y cada video lleva a su tarjeta (el estreno, con su video en los dos formatos)
+      await abre('cartelera');
+      r.cartelera = { t: document.querySelector('#sala-tarjeta-t')?.textContent, n: t.querySelectorAll('.programa[data-zona-ir]').length };
+      t.querySelector('.programa[data-zona-ir="estreno"]').click(); await ${W(400)};
+      const g = t.querySelector('[data-grande]');
+      r.estreno = { t: document.querySelector('#sala-tarjeta-t')?.textContent, video: t.querySelector('video')?.getAttribute('data-src') || '', h: g?.getAttribute('data-grande') || '', v: g?.getAttribute('data-grande-v') || '' };
+      await cierra();
+      // Un capítulo de cliente, en la columna de los capítulos: su tarjeta, su video en los dos formatos y su sala
+      await abre('vendido');
+      const gv = t.querySelector('[data-grande]');
+      r.capitulo = { t: document.querySelector('#sala-tarjeta-t')?.textContent, ceja: t.querySelector('.ceja')?.textContent, h: gv?.getAttribute('data-grande') || '', v: gv?.getAttribute('data-grande-v') || '',
+        sala: t.querySelector('[data-sala-ir]')?.getAttribute('data-sala-ir') || '' };
+      await cierra();
+      // La pantalla del centro, como en la NBA: se abre de frente, con el marcador, sus seis repeticiones y su tarjeta
+      await abre('marcador');
+      r.marcador = { frente: !f.hidden && t.hidden, t: document.querySelector('#sala-frente-t')?.textContent, vb: f.querySelector('.frente-marco svg')?.getAttribute('viewBox'),
+        repes: f.querySelectorAll('.frente-marco image').length, botones: [...f.querySelectorAll('.tarjeta-botones button')].map(x => x.textContent).join(' | '), marcas: f.innerHTML.includes('§'),
+        desborde: document.documentElement.scrollWidth > innerWidth };
+      await cierra();
+      r.marcador.cierra = f.hidden && document.body.classList.contains('en-sala-propia') && location.hash === '#tv';
+      // El camarín: el único coral de la sala, «Agenda tu diagnóstico», y «Conversar con Plotty»
+      await abre('camarin');
+      r.camarin = { cta: t.querySelector('a.bp-cta')?.getAttribute('href') || '', chat: !!t.querySelector('[data-abrir="chat:plotty"]') };
+      await cierra();
+      // Recorrer con Aby: quince paradas, y la cuarta es la pantalla del centro
+      const rec = () => ({ n: document.querySelector('[data-rec="n"]').textContent, t: document.querySelector('[data-rec="t"]').textContent, guia: document.querySelector('#sala-capa .burbuja.de-guia')?.textContent || '' });
+      b.querySelector('[data-recorrer]').click(); await ${W(1500)}; const p1 = rec();
+      for (let k = 1; k < 4; k++) { document.querySelector('#sala-barra [data-rec="sig"]').click(); await ${W(700)}; }
+      await ${W(900)};
+      const p4 = rec();
+      await cierra();
+      r.rec = { p1, p4, esperado: [PP.recorrido[0], PP.recorrido[3]].map(p => PP.textos.guia + p.texto), fin: !b.classList.contains('recorriendo') };
+      // «Prender la tele», el primer botón de la barra: la prende en el 01 y, al apagarla, el foco vuelve al botón
+      const tele = document.querySelector('#tele'), pb = b.querySelector('[data-tele-prender]');
+      pb.click(); await ${W(500)};
+      r.barraTele = { on: !tele.hidden, n: tele.querySelector('.tele-osd [data-t="n"]').textContent, nombre: tele.querySelector('.tele-osd [data-t="nombre"]').textContent };
+      document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })); await ${W(300)};
+      Object.assign(r.barraTele, { off: tele.hidden, foco: document.activeElement === pb });
+      return r; })()`);
+    ok(tvr.menu === 'Ver BiPlot.TV, el canal' && tvr.vista === 'El canal de BiPlot' && tvr.entrar === 'Entrar al canal' && tvr.programas === 10,
+      'el botón «Ver BiPlot.TV, el canal» abre su vista previa, con «Entrar al canal» y los 10 videos de su programación (' + tvr.programas + ')');
+    ok(tvr.hash === '#tv' && tvr.sala && tvr.nombre === 'BiPlot.TV' && /EL CANAL DE BIPLOT/.test(tvr.barra) && tvr.primero === 'Prender la tele' && /Recorrer con Aby/.test(tvr.barra) &&
+      !/Toda la programación/.test(tvr.barra) && tvr.ant === 'El Archivo' && tvr.sig === 'BiPlot.Play',
+      'oficina/#tv es BiPlot.TV: su barra parte con «Prender la tele», después «Recorrer con Aby», y sus salas vecinas son El Archivo y BiPlot.Play');
+    ok(tvr.barraTele.on && tvr.barraTele.n === '01' && tvr.barraTele.nombre === 'BiPlot en 30 segundos' && tvr.barraTele.off && tvr.barraTele.foco,
+      '«Prender la tele», en la barra del canal, la prende en el 01 (BiPlot en 30 segundos) y, al apagarla, el foco vuelve al botón');
+    ok(!tvr.faltan.length && !tvr.desborde && !tvr.marcas, 'en el canal están todas sus zonas y toda su gente, sin marcas §…§' + (tvr.faltan.length ? ' (faltan: ' + tvr.faltan.join(', ') + ')' : ''));
+    ok(tvr.repes === 6 && tvr.cinta === 2, 'la pantalla del centro pasa sus 6 repeticiones y sus dos anillos llevan la cinta que corre');
+    ok(tvr.cartelera.t === 'Toda la programación' && tvr.cartelera.n === 10 && tvr.estreno.t === '¿Cómo te comes un elefante?' && /media\/tv\/un-bocado-a-la-vez-h\.mp4$/.test(tvr.estreno.video) &&
+      /media\/tv\/un-bocado-a-la-vez-h\.mp4$/.test(tvr.estreno.h) && /media\/tv\/un-bocado-a-la-vez-v\.mp4$/.test(tvr.estreno.v), 'la cartelera lista los 10 videos y el estreno abre su tarjeta con su video, en horizontal y en vertical');
+    ok(tvr.capitulo.t === 'La misma parcela, dos compradores' && tvr.capitulo.ceja === 'Capítulo · Fundos 360' && /media\/tv\/vendido-dos-veces-h\.mp4$/.test(tvr.capitulo.h) &&
+      /media\/tv\/vendido-dos-veces-v\.mp4$/.test(tvr.capitulo.v) && tvr.capitulo.sala === 'fundos', 'el capítulo «Vendido dos veces», en la columna de los capítulos, abre su tarjeta con su video en los dos formatos y la sala de Fundos');
+    ok(tvr.marcador.frente && tvr.marcador.t === 'Las mejores jugadas, al centro de la cancha' && tvr.marcador.vb === '0 0 1280 720' && tvr.marcador.repes === 6 &&
+      tvr.marcador.botones === 'Prender la tele | Toda la programación' && !tvr.marcador.marcas && !tvr.marcador.desborde && tvr.marcador.cierra,
+      'la pantalla del centro se abre de frente: el marcador, sus 6 repeticiones, «Prender la tele» y «Toda la programación»; Escape la cierra');
+    ok(/^https:\/\/wa\.me\/\d+\?text=/.test(tvr.camarin.cta) && tvr.camarin.chat, 'el camarín lleva «Agenda tu diagnóstico» (el WhatsApp de BiPlot) y «Conversar con Plotty»');
+    ok(tvr.rec.p1.n === '1 de 15' && tvr.rec.p1.t === 'La cartelera' && tvr.rec.p4.n === '4 de 15' && tvr.rec.p4.t === 'La pantalla del centro' &&
+      tvr.rec.p1.guia === tvr.rec.esperado[0] && tvr.rec.p4.guia === tvr.rec.esperado[1] && tvr.rec.fin, '«Recorrer con Aby» va de la cartelera a la pantalla del centro (4 de 15), Aby habla en cada parada y Escape lo termina');
+  } else {
+    // Entre temporadas: el menú y la vista previa del canal, sin tele ni programación; adentro, ningún video: cada pantalla
+    // dice «Nueva temporada · Próximamente», la cartelera no tiene programas, el estreno va sin video, el marcador en cero,
+    // la mini tele escondida y el recorrido con Aby
+    await abrir(w, h, movil, false, '');
+    await sleep(700);
+    const tp = await js(`(async () => { const PP = window.OFICINA_DATOS.salas.tv.salaPropia, boton = document.querySelector('#recorrer .menu-tv'), m = document.querySelector('#mini-tele');
+      const r = { menu: boton ? boton.textContent : '', lugar: [...document.querySelectorAll('#recorrer [data-id="tv"]:not(.menu-tv)')].map((e) => e.textContent).join(' '), mini: !!m && m.offsetParent !== null };
+      boton.click(); await ${W(900)};
+      const p = document.querySelector('#panel');
+      Object.assign(r, { vista: document.querySelector('#panel-titulo')?.textContent, entrar: p.querySelector('[data-entrar="tv"]')?.textContent || '', prender: !!p.querySelector('[data-tele-prender]'),
+        programas: p.querySelectorAll('.programa').length, texto: p.textContent });
+      p.querySelector('[data-entrar="tv"]').click(); await ${W(1500)};
+      const b = document.querySelector('#sala-barra'), dib = document.querySelector('#sala-dibujo'), quienes = [...document.querySelectorAll('.quien-sala')].map(q => q.dataset.quien);
+      Object.assign(r, { hash: location.hash, nombre: document.querySelector('#sala-nombre').textContent, barra: b.hidden ? '' : b.textContent, prenderBarra: !!b.querySelector('[data-tele-prender]'),
+        zonas: [...document.querySelectorAll('.zona-sala')].map(z => z.dataset.zona).join(' '), faltan: PP.burbujas.map(x => x.quien).filter(q => !quienes.includes(q)),
+        imagenes: dib.querySelectorAll('image[href*="tv/pantalla"]').length, letreros: (dib.innerHTML.match(/Próximamente/g) || []).length, repes: dib.querySelectorAll('.loc-repe').length,
+        marcas: dib.innerHTML.includes('§'), desborde: document.documentElement.scrollWidth > innerWidth, miniSala: !!m && m.offsetParent !== null });
+      const t = document.querySelector('#sala-tarjeta'), f = document.querySelector('#sala-frente');
+      const abre = async (id) => { const z = document.querySelector('.zona-sala[data-zona="' + id + '"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(350)}; };
+      const cierra = async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(150)}; };
+      await abre('cartelera');
+      r.cartelera = { t: document.querySelector('#sala-tarjeta-t')?.textContent, programas: t.querySelectorAll('.programa').length, prender: !!t.querySelector('[data-tele-prender]') };
+      await cierra();
+      await abre('estreno');
+      r.estreno = { t: document.querySelector('#sala-tarjeta-t')?.textContent, videos: t.querySelectorAll('video, [data-grande]').length };
+      await cierra();
+      await abre('marcador');
+      r.marcador = { frente: !f.hidden && t.hidden, imagenes: f.querySelectorAll('.frente-marco image').length, texto: f.querySelector('.frente-marco')?.textContent || '',
+        botones: [...f.querySelectorAll('.tarjeta-botones button')].map(x => x.textContent).join(' | '), marcas: f.innerHTML.includes('§') };
+      await cierra();
+      const rec = () => ({ n: document.querySelector('[data-rec="n"]').textContent, t: document.querySelector('[data-rec="t"]').textContent, guia: document.querySelector('#sala-capa .burbuja.de-guia')?.textContent || '' });
+      b.querySelector('[data-recorrer]').click(); await ${W(1500)}; const p1 = rec();
+      await cierra();
+      r.rec = { p1, total: PP.recorrido.length, esperado: PP.textos.guia + PP.recorrido[0].texto, fin: !b.classList.contains('recorriendo') };
+      return r; })()`);
+    ok(tp.menu === 'Ver BiPlot.TV, el canal' && /Próximamente/.test(tp.lugar) && !tp.mini && tp.vista === 'El canal de BiPlot' && tp.entrar === 'Entrar al canal' && !tp.prender && !tp.programas && /nueva temporada/.test(tp.texto),
+      'entre temporadas, el canal está en el menú como «Próximamente», sin mini tele, y su vista previa sólo lleva a «Entrar al canal», sin tele ni programación (' + tp.lugar + ')');
+    ok(tp.hash === '#tv' && tp.nombre === 'BiPlot.TV' && /Recorrer con Aby/.test(tp.barra) && !tp.prenderBarra && tp.zonas === 'cartelera estreno set marcador guion camarin' && !tp.faltan.length && !tp.miniSala,
+      'adentro, la barra lleva «Recorrer con Aby» sin «Prender la tele», y están el set, el guion, el camarín, la cartelera, la pantalla grande y el marcador, sin zonas de videos (' + tp.zonas + ')');
+    ok(!tp.imagenes && tp.letreros >= 10 && !tp.repes && !tp.marcas && !tp.desborde, 'ninguna pantalla del canal muestra un video viejo: todas dicen «Nueva temporada · Próximamente» (' + tp.letreros + ')');
+    ok(tp.cartelera.t === 'La nueva temporada, próximamente' && !tp.cartelera.programas && !tp.cartelera.prender && tp.estreno.t === 'Aquí se estrena la nueva temporada' && !tp.estreno.videos,
+      'la cartelera anuncia la nueva temporada, sin programas ni «Prender la tele», y la pantalla grande va sin video');
+    ok(tp.marcador.frente && !tp.marcador.imagenes && /NUEVA TEMPORADA · PRÓXIMAMENTE/.test(tp.marcador.texto) && /Vuelven con la nueva temporada/.test(tp.marcador.texto) && tp.marcador.botones === 'La cartelera' && !tp.marcador.marcas,
+      'la pantalla del centro se abre de frente con el marcador en cero, sin repeticiones, y lleva a la cartelera');
+    ok(tp.rec.p1.n === '1 de ' + tp.rec.total && tp.rec.total === 6 && tp.rec.p1.t === 'La cartelera' && tp.rec.p1.guia === tp.rec.esperado && tp.rec.fin, '«Recorrer con Aby» parte en la cartelera (1 de 6), Aby habla y Escape lo termina');
+  }
   // BiPlot.Play, la sala de juegos, en su edificio de la plaza: se entra desde su vista previa (el botón del menú); adentro,
   // la pantalla de La visita, el muro de los pasos, una máquina por minijuego (cada una lo juega suelto: play/#juego=<id>),
   // al final las de Fundos 360 y Nu Home 360, y el canje de premios
@@ -789,157 +844,185 @@ for (const [w, h, movil] of [[1440, 900, false], [1366, 768, false], [375, 812, 
     ok(s.k === 'E5 · Construir por rebanadas' && s.volver === 'Volver a la sala de juegos' && s.barra === 'Salir' && de.hash === '#play' && /\/oficina\/$/.test(de.ruta) && de.sala === 'BiPlot.Play',
       'play/#juego=lunes juega El Lunes suelto, con su paso (E5), y «Volver a la sala de juegos» lleva de vuelta a BiPlot.Play (' + de.ruta + de.hash + ')');
   }
-  // La tele de BiPlot.TV: todo «Ver con sonido» se ve en ella, con su control remoto (en el celular, la barra de abajo), toda
-  // la programación y el último canal, «Tu proyecto». Se prueba la tele, no el video: donde el navegador no trae H.264 (la
-  // nube) los videos no cargan, así que el final de un video se simula
-  // (se carga la página de nuevo y se entra al canal por su enlace: ir a #tv estando en #tv no recarga la página)
-  const alCanal = `(async () => { location.hash = '#tv'; for (let i = 0; i < 60 && !document.querySelector('.zona-sala[data-zona="estreno"]'); i++) await ${W(200)}; await ${W(700)}; return true; })()`;
-  await abrir(w, h, movil, false, '');
-  await js(alCanal);
-  const te = await js(`(async () => {
-    const PP = window.OFICINA_DATOS.salas.tv.salaPropia, Z = PP.zonas, P = {};
-    window.OFICINA_DATOS.proyectos.forEach((p) => { P[p.id] = p; });
-    const canales = Z.cartelera.programas.map((id) => typeof Z[id].video === 'string' ? P[Z[id].video].media : Z[id].video);
-    const tele = document.querySelector('#tele'), src = () => tele.querySelector('.tele-video')?.getAttribute('src') || '';
-    const visible = (s) => [...tele.querySelectorAll(s)].filter((x) => x.offsetParent !== null);
-    const tecla = async (k) => { (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); await ${W(650)}; };
-    const vert = ${movil}, r = { lightbox: !!document.querySelector('#lightbox'), esperado: canales.map((c) => vert ? c.v : c.h), orden: Z.cartelera.programas.join(' ') };
-    // Todo «Ver con sonido» de la oficina (los casos y el teaser de la recepción) está en la programación
-    r.fuera = window.OFICINA_DATOS.proyectos.filter((p) => p.media).map((p) => p.media.h).concat(['../assets/casos/teaser-biplot-h.mp4']).filter((h) => !canales.some((c) => c.h === h));
-    // El estreno: su tarjeta y «Ver con sonido»
-    const z = document.querySelector('.zona-sala[data-zona="estreno"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(500)};
-    const g = document.querySelector('#sala-tarjeta [data-grande]'); g.click(); await ${W(400)};
-    r.abre = { visible: !tele.hidden, modal: tele.getAttribute('aria-modal'), src: src(), foco: tele.contains(document.activeElement), n: tele.querySelector('.tele-osd [data-t="n"]').textContent,
-      nombre: tele.querySelector('.tele-osd [data-t="nombre"]').textContent, teclas: tele.querySelectorAll('.tele-tecla[data-canal]').length, filas: tele.querySelectorAll('.tele-fila').length,
-      control: visible('.tele-control').length, mando: visible('.tele-mando').length, botones: visible('[data-t="botones"] .bp-btn').map((b) => b.textContent).join(' | '),
-      desborde: document.documentElement.scrollWidth > innerWidth };
-    // En el celular, deslizar hacia arriba sube de canal (del estreno, el 07, al 08, «Tu proyecto») y hacia abajo lo baja
-    if (vert) {
-      const p = tele.querySelector('.tele-pantalla'), t = (y) => new Touch({ identifier: 1, target: p, clientX: 180, clientY: y });
-      const desliza = async (a, b) => { p.dispatchEvent(new TouchEvent('touchstart', { touches: [t(a)], changedTouches: [t(a)], bubbles: true })); p.dispatchEvent(new TouchEvent('touchend', { touches: [], changedTouches: [t(b)], bubbles: true })); await ${W(650)}; return src(); };
-      await desliza(600, 300); const sube = tele.querySelector('.tele-osd [data-t="n"]').textContent + (tele.querySelector('.tele-carta').hidden ? '' : ' carta');
-      // (en el celular parado no hay teclado, pero los números funcionan igual)
-      r.desliza = [sube, await desliza(300, 600)];
-    }
-    // Un número (el 1, que con once canales espera un momento por la segunda cifra), el canal siguiente (↑), otro número
-    // (5) y la guía (con las flechas)
-    await tecla('1'); r.uno = { espera: tele.querySelector('.tele-osd [data-t="n"]').textContent };
-    await ${W(900)}; Object.assign(r.uno, { src: src(), n: tele.querySelector('.tele-osd [data-t="n"]').textContent });
-    await tecla('ArrowUp'); r.sube = { src: src(), anuncio: tele.querySelector('[data-t="anuncio"]').textContent };
-    await tecla('5'); r.cinco = src();
-    visible('[aria-expanded]')[0].click(); await ${W(300)};
-    const guia = tele.querySelector('.tele-guia');
-    r.guia = { abierta: !guia.hidden, foco: document.activeElement.getAttribute('data-canal') };
-    await tecla('ArrowDown'); r.guia.baja = document.activeElement.getAttribute('data-canal');
-    document.activeElement.click(); await ${W(650)};
-    Object.assign(r.guia, { src: src(), cerrada: guia.hidden, vuelve: tele.contains(document.activeElement) && document.activeElement.hasAttribute('aria-expanded') });
-    // Al terminar: queda visto y aparece «A continuación», con Aby; pasa solo (o con «Ver ahora»)
-    tele.querySelector('.tele-video').dispatchEvent(new Event('ended')); await ${W(200)};
-    const s = tele.querySelector('.tele-sigue');
-    r.sigue = { visible: !s.hidden, nombre: s.querySelector('[data-s="nombre"]').textContent, relato: s.querySelector('[data-s="relato"]').textContent,
-      esperado: (PP.recorrido.find((p) => p.zona === 'plano') || {}).texto, visto: JSON.parse(localStorage.getItem('oficina-tv-vistos') || '[]').includes('nuhome'),
-      marca: tele.querySelector('.tele-fila[data-canal="5"]').classList.contains('visto') };
-    if (${w === 1440}) await ${W(5600)}; else { s.querySelector('[data-tele="ya"]').click(); await ${W(650)}; }
-    r.sigue.solo = src();
-    // El último canal, con dos cifras (1 y 1): «Tu proyecto», con un solo «Agenda tu diagnóstico»
-    await tecla('1'); await tecla('1');
-    const carta = tele.querySelector('.tele-carta');
-    r.tu = { carta: !carta.hidden, cta: visible('a.bp-cta').map((a) => a.href), botones: visible('[data-t="botones"] .bp-btn').length, titulo: carta.querySelector('h3').textContent };
-    // Escape apaga la tele: la sala y la tarjeta siguen ahí, y el foco vuelve a «Ver con sonido»
-    await tecla('Escape');
-    r.cierra = { apagada: tele.hidden, sala: document.body.classList.contains('en-sala-propia') && !document.querySelector('#sala-tarjeta').hidden, foco: document.activeElement === g, hash: location.hash };
-    // «Prender la tele», en la cartelera: el canal donde quedaste, con «Seguimos donde quedaste»
-    localStorage.setItem('oficina-tv-punto', JSON.stringify({ id: 'visita', t: 30 }));
-    const zc = document.querySelector('.zona-sala[data-zona="cartelera"]'); zc.focus(); zc.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(500)};
-    const pr = document.querySelector('#sala-tarjeta [data-tele-prender]');
-    r.prender = { boton: pr ? pr.textContent : '' };
-    if (pr) { pr.click(); await ${W(400)}; }
-    const rt = tele.querySelector('.tele-retoma');
-    Object.assign(r.prender, { src: src(), retoma: rt.hidden ? '' : rt.textContent });
-    await tecla('Escape');
-    localStorage.removeItem('oficina-tv-punto'); localStorage.removeItem('oficina-tv-vistos');
-    return r; })()`);
-  ok(!te.lightbox && !te.fuera.length, 'el video solo ya no está: todo «Ver con sonido» de la oficina (los casos y el teaser de la recepción) está en la programación de la tele' +
-    (te.fuera.length ? ' (fuera: ' + te.fuera.join(', ') + ')' : ''));
-  ok(te.orden === 'teaser equipo visita fundos haru nuhome plano telefono vendido estreno',
-    'los canales van en orden: BiPlot (en 30 segundos, la oficina y la visita de Plotty), los tres casos y al final los capítulos, con el estreno justo antes de «Tu proyecto» (' + te.orden + ')');
-  ok(te.abre.visible && te.abre.modal === 'true' && te.abre.src === te.esperado[9] && te.abre.foco && te.abre.n === '10' && te.abre.nombre === 'Un bocado a la vez' && te.abre.teclas === 11 &&
-    te.abre.filas === 11 && (movil ? te.abre.mando === 1 && te.abre.control === 0 : te.abre.control === 1 && te.abre.mando === 0) &&
-    /^Descargar Rumbo.* \| Entrar a la sala de Rumbo$/.test(te.abre.botones) && !te.abre.desborde,
-    '«Ver con sonido» del estreno prende la tele en su canal, el 10, ' + (movil ? 'en vertical y con la barra abajo' : 'con su control remoto') + ', sus 11 canales y los botones del video (' + te.abre.botones + ')');
-  if (movil) ok(te.desliza && te.desliza[0] === '11 carta' && te.desliza[1] === te.esperado[9], 'en el celular, deslizar hacia arriba sube de canal (al 11, «Tu proyecto») y hacia abajo lo baja (al estreno)');
-  ok(te.uno.espera === '10' && te.uno.src === te.esperado[0] && te.uno.n === '01' && te.sube.src === te.esperado[1] && te.sube.anuncio === 'Canal 02: Pasa, la oficina está abierta' && te.cinco === te.esperado[4],
-    'la tecla 1 espera un momento por la segunda cifra y pone BiPlot en 30 segundos, ↑ sube al canal 02 (y lo anuncia) y la tecla 5 pone Haru 360');
-  ok(te.guia.abierta && te.guia.foco === '4' && te.guia.baja === '5' && te.guia.src === te.esperado[5] && te.guia.cerrada && te.guia.vuelve,
-    'la guía se abre en el canal que está al aire, se recorre con las flechas y, al elegir Nu Home 360, se cierra y el foco vuelve a su botón');
-  ok(te.sigue.visible && te.sigue.nombre === 'Del plano a la máquina' && te.sigue.relato === te.sigue.esperado && te.sigue.visto && te.sigue.marca && te.sigue.solo === te.esperado[6],
-    'al terminar Nu Home 360 queda visto y aparece «A continuación: Del plano a la máquina», con la frase de Aby; ' + (w === 1440 ? 'a los cinco segundos pasa solo' : '«Ver ahora» lo pone'));
-  ok(te.tu.carta && te.tu.cta.length === 1 && /^https:\/\/wa\.me\/\d+\?text=Hola%20BiPlot%2C%20vi%20BiPlot\.TV%20en%20la%20oficina/.test(te.tu.cta[0]) && te.tu.botones === 0 &&
-    te.tu.titulo === 'Este canal todavía no sale al aire', 'con 1 y 1 se llega al canal 11, «Tu proyecto»: la carta de ajuste, con un solo «Agenda tu diagnóstico» (el WhatsApp de BiPlot)');
-  ok(te.cierra.apagada && te.cierra.sala && te.cierra.foco && te.cierra.hash === '#tv', 'Escape apaga la tele: la sala y la tarjeta del estreno siguen ahí y el foco vuelve a «Ver con sonido»');
-  ok(te.prender.boton === 'Prender la tele' && te.prender.src === te.esperado[2] && /Seguimos donde quedaste, en el 0:30/.test(te.prender.retoma),
-    '«Prender la tele», en la cartelera, vuelve al canal donde quedaste (03), con «Seguimos donde quedaste»');
-  // La mini tele: siempre a la vista, sin tapar nada (en la calle y en el canal); cambia de canal sola, se prende en el
-  // canal que muestra y, al apagar la tele, queda en el canal que se estaba viendo, con el foco de vuelta
-  await abrir(w, h, movil, false, '');
-  const mt = await js(`(async () => {
-    const m = document.querySelector('#mini-tele'), tele = document.querySelector('#tele');
-    const caja = (e) => e && e.offsetParent !== null ? e.getBoundingClientRect() : null;
-    const cruza = (a, b) => !!(a && b && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1);
-    const arriba = document.querySelector('.barra').getBoundingClientRect().bottom;
-    const dentro = (a) => !!a && a.left >= 0 && a.top >= arriba && a.right <= innerWidth && a.bottom <= innerHeight;
-    const choques = (a, sels) => sels.filter((s) => [...document.querySelectorAll(s)].some((e) => cruza(a, caja(e))));
-    const n = () => m.querySelector('.mini-tele-n').textContent, osd = () => tele.querySelector('.tele-osd [data-t="n"]').textContent;
-    const tecla = async (k) => { document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); await ${W(650)}; };
-    const rm = caja(m);
-    const r = { calle: { visible: !!rm, dentro: dentro(rm), choques: choques(rm, ['#controles button', '#recorrer-toggle', '#intro', '.guia']), imagenes: m.querySelectorAll('.mini-tele-pantalla img').length,
-      n: n(), etiqueta: m.getAttribute('aria-label') } };
-    // Cambia de canal sola: cada 4,5 segundos (se espera una vez, en 1440)
-    if (${w === 1440}) { await ${W(4900)}; r.cambia = n(); }
-    // Al tocarla, la tele se prende en el canal que muestra, y la mini se esconde mientras tanto
-    const antes = n(); m.click(); await ${W(500)};
-    r.prende = { on: !tele.hidden, antes, n: osd(), oculta: m.offsetParent === null };
-    await tecla('ArrowUp'); const ahora = osd();
-    await tecla('Escape');
-    r.apaga = { off: tele.hidden, ahora, n: n(), foco: document.activeElement === m, visible: m.offsetParent !== null };
-    // En el canal: a la vista, sin tapar la barra, los controles ni los botones de arriba; las tarjetas no llegan a taparla
-    location.hash = '#tv'; for (let i = 0; i < 60 && !document.querySelector('.zona-sala[data-zona="camarin"]'); i++) await ${W(200)}; await ${W(900)};
-    const rs = caja(m);
-    r.sala = { visible: !!rs, dentro: dentro(rs), choques: choques(rs, ['#controles button', '#sala-barra', '.sala-vecinos', '.sala-volver']) };
-    const z = document.querySelector('.zona-sala[data-zona="camarin"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(500)};
-    const t = document.querySelector('#sala-tarjeta');
-    r.sala.tarjeta = !t.hidden; r.sala.tapa = cruza(caja(m), caja(t));
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(200)};
-    return r; })()`);
-  ok(mt.calle.visible && mt.calle.dentro && !mt.calle.choques.length && mt.calle.imagenes === 10 && mt.calle.n === '01' && mt.calle.etiqueta === 'Prender la tele de BiPlot.TV',
-    'la mini tele está a la vista en la calle, en el canal 01, con los 10 videos y sin tapar los controles, el menú ni la bienvenida' + (mt.calle.choques.length ? ' (tapa: ' + mt.calle.choques.join(', ') + ')' : ''));
-  if (w === 1440) ok(mt.cambia === '02', 'la mini tele cambia de canal sola: a los 4,5 segundos pasa al 02 (' + mt.cambia + ')');
-  ok(mt.prende.on && mt.prende.n === mt.prende.antes && mt.prende.oculta, 'al tocar la mini tele, la tele se prende en el canal que mostraba (' + mt.prende.antes + ') y la mini se esconde');
-  ok(mt.apaga.off && mt.apaga.n === mt.apaga.ahora && mt.apaga.foco && mt.apaga.visible, 'al apagar la tele, la mini queda en el canal que se estaba viendo (' + mt.apaga.ahora + ') y el foco vuelve a ella');
-  ok(mt.sala.visible && mt.sala.dentro && !mt.sala.choques.length && mt.sala.tarjeta && !mt.sala.tapa,
-    'en el canal la mini tele sigue a la vista, sin tapar la barra, los controles ni los botones, y la tarjeta del camarín no la tapa' + (mt.sala.choques.length ? ' (tapa: ' + mt.sala.choques.join(', ') + ')' : ''));
-  // Con movimiento reducido, sin estática ni la cuenta animada
-  if (w === 1440) {
-    await abrir(w, h, movil, true, '');
+  if (!tvPausa) {
+    // La tele de BiPlot.TV: todo «Ver con sonido» se ve en ella, con su control remoto (en el celular, la barra de abajo), toda
+    // la programación y el último canal, «Tu proyecto». Se prueba la tele, no el video: donde el navegador no trae H.264 (la
+    // nube) los videos no cargan, así que el final de un video se simula
+    // (se carga la página de nuevo y se entra al canal por su enlace: ir a #tv estando en #tv no recarga la página)
+    const alCanal = `(async () => { location.hash = '#tv'; for (let i = 0; i < 60 && !document.querySelector('.zona-sala[data-zona="estreno"]'); i++) await ${W(200)}; await ${W(700)}; return true; })()`;
+    await abrir(w, h, movil, false, '');
     await js(alCanal);
-    const rm = await js(`(async () => {
+    const te = await js(`(async () => {
+      const PP = window.OFICINA_DATOS.salas.tv.salaPropia, Z = PP.zonas, P = {};
+      window.OFICINA_DATOS.proyectos.forEach((p) => { P[p.id] = p; });
+      const canales = Z.cartelera.programas.map((id) => typeof Z[id].video === 'string' ? P[Z[id].video].media : Z[id].video);
+      const tele = document.querySelector('#tele'), src = () => tele.querySelector('.tele-video')?.getAttribute('src') || '';
+      const visible = (s) => [...tele.querySelectorAll(s)].filter((x) => x.offsetParent !== null);
+      const tecla = async (k) => { (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); await ${W(650)}; };
+      const vert = ${movil}, r = { lightbox: !!document.querySelector('#lightbox'), esperado: canales.map((c) => vert ? c.v : c.h), orden: Z.cartelera.programas.join(' ') };
+      // Todo «Ver con sonido» de la oficina (los casos y el teaser de la recepción) está en la programación
+      r.fuera = window.OFICINA_DATOS.proyectos.filter((p) => p.media).map((p) => p.media.h).concat(['../assets/casos/teaser-biplot-h.mp4']).filter((h) => !canales.some((c) => c.h === h));
+      // El estreno: su tarjeta y «Ver con sonido»
       const z = document.querySelector('.zona-sala[data-zona="estreno"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(500)};
-      document.querySelector('#sala-tarjeta [data-grande]').click(); await ${W(300)};
-      const tele = document.querySelector('#tele'), v = tele.querySelector('.tele-video');
-      document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
-      document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
-      const r = { estatica: tele.classList.contains('cambiando'), src: v.getAttribute('src') };
-      v.dispatchEvent(new Event('ended')); await ${W(100)};
-      r.anillo = tele.querySelector('.tele-sigue').classList.contains('corre');
-      document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      const g = document.querySelector('#sala-tarjeta [data-grande]'); g.click(); await ${W(400)};
+      r.abre = { visible: !tele.hidden, modal: tele.getAttribute('aria-modal'), src: src(), foco: tele.contains(document.activeElement), n: tele.querySelector('.tele-osd [data-t="n"]').textContent,
+        nombre: tele.querySelector('.tele-osd [data-t="nombre"]').textContent, teclas: tele.querySelectorAll('.tele-tecla[data-canal]').length, filas: tele.querySelectorAll('.tele-fila').length,
+        control: visible('.tele-control').length, mando: visible('.tele-mando').length, botones: visible('[data-t="botones"] .bp-btn').map((b) => b.textContent).join(' | '),
+        desborde: document.documentElement.scrollWidth > innerWidth };
+      // En el celular, deslizar hacia arriba sube de canal (del estreno, el 07, al 08, «Tu proyecto») y hacia abajo lo baja
+      if (vert) {
+        const p = tele.querySelector('.tele-pantalla'), t = (y) => new Touch({ identifier: 1, target: p, clientX: 180, clientY: y });
+        const desliza = async (a, b) => { p.dispatchEvent(new TouchEvent('touchstart', { touches: [t(a)], changedTouches: [t(a)], bubbles: true })); p.dispatchEvent(new TouchEvent('touchend', { touches: [], changedTouches: [t(b)], bubbles: true })); await ${W(650)}; return src(); };
+        await desliza(600, 300); const sube = tele.querySelector('.tele-osd [data-t="n"]').textContent + (tele.querySelector('.tele-carta').hidden ? '' : ' carta');
+        // (en el celular parado no hay teclado, pero los números funcionan igual)
+        r.desliza = [sube, await desliza(300, 600)];
+      }
+      // Un número (el 1, que con once canales espera un momento por la segunda cifra), el canal siguiente (↑), otro número
+      // (5) y la guía (con las flechas)
+      await tecla('1'); r.uno = { espera: tele.querySelector('.tele-osd [data-t="n"]').textContent };
+      await ${W(900)}; Object.assign(r.uno, { src: src(), n: tele.querySelector('.tele-osd [data-t="n"]').textContent });
+      await tecla('ArrowUp'); r.sube = { src: src(), anuncio: tele.querySelector('[data-t="anuncio"]').textContent };
+      await tecla('5'); r.cinco = src();
+      visible('[aria-expanded]')[0].click(); await ${W(300)};
+      const guia = tele.querySelector('.tele-guia');
+      r.guia = { abierta: !guia.hidden, foco: document.activeElement.getAttribute('data-canal') };
+      await tecla('ArrowDown'); r.guia.baja = document.activeElement.getAttribute('data-canal');
+      document.activeElement.click(); await ${W(650)};
+      Object.assign(r.guia, { src: src(), cerrada: guia.hidden, vuelve: tele.contains(document.activeElement) && document.activeElement.hasAttribute('aria-expanded') });
+      // Al terminar: queda visto y aparece «A continuación», con Aby; pasa solo (o con «Ver ahora»)
+      tele.querySelector('.tele-video').dispatchEvent(new Event('ended')); await ${W(200)};
+      const s = tele.querySelector('.tele-sigue');
+      r.sigue = { visible: !s.hidden, nombre: s.querySelector('[data-s="nombre"]').textContent, relato: s.querySelector('[data-s="relato"]').textContent,
+        esperado: (PP.recorrido.find((p) => p.zona === 'plano') || {}).texto, visto: JSON.parse(localStorage.getItem('oficina-tv-vistos') || '[]').includes('nuhome'),
+        marca: tele.querySelector('.tele-fila[data-canal="5"]').classList.contains('visto') };
+      if (${w === 1440}) await ${W(5600)}; else { s.querySelector('[data-tele="ya"]').click(); await ${W(650)}; }
+      r.sigue.solo = src();
+      // El último canal, con dos cifras (1 y 1): «Tu proyecto», con un solo «Agenda tu diagnóstico»
+      await tecla('1'); await tecla('1');
+      const carta = tele.querySelector('.tele-carta');
+      r.tu = { carta: !carta.hidden, cta: visible('a.bp-cta').map((a) => a.href), botones: visible('[data-t="botones"] .bp-btn').length, titulo: carta.querySelector('h3').textContent };
+      // Escape apaga la tele: la sala y la tarjeta siguen ahí, y el foco vuelve a «Ver con sonido»
+      await tecla('Escape');
+      r.cierra = { apagada: tele.hidden, sala: document.body.classList.contains('en-sala-propia') && !document.querySelector('#sala-tarjeta').hidden, foco: document.activeElement === g, hash: location.hash };
+      // «Prender la tele», en la cartelera: el canal donde quedaste, con «Seguimos donde quedaste»
+      localStorage.setItem('oficina-tv-punto', JSON.stringify({ id: 'visita', t: 30 }));
+      const zc = document.querySelector('.zona-sala[data-zona="cartelera"]'); zc.focus(); zc.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(500)};
+      const pr = document.querySelector('#sala-tarjeta [data-tele-prender]');
+      r.prender = { boton: pr ? pr.textContent : '' };
+      if (pr) { pr.click(); await ${W(400)}; }
+      const rt = tele.querySelector('.tele-retoma');
+      Object.assign(r.prender, { src: src(), retoma: rt.hidden ? '' : rt.textContent });
+      await tecla('Escape');
       localStorage.removeItem('oficina-tv-punto'); localStorage.removeItem('oficina-tv-vistos');
-      // La mini tele se queda quieta en su canal
-      const m = document.querySelector('#mini-tele'), n0 = m.querySelector('.mini-tele-n').textContent;
-      await ${W(4900)};
-      r.mini = { visible: m.offsetParent !== null, igual: m.querySelector('.mini-tele-n').textContent === n0, estatica: m.classList.contains('zapea') };
       return r; })()`);
-    ok(!rm.estatica && /media\/tv\/teaser-equipo-h\.mp4$/.test(rm.src) && !rm.anillo, 'con movimiento reducido, la tele cambia de canal sin estática y la cuenta de «A continuación» no se anima');
-    ok(rm.mini.visible && rm.mini.igual && !rm.mini.estatica, 'con movimiento reducido, la mini tele se queda quieta en su canal');
+    ok(!te.lightbox && !te.fuera.length, 'el video solo ya no está: todo «Ver con sonido» de la oficina (los casos y el teaser de la recepción) está en la programación de la tele' +
+      (te.fuera.length ? ' (fuera: ' + te.fuera.join(', ') + ')' : ''));
+    ok(te.orden === 'teaser equipo visita fundos haru nuhome plano telefono vendido estreno',
+      'los canales van en orden: BiPlot (en 30 segundos, la oficina y la visita de Plotty), los tres casos y al final los capítulos, con el estreno justo antes de «Tu proyecto» (' + te.orden + ')');
+    ok(te.abre.visible && te.abre.modal === 'true' && te.abre.src === te.esperado[9] && te.abre.foco && te.abre.n === '10' && te.abre.nombre === 'Un bocado a la vez' && te.abre.teclas === 11 &&
+      te.abre.filas === 11 && (movil ? te.abre.mando === 1 && te.abre.control === 0 : te.abre.control === 1 && te.abre.mando === 0) &&
+      /^Descargar Rumbo.* \| Entrar a la sala de Rumbo$/.test(te.abre.botones) && !te.abre.desborde,
+      '«Ver con sonido» del estreno prende la tele en su canal, el 10, ' + (movil ? 'en vertical y con la barra abajo' : 'con su control remoto') + ', sus 11 canales y los botones del video (' + te.abre.botones + ')');
+    if (movil) ok(te.desliza && te.desliza[0] === '11 carta' && te.desliza[1] === te.esperado[9], 'en el celular, deslizar hacia arriba sube de canal (al 11, «Tu proyecto») y hacia abajo lo baja (al estreno)');
+    ok(te.uno.espera === '10' && te.uno.src === te.esperado[0] && te.uno.n === '01' && te.sube.src === te.esperado[1] && te.sube.anuncio === 'Canal 02: Pasa, la oficina está abierta' && te.cinco === te.esperado[4],
+      'la tecla 1 espera un momento por la segunda cifra y pone BiPlot en 30 segundos, ↑ sube al canal 02 (y lo anuncia) y la tecla 5 pone Haru 360');
+    ok(te.guia.abierta && te.guia.foco === '4' && te.guia.baja === '5' && te.guia.src === te.esperado[5] && te.guia.cerrada && te.guia.vuelve,
+      'la guía se abre en el canal que está al aire, se recorre con las flechas y, al elegir Nu Home 360, se cierra y el foco vuelve a su botón');
+    ok(te.sigue.visible && te.sigue.nombre === 'Del plano a la máquina' && te.sigue.relato === te.sigue.esperado && te.sigue.visto && te.sigue.marca && te.sigue.solo === te.esperado[6],
+      'al terminar Nu Home 360 queda visto y aparece «A continuación: Del plano a la máquina», con la frase de Aby; ' + (w === 1440 ? 'a los cinco segundos pasa solo' : '«Ver ahora» lo pone'));
+    ok(te.tu.carta && te.tu.cta.length === 1 && /^https:\/\/wa\.me\/\d+\?text=Hola%20BiPlot%2C%20vi%20BiPlot\.TV%20en%20la%20oficina/.test(te.tu.cta[0]) && te.tu.botones === 0 &&
+      te.tu.titulo === 'Este canal todavía no sale al aire', 'con 1 y 1 se llega al canal 11, «Tu proyecto»: la carta de ajuste, con un solo «Agenda tu diagnóstico» (el WhatsApp de BiPlot)');
+    ok(te.cierra.apagada && te.cierra.sala && te.cierra.foco && te.cierra.hash === '#tv', 'Escape apaga la tele: la sala y la tarjeta del estreno siguen ahí y el foco vuelve a «Ver con sonido»');
+    ok(te.prender.boton === 'Prender la tele' && te.prender.src === te.esperado[2] && /Seguimos donde quedaste, en el 0:30/.test(te.prender.retoma),
+      '«Prender la tele», en la cartelera, vuelve al canal donde quedaste (03), con «Seguimos donde quedaste»');
+    // La mini tele: siempre a la vista, sin tapar nada (en la calle y en el canal); cambia de canal sola, se prende en el
+    // canal que muestra y, al apagar la tele, queda en el canal que se estaba viendo, con el foco de vuelta
+    await abrir(w, h, movil, false, '');
+    const mt = await js(`(async () => {
+      const m = document.querySelector('#mini-tele'), tele = document.querySelector('#tele');
+      const caja = (e) => e && e.offsetParent !== null ? e.getBoundingClientRect() : null;
+      const cruza = (a, b) => !!(a && b && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1);
+      const arriba = document.querySelector('.barra').getBoundingClientRect().bottom;
+      const dentro = (a) => !!a && a.left >= 0 && a.top >= arriba && a.right <= innerWidth && a.bottom <= innerHeight;
+      const choques = (a, sels) => sels.filter((s) => [...document.querySelectorAll(s)].some((e) => cruza(a, caja(e))));
+      const n = () => m.querySelector('.mini-tele-n').textContent, osd = () => tele.querySelector('.tele-osd [data-t="n"]').textContent;
+      const tecla = async (k) => { document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); await ${W(650)}; };
+      const rm = caja(m);
+      const r = { calle: { visible: !!rm, dentro: dentro(rm), choques: choques(rm, ['#controles button', '#recorrer-toggle', '#intro', '.guia']), imagenes: m.querySelectorAll('.mini-tele-pantalla img').length,
+        n: n(), etiqueta: m.getAttribute('aria-label') } };
+      // Cambia de canal sola: cada 4,5 segundos (se espera una vez, en 1440)
+      if (${w === 1440}) { await ${W(4900)}; r.cambia = n(); }
+      // Al tocarla, la tele se prende en el canal que muestra, y la mini se esconde mientras tanto
+      const antes = n(); m.click(); await ${W(500)};
+      r.prende = { on: !tele.hidden, antes, n: osd(), oculta: m.offsetParent === null };
+      await tecla('ArrowUp'); const ahora = osd();
+      await tecla('Escape');
+      r.apaga = { off: tele.hidden, ahora, n: n(), foco: document.activeElement === m, visible: m.offsetParent !== null };
+      // En el canal: a la vista, sin tapar la barra, los controles ni los botones de arriba; las tarjetas no llegan a taparla
+      location.hash = '#tv'; for (let i = 0; i < 60 && !document.querySelector('.zona-sala[data-zona="camarin"]'); i++) await ${W(200)}; await ${W(900)};
+      const rs = caja(m);
+      r.sala = { visible: !!rs, dentro: dentro(rs), choques: choques(rs, ['#controles button', '#sala-barra', '.sala-vecinos', '.sala-volver']) };
+      const z = document.querySelector('.zona-sala[data-zona="camarin"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(500)};
+      const t = document.querySelector('#sala-tarjeta');
+      r.sala.tarjeta = !t.hidden; r.sala.tapa = cruza(caja(m), caja(t));
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); await ${W(200)};
+      return r; })()`);
+    ok(mt.calle.visible && mt.calle.dentro && !mt.calle.choques.length && mt.calle.imagenes === 10 && mt.calle.n === '01' && mt.calle.etiqueta === 'Prender la tele de BiPlot.TV',
+      'la mini tele está a la vista en la calle, en el canal 01, con los 10 videos y sin tapar los controles, el menú ni la bienvenida' + (mt.calle.choques.length ? ' (tapa: ' + mt.calle.choques.join(', ') + ')' : ''));
+    if (w === 1440) ok(mt.cambia === '02', 'la mini tele cambia de canal sola: a los 4,5 segundos pasa al 02 (' + mt.cambia + ')');
+    ok(mt.prende.on && mt.prende.n === mt.prende.antes && mt.prende.oculta, 'al tocar la mini tele, la tele se prende en el canal que mostraba (' + mt.prende.antes + ') y la mini se esconde');
+    ok(mt.apaga.off && mt.apaga.n === mt.apaga.ahora && mt.apaga.foco && mt.apaga.visible, 'al apagar la tele, la mini queda en el canal que se estaba viendo (' + mt.apaga.ahora + ') y el foco vuelve a ella');
+    ok(mt.sala.visible && mt.sala.dentro && !mt.sala.choques.length && mt.sala.tarjeta && !mt.sala.tapa,
+      'en el canal la mini tele sigue a la vista, sin tapar la barra, los controles ni los botones, y la tarjeta del camarín no la tapa' + (mt.sala.choques.length ? ' (tapa: ' + mt.sala.choques.join(', ') + ')' : ''));
+    // Con movimiento reducido, sin estática ni la cuenta animada
+    if (w === 1440) {
+      await abrir(w, h, movil, true, '');
+      await js(alCanal);
+      const rm = await js(`(async () => {
+        const z = document.querySelector('.zona-sala[data-zona="estreno"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(500)};
+        document.querySelector('#sala-tarjeta [data-grande]').click(); await ${W(300)};
+        const tele = document.querySelector('#tele'), v = tele.querySelector('.tele-video');
+        document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
+        document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+        const r = { estatica: tele.classList.contains('cambiando'), src: v.getAttribute('src') };
+        v.dispatchEvent(new Event('ended')); await ${W(100)};
+        r.anillo = tele.querySelector('.tele-sigue').classList.contains('corre');
+        document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        localStorage.removeItem('oficina-tv-punto'); localStorage.removeItem('oficina-tv-vistos');
+        // La mini tele se queda quieta en su canal
+        const m = document.querySelector('#mini-tele'), n0 = m.querySelector('.mini-tele-n').textContent;
+        await ${W(4900)};
+        r.mini = { visible: m.offsetParent !== null, igual: m.querySelector('.mini-tele-n').textContent === n0, estatica: m.classList.contains('zapea') };
+        return r; })()`);
+      ok(!rm.estatica && /media\/tv\/teaser-equipo-h\.mp4$/.test(rm.src) && !rm.anillo, 'con movimiento reducido, la tele cambia de canal sin estática y la cuenta de «A continuación» no se anima');
+      ok(rm.mini.visible && rm.mini.igual && !rm.mini.estatica, 'con movimiento reducido, la mini tele se queda quieta en su canal');
+    }
+  } else {
+    // Entre temporadas, la tele sólo trae los videos de los casos y «Tu proyecto»: «Ver con sonido» en la sala de Nu Home la
+    // prende en su canal, ↑ pasa a «Tu proyecto» y Escape la apaga. La recepción va sin video
+    await abrir(w, h, movil, false, '#nuhome');
+    await sleep(700);
+    const tc = await js(`(async () => {
+      const casos = window.OFICINA_DATOS.proyectos.filter((p) => p.media && p.media.h), vert = ${movil}, i = casos.findIndex((p) => p.id === 'nuhome');
+      const tele = document.querySelector('#tele'), n = () => tele.querySelector('.tele-osd [data-t="n"]').textContent;
+      const tecla = async (k) => { (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); await ${W(650)}; };
+      const z = document.querySelector('.zona-sala[data-zona="biplot"]'); z.focus(); z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await ${W(400)};
+      const g = document.querySelector('#sala-tarjeta [data-grande]'); g.click(); await ${W(500)};
+      const r = { visible: !tele.hidden, src: tele.querySelector('.tele-video')?.getAttribute('src') || '', esperado: vert ? casos[i].media.v : casos[i].media.h, n: n(), esperadoN: String(i + 1).padStart(2, '0'),
+        nombre: tele.querySelector('.tele-osd [data-t="nombre"]').textContent, teclas: tele.querySelectorAll('.tele-tecla[data-canal]').length, casos: casos.length };
+      // (Nu Home es el último caso: ↑ pasa a «Tu proyecto»)
+      await tecla('ArrowUp');
+      r.tu = { n: n(), carta: !tele.querySelector('.tele-carta').hidden };
+      await tecla('Escape');
+      r.cierra = { apagada: tele.hidden, foco: document.activeElement === g };
+      localStorage.removeItem('oficina-tv-punto'); localStorage.removeItem('oficina-tv-vistos');
+      return r; })()`);
+    ok(tc.visible && tc.src === tc.esperado && tc.n === tc.esperadoN && tc.nombre === 'Nu Home 360' && tc.teclas === tc.casos + 1,
+      '«Ver con sonido» en la sala de Nu Home prende la tele en su canal (' + tc.n + '), con los ' + tc.casos + ' casos y «Tu proyecto» como canales');
+    ok(tc.tu.n === String(tc.casos + 1).padStart(2, '0') && tc.tu.carta && tc.cierra.apagada && tc.cierra.foco, 'después del último caso viene «Tu proyecto», y Escape apaga la tele con el foco de vuelta en «Ver con sonido»');
+    await abrir(w, h, movil, false, '#recepcion');
+    await sleep(700);
+    ok(await js("!document.querySelector('#panel').hidden && !document.querySelector('#panel video') && !document.querySelector('#panel [data-grande]')"), 'la recepción va sin el video de BiPlot en 30 segundos');
   }
   await abrir(w, h, movil, false, '#conversar');
   ok((await js("!!document.querySelector('#panel:not([hidden]) .chat') && document.querySelector('#svg-escena').classList.contains('oficina-abierta')")), 'oficina/#conversar entra y abre la conversación con Plotty');

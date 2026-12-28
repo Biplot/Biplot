@@ -10,6 +10,8 @@
 // (salas.tv.salaPropia). Va en la línea v2 de BiPlot («El Medidor»), como el edificio del canal en la plaza: la tinta, la
 // noche, el cielo (lo que en la v1 era cian y menta), el lápiz sobre lo claro, el papel y el rojo.
 import { montar, base, registrar, planoXen, plantaAlta, silla, texto, PELO, Z, PIEL, EA, r1 } from './comun.mjs';
+// Entre temporadas (tv-temporada.mjs): cada pantalla dice «Nueva temporada · Próximamente» y los monitores no se tocan
+import { TEMPORADA_EN_PAUSA as PAUSA, proximamente } from '../tv-temporada.mjs';
 
 // La paleta v2: CIAN y MENTA (los de la v1) son ahora el cielo; CEJA, el lápiz (el cielo sobre lo claro); NIEBLA, el papel
 const AZUL = '#182A66', AZUL2 = '#1B2D6E', NOCHE = '#0B1533', CIAN = '#9DC3FF', MENTA = '#9DC3FF';
@@ -27,6 +29,10 @@ const BLANCO = { t: '#FFFFFF', l: '#EEF1F3', r: '#DCE2E7' };
 const METAL = { t: '#6B7A8C', l: '#525F6E', r: '#3F4A57' };
 const W = 20, D = 14, HM = 2.6;
 const PANTALLA = (id) => `§M§../tv/pantalla-${id}.webp`;
+// Lo que muestra una pantalla de w × h en (x, y): el póster del video o, entre temporadas, el letrero (ISO_TV es una función
+// declarada más abajo: se llama recién al dibujar)
+const enPantalla = (id, x, y, w, h) => PAUSA ? `<g transform="translate(${r1(x)} ${r1(y)})">${proximamente(w, h, (s) => ISO_TV(s))}</g>`
+  : `<image href="${PANTALLA(id)}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="xMidYMid slice"/>`;
 
 // El isotipo de BiPlot.TV, en un cuadrado de s × s: el mismo televisor del edificio en la plaza (barrio.mjs, TV_ICONO),
 // cuerpo tinta con borde papel, las antenas (una con la punta roja) y, en la pantalla, el «play» rojo
@@ -71,7 +77,7 @@ const FONDO_SET = `<defs><linearGradient id="tv-set" x1="0" y1="0" x2="1" y2="1"
   `<g transform="translate(46 30)">${ISO_TV(112)}</g>` + MARCA(178, 104, 66) + mono(182, 134, 'EL CANAL DE BIPLOT', 16, MENTA, ' letter-spacing="3"') +
   `<defs><clipPath id="tv-cinta"><rect x="92" y="170" width="508" height="28"/></clipPath></defs>` +
   `<rect x="0" y="170" width="600" height="28" fill="${CIAN}"/><rect x="0" y="170" width="92" height="28" fill="${NOCHE}"/>` + mono(14, 189, 'EN VIVO', 13, MENTA, ' letter-spacing="1.5"') +
-  `<g clip-path="url(#tv-cinta)">` + mono(104, 189, 'ESTRENO: UN BOCADO A LA VEZ · LA VISITA DE PLOTTY · TRES CASOS 360', 11.5, NOCHE, ' letter-spacing=".4"') + '</g>';
+  `<g clip-path="url(#tv-cinta)">` + mono(104, 189, PAUSA ? 'NUEVA TEMPORADA · PRÓXIMAMENTE · ESTAMOS GRABANDO' : 'ESTRENO: UN BOCADO A LA VEZ · LA VISITA DE PLOTTY · TRES CASOS 360', 11.5, NOCHE, ' letter-spacing=".4"') + '</g>';
 
 // El espejo del camarín, con sus ampolletas
 const ESPEJO = `<defs><linearGradient id="tv-espejo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCE8F2"/><stop offset=".5" stop-color="#B9CCDC"/><stop offset="1" stop-color="#9DB4C8"/></linearGradient></defs>` +
@@ -125,9 +131,9 @@ const CARTELERA = `<rect width="250" height="128" rx="6" fill="${NOCHE}"/>` +
   [...Array.from({ length: 13 }, (_, i) => [9 + i * 19.3, 6]), ...Array.from({ length: 13 }, (_, i) => [9 + i * 19.3, 122]), ...Array.from({ length: 5 }, (_, i) => [5, 25 + i * 19]), ...Array.from({ length: 5 }, (_, i) => [245, 25 + i * 19])]
     .map(([x, y]) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="2.8" fill="${LUZ}"/>`).join('') +
   `<rect x="13" y="13" width="224" height="102" rx="3" fill="${NIEBLA}"/><rect x="13" y="13" width="224" height="25" rx="3" fill="${AZUL}"/>` + MARCA(125, 31.5, 15, ' text-anchor="middle"') +
-  mono(125, 54, 'HOY · ESTRENO', 8.6, CEJA, ' text-anchor="middle" letter-spacing="1.2"') + txt(125, 74, 'UN BOCADO A LA VEZ', 16.5, AZUL, ' text-anchor="middle"') +
-  `<path d="M40 83H210" stroke="#DCE2E7" stroke-width="1.2"/>` + mono(125, 96, 'BIPLOT · BIPLOT HQ · LA VISITA', 7.6, AZUL, ' text-anchor="middle"') +
-  mono(125, 108, 'FUNDOS 360° · HARU 360 · NU HOME 360', 7.6, AZUL, ' text-anchor="middle"');
+  mono(125, 54, PAUSA ? 'NUEVA TEMPORADA' : 'HOY · ESTRENO', 8.6, CEJA, ' text-anchor="middle" letter-spacing="1.2"') + txt(125, 74, PAUSA ? 'PRÓXIMAMENTE' : 'UN BOCADO A LA VEZ', 16.5, AZUL, ' text-anchor="middle"') +
+  `<path d="M40 83H210" stroke="#DCE2E7" stroke-width="1.2"/>` + mono(125, 96, PAUSA ? 'LOS CAPÍTULOS · LA OFICINA · LOS CASOS' : 'BIPLOT · BIPLOT HQ · LA VISITA', 7.6, AZUL, ' text-anchor="middle"') +
+  mono(125, 108, PAUSA ? 'ESTAMOS GRABANDO' : 'FUNDOS 360° · HARU 360 · NU HOME 360', 7.6, AZUL, ' text-anchor="middle"');
 
 // ───────── La pantalla del centro, como en la NBA ─────────
 // Las repeticiones que pasa, una tras otra: [pantalla, rótulo]. Son seis porque oficina.css (.loc-repe) turna seis, cada
@@ -154,24 +160,27 @@ function led(x, y, s, texto, col, apagado = '#141F45') {
 const PUNTOS = (id, w, h) => `<defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r=".9" fill="${MENTA}" opacity=".1"/></pattern></defs><rect width="${w}" height="${h}" rx="4" fill="url(#${id})"/>`;
 // El marcador: BiPlot.TV juega de local (sus puntos son los videos del canal), el reloj marca lo que dura el estreno y la
 // visita es tu proyecto, que todavía no entra a la cancha. En la pantalla (240 × 130) y de frente (1280 × 720).
-const VIDEOS = String(MURO_TV.length + CAPITULOS_TV.length + 1).padStart(2, '0');
+const VIDEOS = PAUSA ? '00' : String(MURO_TV.length + CAPITULOS_TV.length + 1).padStart(2, '0');
+// El reloj del centro: lo que dura el estreno o, entre temporadas, la nueva temporada que viene
+const RELOJ = PAUSA ? ['PRÓXIMAMENTE', '--:--', 'LA NUEVA TEMPORADA', 'GRABANDO'] : ['ESTRENO', '0:50', 'UN BOCADO A LA VEZ', 'EN VIVO'];
 const MARCADOR = `<rect width="240" height="130" rx="4" fill="#05090E"/>` + PUNTOS('tv-puntos', 240, 130) +
   mono(14, 17, 'LOCAL', 7.5, MENTA, ' letter-spacing="1.2"') + MARCA(14, 34, 13) + led(16, 42, 44, VIDEOS, CIAN) + mono(16, 100, 'VIDEOS', 7, SUAVE, ' letter-spacing="1"') +
-  mono(120, 17, 'ESTRENO', 7.5, MENTA, ' text-anchor="middle" letter-spacing="1.2"') + led(120 - anchoLed('0:50', 30) / 2, 26, 30, '0:50', LUZ) +
-  `<rect x="94" y="66" width="52" height="15" rx="7.5" fill="${NOCHE}" stroke="${CIAN}" stroke-width="1.2"/><circle cx="103" cy="73.5" r="3" fill="${CIAN}"/>` + mono(125, 76.5, 'EN VIVO', 7, NIEBLA, ' text-anchor="middle" letter-spacing=".6"') +
+  mono(120, 17, RELOJ[0], 7.5, MENTA, ' text-anchor="middle" letter-spacing="1.2"') + led(120 - anchoLed(RELOJ[1], 30) / 2, 26, 30, RELOJ[1], LUZ) +
+  `<rect x="${PAUSA ? 90 : 94}" y="66" width="${PAUSA ? 60 : 52}" height="15" rx="7.5" fill="${NOCHE}" stroke="${CIAN}" stroke-width="1.2"/><circle cx="${PAUSA ? 99 : 103}" cy="73.5" r="3" fill="${PAUSA ? ROJO : CIAN}"/>` + mono(PAUSA ? 126 : 125, 76.5, RELOJ[3], 7, NIEBLA, ' text-anchor="middle" letter-spacing=".6"') +
   mono(226, 17, 'VISITA', 7.5, MENTA, ' text-anchor="end" letter-spacing="1.2"') + mono(226, 33, 'TU PROYECTO', 9, NIEBLA, ' text-anchor="end" letter-spacing=".4"') +
   led(226 - anchoLed('--', 44), 42, 44, '--', MENTA) + mono(226, 100, 'EL PRÓXIMO', 7, SUAVE, ' text-anchor="end" letter-spacing="1"') +
   `<path d="M0 108H240V126Q240 130 236 130H4Q0 130 0 126Z" fill="${ROJO}"/>` + mono(120, 122.5, '¿ENTRAS A LA CANCHA?', 8.5, NIEBLA, ' text-anchor="middle" letter-spacing="1"');
 // Las repeticiones, con su rótulo abajo (fuera de la oficina, en una imagen fija, se ve sólo la primera)
-const REPETICIONES = `<rect width="240" height="130" rx="4" fill="#05090E"/>` +
+// (entre temporadas, la pantalla muestra sólo el letrero)
+const REPETICIONES = `<rect width="240" height="130" rx="4" fill="#05090E"/>` + (PAUSA ? enPantalla('', 4, 4, 232, 122) + `<rect x="4" y="4" width="232" height="122" fill="url(#brillo-pantalla)"/>` :
   REPES.map(([id, rotulo], i) => `<g class="loc-repe${i ? '' : ' primera'}"${i ? ` opacity="0" style="animation-delay:${i * 3.5}s"` : ''}>` +
-    `<image href="${PANTALLA(id)}" x="4" y="4" width="232" height="122" preserveAspectRatio="xMidYMid slice"/>` +
+    enPantalla(id, 4, 4, 232, 122) +
     `<rect x="4" y="104" width="232" height="22" fill="#05090E" opacity=".82"/>` + mono(12, 118.5, rotulo, 7.6, NIEBLA, ' letter-spacing=".5"') + '</g>').join('') +
   `<rect x="4" y="4" width="232" height="122" fill="url(#brillo-pantalla)"/>` +
-  `<rect x="10" y="10" width="66" height="16" rx="3" fill="${NOCHE}"/><circle cx="18" cy="18" r="3" fill="${CIAN}"/>` + mono(25, 21, 'REPETICIÓN', 6.6, NIEBLA, ' letter-spacing=".5"');
+  `<rect x="10" y="10" width="66" height="16" rx="3" fill="${NOCHE}"/><circle cx="18" cy="18" r="3" fill="${CIAN}"/>` + mono(25, 21, 'REPETICIÓN', 6.6, NIEBLA, ' letter-spacing=".5"'));
 // Un anillo de luces (w × h): la cinta, repetida, corre hacia la izquierda (oficina.css, .loc-led) o queda quieta. El
 // texto lleva espacios duros y su largo fijo (textLength), para que la vuelta no se note.
-const CINTA_LED = ['BIPLOT.TV', 'EN VIVO', 'LAS MEJORES JUGADAS', 'ESTRENO: UN BOCADO A LA VEZ', ''].join('\u00A0·\u00A0');
+const CINTA_LED = (PAUSA ? ['BIPLOT.TV', 'NUEVA TEMPORADA', 'PRÓXIMAMENTE', 'ESTAMOS GRABANDO', ''] : ['BIPLOT.TV', 'EN VIVO', 'LAS MEJORES JUGADAS', 'ESTRENO: UN BOCADO A LA VEZ', '']).join('\u00A0·\u00A0');
 function anillo(id, w, h, corre) {
   const fs = h * 0.62, largo = r1(CINTA_LED.length * fs * 0.6), veces = Math.ceil(w / largo) + 1;
   const cinta = Array.from({ length: veces }, (_, i) => `<text x="${r1(i * largo)}" y="${r1(h * 0.76)}" font-family="'DM Mono','DejaVu Sans Mono',monospace" font-weight="500" font-size="${r1(fs)}" fill="${CIAN}" textLength="${largo}" lengthAdjust="spacingAndGlyphs">${CINTA_LED}</text>`).join('');
@@ -188,18 +197,19 @@ const TECHO = `<rect width="220" height="220" rx="10" fill="${AZUL}"/><rect x="8
   `<g transform="translate(50 32)">${ISO_TV(120)}</g>` + MARCA(110, 186, 34, ' text-anchor="middle"');
 // De frente y en grande: el marcador, las repeticiones y las dos cintas
 const MARCADOR_FRENTE = `<rect width="1280" height="720" rx="18" fill="#05090E"/>` + PUNTOS('tv-puntos-f', 1280, 720) +
-  `<path d="M0 18Q0 0 18 0H1262Q1280 0 1280 18V54H0Z" fill="${NOCHE}"/>` + mono(640, 36, 'BIPLOT.TV · EN VIVO · LAS MEJORES JUGADAS · ESTRENO: UN BOCADO A LA VEZ', 19, CIAN, ' text-anchor="middle" letter-spacing="3"') +
+  `<path d="M0 18Q0 0 18 0H1262Q1280 0 1280 18V54H0Z" fill="${NOCHE}"/>` + mono(640, 36, PAUSA ? 'BIPLOT.TV · NUEVA TEMPORADA · PRÓXIMAMENTE · ESTAMOS GRABANDO' : 'BIPLOT.TV · EN VIVO · LAS MEJORES JUGADAS · ESTRENO: UN BOCADO A LA VEZ', 19, CIAN, ' text-anchor="middle" letter-spacing="3"') +
   mono(90, 118, 'LOCAL', 22, MENTA, ' letter-spacing="4"') + `<g transform="translate(88 140)">${ISO_TV(62)}</g>` + MARCA(162, 188, 46) + led(100, 222, 168, VIDEOS, CIAN) +
   mono(100, 432, 'VIDEOS EN EL CANAL', 18, SUAVE, ' letter-spacing="2"') +
-  mono(640, 118, 'ESTRENO', 22, MENTA, ' text-anchor="middle" letter-spacing="4"') + led(640 - anchoLed('0:50', 120) / 2, 150, 120, '0:50', LUZ) +
-  `<rect x="560" y="300" width="160" height="44" rx="22" fill="${NOCHE}" stroke="${CIAN}" stroke-width="3"/><circle cx="586" cy="322" r="8" fill="${CIAN}"/>` + mono(656, 330, 'EN VIVO', 20, NIEBLA, ' text-anchor="middle" letter-spacing="2"') +
-  mono(640, 390, 'UN BOCADO A LA VEZ', 20, GRIS, ' text-anchor="middle" letter-spacing="2"') +
+  mono(640, 118, RELOJ[0], 22, MENTA, ' text-anchor="middle" letter-spacing="4"') + led(640 - anchoLed(RELOJ[1], PAUSA ? 96 : 120) / 2, 150, PAUSA ? 96 : 120, RELOJ[1], LUZ) +
+  `<rect x="${PAUSA ? 545 : 560}" y="300" width="${PAUSA ? 190 : 160}" height="44" rx="22" fill="${NOCHE}" stroke="${CIAN}" stroke-width="3"/><circle cx="${PAUSA ? 571 : 586}" cy="322" r="8" fill="${PAUSA ? ROJO : CIAN}"/>` + mono(PAUSA ? 654 : 656, 330, RELOJ[3], 20, NIEBLA, ' text-anchor="middle" letter-spacing="2"') +
+  mono(640, 390, RELOJ[2], 20, GRIS, ' text-anchor="middle" letter-spacing="2"') +
   mono(1190, 118, 'VISITA', 22, MENTA, ' text-anchor="end" letter-spacing="4"') + txt(1190, 188, 'TU PROYECTO', 46, NIEBLA, ' text-anchor="end"') + led(1190 - anchoLed('--', 168), 222, 168, '--', MENTA) +
   mono(1190, 432, 'EL PRÓXIMO CAPÍTULO', 18, SUAVE, ' text-anchor="end" letter-spacing="2"') +
   `<path d="M470 100V440M810 100V440" stroke="${CIAN}" stroke-opacity=".25" stroke-width="2"/>` +
-  mono(80, 490, 'LAS REPETICIONES', 18, MENTA, ' letter-spacing="3"') +
-  REPES.map(([id, rotulo], i) => { const x = 80 + i * 190; return `<rect x="${x}" y="504" width="176" height="99" rx="6" fill="${NOCHE}"/><image href="${PANTALLA(id)}" x="${x + 3}" y="507" width="170" height="93" preserveAspectRatio="xMidYMid slice"/>` +
-    mono(x, 628, rotulo.replace('ESTRENO · ', ''), 12, GRIS, ' letter-spacing=".5"'); }).join('') +
+  mono(80, 490, 'LAS REPETICIONES', 18, MENTA, ' letter-spacing="3"') + (PAUSA
+    ? `<rect x="80" y="504" width="1120" height="99" rx="6" fill="${NOCHE}"/>` + txt(640, 566, 'Vuelven con la nueva temporada', 34, GRIS, ' text-anchor="middle"')
+    : REPES.map(([id, rotulo], i) => { const x = 80 + i * 190; return `<rect x="${x}" y="504" width="176" height="99" rx="6" fill="${NOCHE}"/>` + enPantalla(id, x + 3, 507, 170, 93) +
+      mono(x, 628, rotulo.replace('ESTRENO · ', ''), 12, GRIS, ' letter-spacing=".5"'); }).join('')) +
   `<path d="M0 666H1280V702Q1280 720 1262 720H18Q0 720 0 702Z" fill="${ROJO}"/>` + mono(640, 701, '¿ENTRAS A LA CANCHA?', 22, NIEBLA, ' text-anchor="middle" letter-spacing="4"');
 
 // ───────── Piezas ─────────
@@ -265,10 +275,11 @@ function aro(L, x, y) {
 function monitor(L, y0, zt, w, h, id, rotulo, dur) {
   L.caja(0.02, y0 - w, zt - h, 0.07, w, h, { t: '#1A222C', l: '#11171E', r: '#0B1015' }, -38.7);
   const Wp = w * 100, Hp = h * 100;
-  planoXen(L, 0.091, y0 - 0.03, zt - 0.03, Wp - 6, Hp - 6, `<rect width="${Wp - 6}" height="${Hp - 6}" fill="${NOCHE}"/><image href="${PANTALLA(id)}" width="${Wp - 6}" height="${Hp - 6}" preserveAspectRatio="xMidYMid slice"/>` +
-    `<rect width="${Wp - 6}" height="${Hp - 6}" fill="url(#brillo-pantalla)"/><circle cx="${r1((Wp - 6) / 2)}" cy="${r1((Hp - 6) / 2)}" r="11" fill="rgba(11,21,51,.6)"/>` +
-    `<path d="M${r1((Wp - 6) / 2 - 3.6)} ${r1((Hp - 6) / 2 - 5.4)}V${r1((Hp - 6) / 2 + 5.4)}L${r1((Wp - 6) / 2 + 5.6)} ${r1((Hp - 6) / 2)}Z" fill="${NIEBLA}"/>`, -38.6);
-  planoXen(L, 0.091, y0, zt - h - 0.015, Wp, 11, `<rect width="${Wp}" height="11" rx="2" fill="${NOCHE}"/>` + mono(4, 8.4, rotulo, 7, MENTA, ' letter-spacing=".5"') + mono(Wp - 4, 8.4, dur, 7, GRIS, ' text-anchor="end"'), -38.6);
+  // (entre temporadas, el letrero, sin el botón de play, y el rótulo dice «PRÓXIMAMENTE»)
+  planoXen(L, 0.091, y0 - 0.03, zt - 0.03, Wp - 6, Hp - 6, `<rect width="${Wp - 6}" height="${Hp - 6}" fill="${NOCHE}"/>` + enPantalla(id, 0, 0, Wp - 6, Hp - 6) +
+    `<rect width="${Wp - 6}" height="${Hp - 6}" fill="url(#brillo-pantalla)"/>` + (PAUSA ? '' : `<circle cx="${r1((Wp - 6) / 2)}" cy="${r1((Hp - 6) / 2)}" r="11" fill="rgba(11,21,51,.6)"/>` +
+    `<path d="M${r1((Wp - 6) / 2 - 3.6)} ${r1((Hp - 6) / 2 - 5.4)}V${r1((Hp - 6) / 2 + 5.4)}L${r1((Wp - 6) / 2 + 5.6)} ${r1((Hp - 6) / 2)}Z" fill="${NIEBLA}"/>`), -38.6);
+  planoXen(L, 0.091, y0, zt - h - 0.015, Wp, 11, `<rect width="${Wp}" height="11" rx="2" fill="${NOCHE}"/>` + mono(4, 8.4, PAUSA ? 'PRÓXIMAMENTE' : rotulo, 7, MENTA, ' letter-spacing=".5"') + mono(Wp - 4, 8.4, PAUSA ? '' : dur, 7, GRIS, ' text-anchor="end"'), -38.6);
 }
 
 // La pantalla del centro, colgando sobre el medio del estudio. De abajo hacia arriba: la panza (la marca y el reloj de
@@ -328,14 +339,14 @@ export function salaTv(o = {}) {
 
     // ── El cine: la pantalla grande con el estreno, su telón, el escenario y dos filas de butacas ──
     const SX = 1.2, SW = 3.8, SH = 2.14, SZ = 2.32;
-    L.planoY(SX, 0.03, SZ, SW * 100, SH * 100, `<rect width="${SW * 100}" height="${SH * 100}" fill="#05090E"/><image href="${PANTALLA('estreno')}" x="4" y="4" width="${SW * 100 - 8}" height="${SH * 100 - 8}" preserveAspectRatio="xMidYMid slice"/>` +
+    L.planoY(SX, 0.03, SZ, SW * 100, SH * 100, `<rect width="${SW * 100}" height="${SH * 100}" fill="#05090E"/>` + enPantalla('estreno', 4, 4, SW * 100 - 8, SH * 100 - 8) +
       `<rect x="4" y="4" width="${SW * 100 - 8}" height="${SH * 100 - 8}" fill="url(#brillo-pantalla)"/>`, -39);
     const telon = (x0, ancho, lado) => L.planoY(x0, 0.035, 2.6, ancho, 244, `<rect width="${ancho}" height="244" fill="#1F3577"/>` +
       Array.from({ length: 4 }, (_, i) => `<rect x="${r1(i * ancho / 4)}" width="${r1(ancho / 8)}" height="244" fill="#172A60"/>`).join('') +
       `<path d="M${lado < 0 ? ancho : 0} 150Q${ancho / 2} 140 ${lado < 0 ? 0 : ancho} 120" stroke="${MENTA}" stroke-width="3" fill="none"/>`, -38.8);
     telon(SX - 0.45, 45, 1); telon(SX + SW, 45, -1);
     L.planoY(SX - 0.45, 0.04, 2.6, SW * 100 + 90, 27, `<rect width="${SW * 100 + 90}" height="27" fill="#1F3577"/><path d="M0 27${Array.from({ length: 19 }, (_, i) => `Q${r1(i * 24.7 + 12.3)} 34 ${r1((i + 1) * 24.7)} 27`).join('')}" fill="#1F3577"/>` +
-      mono((SW * 100 + 90) / 2, 18.5, 'ESTRENO', 13, MENTA, ' text-anchor="middle" letter-spacing="4"'), -38.7);
+      mono((SW * 100 + 90) / 2, 18.5, PAUSA ? 'PRÓXIMAMENTE' : 'ESTRENO', 13, MENTA, ' text-anchor="middle" letter-spacing="4"'), -38.7);
     L.caja(SX - 0.45, 0.03, 0, SW + 0.9, 0.55, 0.16, { t: '#1D2B5A', l: '#15214A', r: '#0F1A3C' }, 1.6);
     L.linea([[SX - 0.45, 0.58, 0.16], [SX + SW + 0.45, 0.58, 0.16]], CIAN, 1.6, 3.4, ' opacity=".7"');
     // La tarima de la segunda fila y las butacas, centradas con la pantalla
@@ -405,13 +416,13 @@ export function salaTv(o = {}) {
     MURO_TV.forEach(([id, rotulo, dur], i) => {
       const y0 = MY - (i % 3) * (MW + MG), zt = MZ[Math.floor(i / 3)];
       monitor(L, y0, zt, MW, MH, id, rotulo, dur);
-      zona(id, { formas: [{ plano: [[0.09, y0, zt], [0.09, y0 - MW, zt], [0.09, y0 - MW, zt - MH], [0.09, y0, zt - MH]] }], lugar: [0.1, y0 - MW / 2, zt + 0.08], guia: [2.7, r1(y0 - MW / 2)] });
+      if (!PAUSA) zona(id, { formas: [{ plano: [[0.09, y0, zt], [0.09, y0 - MW, zt], [0.09, y0 - MW, zt - MH], [0.09, y0, zt - MH]] }], lugar: [0.1, y0 - MW / 2, zt + 0.08], guia: [2.7, r1(y0 - MW / 2)] });
     });
     // La columna de los capítulos, al medio entre el guion (hasta y = GY) y el muro de pantallas
     const PW = 1.35, PH = 0.6, PY = r1((GY + MY - 2 * (MW + MG) - MW) / 2 + PW / 2), PZ = [2.44, 1.67, 0.9];
     CAPITULOS_TV.forEach(([id, rotulo, dur], i) => {
       monitor(L, PY, PZ[i], PW, PH, id, rotulo, dur);
-      zona(id, { formas: [{ plano: [[0.09, PY, PZ[i]], [0.09, PY - PW, PZ[i]], [0.09, PY - PW, PZ[i] - PH - 0.13], [0.09, PY, PZ[i] - PH - 0.13]] }],
+      if (!PAUSA) zona(id, { formas: [{ plano: [[0.09, PY, PZ[i]], [0.09, PY - PW, PZ[i]], [0.09, PY - PW, PZ[i] - PH - 0.13], [0.09, PY, PZ[i] - PH - 0.13]] }],
         lugar: [0.1, PY - PW / 2, PZ[i] + 0.08], guia: [2.7, r1(PY - PW / 2)] });
     });
     // La consola: los faders, las perillas y la pantalla de lo que sale al aire
