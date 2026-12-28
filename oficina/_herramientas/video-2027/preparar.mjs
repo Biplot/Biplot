@@ -7,8 +7,8 @@
 //   2. public/placas/: la oficina de noche dibujada por escena.js, fotografiada en grande con Edge o Chrome sin interfaz
 //      (../teaser/placas.html): el barrio con la oficina cerrada y abierta, la oficina por dentro y el rincón de cada
 //      integrante (un encuadre alrededor de su figura en la oficina).
-//   3. public/audio/equipo.wav: la música y las voces del video del equipo, compuestas por ../teaser/musica.mjs desde
-//      el guion (src/equipo/guion.ts, el mismo que usa la imagen).
+//   3. public/audio/: el sonido del reel del equipo (equipo.wav: música y efectos; equipo-efectos.wav: sólo los
+//      efectos), compuesto por sonido.mjs desde el guion (src/equipo/guion.ts, el mismo que usa la imagen).
 //
 // Uso (desde esta carpeta; NAVEGADOR=<ruta> para otro Chromium):
 //   node preparar.mjs              → todo
@@ -118,12 +118,15 @@ if (toca('placas')) {
   await nav.close(); servidor.close();
 }
 
-// 3. La música y las voces
+// 3. El sonido: la música y los efectos del reel (sonido.mjs), y una copia sólo con los efectos
 if (toca('audio')) {
   const { G } = await import('./src/equipo/guion.ts');
-  const { componer, escribirWav } = await import(path.join(raiz, 'oficina', '_herramientas', 'teaser', 'musica.mjs'));
+  const { componerReel } = await import('./sonido.mjs');
+  const { escribirWav } = await import(path.join(raiz, 'oficina', '_herramientas', 'teaser', 'musica.mjs'));
   fs.mkdirSync(path.join(publico, 'audio'), { recursive: true });
-  const t0 = Date.now();
-  escribirWav(path.join(publico, 'audio', 'equipo.wav'), componer(G));
-  console.log('✓ audio equipo.wav', ((Date.now() - t0) / 1000).toFixed(1) + ' s');
+  for (const f of fs.readdirSync(path.join(publico, 'audio'))) fs.rmSync(path.join(publico, 'audio', f));
+  const t0 = Date.now(), { completo, efectos } = componerReel(G);
+  escribirWav(path.join(publico, 'audio', 'equipo.wav'), completo);
+  escribirWav(path.join(publico, 'audio', 'equipo-efectos.wav'), efectos);
+  console.log('✓ audio equipo.wav y equipo-efectos.wav', ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 }
