@@ -45,9 +45,10 @@ dice quién tomó el trabajo de cada uno: el equipo de un proyecto que llega de 
 Sus dibujos quedan en `_herramientas/dibujos/` (cabezones, banda e ilustración), fuera del elenco (`IDS` en
 `generar.mjs`).
 
-El teaser del equipo, la visita con Plotty en video y los capítulos de BiPlot.TV ya grabados muestran los diseños
-anteriores. Las herramientas que arman esos videos (`_herramientas/teaser/` y `visita/`) usaban los dibujos en vector: para
-volver a grabarlos hay que incrustar las imágenes nuevas.
+El teaser del equipo, la visita con Plotty en video y los capítulos de BiPlot.TV mostraban los diseños anteriores: en
+diciembre de 2026 salieron todos de la oficina y BiPlot.TV quedó entre temporadas (ver «BiPlot.TV entre temporadas», más
+abajo). Se rehacen de nuevo, con el elenco 2027 y la marca v2. Las herramientas que armaban esos videos
+(`_herramientas/teaser/` y `visita/`) usaban los dibujos en vector.
 
 | Integrante | Nombre | Rol | Placa | Dónde está | Frase |
 |---|---|---|---|---|---|
@@ -293,6 +294,28 @@ canal). En el menú tiene su propio
 botón, «Ver BiPlot.TV, el canal», y también está en la lista de la calle principal y en el recorrido guiado. Se entra
 con `#tv` o con **biplot.cl/oficina/tv/**, y en las salas vecinas va después de El Archivo.
 
+**BiPlot.TV entre temporadas** (desde diciembre de 2026). Los diez videos del canal eran del elenco y la marca anteriores
+y se rehacen todos, con el elenco 2027 y la marca v2. Mientras tanto el canal sigue abierto, pero sin videos:
+
+- Cada pantalla (el cine, el muro de pantallas, la columna de los capítulos y la repetición de la pantalla del centro, y la
+  pantalla gigante del edificio) muestra el letrero de «Nueva temporada · Próximamente» (`proximamente()` en
+  `barrio/tv-temporada.mjs`), y los letreros del canal (la marquesina, la cartelera, la franja del set, los anillos y el
+  marcador, en cero) dicen lo mismo. Lo manda `TEMPORADA_EN_PAUSA`, en ese mismo archivo.
+- En `datos.js`, `salas.tv.salaPropia.enPausa: true`: la cartelera no tiene `programas`, no hay zonas de videos, el
+  recorrido con Aby es de seis paradas y sus textos cuentan que se está grabando. En `oficina.js` (`TV_PAUSA`) no hay
+  «Prender la tele» ni programación en la vista previa del canal, la mini tele no aparece y la recepción va sin el video
+  de BiPlot en 30 segundos. El menú dice «Próximamente».
+- La tele sigue para el «Ver con sonido» de los casos (en sus salas y fichas): sus canales son los videos de Fundos, Haru
+  y Nu Home 360 y, al final, «Tu proyecto». Las salas de las empresas siguen con sus videos.
+- Se borraron los videos de la tele (`media/tv/` entero, `assets/casos/teaser-biplot-*` y `assets/oficina/visita-plotty-*`);
+  quedan en el historial del repo.
+
+Para volver al aire: los videos nuevos en `media/tv/` con sus miniaturas, sus zonas y los `programas` de la cartelera en
+`datos.js` (ver «Un video nuevo en BiPlot.TV», en «Cómo se edita»), `enPausa: false` (o sacarlo) y sus textos de
+temporada (el texto del canal, el de la cartelera, la pantalla grande, el marcador, las burbujas y el recorrido),
+`TEMPORADA_EN_PAUSA = false` con los nombres del estreno en los dibujos, y regenerar. Las pruebas de la tele y su
+programación (`probar-oficina.mjs`) vuelven a correr solas, y hay que ponerlas al día con los videos nuevos.
+
 Adentro (su dibujo en `barrio/salas-propias/tv.mjs`; sus textos en `datos.js`, en `salas.tv.salaPropia`) es un estudio
 de televisión con su sala de estreno:
 
@@ -537,7 +560,7 @@ sólo para su vitrina.
 | `kit/` | Galería y plantilla de las piezas de Instagram y de cada sala (`?pieza=sala-haru&formato=og`) |
 | `kit/png/` | Los PNG exportados (32 archivos) |
 | `casos/` | Copias publicables de las demos y documentos de los casos de referencia del núcleo |
-| `media/` | El teaser de Nu Home 360 (horizontal, vertical y póster); en `media/salas/`, las pantallas reales de cada sala (de los videos de cada caso, con datos de ejemplo), sus recortes y los logos; y en `media/tv/`, los videos de BiPlot.TV en versión web (los capítulos, el estreno y el teaser del equipo, con sus pósters) y la miniatura de cada video de su programación |
+| `media/` | El teaser de Nu Home 360 (horizontal, vertical y póster); en `media/salas/`, las pantallas reales de cada sala (de los videos de cada caso, con datos de ejemplo), sus recortes y los logos; y en `media/tv/`, los videos de BiPlot.TV en versión web con sus pósters y la miniatura de cada video de su programación (vacía entre temporadas) |
 | `_herramientas/` | Scripts internos y las fuentes de los dibujos. **No se publican en biplot.cl** (Jekyll ignora carpetas con `_`) |
 
 Sin librerías ni build para la página: SVG, CSS y JavaScript planos. Lo único externo son las fuentes de Google Fonts
@@ -615,7 +638,7 @@ camina sólo mientras se ve.
   `media/tv/pantalla-estreno.webp`.
   Su nombre y lo que dura también van en los dibujos: la marquesina del edificio (`barrio.mjs`) y la cartelera, la franja
   del set, los anillos, la primera repetición y el reloj del marcador (`salas-propias/tv.mjs`). Después se regenera.
-- **Un video nuevo en BiPlot.TV**: su zona en `salas.tv.salaPropia` (nombre, ceja, `duracion`, `pantalla`, su `video`
+- **Un video nuevo en BiPlot.TV** (entre temporadas, ver también «BiPlot.TV entre temporadas»): su zona en `salas.tv.salaPropia` (nombre, ceja, `duracion`, `pantalla`, su `video`
   con sus dos formatos y su póster, y sus botones), su miniatura en `media/tv/pantalla-<id>.webp`, su frase de Aby en
   el `recorrido`, su monitor en el muro de pantallas (`MURO_TV` en `salas-propias/tv.mjs`, en el mismo orden; si es un
   capítulo, en la columna de los capítulos, `CAPITULOS_TV`; y se regenera) y su id
@@ -746,8 +769,8 @@ historias) y en horizontal (1920 × 1080), a 30 cuadros por segundo, con H.264 y
 Texto sugerido para la publicación: *Conoce al equipo de la oficina, del diagnóstico a la cosecha. Pasa:
 biplot.cl/oficina*
 
-En la oficina se ve en BiPlot.TV, en una versión web más liviana: `media/tv/teaser-equipo-h.mp4` y `-v.mp4`, con sus
-pósters.
+En la oficina se veía en BiPlot.TV, en una versión web más liviana (`media/tv/teaser-equipo-h.mp4` y `-v.mp4`); salió en
+diciembre de 2026, con el canal entre temporadas.
 
 Se genera con `node oficina/_herramientas/exportar-teaser.mjs` (necesita ffmpeg en el PATH, o `FFMPEG=<ruta>`), que
 deja `teaser-equipo-9x16.mp4` y `teaser-equipo-16x9.mp4` en `oficina/kit/video/` (entre 50 y 70 MB cada uno; no se
@@ -792,9 +815,9 @@ deja `visita-plotty-9x16.mp4` y `visita-plotty-16x9.mp4` en `oficina/kit/video/`
 - `musica.mjs`: la música (en fa mayor, más cálida que la del teaser) y la voz de Plotty, con los instrumentos y la
   mezcla de `teaser/musica.mjs`.
 
-El sitio principal la muestra en su sección BiPlot HQ, en una versión web más liviana (unos 11 MB cada una):
-`assets/oficina/visita-plotty-h.mp4` (1280 × 720) y `-v.mp4` (720 × 1280, para celulares), con sus pósters (el segundo
-4,3). Se sacan de los videos grabados, con un poco de filtro de ruido (el grano no se comprime bien):
+Su versión web más liviana (unos 11 MB cada una) estaba en BiPlot.TV: `assets/oficina/visita-plotty-h.mp4` (1280 × 720) y
+`-v.mp4` (720 × 1280, para celulares), con sus pósters (el segundo 4,3); salió en diciembre de 2026, con el canal entre
+temporadas. Se sacaban de los videos grabados, con un poco de filtro de ruido (el grano no se comprime bien):
 
 ```bash
 ffmpeg -i visita-plotty-16x9.mp4 -vf "scale=1280:720:flags=lanczos,hqdn3d=3:2:5:4" -c:v libx264 -preset slow \

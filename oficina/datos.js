@@ -412,13 +412,18 @@
          sala; los demás, donde ya estaban (video: '<id>' usa el del caso). Aby graba en el set y guía el recorrido, con
          la cámara encendida. Sus frases son de ejemplo hasta que las apruebe. Todo «Ver con sonido» de la oficina abre la
          tele del canal: sus canales son los programas de la cartelera y, al final, su cierre; al terminar cada video, Aby
-         anuncia el siguiente con su frase del recorrido. */
+         anuncia el siguiente con su frase del recorrido.
+         ENTRE TEMPORADAS desde diciembre de 2026: los videos se rehacen con el elenco 2027 y la marca v2, así que la
+         cartelera no tiene programas (programas: []) y, con salaPropia.enPausa, no hay tele ni videos en la oficina: cada
+         pantalla de la sala y del edificio dice «Nueva temporada · Próximamente» (dibujos/barrio/tv-temporada.mjs). Para
+         volver al aire, ver «BiPlot.TV entre temporadas» en oficina/README.md. */
       tv: { nombre: 'BiPlot.TV', sub: 'El canal de BiPlot', etiqueta: 'BiPlot.TV · El canal de BiPlot',
         titulo: 'El canal de BiPlot',
-        texto: 'Todos los videos de BiPlot en un solo lugar: los capítulos animados, la oficina y su equipo, y cada caso en 45 segundos. Hoy se estrena «Un bocado a la vez», el capítulo de Rumbo.',
-        esencia: 'Los capítulos, la oficina y los casos, en video.',
+        texto: 'El canal de BiPlot está grabando su nueva temporada: los capítulos, la oficina y su equipo, y los casos, hechos de nuevo con el equipo de hoy. Vuelve al aire próximamente.',
+        esencia: 'Los capítulos, la oficina y los casos, en video. Nueva temporada, próximamente.',
         salaPropia: {
-          marca: { nombre: 'BiPlot.TV', sub: 'EL CANAL DE BIPLOT', texto: 'Los capítulos, la oficina y los casos, en video. Hoy se estrena «Un bocado a la vez».' },
+          enPausa: true,
+          marca: { nombre: 'BiPlot.TV', sub: 'EL CANAL DE BIPLOT', texto: 'Estamos grabando la nueva temporada: los capítulos, la oficina y los casos vuelven próximamente.' },
           // Oscura, como una sala de cine, y de BiPlot: en la marca v2. Las tarjetas en la noche, con el cielo; los botones, en
           // la píldora papel con el punto rojo
           colores: { fondo: '#0D1C4A', fondo2: '#1B2D6E', tinta: '#F6F8FB', tinta2: '#C6D0E8', oro: '#9DC3FF', ceja: '#9DC3FF', cejaBurbuja: '#2F5FD0',
@@ -426,87 +431,41 @@
             boton: '#F6F8FB', botonTinta: '#182A66', botonPunto: '#E23A2E' },
           fuente: { familia: "'DM Sans', 'DejaVu Sans', sans-serif", peso: 700, espacio: '-.02em', titulo: '25px', sub: "500 10.5px/1.4 'DM Mono', monospace" },
           textos: { recorrer: 'Recorrer con Aby', recorrido: 'Recorrido con Aby', guia: 'Aby · La corresponsal' },
-          barra: [{ tele: true, texto: 'Prender la tele' }, 'recorrer'],
+          barra: ['recorrer'],
           guia: 'aby',
           whatsapp: null,
           burbujas: [
-            { quien: 'aby', nombre: 'Aby, de BiPlot', rol: 'Aby · La corresponsal', texto: '¡Bienvenido a BiPlot.TV! Hoy hay estreno. Tres, dos, uno… estamos al aire.', biplot: true },
-            { quien: 'tvConsola', nombre: 'El de la consola', rol: 'Programación', texto: 'Tres, dos, uno… ¡al aire!' },
+            { quien: 'aby', nombre: 'Aby, de BiPlot', rol: 'Aby · La corresponsal', texto: '¡Bienvenido a BiPlot.TV! Estamos grabando la nueva temporada.', biplot: true },
+            { quien: 'tvConsola', nombre: 'El de la consola', rol: 'Programación', texto: 'Probando, probando… ¿se escucha?' },
             { quien: 'nino', nombre: 'Un niño junto a la cámara', rol: '', texto: '¡Mamá, salgo en la tele!' },
-            { quien: 'tvCabritas', nombre: 'Una visitante con cabritas', rol: 'Visita', texto: 'Yo me quedo para el estreno.' },
+            { quien: 'tvCabritas', nombre: 'Una visitante con cabritas', rol: 'Visita', texto: 'Yo me quedo hasta que estrenen.' },
             { quien: 'tvReel', nombre: 'Una visitante en el aro de luz', rol: 'Visita', texto: '¡Hola! Te saludo desde BiPlot.TV.' },
             { quien: 'tvFoto', nombre: 'Una visitante con su cámara', rol: 'Visita', texto: 'Una foto del set, para el recuerdo.' }
           ],
           zonas: {
-            cartelera: { nombre: 'La cartelera', ceja: 'BiPlot.TV · Programación', titulo: 'Toda la programación',
-              texto: 'Diez videos, y cada uno sale en horizontal y en vertical. Toca uno para verlo con sonido, o prende la tele y cambia de canal. Vienen más capítulos.',
-              // Los canales de la tele, en este orden (del 01 en adelante): primero BiPlot (quiénes somos, la oficina y la
-              // visita de Plotty), después los casos y al final los capítulos, el más nuevo justo antes de «Tu proyecto».
-              // Un video nuevo es una línea más aquí
-              programas: ['teaser', 'equipo', 'visita', 'fundos', 'haru', 'nuhome', 'plano', 'telefono', 'vendido', 'estreno'],
+            cartelera: { nombre: 'La cartelera', ceja: 'BiPlot.TV · Próximamente', titulo: 'La nueva temporada, próximamente',
+              texto: 'Estamos grabando la nueva temporada: los capítulos, la oficina y su equipo, y los casos, con el equipo de hoy. Cada video saldrá en horizontal y en vertical, y aquí estará toda la programación.',
+              // Los canales de la tele, en este orden (del 01 en adelante): un video nuevo es una línea más aquí, con su
+              // zona (y su monitor en tv.mjs). Entre temporadas, ninguno
+              programas: [],
               // El último canal de la tele, después de la programación: tu proyecto, que todavía no sale al aire
               cierre: { nombre: 'Tu proyecto', ceja: 'Próximamente', titulo: 'Este canal todavía no sale al aire',
                 texto: 'Los capítulos cuentan cómo trabaja BiPlot, caso por caso. El próximo puede ser el tuyo: todo empieza con un diagnóstico, y la primera sesión es sin costo.',
                 relato: 'El próximo capítulo puede ser el tuyo. ¿Te entrevisto?' },
-              botones: [{ tele: true, texto: 'Prender la tele' }, 'recorrer'] },
-            estreno: { nombre: 'Un bocado a la vez', ceja: 'Estreno · Rumbo', titulo: '¿Cómo te comes un elefante?', duracion: '0:50', pantalla: 'estreno',
-              texto: 'Una muchacha sueña con llegar a la cumbre del cerro, pero no se puede ni levantar del sofá. Abre Rumbo y del celular sale una cría de elefante que le marca el camino, un punto por día. El elefante crece con su constancia, de Cría a Sabio, hasta que llegan juntos arriba. En clave de rock de estadio.',
-              chips: ['Capítulo', '0:50', '16:9 y 9:16'],
-              video: { h: 'media/tv/un-bocado-a-la-vez-h.mp4', v: 'media/tv/un-bocado-a-la-vez-v.mp4', poster: 'media/tv/un-bocado-a-la-vez-h.jpg' },
-              botones: [{ url: 'https://rumbo.biplot.cl', texto: 'Descargar Rumbo' }, { sala: 'rumbo', texto: 'Entrar a la sala de Rumbo' }] },
-            equipo: { nombre: 'Pasa, la oficina está abierta', ceja: 'BiPlot HQ · El equipo', titulo: 'Conoce al equipo de la oficina', duracion: '1:25', pantalla: 'equipo',
-              texto: 'Abre con el problema de siempre (planillas, chats y tareas repetidas). Después se abre la oficina, de noche, y aparece el equipo, uno por uno, cada uno con su frase. Pasa por el motor de diez fases y termina con el equipo completo.',
-              chips: ['BiPlot', '1:25', '16:9 y 9:16'],
-              video: { h: 'media/tv/teaser-equipo-h.mp4', v: 'media/tv/teaser-equipo-v.mp4', poster: 'media/tv/teaser-equipo-h.jpg' },
+              botones: ['recorrer'] },
+            // La pantalla grande del cine: ahí se estrena cada capítulo
+            estreno: { nombre: 'La pantalla grande', ceja: 'BiPlot.TV · Próximamente', titulo: 'Aquí se estrena la nueva temporada',
+              texto: 'El cine del canal, con su telón y dos filas de butacas. Cada capítulo nuevo se estrena aquí, en pantalla grande. Por ahora está a oscuras: estamos grabando.',
               botones: [{ hq: true, texto: 'Pasar a BiPlot HQ' }] },
-            visita: { nombre: 'La visita de Plotty', ceja: 'BiPlot HQ · La visita', titulo: 'Plotty te muestra la oficina', duracion: '1:19', pantalla: 'visita',
-              texto: 'Plotty recorre BiPlot HQ, una parada por parte del trabajo, y sale a la calle: cada proyecto se muda al barrio con su local y su sala. Y después de la entrega seguimos: soporte, sistemas al día y la medición a los 30, 60 y 90 días.',
-              chips: ['BiPlot', '1:19', '16:9 y 9:16'],
-              video: { h: '../assets/oficina/visita-plotty-h.mp4', v: '../assets/oficina/visita-plotty-v.mp4', poster: '../assets/oficina/visita-plotty-h.jpg' },
-              botones: [{ hq: true, texto: 'Pasar a BiPlot HQ' }] },
-            teaser: { nombre: 'BiPlot en 30 segundos', ceja: 'BiPlot · El teaser', titulo: 'Planillas. Chats. Copiar y pegar.', duracion: '0:30', pantalla: 'teaser',
-              texto: 'Así opera la mayoría de los negocios. En 30 segundos: primero entendemos tu negocio, después elegimos lo justo (a veces la respuesta no es más software) y todo tu proceso queda conectado, de punta a punta.',
-              chips: ['BiPlot', '0:30', '16:9 y 9:16'],
-              video: { h: '../assets/casos/teaser-biplot-h.mp4', v: '../assets/casos/teaser-biplot-v.mp4', poster: '../assets/casos/teaser-biplot-h.jpg' },
-              botones: [{ chat: true }] },
-            fundos: { nombre: 'Fundos 360', ceja: 'Caso · Fundos 360', titulo: 'Del primer llamado a la escritura', duracion: '0:45', pantalla: 'fundos',
-              texto: 'El sistema de Fundos en 45 segundos: cada contacto con su seguimiento, el inventario fundo por fundo, la reserva sin calculadora, cada plazo de la escritura a tiempo y la posventa hasta el Conservador. Todo el negocio, en una pantalla.',
-              chips: ['Caso', '0:45', '16:9 y 9:16'], video: 'fundos',
-              botones: [{ sala: 'fundos', texto: 'Entrar a su sala' }] },
-            haru: { nombre: 'Haru 360', ceja: 'Caso · Haru 360', titulo: 'El restaurante en una pantalla', duracion: '0:45', pantalla: 'haru',
-              texto: 'El sistema de Haru en 45 segundos: cada mesa en tiempo real, las comandas sin papel, el costo real de cada plato, la rentabilidad por canal y por plato, y el delivery en vivo.',
-              chips: ['Caso', '0:45', '16:9 y 9:16'], video: 'haru',
-              botones: [{ sala: 'haru', texto: 'Entrar a su sala' }] },
-            nuhome: { nombre: 'Nu Home 360', ceja: 'Caso · Nu Home 360', titulo: 'De la maqueta a la llave', duracion: '0:46', pantalla: 'nuhome',
-              texto: 'El sistema de Nu Home en 45 segundos: la casa se diseña pieza por pieza, la cotización llega directo al CRM, la visita técnica revisa el terreno y un solo sistema acompaña a ventas, a la fábrica y a cada cliente.',
-              chips: ['Caso', '0:46', '16:9 y 9:16'], video: 'nuhome',
-              botones: [{ sala: 'nuhome', texto: 'Entrar a su sala' }] },
-            // Los capítulos de Nu Home y de Fundos, animados: se publican con el permiso de cada cliente (01-10-2026), en su
-            // versión web (media/tv/)
-            plano: { nombre: 'Del plano a la máquina', ceja: 'Capítulo · Nu Home 360', titulo: 'Uno dibuja. El otro construye.', duracion: '0:22', pantalla: 'plano',
-              texto: 'Nu Home 360 empezó en un papel. The Architect dibuja el plano y lo manda por un tubo a la sala de máquinas, donde The Engine lo construye: el diseñador 3D, los contactos y la carta Gantt. Al final, las pantallas se pliegan en módulos que encajan, de la maqueta a la llave. Con trazo de cómic y una base de hip hop.',
-              chips: ['Capítulo', '0:22', '16:9 y 9:16'],
-              video: { h: 'media/tv/del-plano-a-la-maquina-h.mp4', v: 'media/tv/del-plano-a-la-maquina-v.mp4', poster: 'media/tv/del-plano-a-la-maquina-h.jpg' },
-              botones: [{ sala: 'nuhome', texto: 'Entrar a la sala de Nu Home' }] },
-            telefono: { nombre: 'Teléfono roto', ceja: 'Capítulo · Nu Home 360', titulo: '¿Por qué la casa salió con patos?', duracion: '0:47', pantalla: 'telefono',
-              texto: 'Una clienta dibuja su casa en una servilleta y el pedido pasa de mano en mano: el vendedor, la ingeniera y el maestro de la fábrica. Llega tan cambiado que la casa sale en zancos y con una piscina de patos. The Engine rebobina y la historia se repite con Nu Home 360, donde todos ven la misma casa. Un corto mudo, sin palabras.',
-              chips: ['Capítulo', '0:47', '16:9 y 9:16'],
-              video: { h: 'media/tv/telefono-roto-h.mp4', v: 'media/tv/telefono-roto-v.mp4', poster: 'media/tv/telefono-roto-h.jpg' },
-              botones: [{ sala: 'nuhome', texto: 'Entrar a la sala de Nu Home' }] },
-            vendido: { nombre: 'Vendido dos veces', ceja: 'Capítulo · Fundos 360', titulo: 'La misma parcela, dos compradores', duracion: '0:47', pantalla: 'vendido',
-              texto: 'Sin un inventario compartido, dos vendedores venden la misma parcela, la de la araucaria, el mismo día. En la entrega llegan los dos compradores, cada uno con lo suyo, y una vaca se come los papeles. The Engine rebobina y, con Fundos 360, la parcela se reserva en un toque, cambia de color en todas las pantallas y la segunda compradora se queda con la del lado. Terminan de vecinos.',
-              chips: ['Capítulo', '0:47', '16:9 y 9:16'],
-              video: { h: 'media/tv/vendido-dos-veces-h.mp4', v: 'media/tv/vendido-dos-veces-v.mp4', poster: 'media/tv/vendido-dos-veces-h.jpg' },
-              botones: [{ sala: 'fundos', texto: 'Entrar a la sala de Fundos' }] },
             set: { nombre: 'El set', ceja: 'BiPlot.TV · El set', titulo: 'Aquí graba Aby',
               texto: 'La pared con la marca del canal, el escritorio, dos focos y dos cámaras. Aby pregunta lo que todos se preguntan y el equipo responde como puede, al aire.',
               chips: ['Aby · La corresponsal'],
               botones: [{ hq: true, texto: 'Pasar a BiPlot HQ' }] },
             marcador: { nombre: 'La pantalla del centro', ceja: 'BiPlot.TV · Como en la NBA', titulo: 'Las mejores jugadas, al centro de la cancha',
-              texto: 'Cuelga sobre el medio del estudio, como en la NBA: cuatro pantallas, los anillos de luces y el marcador. Pasa las repeticiones del canal, una tras otra. En el marcador, BiPlot.TV juega de local; la visita es tu proyecto, que todavía no entra a la cancha.',
+              texto: 'Cuelga sobre el medio del estudio, como en la NBA: cuatro pantallas, los anillos de luces y el marcador. Las repeticiones vuelven con la nueva temporada; mientras, el marcador está en cero. BiPlot.TV juega de local; la visita es tu proyecto, que todavía no entra a la cancha.',
               // Con una edición de La Línea publicada, la tarjeta suma su marcador: el de Aby (oficina.js, marcadorLinea)
               marcadorLinea: true,
-              botones: [{ tele: true, texto: 'Prender la tele' }, { zona: 'cartelera', texto: 'Toda la programación' }] },
+              botones: [{ zona: 'cartelera', texto: 'La cartelera' }] },
             guion: { nombre: 'Así se hace un capítulo', ceja: 'BiPlot.TV · El guion', titulo: 'Tres pasos, y cada uno se aprueba',
               texto: 'Primero, el guion y el look: la historia compás por compás, el elenco y seis cuadros clave. Después, la animación con su música, cuadro a cuadro, dibujada y compuesta por código. Al final, los dos formatos: horizontal para la web y LinkedIn, vertical para Reels, TikTok y estados.' },
             camarin: { nombre: 'El camarín', ceja: 'Tu turno', titulo: 'El próximo capítulo puede ser el tuyo',
@@ -514,20 +473,11 @@
               botones: [{ cta: true }, { chat: true }] }
           },
           recorrido: [
-            { zona: 'cartelera', titulo: 'La cartelera', texto: '¡Bienvenido a BiPlot.TV! Hoy hay estreno. Tres, dos, uno… estamos al aire.' },
-            { zona: 'estreno', titulo: 'El estreno', texto: 'En pantalla grande, Un bocado a la vez: del sofá a la cumbre, punto por punto. Yo ya lloré dos veces.' },
+            { zona: 'cartelera', titulo: 'La cartelera', texto: '¡Bienvenido a BiPlot.TV! Estamos grabando la nueva temporada. Pasa, te muestro el canal.' },
+            { zona: 'estreno', titulo: 'La pantalla grande', texto: 'Aquí se estrena cada capítulo. Está a oscuras, pero no por mucho: ya estamos grabando.' },
             { zona: 'set', titulo: 'El set', texto: 'Aquí grabo yo. Pregunto lo que todos se preguntan y el equipo responde como puede.' },
-            { zona: 'marcador', titulo: 'La pantalla del centro', texto: '¡Miren arriba! Las mejores jugadas del canal, una tras otra. De local, BiPlot.TV; de visita, tu proyecto.' },
-            { zona: 'guion', titulo: 'Así se hace un capítulo', texto: 'Un capítulo se hace en tres pasos: guion y look, animación con su música, y al aire.' },
-            { zona: 'plano', titulo: 'Del plano a la máquina', texto: 'Del plano a la máquina: The Architect dibuja y The Engine construye. Les pregunté quién manda; todavía discuten.' },
-            { zona: 'telefono', titulo: 'Teléfono roto', texto: 'Teléfono roto: el pedido pasa de mano en mano y llega cambiado. Spoiler: hay patos en la piscina.' },
-            { zona: 'vendido', titulo: 'Vendido dos veces', texto: 'Vendido dos veces: la misma parcela, dos compradores y una vaca. Rebobinamos y terminan de vecinos.' },
-            { zona: 'teaser', titulo: 'BiPlot en 30 segundos', texto: 'De las planillas al sistema en treinta segundos. Lo grabamos de una.' },
-            { zona: 'equipo', titulo: 'El equipo', texto: 'El equipo de la oficina, uno por uno, cada cual con su frase.' },
-            { zona: 'visita', titulo: 'La visita de Plotty', texto: 'Plotty recorre la oficina y sale a la calle. Yo le sostuve la cámara.' },
-            { zona: 'fundos', titulo: 'Fundos 360', texto: 'Fundos: del primer llamado a la escritura, sin perder un papel.' },
-            { zona: 'haru', titulo: 'Haru 360', texto: 'Haru: cada mesa en tiempo real y la comanda en la cocina, sin papel.' },
-            { zona: 'nuhome', titulo: 'Nu Home 360', texto: 'Nu Home: de la maqueta a la llave, en un solo sistema.' },
+            { zona: 'marcador', titulo: 'La pantalla del centro', texto: '¡Miren arriba! El marcador está en cero: las mejores jugadas vuelven con la temporada nueva.' },
+            { zona: 'guion', titulo: 'Así se hace un capítulo', texto: 'Un capítulo se hace en tres pasos: guion y look, animación con su música, y al aire. Vamos en el primero.' },
             { zona: 'camarin', titulo: 'Tu turno', texto: 'Y el camarín espera al próximo invitado. ¿Te entrevisto?' }
           ]
         } },
