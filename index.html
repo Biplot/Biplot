@@ -735,6 +735,39 @@ html.e-jugando{overflow:hidden}
   .e-specs{grid-template-columns:minmax(0,1fr)}
   .e-datos{flex-direction:column;align-items:center}
 }
+/* ¿Cuántas horas se te van? (#horas, assets/horas.js) */
+.e-horas{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.e-horas-in{display:grid;gap:14px;background:var(--papel);border-radius:28px;padding:clamp(20px,3vw,32px)}
+.e-h-t{margin:0;padding:0;border:0;min-width:0}
+.e-h-c{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(2,minmax(0,.75fr)) minmax(0,1.1fr);gap:10px;align-items:end}
+.e-h-t + .e-h-t{padding-top:16px;box-shadow:0 -1px 0 var(--cuad)}
+.e-h-t legend{margin:0 0 8px;padding:0;font-size:13px;font-weight:700;color:var(--s)}
+.e-horas-in label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.e-horas-in label small{font-weight:400;color:var(--s)}
+.e-horas-in input,.e-horas-in select{width:100%;font-size:16px;font-weight:400;border:1px solid #C3CDDF;border-radius:12px;padding:0 12px;height:48px;background:#fff;color:var(--tinta)}
+.e-horas-in select{appearance:none;-webkit-appearance:none;padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%23182A66'%3E%3Cpath d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E") no-repeat right 10px center/14px;cursor:pointer}
+.e-horas-in ::placeholder{color:#8A93B5;opacity:1}
+.e-horas-in input:focus-visible,.e-horas-in select:focus-visible{outline:3px solid #9DBBF5;outline-offset:0;border-color:var(--lapiz)}
+.e-h-s{padding-top:16px;box-shadow:0 -1px 0 var(--cuad)}
+.e-horas-res{--foco:var(--res);position:sticky;top:84px;display:grid;gap:18px;background:#0B1533;color:#fff;border-radius:28px;padding:clamp(22px,3vw,32px)}
+.e-horas-res dl{margin:0;display:grid;gap:10px}
+.e-horas-res dl > div{display:grid;gap:4px;padding:14px 16px;border:1px solid rgba(157,195,255,.18);border-radius:16px;background:rgba(157,195,255,.06)}
+.e-horas-res dt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9DC3FF}
+.e-horas-res dd{margin:0;font-size:clamp(28px,3vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.e-horas-res dl span{font-size:14px;color:#C3CDE6}
+.e-h-fine{font-size:13.5px;line-height:1.5;color:#C3CDE6}
+.e-h-cta{background:#fff;color:var(--tinta);justify-self:start}
+.e-h-cta:hover{background:#E9EEF8}
+.e-h-falta{font-size:14px;font-weight:600;color:var(--res)}
+@media (max-width:900px){
+  .e-horas{grid-template-columns:minmax(0,1fr)}
+  .e-horas-res{position:static}
+}
+@media (max-width:640px){
+  .e-h-c{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .e-h-n{grid-column:1/-1}
+  .e-h-cta{justify-self:stretch}
+}
 </style>
 </head>
 <body>
@@ -977,6 +1010,55 @@ html.e-jugando{overflow:hidden}
     </div>
   </section>
 
+  <section class="e-sec e-horas-s" id="horas" aria-labelledby="horas-h">
+    <div class="in">
+      <h2 class="e-tit" id="horas-h">¿Cuántas horas se te van?</h2>
+      <p class="e-bajada">Anota hasta tres tareas que se repiten en tu equipo: cuántos minutos toma cada vez y cuántas veces se hace. Es la misma cuenta que usamos en el diagnóstico.</p>
+      <div class="e-horas">
+        <form class="e-horas-in" id="horasForm" novalidate aria-label="Tareas que se repiten">
+          <fieldset class="e-h-t">
+            <legend>Tarea 1</legend>
+            <div class="e-h-c">
+            <label class="e-h-n"><span>¿Qué se hace?</span><input name="n1" type="text" maxlength="160" autocomplete="off" placeholder="Ej.: pasar los pedidos a la planilla"></label>
+            <label><span>Minutos</span><input name="m1" type="text" inputmode="decimal" autocomplete="off" placeholder="25"></label>
+            <label><span>Veces</span><input name="v1" type="text" inputmode="decimal" autocomplete="off" placeholder="6"></label>
+            <label><span>Cada</span><select name="c1"><option value="dia">al día</option><option value="semana">a la semana</option><option value="mes">al mes</option></select></label>
+            </div>
+          </fieldset>
+          <fieldset class="e-h-t">
+            <legend>Tarea 2</legend>
+            <div class="e-h-c">
+            <label class="e-h-n"><span>¿Qué se hace?</span><input name="n2" type="text" maxlength="160" autocomplete="off" placeholder="Ej.: responder precios por WhatsApp"></label>
+            <label><span>Minutos</span><input name="m2" type="text" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+            <label><span>Veces</span><input name="v2" type="text" inputmode="decimal" autocomplete="off" placeholder="40"></label>
+            <label><span>Cada</span><select name="c2"><option value="dia">al día</option><option value="semana">a la semana</option><option value="mes">al mes</option></select></label>
+            </div>
+          </fieldset>
+          <fieldset class="e-h-t">
+            <legend>Tarea 3</legend>
+            <div class="e-h-c">
+            <label class="e-h-n"><span>¿Qué se hace?</span><input name="n3" type="text" maxlength="160" autocomplete="off" placeholder="Ej.: armar el reporte del mes"></label>
+            <label><span>Minutos</span><input name="m3" type="text" inputmode="decimal" autocomplete="off" placeholder="240"></label>
+            <label><span>Veces</span><input name="v3" type="text" inputmode="decimal" autocomplete="off" placeholder="1"></label>
+            <label><span>Cada</span><select name="c3"><option value="mes">al mes</option><option value="semana">a la semana</option><option value="dia">al día</option></select></label>
+            </div>
+          </fieldset>
+          <label class="e-h-s"><span>Sueldo bruto de quien las hace <small>(al mes, si quieres verlo en pesos)</small></span><input name="sueldo" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej.: 750.000"></label>
+        </form>
+        <div class="e-horas-res">
+          <dl aria-live="polite">
+            <div><dt>Horas al mes</dt><dd id="h-horas">0 h</dd><span>en tareas que se repiten</span></div>
+            <div><dt>Lo que cuestan al año</dt><dd id="h-ano">—</dd><span id="h-ano-s">Escribe el sueldo para verlo en pesos.</span></div>
+            <div><dt>De una persona</dt><dd id="h-pers">0 %</dd><span>a jornada completa</span></div>
+          </dl>
+          <p class="e-h-fine">La hora cuesta el sueldo bruto más las cargas (× 1,35), dividido en 176 horas al mes. Son números que nos cuentas: en el diagnóstico los medimos con cronómetro. La cuenta se hace en tu navegador; no nos llega nada hasta que nos escribes.</p>
+          <button class="e-pill e-h-cta" type="button" id="h-cta">Quiero medirlo de verdad</button>
+          <p class="e-h-falta" id="h-falta" role="alert" hidden>Anota los minutos y las veces de al menos una tarea.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="e-sec" id="casos" aria-labelledby="casos-h">
     <div class="in"><h2 class="e-tit" id="casos-h">Hecho a la medida de cada negocio.</h2></div>
     <div class="e-carril" data-carril>
@@ -1126,6 +1208,8 @@ html.e-jugando{overflow:hidden}
 <script src="assets/estudio/visor.js" defer></script>
 <script src="assets/estudio/play.js" defer></script>
 <script src="assets/consulta.js"></script>
+<script src="assets/calculadora-horas.js" defer></script>
+<script src="assets/horas.js" defer></script>
 <script>
 (() => {
 'use strict';
@@ -1272,7 +1356,7 @@ form.addEventListener('submit',e=>{
   if(!form.checkValidity()){form.reportValidity(); return;}
   const val=n=>{const el=form.elements.namedItem(n); return el&&el.value?el.value.trim():'';};
   const name=val('name'), email=val('email'), message=val('message');
-  if(window.BiplotConsulta) window.BiplotConsulta.enviar({nombre:name,correo:email,mensaje:message,origen:'landing',sitio:val('sitio')});
+  if(window.BiplotConsulta) window.BiplotConsulta.enviar({nombre:name,correo:email,mensaje:message,origen:'landing',sitio:val('sitio'),horas:window.biplotHoras});
   let text='Hola BiPlot 👋';
   if(name) text+=', soy '+name;
   text+='. Quiero agendar 45 minutos.';

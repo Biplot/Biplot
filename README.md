@@ -32,6 +32,12 @@ Sitio estático (HTML, CSS y JavaScript, sin build). Se sirve tal cual:
   correo (obligatorio desde el 22-12-2026, en el contacto, en «Tu cotización» y en Plotty), mensaje y las etiquetas `utm_*` de la dirección por la que entró la persona, guardadas en
   `sessionStorage` al llegar). Plotty, en la oficina, usa el mismo script. Si la bandeja no responde, WhatsApp abre
   igual. El formulario lleva un campo trampa (`sitio`, clase `.hp`) que una persona no ve.
+- **¿Cuántas horas se te van?** (`#horas`, desde el 31-12-2026): hasta tres tareas que se repiten (minutos, veces y cada
+  cuánto) y, si la persona quiere, el sueldo bruto de quien las hace; muestra horas al mes, lo que cuestan al año y qué
+  parte de una persona son. La cuenta se hace en el navegador (`assets/horas.js`) con `assets/calculadora-horas.js`, que
+  **es generado** (no se edita aquí: viene del núcleo de BiPlot y se rearma con su script). Nada se manda hasta que la
+  persona toca «Quiero medirlo de verdad» y después envía el contacto: entonces la consulta lleva también sus tareas
+  (`horas` en `assets/consulta.js`).
 - `oficina/` — BiPlot HQ, la oficina virtual (el equipo, la calle con la sala de cada empresa y kit para Instagram). Ver `oficina/README.md`.
   BiPlot.TV, su canal, está **entre temporadas** desde diciembre de 2026: sin videos hasta que se rehagan con el elenco 2027
   (ver «BiPlot.TV entre temporadas» en `oficina/README.md`).
