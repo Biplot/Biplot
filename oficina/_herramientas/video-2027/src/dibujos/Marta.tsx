@@ -118,7 +118,7 @@ const Detalles: React.FC<{ detalle: Detalle; t: number }> = ({ detalle, t }) => 
   }
 };
 
-const Subtitulo: React.FC<{ texto: string; t: number; dura: number }> = ({ texto, t, dura }) => {
+export const Subtitulo: React.FC<{ texto: string; t: number; dura: number }> = ({ texto, t, dura }) => {
   const entra = interpolate(t, [0.15, 0.45], [0, 1], { ...fijo, easing: Easing.out(Easing.quad) });
   const sale = interpolate(t, [dura - 0.3, dura - 0.1], [1, 0], fijo);
   return (
@@ -145,7 +145,7 @@ const Escena: React.FC<{ e: (typeof ESCENAS)[number]; inicio: number; fin: numbe
   );
 };
 
-const Cierre: React.FC = () => {
+export const Cierre: React.FC = () => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(), t = f / fps;
   const entra = interpolate(t, [0, FUNDE], [0, 1], fijo);
   const logo = interpolate(t, [0.2, 0.9], [0, 1], { ...fijo, easing: Easing.out(Easing.cubic) });
@@ -170,7 +170,7 @@ const musica = (f: number) => {
   const t = f / FPS;
   return interpolate(t, [0, 0.8], [0, 1], fijo) * interpolate(t, [VOZ_TERMINA - 0.2, VOZ_TERMINA + 0.4], [0.24, 0.5], fijo) * interpolate(t, [TOTAL - 1.1, TOTAL], [1, 0], fijo);
 };
-const Musica: React.FC = () => (
+export const Musica: React.FC = () => (
   <>
     <Sequence durationInFrames={CORTE + 2} name="Música"><Audio src={staticFile('dibujos/musica.mp3')} volume={(f) => musica(f) * interpolate(f, [CORTE, CORTE + 2], [1, 0], fijo)} /></Sequence>
     <Sequence from={CORTE} name="Música (un compás otra vez)">
