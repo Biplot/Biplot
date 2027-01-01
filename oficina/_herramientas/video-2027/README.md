@@ -12,6 +12,8 @@ en Higgsfield y quedaron en `public/dibujos/`). Esta carpeta no se publica (`.ve
 | Composición | Video | Cuadro |
 |---|---|---|
 | `Marta` | «Son las once», en dibujos animados (32 s, para TikTok y Reels): Marta copia a mano los pedidos de su pastelería, se le pierde uno, cruza a BiPlot y The Architect y The Engine le arman un formulario; cierra a las seis. Con voz, música y subtítulos | 1080×1920 |
+| `Toma1` | «Son las once» animado solo con código, de prueba: la primera toma (6,5 s, sin cortes). La cámara parte en el reloj que da las once, baja como grúa y descubre a Marta escribiendo pedidos a mano; bosteza, vibra el teléfono y llegan los mensajes. Con la misma voz y música de `Marta` y efectos de sonido hechos con código | 1080×1920 |
+| `Personajes` | La hoja de personajes dibujados con código (Marta, The Architect, The Engine y una clienta), de pie y caminando | 1920×1080 |
 | `Equipo` | «Pasa, la oficina está abierta», el reel del equipo (30 s, para TikTok y Reels), calmo: la planilla que no cuadra y alguien que la ordena, la oficina de noche, el equipo todo junto y el cierre con la pregunta de Plotty | 1080×1920 |
 | `EquipoHorizontal` | El mismo en horizontal, para la tele de la oficina y la web | 1920×1080 |
 
@@ -25,6 +27,8 @@ node preparar.mjs          # public/: el elenco, las fotos de la oficina (con Ed
 npx remotion studio        # el Studio, para verlo y ajustarlo en el navegador
 node cuadros.mjs Equipo 4.3 18   # cuadros sueltos (en segundos) a out/cuadros/, para revisar sin renderizar
 npx remotion render Marta out/son-las-once.mp4 --crf 18
+python3 efectos-toma1.py   # los efectos de sonido de Toma1, a public/animado/ (con numpy)
+npx remotion render Toma1 out/toma1.mp4 --crf 18
 npx remotion render Equipo out/equipo-reel.mp4
 npx remotion render EquipoHorizontal out/equipo-horizontal.mp4
 ```
@@ -49,6 +53,25 @@ licencia OFL) y `public/dibujos/` (no se pueden volver a armar gratis). `Marta` 
   mensajes que llegan, el polvo en la luz, el círculo rojo, las chispas, el formulario que se envía, el sol de la tarde),
   el subtítulo amarillo, el cierre con el logo y biplot.cl, y la mezcla (la música baja mientras habla la voz; queda a
   -14 LUFS).
+
+## «Son las once», animado con código (`Toma1`)
+
+Lo mismo que `Marta`, pero sin dibujos de IA: todo está dibujado en SVG y se mueve cuadro a cuadro, así que no gasta
+créditos y se puede cambiar cualquier cosa. Por ahora es sólo la primera toma, para ver si la calidad convence.
+
+- `src/animado/camara.tsx`: la cámara multiplano. Cada capa (la ciudad, la pared, Marta, el escritorio y lo que está
+  delante) vive a una distancia distinta; al moverse, lo cercano se desplaza más que lo lejano. Cada capa se dibuja en
+  pixeles tal como se ve con la cámara de referencia, y `grua()` mueve la cámara sin que nada salga disparado.
+- `src/animado/martaCerca.tsx`: Marta de frente, sentada: párpados que pesan, pupilas, bostezo, pelo suelto que sigue
+  a la cabeza, sombras del lado contrario a la lámpara y brazos que llegan solos a donde tienen que llegar (la punta del
+  lápiz sigue la letra en el cuaderno).
+- `src/animado/Toma1.tsx`: la toma. La luz (la noche que tiñe todo de azul menos donde llega la lámpara, la luna que
+  entra por la ventana y cae en la pared, el polvo, el vapor del té, el grano), el desenfoque de lo que está lejos y
+  cerca, la letra que se va escribiendo, los mensajes que llegan y la mezcla (queda a -14 LUFS).
+- `efectos-toma1.py`: el tic tac del reloj, el minutero que cae a las once, el soplo de la grúa, el lápiz, la vibración
+  del teléfono y el sonido de cada mensaje, sintetizados con numpy. Se vuelve a correr si cambian los tiempos.
+- `src/animado/figura.tsx`, `anim.ts` y `mundo.tsx`: los personajes de cuerpo entero (con caminata) y la cuadra en
+  corte, para las tomas que vienen.
 
 ## Cómo está hecho el reel del equipo
 

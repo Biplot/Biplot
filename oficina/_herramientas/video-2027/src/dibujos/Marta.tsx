@@ -118,11 +118,11 @@ const Detalles: React.FC<{ detalle: Detalle; t: number }> = ({ detalle, t }) => 
   }
 };
 
-export const Subtitulo: React.FC<{ texto: string; t: number; dura: number }> = ({ texto, t, dura }) => {
+export const Subtitulo: React.FC<{ texto: string; t: number; dura: number; arriba?: string }> = ({ texto, t, dura, arriba = '69%' }) => {
   const entra = interpolate(t, [0.15, 0.45], [0, 1], { ...fijo, easing: Easing.out(Easing.quad) });
   const sale = interpolate(t, [dura - 0.3, dura - 0.1], [1, 0], fijo);
   return (
-    <div style={{ position: 'absolute', left: 60, right: 60, top: '69%', textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 80, lineHeight: 1.1,
+    <div style={{ position: 'absolute', left: 60, right: 60, top: arriba, textAlign: 'center', fontFamily: SANS, fontWeight: 700, fontSize: 80, lineHeight: 1.1,
       letterSpacing: -0.5, color: C.resaltador, WebkitTextStroke: `14px ${C.noche}`, paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(11,21,51,.55)',
       opacity: Math.min(entra, sale), translate: `0 ${(1 - entra) * 24}px` }}>{texto}</div>
   );
