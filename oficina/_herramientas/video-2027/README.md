@@ -5,11 +5,13 @@ escritos en código con [Remotion](https://www.remotion.dev/) (React): cada cuad
 elenco (`assets/oficina/elenco/`), fotos de la oficina tal como la dibuja `escena.js` y las fuentes de la marca. La
 música y los efectos (sin voces) los compone `sonido.mjs`, con los instrumentos sintetizados de `../teaser/musica.mjs`,
 desde el mismo guion que la imagen.
-No gasta créditos de nada ni necesita red para renderizar. Esta carpeta no se publica (`.vercelignore` deja fuera
+Renderizar no gasta créditos de nada ni necesita red (los dibujos, la voz y la música de `Marta` se hicieron una vez
+en Higgsfield y quedaron en `public/dibujos/`). Esta carpeta no se publica (`.vercelignore` deja fuera
 `_herramientas`).
 
 | Composición | Video | Cuadro |
 |---|---|---|
+| `Marta` | «Son las once», en dibujos animados (32 s, para TikTok y Reels): Marta copia a mano los pedidos de su pastelería, se le pierde uno, cruza a BiPlot y The Architect y The Engine le arman un formulario; cierra a las seis. Con voz, música y subtítulos | 1080×1920 |
 | `Equipo` | «Pasa, la oficina está abierta», el reel del equipo (30 s, para TikTok y Reels), calmo: la planilla que no cuadra y alguien que la ordena, la oficina de noche, el equipo todo junto y el cierre con la pregunta de Plotty | 1080×1920 |
 | `EquipoHorizontal` | El mismo en horizontal, para la tele de la oficina y la web | 1920×1080 |
 
@@ -22,15 +24,33 @@ npm install
 node preparar.mjs          # public/: el elenco, las fotos de la oficina (con Edge o Chrome) y la música
 npx remotion studio        # el Studio, para verlo y ajustarlo en el navegador
 node cuadros.mjs Equipo 4.3 18   # cuadros sueltos (en segundos) a out/cuadros/, para revisar sin renderizar
+npx remotion render Marta out/son-las-once.mp4 --crf 18
 npx remotion render Equipo out/equipo-reel.mp4
 npx remotion render EquipoHorizontal out/equipo-horizontal.mp4
 ```
 
 `preparar.mjs` se vuelve a correr cuando cambian los textos del elenco en `oficina/datos.js`, las ilustraciones, la
 oficina o el guion (con `--solo textos`, `--solo elenco`, `--solo placas` o `--solo audio` hace sólo una parte). `public/` no se sube, salvo `public/fuentes/` (DM Sans y DM Mono,
-licencia OFL).
+licencia OFL) y `public/dibujos/` (no se pueden volver a armar gratis). `Marta` no necesita `preparar.mjs`.
 
-## Cómo está hecho
+## «Son las once», en dibujos animados (`Marta`)
+
+- `public/dibujos/escena-1.webp` … `escena-10.webp`: los diez dibujos, hechos en Higgsfield a partir de la hoja de
+  personaje de Marta y de las ilustraciones de The Architect y The Engine, para que se vean iguales en todas las
+  escenas (1224×2176, un poco más grandes que el cuadro, para el movimiento de cámara). Aby no sale: es la voz de BiPlot
+  y va a ser una persona real.
+- `public/dibujos/voz.mp3`: la voz que cuenta la historia (generada, acelerada un 6 % y nivelada a -16 LUFS). Si Aby la
+  graba, se reemplaza este archivo y se vuelven a medir las pausas para mover los cortes en `guion.ts`.
+- `public/dibujos/musica.mp3`: la música, instrumental. Trae su propio final; `Marta.tsx` repite un compás a los 12 s
+  para que el acorde final caiga con «biplot.cl».
+- `src/dibujos/guion.ts`: los cortes (en las pausas de la voz), los subtítulos, el movimiento de cámara y qué se mueve
+  en cada dibujo.
+- `src/dibujos/Marta.tsx`: las escenas, que se funden en medio segundo; lo que se mueve (la luz de las lámparas, los
+  mensajes que llegan, el polvo en la luz, el círculo rojo, las chispas, el formulario que se envía, el sol de la tarde),
+  el subtítulo amarillo, el cierre con el logo y biplot.cl, y la mezcla (la música baja mientras habla la voz; queda a
+  -14 LUFS).
+
+## Cómo está hecho el reel del equipo
 
 - `src/equipo/elenco.ts`: el nombre, rol, placa, lema y frase de cada integrante, y las fases del motor, copiados de
   `oficina/datos.js` por `preparar.mjs` (no se edita a mano: los textos se cambian en `datos.js`). Del reel sale la

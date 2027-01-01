@@ -9,3 +9,5 @@ out
 # public/ se arma con «node preparar.mjs» (el elenco, las fotos de la oficina y la música); sólo las fuentes se suben
 public/*
 !public/fuentes/
+# Los dibujos, la voz y la música del video «Son las once» (hechos en Higgsfield: no se pueden volver a armar gratis)
+!public/dibujos/
